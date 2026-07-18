@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Game · Bến Cảng — The Harbor</title>
+<meta name="description" content="Life Game: Turning AI to Your Best Ally — bến cảng của hành trình. Tám hòn đảo, 32 công cụ, một con thuyền của riêng bạn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-deep:#22323e; --ink:#33454f;
+  --amber:#d99a44; --amber-deep:#b97a1f; --amber-pale:#f7ead4;
+  --rust:#b56a4a;
+  --powder:#eaf1f6; --powder-pale:#f6fafc; --mist:#e1ecf1;
+  --muted:#6b7d88; --hair:#cfdee6;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Candara','Segoe UI',sans-serif;
+  font-size:17px; line-height:1.85; letter-spacing:0.3px;
+  color:var(--ink); background:var(--powder);
+}
+@media(min-width:768px){ body{font-size:18.5px;} }
+
+h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+  letter-spacing:0.5px; line-height:1.35; color:var(--ink-deep);
+  font-feature-settings:"ss01" on; font-weight:700;
+}
+h1{font-size:38px;} h2{font-size:27px; margin-top:0;} h3{font-size:20px;}
+@media(min-width:768px){ h1{font-size:48px;} h2{font-size:32px;} h3{font-size:22px;} }
+
+.wrap{max-width:880px; margin:0 auto; padding:0 20px;}
+section{padding:3.2rem 0 1rem;}
+p{margin-bottom:1.1rem;}
+
+/* language toggle */
+html[data-lang="vi"] .en{display:none!important;}
+html[data-lang="en"] .vi{display:none!important;}
+.lang-switch{
+  position:fixed; top:14px; right:16px; z-index:50;
+  background:var(--powder-pale); border:1px solid var(--hair); border-radius:9px;
+  padding:6px 12px; font-size:14px; color:var(--muted); letter-spacing:1px;
+  box-shadow:0 2px 8px rgba(34,50,62,.06);
+}
+.lang-switch button{
+  background:none; border:none; min-height:auto; padding:4px 6px;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:14px;
+  color:var(--muted); cursor:pointer; letter-spacing:1px;
+}
+.lang-switch button.active{color:var(--amber-deep); font-weight:700;}
+
+/* hero */
+.hero{background:var(--powder-pale); padding:4.2rem 0 2.6rem; border-bottom:1px solid var(--hair);}
+.eyebrow{
+  font-family:'Playfair Display',serif; font-size:12px; letter-spacing:5px;
+  text-transform:uppercase; color:var(--amber-deep); margin-bottom:1.4rem;
+}
+.hero .sub{color:var(--muted); font-size:1.05em; max-width:640px; margin-top:1rem;}
+
+.glyph{font-size:20px; color:var(--amber); letter-spacing:10px; text-align:center; margin:2.4rem 0 0;}
+.sec-mark{color:var(--amber); font-size:0.85em; margin-right:.55rem;}
+
+.callout{background:var(--mist); border-left:3px solid var(--amber);
+  border-radius:0 6px 6px 0; padding:1.2rem 1.5rem; margin:1.6rem 0;}
+.callout strong{color:var(--amber-deep); display:block; margin-bottom:.4rem;}
+.callout p:last-child{margin-bottom:0;}
+
+blockquote{border-left:3px solid var(--rust); background:var(--powder-pale);
+  padding:1.2rem 1.5rem; margin:1.8rem 0; border-radius:0 6px 6px 0; font-style:italic;}
+blockquote p{margin-bottom:0;}
+
+.highlight{background:var(--amber-pale); border:1px solid var(--hair); border-radius:10px;
+  padding:1.5rem 1.6rem; margin:1.8rem 0;}
+.highlight h3{color:var(--amber-deep); margin-top:0; margin-bottom:.6rem;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* archipelago figure */
+.chart-fig{display:flex; justify-content:center; margin:2rem 0 1.6rem;}
+.chart-fig svg{width:min(320px,84vw); height:auto;}
+
+/* island grid */
+.islands{display:grid; grid-template-columns:1fr; gap:12px; margin:1.6rem 0;}
+@media(min-width:768px){ .islands{grid-template-columns:1fr 1fr;} }
+.isle{background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px; padding:1rem 1.2rem;}
+.isle .compass{font-family:'Playfair Display',serif; font-size:12px; letter-spacing:3px; color:var(--amber-deep);}
+.isle .iname{font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:var(--ink-deep); line-height:1.4;}
+.isle .itheme{color:var(--muted); font-size:.92em; line-height:1.6; margin-top:2px;}
+
+/* landmark ladder */
+.ladder{display:grid; grid-template-columns:1fr; gap:12px; margin:1.6rem 0;}
+.rung{display:flex; gap:14px; align-items:flex-start;
+  background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px; padding:1rem 1.2rem;}
+.rung .lvl{flex:0 0 auto; background:var(--amber-pale); color:var(--amber-deep);
+  font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  border-radius:9px; padding:.35rem .7rem; margin-top:.15rem;}
+.rung .lm-col{flex:0 0 52px; display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:.1rem;}
+.rung .lm-col .lvl{margin-top:0;}
+.lm-glyph{width:38px; height:38px; display:block;}
+.rung h3{margin-bottom:.15rem;}
+.rung p{margin-bottom:0; color:var(--ink); font-size:.95em; line-height:1.75;}
+.rung .lm-en{color:var(--muted); font-size:.82em; letter-spacing:1px;}
+.ladder-caption{text-align:center; color:var(--muted); font-size:.9em; margin-top:.4rem;}
+
+/* play steps */
+.play{counter-reset:step; margin:1.6rem 0;}
+.play .pstep{display:flex; gap:14px; align-items:flex-start; margin-bottom:1rem;}
+.play .pstep::before{
+  counter-increment:step; content:counter(step);
+  flex:0 0 34px; height:34px; border-radius:50%;
+  background:var(--mist); color:var(--amber-deep);
+  font-family:'Playfair Display',serif; font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin-top:.2rem;
+}
+.play .pstep p{margin-bottom:0;}
+
+/* transfer steps */
+.steps{display:grid; grid-template-columns:1fr; gap:12px; margin:1.6rem 0;}
+@media(min-width:768px){ .steps{grid-template-columns:repeat(3,1fr);} }
+.st{border-radius:9px; padding:1rem 1.1rem; background:var(--mist);}
+.st .st-name{font-family:'Playfair Display',serif; font-size:17px; font-weight:600; color:var(--ink-deep); margin-bottom:.3rem;}
+.st p{margin-bottom:0; font-size:.9em; line-height:1.7;}
+.st-accent{background:var(--amber-pale);} .st-accent .st-name{color:var(--amber-deep);}
+
+/* needs list */
+.needs{list-style:none; margin:1.4rem 0;}
+.needs li{padding-left:1.6rem; position:relative; margin-bottom:.8rem;}
+.needs li::before{content:"→"; position:absolute; left:0; color:var(--amber);}
+
+/* CTA */
+.cta{background:var(--powder-pale); border-top:1px solid var(--hair);
+  text-align:center; padding:3.4rem 0 3rem; margin-top:3rem;}
+.btn-primary{
+  display:inline-block; font-family:'Candara','Segoe UI',sans-serif;
+  font-size:19px; font-weight:600; min-height:48px; padding:.85rem 2.4rem;
+  border-radius:9px; cursor:pointer; text-decoration:none;
+  background:var(--amber); border:1px solid var(--amber); color:var(--powder-pale);
+  letter-spacing:.5px;
+}
+.btn-primary:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+.cta .dest{color:var(--muted); font-size:.85em; margin-top:1rem; letter-spacing:.5px;}
+
+.credit{text-align:center; font-size:12px; color:var(--muted); letter-spacing:.5px;
+  margin:2rem auto 0; padding:1rem 20px 2rem; border-top:1px solid var(--hair); max-width:880px;}
+
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+@media print{ body{background:#fff;} .lang-switch{display:none;} .isle,.rung,.st,.highlight{page-break-inside:avoid;} }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
+  <button id="btn-vi" class="active" onclick="setLang('vi')">vi</button><span aria-hidden="true">·</span><button id="btn-en" onclick="setLang('en')">en</button>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Life Game · Turning AI to Your Best Ally</div>
+    <h1><span class="vi">Bến Cảng</span><span class="en">The Harbor</span></h1>
+    <p class="sub vi">Mảnh đất cuối cùng trước khi ra khơi. Trang này kể cho bạn nghe về quần đảo phía trước, cách đi giữa các hòn đảo, cách con thuyền ghi nhớ hải trình của bạn, và sau cùng là lời mời nhổ neo.</p>
+    <p class="sub en">The last piece of land before the open sea. This page tells you about the archipelago ahead, how to travel among its islands, and how your boat remembers your voyage — then invites you to weigh anchor.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ═══════════ 1 · WHY ═══════════ -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Vì sao có hành trình này</span><span class="en">Why this journey exists</span></h2>
+
+  <div class="vi">
+    <p>Mỗi người đều mang trong mình một <em>One Day</em>, một điều lớn lao cho ta hướng đến, có thể còn mờ ảo, chưa vội gọi tên: <em>một ngày nào đó, mình sẽ…</em> Điều ấy cần không gian để tồn tại. Thế mà phần lớn không gian trong một ngày của chúng ta đã bị chiếm bởi <em>Everyday</em>: những việc lặp lại, những phiền bực nhỏ, những tin nhắn, những quyết định vặt vãnh nối nhau.</p>
+    <p>Life Game được thiết kế để dùng AI để dọn bớt ma sát của Everyday, để One Day của bạn vẫn còn không gian để sống. AI ở đây là đồng minh. Nó gánh phần thực thi, để bạn giữ lại phần quý nhất: phán đoán, ý nghĩa, và những kết nối của mình. AI cũng giúp bạn học không ngừng, mở với những đổi thay, để nhìn rõ dần One Day mà bạn muốn hướng tới. AI cũng có thể giúp bạn chăm sóc mình tốt hơn trong những Rainy Day, để bạn phục hồi nhanh và tốt hơn.</p>
+    <p>Hành trình gồm 32 công cụ trải trên tám hòn đảo. Mỗi công cụ giải quyết một ma sát có thật trong đời sống thật. Và mỗi công cụ còn trao cho bạn một điều quý hơn chính nó: <strong>cách tự tạo ra một công cụ như vậy</strong>, cho chủ đề của riêng bạn.</p>
+  </div>
+  <div class="en">
+    <p>Everyone carries a <em>One Day</em> — something large, still hazy, in no hurry to be named: <em>one day, I will…</em> It needs space to exist. Yet most of the space in our days is already taken by the <em>Everyday</em> — the repeating tasks, the small frictions, the messages, the chains of tiny decisions.</p>
+    <p>Life Game is designed for exactly one job: use AI to clear the friction of the Everyday, so your One Day keeps room to breathe. AI here is an ally — it carries the execution, so you keep what matters most: your judgment, your meaning, your connections.</p>
+    <p>The journey holds 32 tools across eight islands. Each tool resolves a real friction in a real life. And each tool hands you something worth more than itself: <strong>the craft of building such a tool yourself</strong>, for a subject of your own choosing.</p>
+  </div>
+
+  <blockquote>
+    <p class="vi">Dọn quang Everyday, để One Day còn nguyên chỗ đứng nơi đường chân trời.</p>
+    <p class="en">Clear the Everyday — so the One Day keeps its place on the horizon.</p>
+  </blockquote>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 2 · THE ARCHIPELAGO ═══════════ -->
+<section>
+  <h2><span class="sec-mark">→</span><span class="vi">Quần Đảo Của Người Thám Hiểm</span><span class="en">The Explorer's Archipelago</span></h2>
+
+  <p class="vi">Tấm bản đồ bạn sắp mở là một hải đồ vẽ tay: tám hòn đảo xếp thành vòng tròn quanh con thuyền của bạn. Con thuyền bắt đầu ở chính giữa, nơi <strong>Vùng Nước Nhà</strong>, vùng biển mở ở trung tâm. Tám hòn đảo là tám mặt của một đời sống con người, và chúng cách đều bạn như nhau. Đảo nào cũng có thể là hòn đảo đầu tiên. Bạn chọn hướng gió của mình.</p>
+  <p class="en">The map you are about to open is a hand-drawn nautical chart: eight islands arranged in a ring around your boat. The boat begins at the very center — <strong>Home Waters</strong>, the open sea in the middle. The eight islands are eight facets of a human life, and each sits at the same distance from you. Any island can be the first. You choose your own wind.</p>
+
+  <figure class="chart-fig" aria-hidden="true">
+    <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img">
+      <!-- faint sea ring -->
+      <circle cx="160" cy="160" r="112" fill="none" stroke="#cfdee6" stroke-width="1" stroke-dasharray="3 6"/>
+      <circle cx="160" cy="160" r="34" fill="none" stroke="#cfdee6" stroke-width="1"/>
+      <!-- compass N tick -->
+      <text x="160" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#b97a1f" letter-spacing="2">N</text>
+      <!-- 8 islands: ellipses at compass points, r=112 -->
+      <ellipse cx="160" cy="48"  rx="18" ry="11" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="239" cy="81"  rx="17" ry="10" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="272" cy="160" rx="18" ry="11" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="239" cy="239" rx="17" ry="10" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="160" cy="272" rx="18" ry="11" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="81"  cy="239" rx="17" ry="10" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="48"  cy="160" rx="18" ry="11" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <ellipse cx="81"  cy="81"  rx="17" ry="10" fill="#e1ecf1" stroke="#9fb6c2" stroke-width="1"/>
+      <!-- amber landmark dots on islands -->
+      <circle cx="160" cy="48" r="2.2" fill="#d99a44"/><circle cx="239" cy="81" r="2.2" fill="#d99a44"/>
+      <circle cx="272" cy="160" r="2.2" fill="#d99a44"/><circle cx="239" cy="239" r="2.2" fill="#d99a44"/>
+      <circle cx="160" cy="272" r="2.2" fill="#d99a44"/><circle cx="81" cy="239" r="2.2" fill="#d99a44"/>
+      <circle cx="48" cy="160" r="2.2" fill="#d99a44"/><circle cx="81" cy="81" r="2.2" fill="#d99a44"/>
+      <!-- the boat (rust) at center: hull + sail -->
+      <path d="M148 168 q12 8 24 0 l-3 6 q-9 5 -18 0 z" fill="#b56a4a"/>
+      <path d="M160 144 l0 22 l13 -6 z" fill="#b56a4a"/>
+      <path d="M160 148 l0 18 l-10 -4 z" fill="#b56a4a" opacity="0.75"/>
+    </svg>
+  </figure>
+
+  <div class="islands">
+    <div class="isle"><div class="compass">N</div>
+      <div class="iname">Đảo Tự Chiếu</div>
+      <div class="itheme"><span class="vi">Isle of Self-Illumination · Kết nối với chính mình</span><span class="en">Isle of Self-Illumination · Connection to Self</span></div></div>
+    <div class="isle"><div class="compass">NE</div>
+      <div class="iname">Đảo Tụ Quang</div>
+      <div class="itheme"><span class="vi">Isle of Gathered Light · Chú ý &amp; Năng suất</span><span class="en">Isle of Gathered Light · Attention &amp; Productivity</span></div></div>
+    <div class="isle"><div class="compass">E</div>
+      <div class="iname">Đảo Biến Thông</div>
+      <div class="itheme"><span class="vi">Isle of the Turning Wind · Thay đổi &amp; Khả thể</span><span class="en">Isle of the Turning Wind · Change &amp; Possibility</span></div></div>
+    <div class="isle"><div class="compass">SE</div>
+      <div class="iname">Đảo Thường Xuân</div>
+      <div class="itheme"><span class="vi">Isle of Evergreen Spring · Niềm vui &amp; Sống bền vững</span><span class="en">Isle of Evergreen Spring · Fun &amp; Sustainable Living</span></div></div>
+    <div class="isle"><div class="compass">S</div>
+      <div class="iname">Đảo Căn Nguyên</div>
+      <div class="itheme"><span class="vi">Isle of Deep Roots · Tự nhiên &amp; Cơ thể</span><span class="en">Isle of Deep Roots · Nature &amp; Body</span></div></div>
+    <div class="isle"><div class="compass">SW</div>
+      <div class="iname">Đảo Cảm Triều</div>
+      <div class="itheme"><span class="vi">Isle of the Feeling Tide · Tay nghề cảm xúc</span><span class="en">Isle of the Feeling Tide · Emotional Craft</span></div></div>
+    <div class="isle"><div class="compass">W</div>
+      <div class="iname">Đảo Học Uyên</div>
+      <div class="itheme"><span class="vi">Isle of the Deep Wellspring · Học &amp; Tiêu hóa</span><span class="en">Isle of the Deep Wellspring · Learning &amp; Digestion</span></div></div>
+    <div class="isle"><div class="compass">NW</div>
+      <div class="iname">Đảo Tương Thân</div>
+      <div class="itheme"><span class="vi">Isle of Open Arms · Kết nối với người khác</span><span class="en">Isle of Open Arms · Connection to Others</span></div></div>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 3 · HOW AN ISLAND WORKS ═══════════ -->
+<section>
+  <h2><span class="sec-mark">→</span><span class="vi">Mỗi hòn đảo, bốn cột mốc</span><span class="en">Every island — four landmarks</span></h2>
+
+  <p class="vi">Trên mỗi đảo, bốn cột mốc nối nhau từ bờ biển lên đỉnh. Mỗi cột mốc là một công cụ, và mỗi công cụ là một bậc trên chiếc thang kỹ năng AI của bạn.</p>
+  <p class="en">On each island, four landmarks climb from the shore to the summit. Each landmark is a tool — and each tool is a rung on your ladder of AI skill.</p>
+
+  <div class="ladder">
+    <div class="rung"><div class="lm-col">
+      <svg class="lm-glyph" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#d99a44" stroke-width="2" stroke-linecap="round">
+        <path d="M4 22 q4.5 -5 9 0 t9 0 t9 0"/>
+        <path d="M7 27.5 q4.5 -5 9 0 t9 0"/>
+        <circle cx="12" cy="14" r="1.4" fill="#d99a44" stroke="none"/>
+        <circle cx="19" cy="12" r="1.4" fill="#d99a44" stroke="none"/>
+        <circle cx="26" cy="14" r="1.4" fill="#d99a44" stroke="none"/>
+      </svg>
+      <span class="lvl">L1</span></div><div>
+      <h3>Bãi Cát <span class="lm-en">· THE BEACH</span></h3>
+      <p class="vi">Ai cũng lên bờ được. Một prompt được thiết kế kỹ: bạn sao chép, dán vào một AI chat bất kỳ, và dùng ngay. Kỹ năng học được: đọc hiểu giải phẫu của một prompt tốt.</p>
+      <p class="en">Anyone can land. A carefully designed prompt — copy it, paste it into any AI chat, use it at once. The skill it teaches: reading the anatomy of a good prompt.</p>
+    </div></div>
+    <div class="rung"><div class="lm-col">
+      <svg class="lm-glyph" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#d99a44" stroke-width="2.4" stroke-linecap="round">
+        <path d="M10 31 C 17 27, 9 21, 17 16 S 28 12, 26 5" stroke-dasharray="0.5 5"/>
+        <circle cx="26" cy="5" r="1.6" fill="#d99a44" stroke="none"/>
+      </svg>
+      <span class="lvl">L2</span></div><div>
+      <h3>Đường Mòn <span class="lm-en">· THE TRAIL</span></h3>
+      <p class="vi">Con đường dẫn vào sâu hơn: một trợ lý AI có căn cước và trí nhớ riêng (Custom GPT / Project), dựng một lần, dùng nhiều lần. Kỹ năng học được: thiết kế một trợ lý bền.</p>
+      <p class="en">The path leads inland: an AI assistant with its own identity and standing memory (Custom GPT / Project) — built once, used many times. The skill it teaches: designing a durable assistant.</p>
+    </div></div>
+    <div class="rung"><div class="lm-col">
+      <svg class="lm-glyph" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#d99a44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 30 L14 20 L18 23 L30 9"/>
+        <circle cx="30" cy="9" r="1.8" fill="#d99a44" stroke="none"/>
+      </svg>
+      <span class="lvl">L3</span></div><div>
+      <h3>Dốc Cao <span class="lm-en">· THE HIGH PATH</span></h3>
+      <p class="vi">Đoạn leo: một công cụ chạy độc lập trên web, mở trình duyệt là dùng, mọi trí tuệ đã được đóng sẵn vào bên trong. Kỹ năng học được: biến quy trình thành công cụ.</p>
+      <p class="en">The climb: a standalone tool on the web — open a browser and use it; all the intelligence is already built in. The skill it teaches: turning a process into a tool.</p>
+    </div></div>
+    <div class="rung"><div class="lm-col">
+      <svg class="lm-glyph" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#d99a44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 30 L16 12 L20 12 L22 30 Z"/>
+        <path d="M10 30 L26 30"/>
+        <path d="M15.2 21 L20.8 21"/>
+        <circle cx="18" cy="8.4" r="2.2" fill="#d99a44" stroke="none"/>
+        <path d="M11 5.5 L14.4 7.6"/>
+        <path d="M25 5.5 L21.6 7.6"/>
+      </svg>
+      <span class="lvl">L4</span></div><div>
+      <h3>Hải Đăng <span class="lm-en">· THE LIGHTHOUSE</span></h3>
+      <p class="vi">Đỉnh đảo: một công cụ sống có AI bên trong, chạy trên Claude. Đây là người đồng hành lâu dài, ghi nhớ và lớn lên cùng bạn. Kỹ năng học được: cộng tác với một tác tử sống.</p>
+      <p class="en">The summit: a living tool with AI inside, running on Claude — a long-term companion that remembers and grows with you. The skill it teaches: collaborating with a living agent.</p>
+    </div></div>
+  </div>
+  <p class="ladder-caption"><span class="vi">bờ biển → đỉnh đảo · prompt → trợ lý → công cụ → người đồng hành</span><span class="en">shore → summit · prompt → assistant → tool → companion</span></p>
+
+  <div class="callout">
+    <strong><span class="vi">↗ Điều quý nhất trên mỗi trang công cụ</span><span class="en">↗ The most valuable thing on every tool page</span></strong>
+    <p class="vi">Mỗi công cụ L1 và L2 đi kèm phần <em>giải phẫu</em>: vì sao prompt hay trợ lý này được thiết kế như vậy, và một bộ khung trống để bạn tự đóng một chiếc tương tự cho chủ đề của riêng mình. Cá đã nằm trong giỏ; cần câu mới là món quà.</p>
+    <p class="en">Every L1 and L2 tool comes with its <em>anatomy</em>: why this prompt or assistant is designed the way it is, plus a blank frame for building your own — for a subject of your choosing. The fish is in the basket; the rod is the real gift.</p>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 4 · HOW TO PLAY ═══════════ -->
+<section>
+  <h2><span class="sec-mark">→</span><span class="vi">Cách chơi</span><span class="en">How to play</span></h2>
+
+  <div class="play">
+    <div class="pstep"><p><span class="vi"><strong>Giương buồm</strong> đến một hòn đảo bất kỳ. Khi thuyền cập bờ lần đầu, đảo hiện tên và bốn cột mốc của nó.</span><span class="en"><strong>Set sail</strong> to any island. When the boat first lands, the island reveals its name and its four landmarks.</span></p></div>
+    <div class="pstep"><p><span class="vi"><strong>Chạm một cột mốc</strong> để mở công cụ, rồi dùng nó thật, trong đời sống thật của bạn. Một lần dùng thật đáng giá hơn mười lần đọc lướt.</span><span class="en"><strong>Tap a landmark</strong> to open its tool — then use it for real, in your real life. One genuine use is worth ten skims.</span></p></div>
+    <div class="pstep"><p><span class="vi"><strong>Tự đánh dấu</strong> khi quay lại bản đồ: <em>"Tôi đã dùng thật công cụ này."</em> Cột mốc tô đậm; đủ bốn cột mốc, ngọn hải đăng của đảo sẽ thắp sáng.</span><span class="en"><strong>Mark it yourself</strong> back on the map: <em>"I have genuinely used this tool."</em> The landmark fills in; when all four fill, the island's lighthouse lights up.</span></p></div>
+  </div>
+
+  <div class="callout">
+    <strong><span class="vi">Bản đồ tin bạn</span><span class="en">The map trusts you</span></strong>
+    <p class="vi">Nơi đây vắng bóng điểm số, chuỗi ngày, phần trăm. Chỉ có con thuyền, vệt sóng của riêng bạn, và những ngọn hải đăng. Việc đánh dấu hoàn toàn do bạn tự quyết, vì người duy nhất mà một dấu tick vội vàng có thể đánh lừa… chính là người thủy thủ. Và mỗi ngọn hải đăng thắp lên sẽ làm một điều rất khẽ nơi đường chân trời. Bạn sẽ tự nhận ra.</p>
+    <p class="en">This place lives without scores, streaks, or percentages. There is only the boat, the wake that is yours alone, and the lighthouses. Marking is entirely your own call — because the only person a hasty tick could fool is the sailor. And every lighthouse you light does something very quiet to the horizon. You will notice it yourself.</p>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 5 · YOUR LOG TRAVELS WITH YOU ═══════════ -->
+<section>
+  <h2><span class="sec-mark">⟳</span><span class="vi">Nhật ký hải trình đi cùng bạn</span><span class="en">Your ship's log travels with you</span></h2>
+
+  <p class="vi">Bản đồ ghi nhớ hải trình ngay trên thiết bị bạn đang dùng: tự động, riêng tư, khỏi cần tài khoản hay đăng nhập. Khi muốn đổi sang điện thoại hay máy tính khác, bạn mang theo cuốn nhật ký trong ba bước:</p>
+  <p class="en">The map remembers your voyage right on the device you are using — automatically, privately, with no account or sign-in. To move to another phone or computer, carry your logbook across in three steps:</p>
+
+  <div class="steps">
+    <div class="st"><div class="st-name"><span class="vi">1 · Xuất</span><span class="en">1 · Export</span></div>
+      <p class="vi">Trên thiết bị cũ: vào <strong>Vùng Nước Nhà</strong> → mở <strong>Nhật Ký Hải Trình</strong> → chọn <strong>Xuất</strong>. Bạn nhận được một tệp nhỏ (JSON), chính là cuốn nhật ký.</p>
+      <p class="en">On the old device: go to <strong>Home Waters</strong> → open the <strong>Ship's Log</strong> → choose <strong>Export</strong>. You receive a small file (JSON) — that is the logbook.</p></div>
+    <div class="st"><div class="st-name"><span class="vi">2 · Gửi</span><span class="en">2 · Send</span></div>
+      <p class="vi">Gửi tệp ấy cho chính mình qua email, Zalo, Google Drive, cách nào quen tay nhất.</p>
+      <p class="en">Send that file to yourself — email, messaging, cloud drive, whichever is most familiar.</p></div>
+    <div class="st st-accent"><div class="st-name"><span class="vi">3 · Nhập</span><span class="en">3 · Import</span></div>
+      <p class="vi">Trên thiết bị mới: mở bản đồ → <strong>Nhật Ký Hải Trình</strong> → chọn <strong>Nhập</strong> → đưa tệp vào. Hải trình trở về nguyên vẹn: từng vệt sóng, từng ngọn đèn.</p>
+      <p class="en">On the new device: open the map → <strong>Ship's Log</strong> → choose <strong>Import</strong> → hand it the file. The voyage returns intact: every wake line, every lit lamp.</p></div>
+  </div>
+
+  <div class="callout">
+    <strong><span class="vi">Hai thói quen nhỏ của thủy thủ cẩn thận</span><span class="en">Two small habits of a careful sailor</span></strong>
+    <p class="vi">Xuất nhật ký thỉnh thoảng cũng là một bản sao lưu an toàn, vì xóa dữ liệu trình duyệt sẽ xóa luôn hải trình. Riêng các công cụ Hải Đăng (L4) lưu tiến trình bên trong tài khoản Claude của bạn, và mỗi công cụ đều có nút xuất / nhập tương tự.</p>
+    <p class="en">Exporting the log now and then doubles as a safe backup — clearing browser data clears the voyage with it. The Lighthouse tools (L4) keep their progress inside your Claude account, and each carries the same export / import buttons.</p>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 6 · WHAT YOU NEED ═══════════ -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Hành trang</span><span class="en">What you need</span></h2>
+
+  <ul class="needs">
+    <li><span class="vi"><strong>Một trình duyệt</strong>, điện thoại hay máy tính đều được. Riêng các công cụ Dốc Cao (L3) chỉ cần đúng chừng ấy.</span><span class="en"><strong>A web browser</strong> — phone or computer, either works. The High Path tools (L3) need exactly that and nothing more.</span></li>
+    <li><span class="vi"><strong>Một tài khoản AI chat miễn phí</strong> (ChatGPT, Claude, hoặc Gemini) cho các prompt Bãi Cát (L1) và trợ lý Đường Mòn (L2).</span><span class="en"><strong>A free AI chat account</strong> (ChatGPT, Claude, or Gemini) — for the Beach prompts (L1) and the Trail assistants (L2).</span></li>
+    <li><span class="vi"><strong>Một tài khoản Claude miễn phí</strong> cho các ngọn Hải Đăng (L4). Khi bạn đặt chân tới, tấm <em>Giấy Thông Hành</em> trên bản đồ sẽ hướng dẫn từng bước.</span><span class="en"><strong>A free Claude account</strong> — for the Lighthouses (L4). When you arrive, the <em>Passport</em> page on the map will walk you through each step.</span></li>
+    <li><span class="vi"><strong>Gói miễn phí là đủ</strong> cho toàn bộ hành trình. Dữ liệu của bạn ở lại trên thiết bị và tài khoản của bạn.</span><span class="en"><strong>The free tier is enough</strong> for the whole journey. Your data stays on your own device and your own accounts.</span></li>
+  </ul>
+</section>
+
+</main>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta">
+  <div class="wrap">
+    <h2><span class="vi">Gió đã thuận.</span><span class="en">The wind is fair.</span></h2>
+    <p style="margin:0.8rem 0 1.6rem;"><span class="vi">Quần đảo đang đợi, và hòn đảo đầu tiên là hòn đảo bạn chọn.</span><span class="en">The archipelago is waiting — and the first island is the one you choose.</span></p>
+    <a class="btn-primary" href="./t0-archipelago.html"><span class="vi">Nhổ neo&nbsp;→</span><span class="en">Weigh anchor&nbsp;→</span></a>
+    <p class="dest">Quần Đảo Của Người Thám Hiểm · The Explorer’s Archipelago</p>
+  </div>
+</section>
+
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('btn-vi').classList.toggle('active', l==='vi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try{ localStorage.setItem('lg.harbor.lang', l); }catch(e){}
+}
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('lg.harbor.lang'); }catch(e){}
+  if(saved === 'en' || saved === 'vi'){ setLang(saved); }
+})();
+</script>
+
+</body>
+</html>

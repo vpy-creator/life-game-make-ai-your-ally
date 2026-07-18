@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản Đồ Mùa Của Tôi · Seasonal Rhythm Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:680px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.3rem;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+button:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover:not(:disabled){background:var(--amber-deep);}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem;}
+input[type=text],select{width:100%;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;
+line-height:1.8;color:var(--ink);background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;padding:.8rem 1rem;}
+input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;}
+label.fl{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+color:var(--amber-deep);font-family:'Playfair Display',serif;margin:1.1rem 0 .3rem;}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+.muted-text{color:var(--muted);font-size:14px;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+/* month strip */
+.mstrip{display:flex;gap:6px;flex-wrap:wrap;margin:.8rem 0;}
+.mtab{min-width:48px;min-height:44px;padding:.2rem .5rem;border-radius:8px;font-size:14px;}
+.mtab.on{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.mtab.filled{border-color:var(--amber-deep);}
+/* energy dots */
+.edots{display:flex;gap:10px;margin:.5rem 0;}
+.edot{width:48px;height:48px;border-radius:50%;border:1px solid var(--hair);
+background:var(--powder-pale);font-family:'Playfair Display',serif;font-weight:700;}
+.edot.on{background:var(--amber-pale);border:2px solid var(--amber);color:var(--amber-deep);}
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:.5rem 0;}
+.chip{min-height:44px;padding:.3rem .9rem;border-radius:999px;font-size:15px;}
+.chip.on{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.chipadd{display:flex;gap:8px;margin:.4rem 0;}
+.chipadd input{max-width:220px;}
+/* wheel */
+.wheelbox{position:relative;width:320px;height:320px;margin:1.2rem auto;}
+.wheel{position:absolute;inset:26px;border-radius:50%;border:1px solid var(--hair);}
+.wheelhole{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+width:96px;height:96px;border-radius:50%;background:var(--powder);border:1px solid var(--hair);
+display:flex;align-items:center;justify-content:center;
+font-family:'Playfair Display',serif;font-size:13px;color:var(--amber-deep);text-align:center;}
+.rimbtn{position:absolute;width:44px;height:44px;border-radius:50%;padding:0;
+font-size:12.5px;background:rgba(246,250,252,.92);transform:translate(-50%,-50%);}
+.rimbtn.on{border:2px solid var(--amber);color:var(--amber-deep);font-weight:700;}
+.tet{position:absolute;transform:translate(-50%,-50%);color:var(--amber-deep);
+font-size:15px;pointer-events:none;}
+.pdot{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);
+border:1px solid var(--powder-pale);pointer-events:none;}
+.pdot.heavy{background:var(--ink-deep);}
+.pdot.light{background:var(--muted);}
+/* summaries, prompts, plans */
+.msummary{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.8rem 1rem;margin:.8rem 0;}
+.msummary .t{font-size:12px;color:var(--amber-deep);font-family:'Playfair Display',serif;
+letter-spacing:1.5px;text-transform:uppercase;}
+.plan{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.7rem 1rem;margin:.5rem 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.plan .nm{flex:1;font-weight:600;min-width:120px;}
+.plan .del{min-height:36px;min-width:36px;padding:0;border-radius:50%;}
+.badge{font-size:12.5px;padding:.15rem .6rem;border-radius:999px;font-weight:600;}
+.badge.hit{background:var(--powder-pale);border:2px solid var(--rust);color:var(--rust);}
+.badge.soft{background:var(--amber-pale);border:1px solid var(--amber-deep);color:var(--amber-deep);}
+.forkline{font-style:italic;color:var(--ink);font-size:15px;margin:.3rem 0 0;}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{padding:2.4rem 2rem 4rem;}.wheelbox{width:400px;height:400px;}
+.wheel{inset:32px;}.wheelhole{width:120px;height:120px;}}
+@media print{body{background:#fff;}.msummary,.plan{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- S1 WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
+<p data-s="permission" style="font-style:italic;"></p>
+<p class="muted-text" data-s="privacy"></p>
+<div class="row">
+<button class="btn-primary" onclick="go('s2')" id="startBtn"></button>
+<button onclick="toWheel()" id="wheelBtn1"></button>
+</div>
+</section>
+
+<!-- S2 MONTH CARDS -->
+<section class="screen" id="s2">
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<h2 id="mTitle"></h2>
+<div class="mstrip" id="mStrip"></div>
+<label class="fl" data-s="energyLabel"></label>
+<div class="edots" id="eDots"></div>
+<label class="fl" data-s="moodLabel"></label>
+<div class="chips" id="moodChips"></div>
+<div class="chipadd">
+<input type="text" id="newChip" maxlength="16">
+<button onclick="addChip()" data-s="addChip"></button>
+</div>
+<label class="fl" data-s="wantedLabel"></label>
+<input type="text" id="wantedBox" maxlength="140">
+<label class="fl" data-s="forcedLabel"></label>
+<input type="text" id="forcedBox" maxlength="140">
+<div class="row">
+<button class="btn-primary" id="wheelBtn2" onclick="toWheel()"></button>
+<button onclick="go('s1')" data-s="home"></button>
+</div>
+<p class="muted-text" id="gateNote" style="display:none"></p>
+</section>
+
+<!-- S3 WHEEL + PLANNING -->
+<section class="screen" id="s3">
+<div class="eyebrow">↗ <span data-s="s3eyebrow"></span></div>
+<h2 data-s="s3title"></h2>
+<div class="wheelbox" id="wheelBox">
+<div class="wheel" id="wheel"></div>
+<div class="wheelhole" id="wheelHole"></div>
+</div>
+<p class="muted-text center" id="tetLine" style="text-align:center"></p>
+<div id="segSummary"></div>
+<div id="promptBox"></div>
+<hr>
+<h3 data-s="planTitle"></h3>
+<p class="muted-text" data-s="planHint"></p>
+<label class="fl" data-s="planName"></label>
+<input type="text" id="planTitleBox" maxlength="60">
+<div class="row" style="align-items:center">
+<select id="planMonth" style="max-width:140px"></select>
+<button class="chip" id="wLight" onclick="pickWeight('light')"></button>
+<button class="chip" id="wHeavy" onclick="pickWeight('heavy')"></button>
+<button class="btn-primary" id="planAdd" onclick="addPlan()" disabled data-s="planAdd"></button>
+</div>
+<div id="planList"></div>
+<div class="row">
+<button onclick="go('s2')" data-s="backCards"></button>
+<button onclick="copyExport()" id="copyBtn"></button>
+</div>
+</section>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 6 · Cấp 3",title:"Bản Đồ Mùa Của Tôi",
+promise:"Năm của bạn có mùa: có tháng bừng lên, có tháng chỉ muốn thu vén. Kế hoạch tốt là kế hoạch biết mùa. Bản đồ này làm cho cái năm ấy nhìn thấy được, rồi để chính bạn đọc ra quy luật.",
+howTitle:"↗ Bản đồ vận hành như thế nào",
+howBody:"Mười hai thẻ tháng, điền từ trí nhớ: mức năng lượng, vài chữ tâm trạng, điều gì muốn xảy ra và điều gì bị ép xảy ra. Đủ nửa năm là bánh xe mùa hiện hình, màu đậm nhạt theo năng lượng. Rồi bạn đặt các dự định lên bánh xe: việc nặng rơi trúng mùa thấp sẽ tự lộ ra ngay.",
+permission:"Điền từ trí nhớ, đại khái là đủ đúng. Bản đồ mùa cần đường nét, khỏi cần độ chính xác từng ngày.",
+privacy:"Mọi thứ lưu ngay trong trình duyệt này, thuộc về bạn.",
+startNew:"Bắt đầu điền ○",startCont:"Điền tiếp ○",
+s2eyebrow:"Thẻ tháng",
+months:["Th1","Th2","Th3","Th4","Th5","Th6","Th7","Th8","Th9","Th10","Th11","Th12"],
+monthFull:["Tháng 1","Tháng 2","Tháng 3","Tháng 4","Tháng 5","Tháng 6","Tháng 7","Tháng 8","Tháng 9","Tháng 10","Tháng 11","Tháng 12"],
+energyLabel:"Năng lượng tháng này (1 thấp · 5 cao)",
+moodLabel:"Tâm trạng chủ đạo (tối đa 4 chữ)",
+addChip:"+ Thêm chữ",
+wantedLabel:"Điều gì muốn được xảy ra?",
+forcedLabel:"Điều gì bị ép phải xảy ra?",
+wheelBtn:"Mở bánh xe mùa ↗",wheelBtnLocked:"Bánh xe mùa (chưa đủ)",
+gateNote:"Bánh xe cần ít nhất 6 tháng có mức năng lượng: quy luật cần nửa năm mới hiện hình. Hiện có ",
+gateNote2:" tháng.",
+home:"Trang đầu",
+s3eyebrow:"Bánh xe mùa",s3title:"Năm của bạn, nhìn từ trên cao",
+wheelCenter:"Bánh xe mùa",
+tetLine:"✦ Tết: mùa có lực hút riêng của năm Việt. Lịch nào khôn ngoan cũng nên biết nó ở đó.",
+segEnergy:"Năng lượng: ",segUnfilled:"Tháng này chờ được điền.",
+prompts:[
+"Hai đáy năng lượng của bạn nằm ở đâu? Bạn vẫn thường xếp gì vào đó?",
+"Đỉnh của bạn kéo dài mấy tháng? Nó có đang bị dùng cho việc vặt?",
+"Nhìn cột 'bị ép': chúng tụ vào mùa nào?",
+"Mùa nào bạn muốn được thu vén... và lịch có biết điều đó chưa?"],
+planTitle:"Lớp kế hoạch",
+planHint:"Đặt một dự định lên bánh xe. Việc nặng rơi trúng mùa thấp sẽ tự lộ diện.",
+planName:"Dự định",
+light:"Nhẹ",heavy:"Nặng",
+planAdd:"Đặt lên bánh xe ✓",
+collideLine:"Việc nặng rơi vào mùa thấp: chuyển tháng, thu nhỏ, hay chấp nhận có chuẩn bị?",
+cautionLine:"Việc nhẹ, nhưng tháng này năng lượng ở đáy. Đi chậm là hợp lệ.",
+collideBadge:"va mùa thấp",cautionBadge:"lưu ý",
+backCards:"← Về thẻ tháng",
+copyBtn:"Sao chép bản đồ",copied:"Đã chép ✓",
+exportHeader:"BẢN ĐỒ MÙA CỦA TÔI · ",
+expWanted:"muốn: ",expForced:"bị ép: ",expPlans:"DỰ ĐỊNH",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; bản đồ vẫn hoạt động trọn phiên này."},
+en:{
+eyebrow:"Life Game · Theme 6 · Level 3",title:"Seasonal Rhythm Guide",
+promise:"Your year has seasons: months that blaze and months that only want gathering-in. Good planning knows the seasons. This map makes that year visible, then lets you be the one who reads the pattern.",
+howTitle:"↗ How the map works",
+howBody:"Twelve month cards, filled from memory: an energy level, a few mood words, what wanted to happen and what was forced to. Half a year filled and the season wheel appears, shaded by energy. Then you place commitments onto the wheel: a heavy load landing on a low season exposes itself instantly.",
+permission:"Fill from memory — rough is right enough. A season map needs contours, spared of day-level precision.",
+privacy:"Everything is stored right in this browser and belongs to you.",
+startNew:"Start filling ○",startCont:"Continue filling ○",
+s2eyebrow:"Month cards",
+months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+monthFull:["January","February","March","April","May","June","July","August","September","October","November","December"],
+energyLabel:"This month's energy (1 low · 5 high)",
+moodLabel:"Dominant moods (up to 4 words)",
+addChip:"+ Add word",
+wantedLabel:"What wanted to happen?",
+forcedLabel:"What was forced to happen?",
+wheelBtn:"Open the season wheel ↗",wheelBtnLocked:"Season wheel (not yet)",
+gateNote:"The wheel needs at least 6 months with energy ratings: patterns take half a year to surface. Currently ",
+gateNote2:" months.",
+home:"Home",
+s3eyebrow:"The season wheel",s3title:"Your year, seen from above",
+wheelCenter:"Season wheel",
+tetLine:"✦ Tết: the Vietnamese year's own gravitational season. A wise calendar knows it's there.",
+segEnergy:"Energy: ",segUnfilled:"This month is waiting to be filled.",
+prompts:[
+"Where are your two energy troughs? What do you schedule there anyway?",
+"How long does your peak run? Is it being spent on small tasks?",
+"Look at the 'forced' entries: which season do they cluster in?",
+"Which season wants gathering-in... and does your calendar know it yet?"],
+planTitle:"Planning layer",
+planHint:"Place a commitment on the wheel. A heavy load on a low season exposes itself.",
+planName:"Commitment",
+light:"Light",heavy:"Heavy",
+planAdd:"Place on the wheel ✓",
+collideLine:"A heavy load lands on a low season: move it, shrink it, or accept it prepared?",
+cautionLine:"A light load, but this month's energy sits at the floor. Going slow is legitimate.",
+collideBadge:"low-season hit",cautionBadge:"caution",
+backCards:"← Back to cards",
+copyBtn:"Copy the map",copied:"Copied ✓",
+exportHeader:"SEASONAL RHYTHM GUIDE · ",
+expWanted:"wanted: ",expForced:"forced: ",expPlans:"PLANS",
+storageWarn:"Browser storage is refusing to save; the map still works for this session."}};
+const DEFAULT_CHIPS=[
+{id:"bung",vi:"bừng",en:"radiant"},{id:"ben",vi:"bền",en:"steady"},
+{id:"lang",vi:"lặng",en:"quiet"},{id:"can",vi:"cạn",en:"depleted"},
+{id:"noi",vi:"hướng nội",en:"inward"},{id:"ngoai",vi:"hướng ngoại",en:"outward"},
+{id:"sangtao",vi:"sáng tạo",en:"creative"},{id:"chamsoc",vi:"chăm sóc",en:"caregiving"},
+{id:"butpha",vi:"bứt phá",en:"breakthrough"},{id:"thuven",vi:"thu vén",en:"gathering-in"}];
+const ECOLORS={0:"#f6fafc",1:"#e1ecf1",2:"#cfdee6",3:"#f7ead4",4:"#d99a44",5:"#b97a1f"};
+/* ---------- state ---------- */
+const KEY="srg.v1";
+let state={version:1,lang:"vi",months:{},plans:[],moodChips:DEFAULT_CHIPS.slice()};
+for(let m=1;m<=12;m++)state.months[m]={energy:0,moods:[],wanted:"",forced:""};
+let curMonth=new Date().getMonth()+1,pickedWeight=null,selSeg=null;
+function el(id){return document.getElementById(id);}
+function S(){return STRINGS[state.lang];}
+function chipLabel(c){return state.lang==="vi"?c.vi:c.en;}
+function loadState(){try{const r=localStorage.getItem(KEY);
+  if(r){const p=JSON.parse(r);if(p&&p.version===1){state=p;
+    if(!state.moodChips||!state.moodChips.length)state.moodChips=DEFAULT_CHIPS.slice();}}}catch(e){}}
+function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){flashNotice(S().storageWarn);}}
+function flashNotice(msg){const n=document.createElement("p");n.className="notice";
+  n.textContent=msg;(document.querySelector(".screen.on")||document.body).prepend(n);
+  setTimeout(()=>n.remove(),4000);}
+function filledMonths(){let n=0;for(let m=1;m<=12;m++)if(state.months[m].energy>0)n++;return n;}
+function wheelOpen(){return filledMonths()>=6;}
+function collisionOf(p){
+  const e=state.months[p.month].energy;
+  if(p.weight==="heavy"&&e>0&&e<=2)return "hit";
+  if(p.weight==="light"&&e===1)return "soft";
+  return null;
+}
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(x=>{
+    const k=x.getAttribute("data-s");if(typeof s[k]==="string")x.textContent=s[k];});
+  el("langVi").classList.toggle("on",state.lang==="vi");
+  el("langEn").classList.toggle("on",state.lang==="en");
+  el("startBtn").textContent=filledMonths()?s.startCont:s.startNew;
+  el("copyBtn").textContent=s.copyBtn;
+  el("wLight").textContent=s.light;el("wHeavy").textContent=s.heavy;
+  const open=wheelOpen();
+  [el("wheelBtn1"),el("wheelBtn2")].forEach(b=>{
+    b.textContent=open?s.wheelBtn:s.wheelBtnLocked;b.disabled=!open;});
+  el("gateNote").style.display=open?"none":"";
+  el("gateNote").textContent=s.gateNote+filledMonths()+s.gateNote2;
+  document.documentElement.lang=state.lang;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s2")renderCard();
+  if(cur&&cur.id==="s3")renderWheel();
+}
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  el(id).classList.add("on");window.scrollTo({top:0});
+  if(id==="s2")renderCard();
+  applyStrings();
+}
+function toWheel(){if(!wheelOpen())return;go("s3");renderWheel();}
+/* ---------- S2 month cards ---------- */
+function renderCard(){
+  const s=S(),m=state.months[curMonth];
+  el("mTitle").textContent=s.monthFull[curMonth-1];
+  const strip=el("mStrip");strip.innerHTML="";
+  for(let i=1;i<=12;i++){
+    const b=document.createElement("button");b.className="mtab";
+    if(i===curMonth)b.classList.add("on");
+    if(state.months[i].energy>0)b.classList.add("filled");
+    b.textContent=s.months[i-1];
+    b.onclick=()=>{saveTexts();curMonth=i;renderCard();};
+    strip.appendChild(b);}
+  const ed=el("eDots");ed.innerHTML="";
+  for(let v=1;v<=5;v++){
+    const b=document.createElement("button");b.className="edot"+(m.energy===v?" on":"");
+    b.textContent=v;
+    b.onclick=()=>{m.energy=(m.energy===v?0:v);saveState();renderCard();applyStrings();};
+    ed.appendChild(b);}
+  const ch=el("moodChips");ch.innerHTML="";
+  state.moodChips.forEach(c=>{
+    const b=document.createElement("button");b.className="chip"+(m.moods.includes(c.id)?" on":"");
+    b.textContent=chipLabel(c);
+    b.onclick=()=>{
+      if(m.moods.includes(c.id))m.moods=m.moods.filter(x=>x!==c.id);
+      else if(m.moods.length<4)m.moods.push(c.id);
+      saveState();renderCard();};
+    ch.appendChild(b);});
+  el("wantedBox").value=m.wanted;
+  el("forcedBox").value=m.forced;
+  applyStrings();
+}
+function saveTexts(){
+  const m=state.months[curMonth];
+  m.wanted=el("wantedBox").value.trim().slice(0,140);
+  m.forced=el("forcedBox").value.trim().slice(0,140);
+  saveState();
+}
+function addChip(){
+  const v=el("newChip").value.trim().slice(0,16);
+  if(!v)return;
+  state.moodChips.push({id:"c_"+Date.now(),vi:v,en:v,custom:true});
+  el("newChip").value="";saveState();renderCard();
+}
+/* ---------- S3 wheel ---------- */
+function renderWheel(){
+  const s=S(),box=el("wheelBox");
+  box.querySelectorAll(".rimbtn,.tet,.pdot").forEach(x=>x.remove());
+  const stops=[];
+  for(let m=1;m<=12;m++){
+    const c=ECOLORS[state.months[m].energy]||ECOLORS[0];
+    stops.push(c+" "+((m-1)*30)+"deg "+(m*30)+"deg");}
+  el("wheel").style.background="conic-gradient(from 0deg,"+stops.join(",")+")";
+  el("wheelHole").textContent=s.wheelCenter;
+  const W=box.offsetWidth||320,cx=W/2,cy=W/2,rL=W/2-22,rP=W*0.28;
+  for(let m=1;m<=12;m++){
+    const ang=((m-0.5)*30-90)*Math.PI/180;
+    const b=document.createElement("button");b.className="rimbtn"+(selSeg===m?" on":"");
+    b.style.left=(cx+rL*Math.cos(ang))+"px";
+    b.style.top=(cy+rL*Math.sin(ang))+"px";
+    b.textContent=s.months[m-1];
+    b.setAttribute("aria-label",s.monthFull[m-1]);
+    b.onclick=()=>{selSeg=m;renderWheel();};
+    box.appendChild(b);}
+  /* Tết marker: pinned between Jan and Feb */
+  const tA=(30-90)*Math.PI/180,tR=W/2-6;
+  const tet=document.createElement("span");tet.className="tet";tet.textContent="✦";
+  tet.style.left=(cx+tR*Math.cos(tA))+"px";tet.style.top=(cy+tR*Math.sin(tA))+"px";
+  box.appendChild(tet);
+  el("tetLine").textContent=s.tetLine;
+  state.plans.forEach((p,i)=>{
+    const ang=((p.month-0.5)*30-90)*Math.PI/180;
+    const jitter=(i%3-1)*10;
+    const d=document.createElement("span");d.className="pdot "+p.weight;
+    d.style.left=(cx+(rP+jitter)*Math.cos(ang))+"px";
+    d.style.top=(cy+(rP+jitter)*Math.sin(ang))+"px";
+    box.appendChild(d);});
+  /* segment summary */
+  const sum=el("segSummary");sum.innerHTML="";
+  if(selSeg){
+    const m=state.months[selSeg];
+    const d=document.createElement("div");d.className="msummary";
+    const t=document.createElement("p");t.className="t";t.textContent=s.monthFull[selSeg-1];
+    d.appendChild(t);
+    if(m.energy===0){const p=document.createElement("p");p.className="muted-text";
+      p.textContent=s.segUnfilled;d.appendChild(p);}
+    else{
+      const p=document.createElement("p");p.textContent=s.segEnergy+m.energy+" / 5";d.appendChild(p);
+      if(m.moods.length){const mp=document.createElement("p");
+        mp.textContent=m.moods.map(id=>{const c=state.moodChips.find(x=>x.id===id);
+          return c?chipLabel(c):"";}).filter(Boolean).join(" · ");d.appendChild(mp);}
+      if(m.wanted){const wp=document.createElement("p");wp.className="muted-text";
+        wp.textContent="○ "+m.wanted;d.appendChild(wp);}
+      if(m.forced){const fp=document.createElement("p");fp.className="muted-text";
+        fp.textContent="→ "+m.forced;d.appendChild(fp);}}
+    sum.appendChild(d);}
+  /* pattern prompts */
+  const pb=el("promptBox");pb.innerHTML="";
+  s.prompts.forEach(q=>{
+    const c=document.createElement("div");c.className="callout";
+    const p=document.createElement("p");p.textContent="↗ "+q;c.appendChild(p);
+    pb.appendChild(c);});
+  /* plan controls + list */
+  const sel=el("planMonth");sel.innerHTML="";
+  for(let m=1;m<=12;m++){const o=document.createElement("option");
+    o.value=m;o.textContent=s.months[m-1];sel.appendChild(o);}
+  if(selSeg)sel.value=selSeg;
+  el("wLight").classList.toggle("on",pickedWeight==="light");
+  el("wHeavy").classList.toggle("on",pickedWeight==="heavy");
+  planCheck();
+  const list=el("planList");list.innerHTML="";
+  state.plans.forEach(p=>{
+    const d=document.createElement("div");d.className="plan";
+    const nm=document.createElement("span");nm.className="nm";
+    nm.textContent=p.title+" · "+s.months[p.month-1]+" · "+(p.weight==="heavy"?s.heavy:s.light);
+    d.appendChild(nm);
+    const col=collisionOf(p);
+    if(col){
+      const b=document.createElement("span");
+      b.className="badge "+(col==="hit"?"hit":"soft");
+      b.textContent=col==="hit"?s.collideBadge:s.cautionBadge;
+      d.appendChild(b);}
+    const del=document.createElement("button");del.className="del";del.textContent="×";
+    del.setAttribute("aria-label","remove plan");
+    del.onclick=()=>{state.plans=state.plans.filter(x=>x.id!==p.id);saveState();renderWheel();};
+    d.appendChild(del);
+    if(col){
+      const f=document.createElement("p");f.className="forkline";
+      f.style.width="100%";
+      f.textContent=col==="hit"?s.collideLine:s.cautionLine;
+      d.appendChild(f);}
+    list.appendChild(d);});
+  applyStrings();
+}
+function pickWeight(w){pickedWeight=w;
+  el("wLight").classList.toggle("on",w==="light");
+  el("wHeavy").classList.toggle("on",w==="heavy");
+  planCheck();}
+function planCheck(){
+  el("planAdd").disabled=!(el("planTitleBox").value.trim()&&pickedWeight);
+}
+function addPlan(){
+  const t=el("planTitleBox").value.trim();
+  if(!t||!pickedWeight)return;
+  state.plans.push({id:"p_"+Date.now(),title:t,
+    month:parseInt(el("planMonth").value,10)||1,weight:pickedWeight});
+  el("planTitleBox").value="";pickedWeight=null;
+  saveState();renderWheel();
+}
+/* ---------- export ---------- */
+function exportText(){
+  const s=S();
+  let out=s.exportHeader+new Date().toISOString().slice(0,10)+"\n\n";
+  for(let m=1;m<=12;m++){
+    const d=state.months[m];
+    out+=s.months[m-1]+": ";
+    if(d.energy===0){out+="—\n";continue;}
+    out+=d.energy+"/5";
+    if(d.moods.length)out+=" · "+d.moods.map(id=>{
+      const c=state.moodChips.find(x=>x.id===id);return c?chipLabel(c):"";})
+      .filter(Boolean).join(", ");
+    out+="\n";
+    if(d.wanted)out+="   "+s.expWanted+d.wanted+"\n";
+    if(d.forced)out+="   "+s.expForced+d.forced+"\n";}
+  if(state.plans.length){
+    out+="\n"+s.expPlans+"\n";
+    state.plans.forEach(p=>{
+      const col=collisionOf(p);
+      out+="- "+p.title+" · "+s.months[p.month-1]+" · "
+        +(p.weight==="heavy"?s.heavy:s.light)
+        +(col==="hit"?" ⚑ "+s.collideBadge:col==="soft"?" · "+s.cautionBadge:"")+"\n";});}
+  return out;
+}
+async function copyExport(){
+  saveTexts();
+  try{await navigator.clipboard.writeText(exportText());}
+  catch(e){const ta=document.createElement("textarea");ta.value=exportText();
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  el("copyBtn").textContent=S().copied;
+  setTimeout(()=>{el("copyBtn").textContent=S().copyBtn;},2000);
+}
+/* ---------- events / init ---------- */
+document.addEventListener("input",e=>{
+  if(e.target&&(e.target.id==="wantedBox"||e.target.id==="forcedBox"))saveTexts();
+  if(e.target&&e.target.id==="planTitleBox")planCheck();
+});
+window.addEventListener("resize",()=>{
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s3")renderWheel();
+});
+loadState();applyStrings();go("s1");
+</script>
+</body>
+</html>

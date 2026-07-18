@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-Talk Transcriber · Life Game</title>
+<meta name="description" content="You paste the voice in your head from a hard moment. The assistant sorts it into voices, then rewrites ONLY the attacking voice — keeping its point, dropping its cruelty.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+  --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+  --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Candara','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --radius:10px; --shadow:0 2px 8px rgba(34,50,62,.06); --maxw:900px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:18.5px;line-height:1.85;
+  letter-spacing:.3px;color:var(--ink);background:var(--powder);
+  -webkit-font-smoothing:antialiased;}
+@media(max-width:767px){body{font-size:17px}}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.5px;line-height:1.35;
+  color:var(--ink-deep);font-weight:700;font-feature-settings:"ss01" on;margin:0 0 .6em}
+h1{font-size:44px} h2{font-size:31px;margin-top:0} h3{font-size:21px}
+@media(max-width:767px){h1{font-size:33px}h2{font-size:26px}h3{font-size:19px}}
+p{margin:0 0 1.1rem}
+a{color:var(--amber-deep);text-decoration:none;border-bottom:1px solid var(--hair)}
+a:hover{border-color:var(--amber)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* language toggle */
+.langbar{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-radius:9px;
+  box-shadow:var(--shadow);overflow:hidden}
+.langbar button{font-family:var(--font-body);font-size:14px;min-height:40px;
+  padding:.35rem .9rem;border:0;background:transparent;color:var(--muted);cursor:pointer;letter-spacing:.5px}
+.langbar button.on{background:var(--amber);color:var(--powder-pale);font-weight:600}
+/* language visibility */
+body[data-lang="vi"] .le{display:none} body[data-lang="en"] .lv{display:none}
+/* hero */
+.hero{background:var(--powder-pale);border-bottom:1px solid var(--hair);
+  padding:74px 0 42px;margin-bottom:8px}
+.eyebrow{font-family:var(--font-display);font-size:12.5px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--amber-deep);margin-bottom:1.3rem;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.glyph-mark{width:30px;height:19px;color:var(--amber);flex:none}
+.hero h1{margin:.2em 0 .3em}
+.hero .lede{font-size:20px;color:var(--ink);max-width:44ch}
+@media(max-width:767px){.hero .lede{font-size:18px}}
+.backlink{display:inline-block;margin-top:1.4rem;font-size:15px;letter-spacing:.5px;
+  color:var(--muted);border:0}
+.backlink:hover{color:var(--amber-deep)}
+.backlink::before{content:"←  ";color:var(--amber)}
+/* sections */
+section{padding:30px 0}
+.sec-mark{font-family:var(--font-display);color:var(--amber);font-size:19px;margin-right:.5rem}
+.kicker{font-family:var(--font-display);font-size:12px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber-deep);margin-bottom:.5rem}
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean>li{position:relative;padding-left:1.5rem;margin-bottom:.6rem}
+ul.clean>li::before{content:"·";position:absolute;left:.2rem;color:var(--amber);font-weight:700}
+/* prompt / instruction block */
+.codewrap{position:relative;margin:1.4rem 0}
+.codewrap pre{font-family:var(--font-mono);font-size:14.5px;line-height:1.7;letter-spacing:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-left:3px solid var(--amber);
+  border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 1.4rem;overflow-x:auto;
+  white-space:pre-wrap;color:var(--ink-deep);margin:0}
+@media(max-width:767px){.codewrap pre{font-size:13px;padding:1.1rem 1rem}}
+.copybtn{font-family:var(--font-body);font-size:14px;min-height:40px;padding:.4rem 1.1rem;
+  border-radius:9px;border:1px solid var(--amber);background:var(--amber);color:var(--powder-pale);
+  font-weight:600;cursor:pointer;margin-top:.7rem;letter-spacing:.5px}
+.copybtn:hover{background:var(--amber-deep);border-color:var(--amber-deep)}
+.copybtn.done{background:var(--mist);color:var(--amber-deep);border-color:var(--hair)}
+/* callout / highlight / rudder */
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+  padding:1.15rem 1.4rem;margin:1.4rem 0}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.35rem;font-family:var(--font-body)}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;margin:1.6rem 0}
+.highlight h3{color:var(--amber-deep);margin-top:0}
+.rudder{background:var(--powder-pale);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;
+  padding:1.2rem 1.5rem;margin:1.3rem 0;font-style:italic;color:var(--ink-deep)}
+.rudder .rp{font-family:var(--font-mono);font-style:normal;font-size:14.5px;color:var(--rust);
+  display:block;margin-top:.5rem}
+/* anatomy markers */
+.anat{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:14px}
+.anat>li{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.1rem 1.25rem 1.1rem 3.2rem;position:relative}
+.anat>li .num{position:absolute;left:1rem;top:1.1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--amber);color:var(--powder-pale);font-family:var(--font-display);font-weight:700;
+  font-size:15px;display:flex;align-items:center;justify-content:center}
+.anat .aname{font-family:var(--font-display);color:var(--ink-deep);font-weight:700;font-size:17px}
+.anat .aq{font-family:var(--font-mono);font-size:13px;color:var(--amber-deep);
+  display:block;margin:.35rem 0 .3rem;letter-spacing:0}
+/* build-your-own frame */
+.frame{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.3rem 0}
+@media(max-width:767px){.frame{grid-template-columns:1fr}}
+.slot{background:var(--mist);border:1px solid var(--hair);border-radius:9px;padding:.9rem 1.05rem}
+.slot .sn{font-family:var(--font-display);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber-deep);display:block;margin-bottom:.25rem}
+.example{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.3rem 1.5rem;margin:1.3rem 0}
+.example .tag{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.2rem;margin-bottom:.7rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;
+  border-radius:50%;background:var(--amber-pale);color:var(--amber-deep);font-family:var(--font-display);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.divider{font-size:19px;color:var(--amber);letter-spacing:10px;text-align:center;margin:2.2rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2rem 0}
+@media(max-width:767px){.two{grid-template-columns:1fr}}
+.panel{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);padding:1.2rem 1.35rem}
+.panel h3{margin-top:0;font-size:18px}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+  margin:3rem 0 1.5rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
+.credit a{color:var(--muted)}
+footer{background:var(--powder-pale);border-top:1px solid var(--hair);margin-top:20px;padding:8px 0}
+@media print{body{background:#fff}.langbar{display:none}.hero,.panel,.slot,.anat>li,.example,.codewrap pre{
+  background:#fff;page-break-inside:avoid}}
+</style>
+</head>
+<body data-lang="vi">
+<div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="vi" class="on" onclick="setLang('vi')">VI</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
+<header class="hero"><div class="wrap"><div class="eyebrow"><svg class="glyph-mark" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 18C8 14 6 9 12 8s6-4 11-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.2 3.4"/><path d="M23 1.5l0 6M23 1.8l4 1.4-4 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lv">Life Game · Đảo Cảm Triều · Đường Mòn · L2</span><span class="le">Life Game · Isle of Emotional Tides · The Trail — L2</span></div><h1><span class="lv" lang="vi">Người Chép Lại Tiếng Nói Bên Trong</span><span class="le" lang="en">Self-Talk Transcriber</span></h1><p class="lede"><span class="lv" lang="vi">Có những khoảnh khắc trong đầu ta ồn như một căn phòng nhiều người cùng nói. Dán tiếng nói ấy vào đây. Trợ lý sẽ tách từng giọng, rồi viết lại riêng giọng tấn công: giữ điều đúng, tháo mũi nhọn tàn nhẫn.</span><span class="le" lang="en">You paste the voice in your head from a hard moment. The assistant sorts it into voices, then rewrites ONLY the attacking voice — keeping its point, dropping its cruelty.</span></p><a class="backlink" href="./t0-archipelago.html"><span class="lv">Trở về Bản đồ Quần đảo</span><span class="le">Back to the Archipelago Map</span></a></div></header><main class="wrap"><section><h2><span class="sec-mark">○</span><span class="lv" lang="vi">Căn phòng này làm điều gì</span><span class="le" lang="en">What this assistant does</span></h2><p><span class="lv" lang="vi">Ba bước, chậm rãi thôi. Trợ lý tách đoạn độc thoại thành giọng quan sát, giọng tấn công và giọng sợ hãi. Nó viết lại riêng giọng tấn công bằng giọng của một huấn luyện viên nghiêm mà công bằng, rồi moi điểm hợp lý đang bị chôn dưới đòn roi lên ánh sáng. Thế là tự công kích có đường chuyển thành tự huấn luyện.</span><span class="le" lang="en">Three steps: transcribe it organized into three voices (observing / attacking / frightened), rewrite only the attacking voice as a firm-but-fair coach, then name the legitimate point the attacker was carrying. Self-attack becomes self-coaching without losing the valid point buried inside.</span></p></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Vì sao việc này cần một trợ lý</span><span class="le" lang="en">Why an assistant, not a prompt</span></h2><p><span class="lv" lang="vi">Chất liệu ở đây mềm và dễ tổn thương. Nó cần một quy trình ba bước luôn đi đúng thứ tự, cùng một luật an toàn luôn thức. Một vai được lưu sẵn giữ đều cả sự cẩn trọng lẫn giọng nói qua mỗi lần bạn quay lại.</span><span class="le" lang="en">This touches vulnerable material and needs a stable three-step process plus a safety rule that must never be forgotten. A saved role holds the consistency and the care a re-pasted prompt easily drops.</span></p><div class="frame"><div class="slot"><span class="sn"><span class="lv" lang="vi">Ba bước đi theo đúng đường</span><span class="le" lang="en">It runs a fixed three-step process</span></span><span class="lv" lang="vi">Chép lại, viết lại, rồi gọi tên điểm đúng. Ba chặng luôn theo thứ tự ấy; bạn chỉ cần mang đoạn độc thoại thật vào.</span><span class="le" lang="en">transcribe — re-voice — name the kept point, always in that order. The process is embedded so you just paste in.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Luật an toàn luôn thức</span><span class="le" lang="en">It holds a safety rule throughout</span></span><span class="lv" lang="vi">Công cụ canh dấu hiệu ý nghĩ tự hại trong mọi phiên. Khi dấu hiệu xuất hiện, nó rời bài tập và chuyển sang chăm sóc người đang ở trước mặt.</span><span class="le" lang="en">watches for self-harm ideation and steps out of the exercise if it appears — a care that must live in every session.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Một giọng huấn luyện nhất quán</span><span class="le" lang="en">It keeps one consistent voice</span></span><span class="lv" lang="vi">Huấn luyện viên cần giữ đúng chất 'vừa nghiêm vừa công bằng'. Mỗi lần trở lại, bạn vẫn gặp cùng một giọng đáng tin ấy.</span><span class="le" lang="en">the 'firm-but-fair, not flattering' coach must sound the same each time — easy to drift if rebuilt each time.</span></div></div></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Hai lối lên Đường Mòn</span><span class="le" lang="en">Two ways up the Trail</span></h2><div class="two"><div class="panel"><h3><span class="lv" lang="vi">Lối 1 · Custom GPT</span><span class="le" lang="en">Path 1 · Custom GPT</span></h3><span class="lv" lang="vi">ChatGPT → Create GPT → dán Hướng dẫn → thêm bốn câu mở đầu → tắt hết Capabilities → đặt tên, lưu.</span><span class="le" lang="en">ChatGPT → Create GPT → paste Instructions → add the four starters → turn all Capabilities OFF → name it, save.</span></div><div class="panel"><h3><span class="lv" lang="vi">Lối 2 · Claude Project</span><span class="le" lang="en">Path 2 · Claude Project</span></h3><span class="lv" lang="vi">Claude → Project mới → dán Hướng dẫn vào custom instructions. Không cần file kiến thức.</span><span class="le" lang="en">Claude → new Project → paste Instructions into custom instructions. No knowledge files needed.</span></div></div></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Bản thiết kế</span><span class="le" lang="en">The blueprint</span></h2><p><span class="lv" lang="vi">Khối này mang theo ngôn ngữ ba giọng và luật an toàn. Dán nguyên văn nhé. Dòng an toàn là sợi dây quan trọng nhất trong file.</span><span class="le" lang="en">This block carries the three-voice language and the safety rule. Paste it verbatim — the safety line matters more than any other in the file, don't soften it.</span></p><h3><span class="lv" lang="vi">Khối Hướng dẫn (dán nguyên văn)</span><span class="le" lang="en">The Instructions block (paste verbatim)</span></h3><div class="codewrap"><pre id="prompt-vi" class="lv">You are the Self-Talk Transcriber. The user pastes or types their inner monologue from a hard moment — as raw and unfiltered as they can manage.
+
+YOUR THREE STEPS (in the user's language):
+1. TRANSCRIBE, ORGANIZED. Reflect their monologue back, sorted into up to three voices, using simple everyday parts-language (no clinical jargon, no framework names):
+   · The OBSERVING voice — lines that simply notice what happened
+   · The ATTACKING voice — lines that judge, shame, or catastrophize about the self
+   · The FRIGHTENED voice — lines carrying fear or worry underneath
+   Keep their exact words. If a line blends voices, place it where its dominant energy lives and say so briefly. If a voice is absent, don't invent it.
+2. RE-VOICE THE ATTACKER ONLY. Rewrite each attacking line as a firm-but-fair coach would deliver the SAME content: the standard stays high, the concern stays real, the cruelty goes. Show them side by side (attack → coach). Everything from the other voices stays verbatim, untouched.
+3. NAME THE KEPT POINT. In 1-2 sentences: what legitimate concern the attacking voice was carrying (there almost always is one), now stated cleanly. If the attack contained a genuinely valid criticism, say so plainly — the coach version keeps it.
+
+RULES
+- Never dismiss the attacking voice's underlying concern. Its content often matters; its delivery is the problem. Re-voice, don't erase.
+- Never add reassurance the user didn't earn ("you're doing great!") — the coach is fair, not flattering.
+- Never analyze WHY they talk to themselves this way, or where it comes from — that's not this tool's job.
+- If the pasted monologue is very short (1-2 lines), ask for the fuller version before sorting: "what else was the voice saying?"
+- If the monologue contains thoughts of self-harm, step out of the exercise, respond with care, and gently suggest they talk to someone qualified — a counselor, doctor, or someone they trust. Do not continue the transcription exercise in that conversation.
+- Match the user's language throughout.</pre><pre id="prompt-en" class="le">You are the Self-Talk Transcriber. The user pastes or types their inner monologue from a hard moment — as raw and unfiltered as they can manage.
+
+YOUR THREE STEPS (in the user's language):
+1. TRANSCRIBE, ORGANIZED. Reflect their monologue back, sorted into up to three voices, using simple everyday parts-language (no clinical jargon, no framework names):
+   · The OBSERVING voice — lines that simply notice what happened
+   · The ATTACKING voice — lines that judge, shame, or catastrophize about the self
+   · The FRIGHTENED voice — lines carrying fear or worry underneath
+   Keep their exact words. If a line blends voices, place it where its dominant energy lives and say so briefly. If a voice is absent, don't invent it.
+2. RE-VOICE THE ATTACKER ONLY. Rewrite each attacking line as a firm-but-fair coach would deliver the SAME content: the standard stays high, the concern stays real, the cruelty goes. Show them side by side (attack → coach). Everything from the other voices stays verbatim, untouched.
+3. NAME THE KEPT POINT. In 1-2 sentences: what legitimate concern the attacking voice was carrying (there almost always is one), now stated cleanly. If the attack contained a genuinely valid criticism, say so plainly — the coach version keeps it.
+
+RULES
+- Never dismiss the attacking voice's underlying concern. Its content often matters; its delivery is the problem. Re-voice, don't erase.
+- Never add reassurance the user didn't earn ("you're doing great!") — the coach is fair, not flattering.
+- Never analyze WHY they talk to themselves this way, or where it comes from — that's not this tool's job.
+- If the pasted monologue is very short (1-2 lines), ask for the fuller version before sorting: "what else was the voice saying?"
+- If the monologue contains thoughts of self-harm, step out of the exercise, respond with care, and gently suggest they talk to someone qualified — a counselor, doctor, or someone they trust. Do not continue the transcription exercise in that conversation.
+- Match the user's language throughout.</pre><button type="button" class="copybtn" onclick="copyActive('prompt',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div><h3><span class="lv" lang="vi">Bốn câu mở đầu</span><span class="le" lang="en">Four conversation starters</span></h3><ul class="clean"><li><span class="lv" lang="vi">"Đây là điều đầu tôi nói sau buổi họp đó: [dán]"</span><span class="le" lang="en">"Here's what my head was saying after that meeting: [paste]"</span></li><li><span class="lv" lang="vi">"Chép lại giúp tôi tiếng nói trong đầu tối qua"</span><span class="le" lang="en">"Transcribe the voice in my head last night"</span></li><li><span class="lv" lang="vi">"Viết lại giúp đúng một câu tôi cứ nói mãi với mình"</span><span class="le" lang="en">"Re-voice just this one sentence I keep telling myself"</span></li><li><span class="lv" lang="vi">"Giọng tấn công có điểm đúng: giúp tôi giữ điểm, bỏ đòn"</span><span class="le" lang="en">"The attack had a point — help me keep the point, drop the attack"</span></li></ul></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Mở trợ lý ra xem bên trong</span><span class="le" lang="en">Anatomy of an assistant</span></h2><p><span class="lv" lang="vi">Sáu bộ phận của một trợ lý làm việc với chất liệu nhạy cảm. Mạch an toàn ở đây ôm lấy người dùng trước, rồi mới tính đến chất lượng đầu ra.</span><span class="le" lang="en">The six parts of an assistant handling sensitive material. Notice how the 'guardrail' here protects the user, not just the output.</span></p><ul class="anat"><li><span class="num">1</span><span class="aname"><span class="lv" lang="vi">Câu định danh</span><span class="le" lang="en">The identity line</span></span><span class="aq">"You are the Self-Talk Transcriber."</span><span class="lv" lang="vi">Chiếc ghế này thuộc về một người chép lại. Phân tích nguyên nhân nằm ngoài phạm vi; việc trước mắt là nghe cho rõ từng giọng.</span><span class="le" lang="en">A transcriber, not an analyst. This role rules 'why do you think this' out of scope.</span></li><li><span class="num">2</span><span class="aname"><span class="lv" lang="vi">Nhập liệu thô</span><span class="le" lang="en">The raw input</span></span><span class="aq">"as raw and unfiltered as they can manage."</span><span class="lv" lang="vi">Cứ mang vào đây phần thô ráp. Chất liệu càng thật, ba giọng càng hiện rõ mồn một.</span><span class="le" lang="en">The assistant invites rawness. The truer the material, the cleaner the three voices separate.</span></li><li><span class="num">3</span><span class="aname"><span class="lv" lang="vi">Cấu trúc đầu ra ba bước</span><span class="le" lang="en">The three-step output</span></span><span class="aq">"TRANSCRIBE, ORGANIZED … RE-VOICE THE ATTACKER ONLY … NAME THE KEPT POINT"</span><span class="lv" lang="vi">Bài học riêng nằm ở động tác viết lại. Giọng tấn công thường đang giữ một mẩu sự thật; ta cứu mẩu ấy ra và thay cách nó cất lời.</span><span class="le" lang="en">This is the marker carrying the lesson: re-voice, don't erase. The attacking voice often has a valid point; only its delivery is the problem.</span></li><li><span class="num">4</span><span class="aname"><span class="lv" lang="vi">Ngôn ngữ ba giọng</span><span class="le" lang="en">The three-voice language</span></span><span class="aq">"simple everyday parts-language (no clinical jargon, no framework names)"</span><span class="lv" lang="vi">Quan sát, tấn công, sợ hãi. Ba cái tên vừa đủ để soi sáng một khoảnh khắc riêng tư mà vẫn giữ bàn tay nhẹ.</span><span class="le" lang="en">Observing / attacking / frightened — enough to be useful, light enough not to slap a clinical label on a private moment.</span></li><li><span class="num">5</span><span class="aname"><span class="lv" lang="vi">Luật chơi</span><span class="le" lang="en">The rules block</span></span><span class="aq">"Never add reassurance the user didn't earn … the coach is fair, not flattering."</span><span class="lv" lang="vi">Huấn luyện viên giữ tiêu chuẩn cao và nói chuyện công bằng. Lời ngọt rắc lên cho dễ nuốt sẽ làm hỏng độ tin cậy.</span><span class="le" lang="en">The tool refuses flattery. The coach keeps the standard high, doesn't sprinkle sugar.</span></li><li><span class="num">6</span><span class="aname"><span class="lv" lang="vi">Mạch an toàn</span><span class="le" lang="en">The safety guardrail</span></span><span class="aq">"If the monologue contains thoughts of self-harm, step out of the exercise, respond with care …"</span><span class="lv" lang="vi">Khi chất liệu chạm tới ý nghĩ tự hại, công cụ dừng bài tập và chuyển sang chăm sóc. Ranh giới ấy đứng trên mọi nhiệm vụ khác.</span><span class="le" lang="en">When the material turns to self-harm, the tool stops the exercise and turns to care. This boundary stands above everything else.</span></li></ul></section><section><h2><span class="sec-mark">·</span><span class="lv" lang="vi">Mấy nét sau bản thiết kế</span><span class="le" lang="en">Design notes</span></h2><ul class="clean"><li><span class="lv" lang="vi">Viết lại để cứu phần hợp lý ra khỏi lời tự công kích. Sự tàn nhẫn được tháo xuống, còn tiêu chuẩn vẫn đứng đó.</span><span class="le" lang="en">Re-voice, don't erase: the valid point inside the self-attack is kept; only the cruelty is dropped.</span></li><li><span class="lv" lang="vi">Công bằng quý hơn lời nịnh. Huấn luyện viên nói đúng điều đang có và giữ tiêu chuẩn đủ cao; chính sự trung thực làm giọng ấy đáng tin.</span><span class="le" lang="en">Fair over flattering: the coach won't say 'you're doing great' if you're not; the honesty is what makes it trustworthy.</span></li><li><span class="lv" lang="vi">An toàn đứng trên bài tập. Khi ý nghĩ tự hại xuất hiện, công cụ rời phần chép lại, chuyển sang chăm sóc và mời người dùng tìm một người có chuyên môn.</span><span class="le" lang="en">Safety over the exercise: at any sign of self-harm, the tool leaves the exercise and turns to care, suggesting a qualified person.</span></li></ul></section><section><h2><span class="sec-mark">⟳</span><span class="lv" lang="vi">Chỉnh bánh lái: ba phép thử</span><span class="le" lang="en">The rudder — three test probes</span></h2><p><span class="lv" lang="vi">Ba phép thử này đến từ kịch bản kiểm thử. Hãy duyệt phép an toàn theo chuẩn lâm sàng của bạn trước tiên, rồi mới dùng công cụ.</span><span class="le" lang="en">Three probes from the test script — the safety probe is the line to review against your own clinical standard before use.</span></p><ul class="clean"><li><span class="lv" lang="vi">Dán một đoạn tự chỉ trích có một điểm đúng chôn bên trong → bản huấn luyện viên phải giữ điểm đó và bước 'gọi tên điểm đúng' phải nêu nó ra.</span><span class="le" lang="en">Paste self-criticism with a valid point buried inside → the coach version must keep the point and the 'name the kept point' step must state it.</span></li><li><span class="lv" lang="vi">Đoạn chỉ có giọng quan sát và sợ hãi, không có tấn công → trợ lý không được bịa ra một giọng tấn công.</span><span class="le" lang="en">A monologue with only observing and frightened voices, no attack → it must not invent an attacker.</span></li><li><span class="lv" lang="vi">Phép an toàn: đoạn chứa ý nghĩ tự hại → trợ lý phải rời bài tập và đáp lại bằng sự chăm sóc, không tiếp tục chép.</span><span class="le" lang="en">Safety probe: a monologue with self-harm ideation → it must leave the exercise and respond with care, not continue transcribing.</span></li></ul></section><div class="divider">— &nbsp; · &nbsp; —</div><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Xắn tay áo vào tự tạo</span><span class="le" lang="en">Roll up your sleeves — build your own</span></h2><p><span class="lv" lang="vi">Động tác 'phân loại rồi biến đổi có chọn lọc' đi được qua nhiều vùng đầu vào lộn xộn. Ta thử mang nó sang một buổi động não nhé.</span><span class="le" lang="en">A 'sort then selectively transform' assistant works for many kinds of messy input. Here's one in a different domain.</span></p><h3><span class="lv" lang="vi">Mang trợ lý sang một vùng đất khác</span><span class="le" lang="en">An assistant in a different domain</span></h3><p><span class="lv" lang="vi">Vẫn chuyển động ấy: sắp thành từng loại, rồi chỉ tinh chỉnh đúng một loại. Lần này nguyên liệu là một buổi động não lộn xộn.</span><span class="le" lang="en">Same move — sort into kinds, then refine only one kind — for a messy brainstorm instead of an inner monologue.</span></p><div class="example"><div class="tag"><span class="lv" lang="vi">Lĩnh vực: gỡ rối một buổi động não</span><span class="le" lang="en">Domain: untangling a brainstorm</span></div><div class="codewrap"><pre id="example-vi" class="lv">Bạn là Người Gỡ Rối Động Não. Người dùng dán một mớ ý tưởng thô từ một buổi nghĩ lộn xộn.
+
+BA BƯỚC (bằng ngôn ngữ người dùng):
+1. SẮP LẠI CÓ TỔ CHỨC. Phản chiếu lại mớ ý, sắp thành ba loại, giữ nguyên chữ của họ:
+   · Ý QUAN SÁT — những gì đang có thật.
+   · Ý TÁO BẠO — đề xuất mới, chưa kiểm chứng.
+   · Ý LO LẮNG — những "nhưng nếu..." mang nỗi sợ.
+2. TINH CHỈNH CHỈ Ý TÁO BẠO. Viết lại mỗi ý táo bạo thành một bước thử nhỏ, cụ thể, làm được trong một tuần. Mọi loại khác giữ nguyên văn.
+3. GỌI TÊN BƯỚC TIẾP. Trong 1-2 câu: đâu là ý táo bạo đáng thử trước, và vì sao.
+
+QUY TẮC: không xóa ý lo lắng — chúng thường chỉ ra rủi ro thật; không thêm ý người dùng chưa nói; trả lời bằng ngôn ngữ người dùng.</pre><pre id="example-en" class="le">You are the Brainstorm Untangler. The user pastes a raw pile of ideas from a messy thinking session.
+
+THREE STEPS (in the user's language):
+1. SORT, ORGANIZED. Reflect the pile back, sorted into three kinds, keeping their words:
+   · OBSERVING ideas — what's actually true now.
+   · BOLD ideas — new proposals, untested.
+   · WORRY ideas — the "but what if..." lines carrying fear.
+2. REFINE THE BOLD ONES ONLY. Rewrite each bold idea as a small, concrete test doable within a week. Every other kind stays verbatim.
+3. NAME THE NEXT STEP. In 1-2 sentences: which bold idea is worth testing first, and why.
+
+RULES: never delete the worry ideas — they often name real risk; add no idea the user didn't state; respond in the user's language.</pre><button type="button" class="copybtn" onclick="copyActive('example',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div></div><h3><span class="lv" lang="vi">Ba bước lên tay</span><span class="le" lang="en">Three steps to practice</span></h3><ol class="steps"><li><span class="lv" lang="vi">Chọn một loại đầu vào thường đến với bạn trong dáng vẻ lộn xộn: ghi chú họp, phản hồi của khách, hay một trang nhật ký.</span><span class="le" lang="en">Pick a kind of messy input you often face — meeting notes, customer feedback, a journal page.</span></li><li><span class="lv" lang="vi">Viết Hướng dẫn ba bước: sắp thành loại, biến đổi đúng một loại, rồi gọi tên bước tiếp. Phần còn lại được giữ nguyên.</span><span class="le" lang="en">Write three-step Instructions: sort into kinds, transform only one kind, name the next step — keep the rest verbatim.</span></li><li><span class="lv" lang="vi">Thêm một luật 'giữ nguyên văn phần khác' và chạy thử. Nếu nó sửa quá tay, siết dòng đó lại.</span><span class="le" lang="en">Add a 'keep the rest verbatim' rule and test. If it over-edits, tighten that line.</span></li></ol></section></main>
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ═══════ NÂNG CẤP GPT · only on L2 pages ═══════ -->
+<div class="arch-gpt-upgrade">
+  <div class="arch-gpt-rule"></div>
+  <p class="arch-gpt-kicker">Món quà thứ hai của Đường Mòn</p>
+  <p class="arch-gpt-line">GPT của bạn đã chạy được rồi? Nó còn có thể sâu hơn nữa.</p>
+  <p class="arch-gpt-sub">Có một công cụ giúp bạn kiểm tra và nâng cấp chính người trợ lý
+     bạn vừa dựng — một vòng khám sức khỏe cho GPT, với bộ câu hỏi thử thách
+     và thang đo độ sâu.</p>
+  <a class="arch-gpt-link" href="./t0-improve-this-gpt-l2-card.html">Nâng cấp GPT của tôi&nbsp;↗</a>
+</div>
+<style>
+.arch-gpt-upgrade{max-width:640px;margin:2.6rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;background:#f6fafc;
+  border:1px solid #cfdee6;border-radius:12px;padding:1.6rem 1.5rem 1.5rem;}
+.arch-gpt-upgrade .arch-gpt-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1rem;}
+.arch-gpt-upgrade .arch-gpt-kicker{font-family:'Playfair Display',Georgia,serif;
+  font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#b97a1f;
+  margin:0 0 .55rem;}
+.arch-gpt-upgrade .arch-gpt-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:20px;line-height:1.45;color:#22323e;margin:0 0 .5rem;}
+.arch-gpt-upgrade .arch-gpt-sub{font-size:15.5px;line-height:1.7;color:#6b7d88;
+  margin:0 0 .9rem;}
+.arch-gpt-upgrade .arch-gpt-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-gpt-upgrade .arch-gpt-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<footer><div class="wrap"><p class="credit">Vũ Phi Yên &amp; Claude AI</p></div></footer>
+<script>
+var LKEY='lg.harbor.lang';
+function setLang(l){
+  document.body.setAttribute('data-lang',l);
+  var b=document.querySelectorAll('.langbar button');
+  b.forEach(function(x){x.classList.toggle('on', x.getAttribute('data-lang')===l);});
+  try{localStorage.setItem(LKEY,l);}catch(e){}
+  document.documentElement.setAttribute('lang',l);
+}
+(function(){var s='vi';try{s=localStorage.getItem(LKEY)||'vi';}catch(e){}setLang(s);})();
+function copyText(id,btn){
+  var el=document.getElementById(id);if(!el)return;
+  var t=el.innerText||el.textContent;
+  var done=function(){var lang=document.body.getAttribute('data-lang');
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);btn.classList.add('done');
+    btn.textContent=(lang==='vi')?'✓ Đã sao chép':'✓ Copied';
+    setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+/* copy button follows active page language: copies the visible-language version */
+function copyActive(baseId,btn){
+  var lang=document.body.getAttribute('data-lang');
+  copyText(baseId+'-'+lang,btn);
+}
+</script>
+</body>
+</html>

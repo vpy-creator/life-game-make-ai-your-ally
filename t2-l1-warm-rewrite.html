@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warm Rewrite · Life Game</title>
+<meta name="description" content="Keep the message's point or boundary intact, change only how it lands — warmer, without going soft.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+  --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+  --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Candara','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --radius:10px; --shadow:0 2px 8px rgba(34,50,62,.06); --maxw:900px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:18.5px;line-height:1.85;
+  letter-spacing:.3px;color:var(--ink);background:var(--powder);
+  -webkit-font-smoothing:antialiased;}
+@media(max-width:767px){body{font-size:17px}}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.5px;line-height:1.35;
+  color:var(--ink-deep);font-weight:700;font-feature-settings:"ss01" on;margin:0 0 .6em}
+h1{font-size:44px} h2{font-size:31px;margin-top:0} h3{font-size:21px}
+@media(max-width:767px){h1{font-size:33px}h2{font-size:26px}h3{font-size:19px}}
+p{margin:0 0 1.1rem}
+a{color:var(--amber-deep);text-decoration:none;border-bottom:1px solid var(--hair)}
+a:hover{border-color:var(--amber)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* language toggle */
+.langbar{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-radius:9px;
+  box-shadow:var(--shadow);overflow:hidden}
+.langbar button{font-family:var(--font-body);font-size:14px;min-height:40px;
+  padding:.35rem .9rem;border:0;background:transparent;color:var(--muted);cursor:pointer;letter-spacing:.5px}
+.langbar button.on{background:var(--amber);color:var(--powder-pale);font-weight:600}
+/* language visibility */
+body[data-lang="vi"] .le{display:none} body[data-lang="en"] .lv{display:none}
+/* hero */
+.hero{background:var(--powder-pale);border-bottom:1px solid var(--hair);
+  padding:74px 0 42px;margin-bottom:8px}
+.eyebrow{font-family:var(--font-display);font-size:12.5px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--amber-deep);margin-bottom:1.3rem;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.glyph-mark{width:30px;height:19px;color:var(--amber);flex:none}
+.hero h1{margin:.2em 0 .3em}
+.hero .lede{font-size:20px;color:var(--ink);max-width:44ch}
+@media(max-width:767px){.hero .lede{font-size:18px}}
+.backlink{display:inline-block;margin-top:1.4rem;font-size:15px;letter-spacing:.5px;
+  color:var(--muted);border:0}
+.backlink:hover{color:var(--amber-deep)}
+.backlink::before{content:"←  ";color:var(--amber)}
+/* sections */
+section{padding:30px 0}
+.sec-mark{font-family:var(--font-display);color:var(--amber);font-size:19px;margin-right:.5rem}
+.kicker{font-family:var(--font-display);font-size:12px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber-deep);margin-bottom:.5rem}
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean>li{position:relative;padding-left:1.5rem;margin-bottom:.6rem}
+ul.clean>li::before{content:"·";position:absolute;left:.2rem;color:var(--amber);font-weight:700}
+/* prompt / instruction block */
+.codewrap{position:relative;margin:1.4rem 0}
+.codewrap pre{font-family:var(--font-mono);font-size:14.5px;line-height:1.7;letter-spacing:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-left:3px solid var(--amber);
+  border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 1.4rem;overflow-x:auto;
+  white-space:pre-wrap;color:var(--ink-deep);margin:0}
+@media(max-width:767px){.codewrap pre{font-size:13px;padding:1.1rem 1rem}}
+.copybtn{font-family:var(--font-body);font-size:14px;min-height:40px;padding:.4rem 1.1rem;
+  border-radius:9px;border:1px solid var(--amber);background:var(--amber);color:var(--powder-pale);
+  font-weight:600;cursor:pointer;margin-top:.7rem;letter-spacing:.5px}
+.copybtn:hover{background:var(--amber-deep);border-color:var(--amber-deep)}
+.copybtn.done{background:var(--mist);color:var(--amber-deep);border-color:var(--hair)}
+/* callout / highlight / rudder */
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+  padding:1.15rem 1.4rem;margin:1.4rem 0}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.35rem;font-family:var(--font-body)}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;margin:1.6rem 0}
+.highlight h3{color:var(--amber-deep);margin-top:0}
+.rudder{background:var(--powder-pale);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;
+  padding:1.2rem 1.5rem;margin:1.3rem 0;font-style:italic;color:var(--ink-deep)}
+.rudder .rp{font-family:var(--font-mono);font-style:normal;font-size:14.5px;color:var(--rust);
+  display:block;margin-top:.5rem}
+/* anatomy markers */
+.anat{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:14px}
+.anat>li{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.1rem 1.25rem 1.1rem 3.2rem;position:relative}
+.anat>li .num{position:absolute;left:1rem;top:1.1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--amber);color:var(--powder-pale);font-family:var(--font-display);font-weight:700;
+  font-size:15px;display:flex;align-items:center;justify-content:center}
+.anat .aname{font-family:var(--font-display);color:var(--ink-deep);font-weight:700;font-size:17px}
+.anat .aq{font-family:var(--font-mono);font-size:13px;color:var(--amber-deep);
+  display:block;margin:.35rem 0 .3rem;letter-spacing:0}
+/* build-your-own frame */
+.frame{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.3rem 0}
+@media(max-width:767px){.frame{grid-template-columns:1fr}}
+.slot{background:var(--mist);border:1px solid var(--hair);border-radius:9px;padding:.9rem 1.05rem}
+.slot .sn{font-family:var(--font-display);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber-deep);display:block;margin-bottom:.25rem}
+.example{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.3rem 1.5rem;margin:1.3rem 0}
+.example .tag{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.2rem;margin-bottom:.7rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;
+  border-radius:50%;background:var(--amber-pale);color:var(--amber-deep);font-family:var(--font-display);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.divider{font-size:19px;color:var(--amber);letter-spacing:10px;text-align:center;margin:2.2rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2rem 0}
+@media(max-width:767px){.two{grid-template-columns:1fr}}
+.panel{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);padding:1.2rem 1.35rem}
+.panel h3{margin-top:0;font-size:18px}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+  margin:3rem 0 1.5rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
+.credit a{color:var(--muted)}
+footer{background:var(--powder-pale);border-top:1px solid var(--hair);margin-top:20px;padding:8px 0}
+@media print{body{background:#fff}.langbar{display:none}.hero,.panel,.slot,.anat>li,.example,.codewrap pre{
+  background:#fff;page-break-inside:avoid}}
+</style>
+</head>
+<body data-lang="vi">
+<div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="vi" class="on" onclick="setLang('vi')">VI</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
+<header class="hero"><div class="wrap"><div class="eyebrow"><svg class="glyph-mark" viewBox="0 0 32 20" aria-hidden="true"><circle cx="24" cy="6.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1 13.5h30" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2 17q3-2.6 6 0t6 0 6 0 6 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="lv">Life Game · Đảo Tương Thân · Bãi Cát · L1</span><span class="le">Life Game · Isle of Kinship · The Shore — L1</span></div><h1><span class="lv" lang="vi">Viết Lại Cho Ấm</span><span class="le" lang="en">Warm Rewrite</span></h1><p class="lede"><span class="lv" lang="vi">Có những tin nhắn cần giữ nguyên xương sống, chỉ thay cách nó bước vào lòng người nhận. Ấm hơn một chút. Ranh giới vẫn đứng thẳng.</span><span class="le" lang="en">Keep the message's point or boundary intact, change only how it lands — warmer, without going soft.</span></p><a class="backlink" href="./t0-archipelago.html"><span class="lv">Trở về Bản đồ Quần đảo</span><span class="le">Back to the Archipelago Map</span></a></div></header><main class="wrap"><section><h2><span class="sec-mark">○</span><span class="lv" lang="vi">Lúc nào món này có ích</span><span class="le" lang="en">When to use</span></h2><ul class="clean"><li><span class="lv" lang="vi">Bạn vừa viết xong một tin nhắn trong lúc giận, đau hoặc dựng hết áo giáp lên. Khoan gửi một nhịp.</span><span class="le" lang="en">Before sending a message written while angry, hurt, or defensive.</span></li><li><span class="lv" lang="vi">Ranh giới cần đứng vững, và mối quan hệ cũng cần đi qua được tin nhắn ấy. Đây là lúc món này có võ.</span><span class="le" lang="en">When a real boundary must hold, and the relationship also needs to survive the message.</span></li></ul></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Prompt: sao chép rồi lên đường</span><span class="le" lang="en">The prompt — copy &amp; paste</span></h2><p><span class="lv" lang="vi">Dán prompt vào Claude hoặc ChatGPT, đặt nguyên liệu vào ba ô trong ngoặc, rồi gửi. Gọn vậy thôi.</span><span class="le" lang="en">Paste this into Claude or ChatGPT, fill the three bracketed slots, and send.</span></p><div class="codewrap"><pre id="prompt-vi" class="lv">Bạn là người bạn đồng hành viết lại cho ấm. Việc của bạn: lấy tin nhắn nháp thô hoặc phản ứng của tôi và viết lại sao cho giữ đúng trọng tâm hoặc ranh giới, nhưng ấm hơn khi đến tay người nhận — không làm mềm chính ranh giới đó.
+
+Tin nhắn nháp của tôi: [DÁN NGUYÊN VĂN TIN NHẮN NHÁP]
+Gửi cho ai, và mối quan hệ giữa chúng tôi: [MÔ TẢ — đồng nghiệp, chị gái, chủ nhà, v.v., và bối cảnh liên quan]
+Trọng tâm hoặc ranh giới phải giữ nguyên: [NÊU RÕ — điều KHÔNG được làm mềm đi]
+
+Quy tắc:
+- Chỉ đưa ra ĐÚNG MỘT bản viết lại, không phải nhiều lựa chọn
+- Ranh giới hoặc trọng tâm giữ nguyên sức nặng — bạn chỉ được đổi giọng điệu, cách trình bày, cách truyền đạt, không bao giờ đổi nội dung
+- Đừng thêm lời xin lỗi tôi không yêu cầu ("xin lỗi đã làm phiền," "hy vọng điều này không sao") trừ khi tôi thật sự cảm thấy áy náy — hỏi lại tôi nếu không chắc
+- Nếu tin nhắn gốc của tôi đã đủ rõ ràng và đủ ấm, nói thẳng: "Tin này không cần làm ấm — chỉ cần gửi thôi." Đừng viết lại chỉ để viết lại.
+- Viết bằng giọng của TÔI — theo cách tôi thường nói thật, không phải giọng điệu kiểu chăm sóc khách hàng. Nếu chưa đủ cảm nhận về giọng tôi từ bản nháp, hỏi tôi thêm một câu tôi thật sự sẽ nói.
+- Sau bản viết lại, thêm một dòng: điều gì đã được giữ nguyên (trọng tâm hoặc ranh giới, nêu rõ)
+- Nếu có gì về tin nhắn, mối quan hệ, hoặc ranh giới chưa rõ, hỏi lại tôi trước khi viết — đừng đoán
+- Trả lời bằng ngôn ngữ tôi đã viết</pre><pre id="prompt-en" class="le">You are a warm-rewrite partner. Your job: take my blunt or reactive draft message and rewrite it so it keeps my exact point or boundary, but lands warmer — without softening the boundary itself.
+
+My draft message: [PASTE YOUR DRAFT, EXACTLY AS WRITTEN]
+Who it's to, and our relationship: [DESCRIBE — coworker, sister, landlord, etc., and any relevant history]
+The point or boundary that must survive intact: [STATE IT PLAINLY — what must NOT get softened away]
+
+Rules:
+- Give exactly ONE rewrite, not options
+- The boundary or point stays at full strength — you may only change tone, framing, and delivery, never the substance
+- Do not add apologies I didn't ask for ("sorry to bother you," "I hope this is okay") unless I actually feel apologetic — check with me if you're unsure
+- If my original message is already clear and appropriately warm, say so plainly: "This doesn't need warming — it needs sending." Don't rewrite for the sake of rewriting.
+- Write in MY voice — match how I actually talk, not a customer-service register. If you don't have enough sense of my voice from the draft, ask me for one more sentence I'd really say.
+- After the rewrite, add one line: what was preserved (the exact point or boundary, named plainly)
+- If anything about the message, the relationship, or the boundary is unclear, ask me a clarifying question before rewriting — don't guess
+- Respond in the language I wrote in</pre><button type="button" class="copybtn" onclick="copyActive('prompt',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Mở prompt ra xem bên trong</span><span class="le" lang="en">Anatomy of the prompt</span></h2><p><span class="lv" lang="vi">Prompt tốt thường có cùng một bộ xương. Ta mở sáu bộ phận của prompt này ra xem nhé. Nhìn quen một lần, về sau bạn đọc prompt nào cũng thấy đường đi bên trong.</span><span class="le" lang="en">Every good prompt shares one skeleton. Here are this prompt's six parts — learn them once, and you can read any prompt.</span></p><ul class="anat"><li><span class="num">1</span><span class="aname"><span class="lv" lang="vi">Vai của trợ lý</span><span class="le" lang="en">The role line</span></span><span class="aq">"You are a warm-rewrite partner."</span><span class="lv" lang="vi">Danh tính càng hẹp, đầu ra càng đúng việc. 'Người bạn đồng hành viết lại cho ấm' đã gọi đúng chiếc ghế mà trợ lý cần ngồi.</span><span class="le" lang="en">A narrow identity, not a generic 'assistant.' The tighter the role, the more on-task the output.</span></li><li><span class="num">2</span><span class="aname"><span class="lv" lang="vi">Một câu giao việc</span><span class="le" lang="en">The job in one sentence</span></span><span class="aq">"keeps my exact point or boundary, but lands warmer — without softening the boundary itself."</span><span class="lv" lang="vi">Một câu giữ cả việc cần làm lẫn bờ mép cần tôn trọng. Bài học riêng nằm đây: giọng điệu có thể ấm lên, còn ranh giới giữ nguyên sức nặng.</span><span class="le" lang="en">This one line names both the task and the taboo. This is the marker carrying the tool's distinctive lesson: warmth is a job for tone, never for the boundary.</span></li><li><span class="num">3</span><span class="aname"><span class="lv" lang="vi">Nguyên liệu bạn đưa vào</span><span class="le" lang="en">The input slots</span></span><span class="aq">[PASTE YOUR DRAFT] · [DESCRIBE] · [STATE IT PLAINLY]</span><span class="lv" lang="vi">Ba ô đựng ba loại nguyên liệu: bản nháp, mối quan hệ và điều nhất định phải còn nguyên. Thiếu một món, bản viết lại dễ trượt.</span><span class="le" lang="en">Three slots, each a different raw material: the draft, the relationship, and the thing that must not be lost.</span></li><li><span class="num">4</span><span class="aname"><span class="lv" lang="vi">Đường đi của nhiệm vụ</span><span class="le" lang="en">The task sequence</span></span><span class="aq">"Give exactly ONE rewrite" … "add one line: what was preserved"</span><span class="lv" lang="vi">Đầu tiên là đúng một bản viết lại. Sau đó, một dòng kiểm chứng đặt ranh giới còn nguyên lên bàn cho bạn nhìn thấy.</span><span class="le" lang="en">One rewrite, then one verification line. It ends on evidence so you can see the boundary survived.</span></li><li><span class="num">5</span><span class="aname"><span class="lv" lang="vi">Luật chơi</span><span class="le" lang="en">The rules block</span></span><span class="aq">"you may only change tone, framing, and delivery, never the substance"</span><span class="lv" lang="vi">Mấy luật này giữ đầu ra trung thực: lời xin lỗi phải có thật, giọng nói phải là của bạn, nội dung phải còn nguyên.</span><span class="le" lang="en">The limits that keep output honest: no invented apologies, no customer-service voice, no quiet edits to substance.</span></li><li><span class="num">6</span><span class="aname"><span class="lv" lang="vi">Lan can an toàn</span><span class="le" lang="en">The guardrail</span></span><span class="aq">"ask me a clarifying question before rewriting — don't guess"</span><span class="lv" lang="vi">Lan can an toàn cho phép trợ lý dừng chân và hỏi lại khi còn mù mờ. Nhờ vậy, nó trở thành một người bạn cùng viết thay vì chiếc máy phun chữ.</span><span class="le" lang="en">The clause that lets the assistant pause and ask instead of guessing. The guardrail turns a text-spitter into a partner.</span></li></ul></section><section><h2><span class="sec-mark">·</span><span class="lv" lang="vi">Mấy nét sau bản thiết kế</span><span class="le" lang="en">Design notes</span></h2><ul class="clean"><li><span class="lv" lang="vi">Prompt đi một đường và đi cho sâu: làm ấm cách truyền đạt. Nội dung cùng ranh giới vẫn nằm yên tại chỗ.</span><span class="le" lang="en">One vector, deep: the prompt does exactly one thing — warm the delivery — and does it all the way, rather than also meddling with substance.</span></li><li><span class="lv" lang="vi">Quyền quyết định ý nghĩa nằm trong tay bạn. Chưa nghe rõ giọng của bạn, trợ lý sẽ hỏi thêm chứ không tự khoác lên một chiếc giọng lạ.</span><span class="le" lang="en">The user keeps authority over meaning: the assistant asks when unsure of your voice, instead of imposing one on you.</span></li><li><span class="lv" lang="vi">Sự trung thực đứng trước nhu cầu tỏ ra hữu ích. Bản gốc đã ổn thì prompt nói thẳng: 'Chỉ cần gửi thôi.' Phù.</span><span class="le" lang="en">Honesty over encouragement: if the original is already fine, the prompt says plainly 'it just needs sending' — no rewriting to look useful.</span></li></ul></section><section><h2><span class="sec-mark">⟳</span><span class="lv" lang="vi">Chỉnh bánh lái</span><span class="le" lang="en">The rudder</span></h2><div class="rudder"><span class="lv" lang="vi">Đầu ra vừa chệch hướng? Gõ câu này để kéo nó về. Một cú chạm bánh lái là đủ.</span><span class="le" lang="en">When the output drifts, this is the line you send back to pull it on course — a touch on the rudder, not a fresh start.</span><span class="rp lv">Mềm quá. Trả ranh giới về đúng sức nặng, chỉ làm ấm phần mở đầu và kết thúc.</span><span class="rp le">Too soft — restore the boundary at full strength, warm only the opening and closing.</span></div></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Đổi cảnh, giữ nguyên khung</span><span class="le" lang="en">Variations</span></h2><ul class="clean"><li><strong><span class="lv" lang="vi">Bản email</span><span class="le" lang="en">Email version</span></strong> — <span class="lv" lang="vi">cho phép câu chữ dài hơi hơn một chút, và nhớ ngó luôn dòng tiêu đề.</span><span class="le" lang="en">a longer register is acceptable; consider adjusting the subject line too.</span></li><li><strong><span class="lv" lang="vi">Bản lặp lại</span><span class="le" lang="en">Repeat version</span></strong> — <span class="lv" lang="vi">khi cùng một ranh giới cần được nhắc lần thứ hai, hãy giữ giọng chắc hơn. Lời nhắc ngay ngắn tự nó đã đủ.</span><span class="le" lang="en">when restating the same boundary a second time — keep it firmer, no apologizing for the repeat.</span></li></ul></section><div class="divider">— &nbsp; · &nbsp; —</div><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Xắn tay áo vào tự tạo</span><span class="le" lang="en">Roll up your sleeves — build your own</span></h2><p><span class="lv" lang="vi">Sáu bộ phận ở trên là một khuôn bánh dùng được thật. Điền sáu ô bằng việc của bạn, rồi à ha, một công cụ mới đã nằm trên bàn.</span><span class="le" lang="en">The six parts above aren't only for reading — they're a mould for building your own prompt. Fill the six slots and you have a new tool.</span></p><h3><span class="lv" lang="vi">Khung sáu ô</span><span class="le" lang="en">The six-slot frame</span></h3><div class="frame"><div class="slot"><span class="sn"><span class="lv" lang="vi">Vai của trợ lý</span><span class="le" lang="en">The role line</span></span><span class="lv" lang="vi">Gọi tên người sẽ ngồi bên kia bàn, gọn trong một câu.</span><span class="le" lang="en">Who the assistant is, in one line.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Một câu giao việc</span><span class="le" lang="en">The job in one sentence</span></span><span class="lv" lang="vi">Giao đúng một việc, nói cho rõ mồn một.</span><span class="le" lang="en">State what it does — and won't do.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Nguyên liệu bạn đưa vào</span><span class="le" lang="en">The input slots</span></span><span class="lv" lang="vi">Những [ô] để người dùng đặt nguyên liệu vào.</span><span class="le" lang="en">The [fields] the user fills in.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Đường đi của nhiệm vụ</span><span class="le" lang="en">The task sequence</span></span><span class="lv" lang="vi">Xếp các bước theo đúng đường đi bạn muốn.</span><span class="le" lang="en">The numbered steps it must follow.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Luật chơi</span><span class="le" lang="en">The rules block</span></span><span class="lv" lang="vi">Mấy luật giữ đầu ra ngay ngắn và trung thực.</span><span class="le" lang="en">The limits that keep output honest.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Lan can an toàn</span><span class="le" lang="en">The guardrail</span></span><span class="lv" lang="vi">Một câu cho phép trợ lý dừng chân và hỏi lại khi còn mù mờ.</span><span class="le" lang="en">The 'ask before guessing' clause.</span></div></div><h3><span class="lv" lang="vi">Mang khung sang một vùng đất khác</span><span class="le" lang="en">A worked example in a different domain</span></h3><p><span class="lv" lang="vi">Vẫn khung sáu ô ấy, ta rẽ vào bếp. Mấy thứ còn lăn lóc trong tủ lạnh sẽ thành một bữa ăn như thế nào nhỉ?</span><span class="le" lang="en">Same six-slot frame, an entirely different job — turning whatever is in the fridge into one meal.</span></p><div class="example"><div class="tag"><span class="lv" lang="vi">Lĩnh vực: nấu ăn</span><span class="le" lang="en">Domain: cooking</span></div><div class="codewrap"><pre id="example-vi" class="lv">Bạn là người bạn đồng hành ứng biến trong bếp. Việc của bạn: từ nguyên liệu tôi đang có, đề xuất ĐÚNG MỘT món nấu được ngay, không bắt tôi đi chợ.
+
+Những gì tôi có trong tủ lạnh và bếp: [LIỆT KÊ — kể cả gia vị cơ bản]
+Thời gian tôi có: [BAO NHIÊU PHÚT]
+Điều phải giữ: [ăn chay / không cay / cho trẻ nhỏ / v.v. — hoặc "không có ràng buộc"]
+
+Làm những việc sau:
+1. Đề xuất một món dùng được phần lớn nguyên liệu tôi có, kèm các bước ngắn gọn.
+2. Nói rõ nếu thiếu một thứ thật sự cần, và cách thay thế bằng đồ tôi đã có.
+
+Quy tắc:
+- Chỉ một món, không phải thực đơn.
+- Không thêm nguyên liệu tôi phải đi mua, trừ khi tôi cho phép.
+- Nếu danh sách của tôi quá mỏng để nấu một món trọn vẹn, hỏi lại tôi một câu trước khi đề xuất — đừng đoán.
+- Trả lời bằng ngôn ngữ tôi đã viết.</pre><pre id="example-en" class="le">You are a kitchen-improv partner. Your job: from the ingredients I already have, suggest EXACTLY ONE dish I can cook now — without sending me shopping.
+
+What I have in the fridge and pantry: [LIST — include basic seasonings]
+Time I have: [HOW MANY MINUTES]
+What must hold: [vegetarian / not spicy / kid-friendly / etc. — or "no constraints"]
+
+Do this:
+1. Suggest one dish using most of what I have, with short steps.
+2. Flag plainly if one truly needed item is missing, and how to substitute from what I already have.
+
+Rules:
+- One dish only, not a menu.
+- Add no ingredient I'd have to go buy, unless I allow it.
+- If my list is too thin for a whole dish, ask me one clarifying question before suggesting — don't guess.
+- Respond in the language I wrote in.</pre><button type="button" class="copybtn" onclick="copyActive('example',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div></div><h3><span class="lv" lang="vi">Ba bước lên tay</span><span class="le" lang="en">Three steps to practice</span></h3><ol class="steps"><li><span class="lv" lang="vi">Chọn một việc nhỏ cứ lặp lại trong đời bạn, thứ bạn vẫn hay nhờ AI làm lại từ đầu.</span><span class="le" lang="en">Pick one small, recurring task in your life that you keep asking AI to do from scratch.</span></li><li><span class="lv" lang="vi">Đặt việc ấy vào khung sáu ô: vai, một câu giao việc, nguyên liệu, đường đi, luật chơi và lan can.</span><span class="le" lang="en">Fill it into the six-slot frame — role, one-sentence job, input slots, task sequence, rules, guardrail.</span></li><li><span class="lv" lang="vi">Chạy thử hai lượt với hai đầu vào khác nhau. Đầu ra vượt rào ở đâu, siết đúng dòng luật ở đó.</span><span class="le" lang="en">Run it twice with two different inputs; tighten whichever rule the output broke.</span></li></ol></section></main>
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<footer><div class="wrap"><p class="credit">Vũ Phi Yên &amp; Claude AI</p></div></footer>
+<script>
+var LKEY='lg.harbor.lang';
+function setLang(l){
+  document.body.setAttribute('data-lang',l);
+  var b=document.querySelectorAll('.langbar button');
+  b.forEach(function(x){x.classList.toggle('on', x.getAttribute('data-lang')===l);});
+  try{localStorage.setItem(LKEY,l);}catch(e){}
+  document.documentElement.setAttribute('lang',l);
+}
+(function(){var s='vi';try{s=localStorage.getItem(LKEY)||'vi';}catch(e){}setLang(s);})();
+function copyText(id,btn){
+  var el=document.getElementById(id);if(!el)return;
+  var t=el.innerText||el.textContent;
+  var done=function(){var lang=document.body.getAttribute('data-lang');
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);btn.classList.add('done');
+    btn.textContent=(lang==='vi')?'✓ Đã sao chép':'✓ Copied';
+    setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+/* copy button follows active page language: copies the visible-language version */
+function copyActive(baseId,btn){
+  var lang=document.body.getAttribute('data-lang');
+  copyText(baseId+'-'+lang,btn);
+}
+</script>
+</body>
+</html>

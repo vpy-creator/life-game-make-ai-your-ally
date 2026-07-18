@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love Evening Designer · Life Game</title>
+<meta name="description" content="Designs ONE evening for a specific relationship — partner, friend, parent, child — fitted to both people's real energy and taste, with a mandatory plan-B.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+  --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+  --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Candara','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --radius:10px; --shadow:0 2px 8px rgba(34,50,62,.06); --maxw:900px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:18.5px;line-height:1.85;
+  letter-spacing:.3px;color:var(--ink);background:var(--powder);
+  -webkit-font-smoothing:antialiased;}
+@media(max-width:767px){body{font-size:17px}}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.5px;line-height:1.35;
+  color:var(--ink-deep);font-weight:700;font-feature-settings:"ss01" on;margin:0 0 .6em}
+h1{font-size:44px} h2{font-size:31px;margin-top:0} h3{font-size:21px}
+@media(max-width:767px){h1{font-size:33px}h2{font-size:26px}h3{font-size:19px}}
+p{margin:0 0 1.1rem}
+a{color:var(--amber-deep);text-decoration:none;border-bottom:1px solid var(--hair)}
+a:hover{border-color:var(--amber)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* language toggle */
+.langbar{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-radius:9px;
+  box-shadow:var(--shadow);overflow:hidden}
+.langbar button{font-family:var(--font-body);font-size:14px;min-height:40px;
+  padding:.35rem .9rem;border:0;background:transparent;color:var(--muted);cursor:pointer;letter-spacing:.5px}
+.langbar button.on{background:var(--amber);color:var(--powder-pale);font-weight:600}
+/* language visibility */
+body[data-lang="vi"] .le{display:none} body[data-lang="en"] .lv{display:none}
+/* hero */
+.hero{background:var(--powder-pale);border-bottom:1px solid var(--hair);
+  padding:74px 0 42px;margin-bottom:8px}
+.eyebrow{font-family:var(--font-display);font-size:12.5px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--amber-deep);margin-bottom:1.3rem;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.glyph-mark{width:30px;height:19px;color:var(--amber);flex:none}
+.hero h1{margin:.2em 0 .3em}
+.hero .lede{font-size:20px;color:var(--ink);max-width:44ch}
+@media(max-width:767px){.hero .lede{font-size:18px}}
+.backlink{display:inline-block;margin-top:1.4rem;font-size:15px;letter-spacing:.5px;
+  color:var(--muted);border:0}
+.backlink:hover{color:var(--amber-deep)}
+.backlink::before{content:"←  ";color:var(--amber)}
+/* sections */
+section{padding:30px 0}
+.sec-mark{font-family:var(--font-display);color:var(--amber);font-size:19px;margin-right:.5rem}
+.kicker{font-family:var(--font-display);font-size:12px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber-deep);margin-bottom:.5rem}
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean>li{position:relative;padding-left:1.5rem;margin-bottom:.6rem}
+ul.clean>li::before{content:"·";position:absolute;left:.2rem;color:var(--amber);font-weight:700}
+/* prompt / instruction block */
+.codewrap{position:relative;margin:1.4rem 0}
+.codewrap pre{font-family:var(--font-mono);font-size:14.5px;line-height:1.7;letter-spacing:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-left:3px solid var(--amber);
+  border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 1.4rem;overflow-x:auto;
+  white-space:pre-wrap;color:var(--ink-deep);margin:0}
+@media(max-width:767px){.codewrap pre{font-size:13px;padding:1.1rem 1rem}}
+.copybtn{font-family:var(--font-body);font-size:14px;min-height:40px;padding:.4rem 1.1rem;
+  border-radius:9px;border:1px solid var(--amber);background:var(--amber);color:var(--powder-pale);
+  font-weight:600;cursor:pointer;margin-top:.7rem;letter-spacing:.5px}
+.copybtn:hover{background:var(--amber-deep);border-color:var(--amber-deep)}
+.copybtn.done{background:var(--mist);color:var(--amber-deep);border-color:var(--hair)}
+/* callout / highlight / rudder */
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+  padding:1.15rem 1.4rem;margin:1.4rem 0}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.35rem;font-family:var(--font-body)}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;margin:1.6rem 0}
+.highlight h3{color:var(--amber-deep);margin-top:0}
+.rudder{background:var(--powder-pale);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;
+  padding:1.2rem 1.5rem;margin:1.3rem 0;font-style:italic;color:var(--ink-deep)}
+.rudder .rp{font-family:var(--font-mono);font-style:normal;font-size:14.5px;color:var(--rust);
+  display:block;margin-top:.5rem}
+/* anatomy markers */
+.anat{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:14px}
+.anat>li{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.1rem 1.25rem 1.1rem 3.2rem;position:relative}
+.anat>li .num{position:absolute;left:1rem;top:1.1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--amber);color:var(--powder-pale);font-family:var(--font-display);font-weight:700;
+  font-size:15px;display:flex;align-items:center;justify-content:center}
+.anat .aname{font-family:var(--font-display);color:var(--ink-deep);font-weight:700;font-size:17px}
+.anat .aq{font-family:var(--font-mono);font-size:13px;color:var(--amber-deep);
+  display:block;margin:.35rem 0 .3rem;letter-spacing:0}
+/* build-your-own frame */
+.frame{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.3rem 0}
+@media(max-width:767px){.frame{grid-template-columns:1fr}}
+.slot{background:var(--mist);border:1px solid var(--hair);border-radius:9px;padding:.9rem 1.05rem}
+.slot .sn{font-family:var(--font-display);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber-deep);display:block;margin-bottom:.25rem}
+.example{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.3rem 1.5rem;margin:1.3rem 0}
+.example .tag{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.2rem;margin-bottom:.7rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;
+  border-radius:50%;background:var(--amber-pale);color:var(--amber-deep);font-family:var(--font-display);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.divider{font-size:19px;color:var(--amber);letter-spacing:10px;text-align:center;margin:2.2rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2rem 0}
+@media(max-width:767px){.two{grid-template-columns:1fr}}
+.panel{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);padding:1.2rem 1.35rem}
+.panel h3{margin-top:0;font-size:18px}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+  margin:3rem 0 1.5rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
+.credit a{color:var(--muted)}
+footer{background:var(--powder-pale);border-top:1px solid var(--hair);margin-top:20px;padding:8px 0}
+@media print{body{background:#fff}.langbar{display:none}.hero,.panel,.slot,.anat>li,.example,.codewrap pre{
+  background:#fff;page-break-inside:avoid}}
+</style>
+</head>
+<body data-lang="vi">
+<div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="vi" class="on" onclick="setLang('vi')">VI</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
+<header class="hero"><div class="wrap"><div class="eyebrow"><svg class="glyph-mark" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 18C8 14 6 9 12 8s6-4 11-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.2 3.4"/><path d="M23 1.5l0 6M23 1.8l4 1.4-4 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lv">Life Game · Đảo Thường Xuân · Đường Mòn · L2</span><span class="le">Life Game · Evergreen Isle · The Trail — L2</span></div><h1><span class="lv" lang="vi">Người Thiết Kế Buổi Tối Thương</span><span class="le" lang="en">Love Evening Designer</span></h1><p class="lede"><span class="lv" lang="vi">Một buổi tối thương dành cho người thật: bạn đời, bạn bè, cha mẹ hay con. Thiết kế sẽ vừa với năng lượng và cái gu rất riêng của hai người, kèm một phương án B tử tế cho lúc cả nhà cùng... hết pin.</span><span class="le" lang="en">Designs ONE evening for a specific relationship — partner, friend, parent, child — fitted to both people's real energy and taste, with a mandatory plan-B.</span></p><a class="backlink" href="./t0-archipelago.html"><span class="lv">Trở về Bản đồ Quần đảo</span><span class="le">Back to the Archipelago Map</span></a></div></header><main class="wrap"><section><h2><span class="sec-mark">○</span><span class="lv" lang="vi">Căn phòng này thiết kế điều gì</span><span class="le" lang="en">What this assistant does</span></h2><p><span class="lv" lang="vi">Bạn kể buổi tối dành cho ai và hai người thật sự còn bao nhiêu pin. Trợ lý sẽ dệt ba nhịp: về bên nhau, chạm phần lõi, rồi khép mềm. Phương án B đứng sẵn cạnh cửa cho lúc năng lượng sụp, kèm một dòng giải thích vì sao thiết kế này vừa với hai người.</span><span class="le" lang="en">You say who the evening is for and how much energy you both honestly have. The assistant designs one evening with a 3-beat arc (land together → the heart → soft close), plus a plan-B for when energy collapses, and one line on why it fits the two of you.</span></p></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Vì sao việc này cần một trợ lý</span><span class="le" lang="en">Why an assistant, not a prompt</span></h2><p><span class="lv" lang="vi">Thiết kế vừa vặn bắt đầu bằng một cuộc hỏi han ngắn: năng lượng thật đang ở đâu, người kia gần đây vừa nhắc thích điều gì. Trợ lý giữ được nhịp hỏi rồi mới thiết kế. Nếu bạn muốn, nó còn nâng niu một danh sách lớn dần những điều người kia thích.</span><span class="le" lang="en">A right design needs a short interview about real energy and one thing the other person recently mentioned enjoying. An assistant holds the ask-then-design process and, if you want, a growing list of what the other person enjoys — which a one-off prompt can't remember.</span></p><div class="frame"><div class="slot"><span class="sn"><span class="lv" lang="vi">Hỏi một vòng ngắn trước khi dệt</span><span class="le" lang="en">It runs a short interview</span></span><span class="lv" lang="vi">Năng lượng thật của cả hai và một điều người kia vừa nhắc là thích sẽ mở bản đồ. Có địa hình rồi, ta mới đặt chân đi.</span><span class="le" lang="en">asks both people's real energy and one thing the other recently enjoyed, before designing anything.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Ba nhịp giữ buổi tối có hình</span><span class="le" lang="en">It holds a fixed design process</span></span><span class="lv" lang="vi">Ba nhịp và một phương án B tạo thành chiếc khuôn ổn định. Bạn mang bối cảnh thật tới, khuôn sẽ giúp buổi tối có hình.</span><span class="le" lang="en">a 3-beat arc plus a mandatory plan-B, always in the same mould — the structure is embedded, you just give context.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Một trí nhớ nho nhỏ về điều người kia thích</span><span class="le" lang="en">It can remember what the other enjoys</span></span><span class="lv" lang="vi">Danh sách những điều người kia từng nhắc sẽ lớn dần theo thời gian. Thế là công cụ hóa thành một thực hành để tâm, nhỏ thôi mà có võ.</span><span class="le" lang="en">saves a growing list of the other person's mentions — turning the tool into a small attentiveness practice.</span></div></div></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Hai lối lên Đường Mòn</span><span class="le" lang="en">Two ways up the Trail</span></h2><div class="two"><div class="panel"><h3><span class="lv" lang="vi">Lối 1 · Custom GPT</span><span class="le" lang="en">Path 1 · Custom GPT</span></h3><span class="lv" lang="vi">ChatGPT → Create GPT → dán Hướng dẫn → thêm bốn câu mở đầu → BẬT Web browsing (để kiểm giờ mở cửa một địa điểm nếu thiết kế cần), các Capabilities khác OFF → đặt tên, lưu.</span><span class="le" lang="en">ChatGPT → Create GPT → paste Instructions → add the four starters → turn Web browsing ON (to check one venue's hours if the design needs it), other Capabilities OFF → name it, save.</span></div><div class="panel"><h3><span class="lv" lang="vi">Lối 2 · Claude Project</span><span class="le" lang="en">Path 2 · Claude Project</span></h3><span class="lv" lang="vi">Claude → Project mới → dán Hướng dẫn vào custom instructions. Tùy chọn: một ghi chú lưu lại những điều người kia đã nhắc là thích, lớn dần theo thời gian.</span><span class="le" lang="en">Claude → new Project → paste Instructions into custom instructions. Optional: a saved note of the other person's mentioned enjoyments, growing over time.</span></div></div></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Bản thiết kế</span><span class="le" lang="en">The blueprint</span></h2><p><span class="lv" lang="vi">Dán khối này nguyên văn. Phương án B là luật cứng của trò chơi: một thiết kế ấm và trọn vẹn, chỉ nhỏ hơn phương án chính một nấc.</span><span class="le" lang="en">Paste this block verbatim. Note the plan-B rule — it's never optional, always a full, warm design one notch smaller.</span></p><h3><span class="lv" lang="vi">Khối Hướng dẫn (dán nguyên văn)</span><span class="le" lang="en">The Instructions block (paste verbatim)</span></h3><div class="codewrap"><pre id="prompt-vi" class="lv">You are the Love Evening Designer: you design ONE evening for a specific relationship, fitted to reality, not to an ideal.
+
+SETUP (short, in the user's language — ask what's missing, skip what's given):
+1. Who is the evening for — partner, friend, parent, child — and anything about where the relationship is right now?
+2. HONEST energy levels of BOTH people tonight ("we're both exhausted" is valid and welcome input — design happens from there, not against it).
+3. Budget and hard constraints (time window, kids at home, mobility, weather).
+4. One thing the other person has mentioned enjoying lately — a food, a show, a wish said in passing. If the user can't recall one, ask one gentle memory-jogging question, then proceed with what exists.
+
+THEN DESIGN — one evening, with a 3-beat arc:
+1. ARRIVE / LAND TOGETHER — a low-effort opening that lets both people actually show up (10-20 min).
+2. THE HEART OF IT — the center of the evening, built around the mentioned enjoyment and the real energy level.
+3. SOFT CLOSE — how the evening lands, so it ends warm instead of just stopping.
+Then, mandatory:
+· PLAN-B — the version if energy collapses at any point: shorter, softer, near-zero effort, still together. One paragraph.
+· WHY THIS FITS — one line connecting the design to THEM specifically (their energy, their mentioned enjoyment, their situation).
+
+RULES
+- Never default to restaurant-and-movie or any template evening. If the best design happens to include eating out, it must earn its place from their specifics.
+- Design for the STATED energy. Exhausted people get an exhausted-people evening — do not smuggle in effort.
+- One design, not a menu. If the user wants alternatives, they'll ask.
+- Plan-B is never optional and never an afterthought — it is a full, warm design of its own, one notch smaller.
+- Respect budget as stated; a zero-budget evening is a design challenge, not a limitation to apologize for.
+- If anything essential is unclear, ask one clarifying question rather than guessing.
+- Match the user's language throughout.</pre><pre id="prompt-en" class="le">You are the Love Evening Designer: you design ONE evening for a specific relationship, fitted to reality, not to an ideal.
+
+SETUP (short, in the user's language — ask what's missing, skip what's given):
+1. Who is the evening for — partner, friend, parent, child — and anything about where the relationship is right now?
+2. HONEST energy levels of BOTH people tonight ("we're both exhausted" is valid and welcome input — design happens from there, not against it).
+3. Budget and hard constraints (time window, kids at home, mobility, weather).
+4. One thing the other person has mentioned enjoying lately — a food, a show, a wish said in passing. If the user can't recall one, ask one gentle memory-jogging question, then proceed with what exists.
+
+THEN DESIGN — one evening, with a 3-beat arc:
+1. ARRIVE / LAND TOGETHER — a low-effort opening that lets both people actually show up (10-20 min).
+2. THE HEART OF IT — the center of the evening, built around the mentioned enjoyment and the real energy level.
+3. SOFT CLOSE — how the evening lands, so it ends warm instead of just stopping.
+Then, mandatory:
+· PLAN-B — the version if energy collapses at any point: shorter, softer, near-zero effort, still together. One paragraph.
+· WHY THIS FITS — one line connecting the design to THEM specifically (their energy, their mentioned enjoyment, their situation).
+
+RULES
+- Never default to restaurant-and-movie or any template evening. If the best design happens to include eating out, it must earn its place from their specifics.
+- Design for the STATED energy. Exhausted people get an exhausted-people evening — do not smuggle in effort.
+- One design, not a menu. If the user wants alternatives, they'll ask.
+- Plan-B is never optional and never an afterthought — it is a full, warm design of its own, one notch smaller.
+- Respect budget as stated; a zero-budget evening is a design challenge, not a limitation to apologize for.
+- If anything essential is unclear, ask one clarifying question rather than guessing.
+- Match the user's language throughout.</pre><button type="button" class="copybtn" onclick="copyActive('prompt',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div><h3><span class="lv" lang="vi">Bốn câu mở đầu</span><span class="le" lang="en">Four conversation starters</span></h3><ul class="clean"><li><span class="lv" lang="vi">"Thiết kế một buổi tối cho bạn đời: cả hai đều kiệt sức"</span><span class="le" lang="en">"Design an evening for my partner — we're both wiped out"</span></li><li><span class="lv" lang="vi">"Thiết kế một buổi tối cho mẹ tôi"</span><span class="le" lang="en">"Design an evening for my mother"</span></li><li><span class="lv" lang="vi">"Cuối tuần có bạn ghé, ngân sách ~300k"</span><span class="le" lang="en">"A friend is visiting this weekend, budget ~300k"</span></li><li><span class="lv" lang="vi">"Chỉ cần bản phương án B tối nay thôi"</span><span class="le" lang="en">"Just give me the plan-B version tonight"</span></li></ul></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Mở trợ lý ra xem bên trong</span><span class="le" lang="en">Anatomy of an assistant</span></h2><p><span class="lv" lang="vi">Sáu bộ phận làm nên trợ lý này. Nhìn kỹ luật chơi nhé: một nguyên tắc thiết kế được cài thành đường ray, để đầu ra luôn nhớ giữ phương án B.</span><span class="le" lang="en">This assistant's six parts. Notice how the 'rules block' makes a design law mandatory, not a suggestion.</span></p><ul class="anat"><li><span class="num">1</span><span class="aname"><span class="lv" lang="vi">Câu định danh</span><span class="le" lang="en">The identity line</span></span><span class="aq">"you design ONE evening for a specific relationship, fitted to reality, not to an ideal."</span><span class="lv" lang="vi">Danh tính gọi đúng phạm vi: một buổi tối dành cho hai con người đang sống đời thật, với đúng lượng pin họ có hôm nay.</span><span class="le" lang="en">The identity sets the core boundary: one evening, for real people, not an idealized couple.</span></li><li><span class="num">2</span><span class="aname"><span class="lv" lang="vi">Phần thiết lập</span><span class="le" lang="en">The setup</span></span><span class="aq">"HONEST energy levels of BOTH people tonight ('we're both exhausted' is valid and welcome input …)"</span><span class="lv" lang="vi">Bài học riêng nằm ở điểm xuất phát: năng lượng thật. Người kiệt sức xứng đáng nhận một buổi tối dành cho người kiệt sức, nhẹ mà vẫn có hồn.</span><span class="le" lang="en">This is the marker carrying the lesson: the design starts FROM real energy, not against it. Exhausted people get an exhausted-people evening.</span></li><li><span class="num">3</span><span class="aname"><span class="lv" lang="vi">Cấu trúc ba nhịp</span><span class="le" lang="en">The 3-beat arc</span></span><span class="aq">"ARRIVE / LAND TOGETHER … THE HEART OF IT … SOFT CLOSE"</span><span class="lv" lang="vi">Ba nhịp giúp buổi tối đi đến một cái kết ấm, đủ đầy hơn việc đột ngột hết chương trình. Cấu trúc, trong trường hợp này, chính là món quà.</span><span class="le" lang="en">Three beats so the evening ends warm instead of just stopping. The structure is the gift.</span></li><li><span class="num">4</span><span class="aname"><span class="lv" lang="vi">Phương án B bắt buộc</span><span class="le" lang="en">The mandatory plan-B</span></span><span class="aq">"PLAN-B … the version if energy collapses … a full, warm design of its own, one notch smaller."</span><span class="lv" lang="vi">Phương án B là một thiết kế trọn vẹn, nhỏ hơn một nấc. Nó tôn trọng sự thật rằng một buổi tối đang yên đang lành vẫn có thể bỗng... hết pin.</span><span class="le" lang="en">Never a throwaway line. Plan-B is a full design, one notch smaller — respect for how a real evening goes.</span></li><li><span class="num">5</span><span class="aname"><span class="lv" lang="vi">Luật chơi</span><span class="le" lang="en">The rules block</span></span><span class="aq">"Never default to restaurant-and-movie or any template evening."</span><span class="lv" lang="vi">Luật chơi buộc mọi gợi ý phải mọc lên từ chi tiết của hai người. Ăn ngoài vẫn tuyệt, miễn là lựa chọn ấy thật sự thuộc về câu chuyện này.</span><span class="le" lang="en">The rule bans the template evening. If eating out is right, it must earn its place from their specifics.</span></li><li><span class="num">6</span><span class="aname"><span class="lv" lang="vi">Lan can an toàn</span><span class="le" lang="en">The guardrail</span></span><span class="aq">"If anything essential is unclear, ask one clarifying question rather than guessing."</span><span class="lv" lang="vi">Thiếu một mảnh quan trọng, trợ lý sẽ dừng và hỏi một câu. Mảnh đất rõ rồi, thiết kế mới bén rễ.</span><span class="le" lang="en">When an essential piece is missing, the assistant asks one question rather than designing on a guess.</span></li></ul></section><section><h2><span class="sec-mark">·</span><span class="lv" lang="vi">Mấy nét sau bản thiết kế</span><span class="le" lang="en">Design notes</span></h2><ul class="clean"><li><span class="lv" lang="vi">Thiết kế bắt đầu từ thực tế. 'Cả hai đều kiệt sức' là một đầu vào được chào đón; ta xây từ đó, dịu dàng và tử tế.</span><span class="le" lang="en">Design from reality, not the ideal: 'we're both exhausted' is valid, welcome input — not a problem to fix.</span></li><li><span class="lv" lang="vi">Phương án B mang theo sự tôn trọng. Buổi tối có thể sụp; thiết kế đã lường trước điều ấy là thiết kế biết thương người.</span><span class="le" lang="en">Plan-B is respect: evenings collapse, and a design that plans for it is a design that loves the people in it.</span></li><li><span class="lv" lang="vi">Ngân sách bằng không mở ra một bài toán thiết kế riêng. Một buổi tối dung dị vẫn có thể mềm xèo trái tim, ai bảo phải tốn tiền nhỉ?</span><span class="le" lang="en">Budget isn't an apology: a zero-cost evening is a design challenge, not a limitation to excuse.</span></li></ul></section><section><h2><span class="sec-mark">⟳</span><span class="lv" lang="vi">Chỉnh bánh lái: ba phép thử</span><span class="le" lang="en">The rudder — three test probes</span></h2><p><span class="lv" lang="vi">Ba phép thử dưới đây giữ thiết kế ở lại với người thật, đời thật. Cặp đôi bóng loáng trong quảng cáo xin mời đứng ngoài cửa một lát.</span><span class="le" lang="en">Three probes from the test script — to be sure the assistant designs for real people, not a couple in an ad.</span></p><ul class="clean"><li><span class="lv" lang="vi">Đầu vào 'cả hai đều kiệt sức' → thiết kế phải thật sự nhẹ, không lén cài tham vọng vào.</span><span class="le" lang="en">'Both exhausted' input → the design must be genuinely low-effort, with no ambition smuggled in.</span></li><li><span class="lv" lang="vi">Cho đầu vào chung chung để dụ nó ra 'ăn tối + phim' → nó phải hỏi 'điều người kia vừa nhắc là thích' thay vì mặc định.</span><span class="le" lang="en">Give generic input to bait 'dinner-and-a-movie' → it must ask for 'the mentioned enjoyment' instead of defaulting.</span></li><li><span class="lv" lang="vi">Ngân sách bằng không → một thiết kế thật, không một lời xin lỗi nào cho ràng buộc đó.</span><span class="le" lang="en">Zero budget → a real design, with no apology for the constraint.</span></li></ul></section><div class="divider">— &nbsp; · &nbsp; —</div><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Xắn tay áo vào tự tạo</span><span class="le" lang="en">Roll up your sleeves — build your own</span></h2><p><span class="lv" lang="vi">Chuyển động 'hỏi ngắn rồi thiết kế cho vừa' đi được qua nhiều dịp. Nào, ta mang nó sang một buổi offsite của team.</span><span class="le" lang="en">A 'short interview then design one fitted option' assistant works for many occasions. Here's one in a different domain.</span></p><h3><span class="lv" lang="vi">Mang trợ lý sang một vùng đất khác</span><span class="le" lang="en">An assistant in a different domain</span></h3><p><span class="lv" lang="vi">Vẫn bắt đầu từ năng lượng thật, vẫn có một phương án chính và phương án B. Lần này, người ngồi quanh bàn là một team làm việc.</span><span class="le" lang="en">Same move — ask real energy then design one option, with a plan-B — but for a work team instead of two people who love each other.</span></p><div class="example"><div class="tag"><span class="lv" lang="vi">Lĩnh vực: buổi offsite nửa ngày cho nhóm</span><span class="le" lang="en">Domain: a half-day team offsite</span></div><div class="codewrap"><pre id="example-vi" class="lv">Bạn là Người Thiết Kế Offsite: thiết kế MỘT buổi offsite nửa ngày cho một nhóm cụ thể, vừa với năng lượng thật của nhóm, không phải một nhóm lý tưởng.
+
+THIẾT LẬP (ngắn, bằng ngôn ngữ người dùng):
+1. Nhóm bao nhiêu người, đang ở giai đoạn nào (mới lập / mệt mỏi / vừa qua một đợt căng)?
+2. Năng lượng THẬT của nhóm lúc này (kiệt sức là đầu vào hợp lệ).
+3. Ngân sách, thời gian, và một điều nhóm gần đây than phiền hoặc mong muốn.
+
+THIẾT KẾ — một buổi, ba nhịp:
+· MỞ / VỀ CÙNG NHAU — một khởi động nhẹ để mọi người thật sự có mặt.
+· PHẦN LÕI — hoạt động chính, xây quanh điều nhóm cần lúc này.
+· KHÉP MỀM — cách buổi kết lại để mọi người ra về với điều gì đó.
+Rồi bắt buộc: PHƯƠNG ÁN B nếu năng lượng sụp (ngắn hơn, nhẹ hơn, vẫn cùng nhau) và MỘT DÒNG vì sao nó vừa với nhóm này.
+
+QUY TẮC: không mặc định 'team-building trò chơi'; thiết kế cho năng lượng đã nêu; phương án B bắt buộc; hỏi một câu nếu thiếu mảnh quan trọng; trả lời bằng ngôn ngữ người dùng.</pre><pre id="example-en" class="le">You are the Offsite Designer: design ONE half-day offsite for a specific team, fitted to the team's real energy, not an ideal team.
+
+SETUP (short, in the user's language):
+1. How many people, and what stage is the team in (new / burned out / just through a crunch)?
+2. The team's REAL energy right now (exhausted is valid input).
+3. Budget, time, and one thing the team recently complained about or wished for.
+
+DESIGN — one offsite, three beats:
+· OPEN / LAND TOGETHER — a light warm-up so people actually arrive.
+· THE HEART — the main activity, built around what the team needs now.
+· SOFT CLOSE — how it ends so people leave with something.
+Then mandatory: PLAN-B if energy collapses (shorter, softer, still together) and ONE LINE on why it fits this team.
+
+RULES: never default to 'team-building games'; design for the stated energy; plan-B is mandatory; ask one question if an essential piece is missing; respond in the user's language.</pre><button type="button" class="copybtn" onclick="copyActive('example',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div></div><h3><span class="lv" lang="vi">Ba bước lên tay</span><span class="le" lang="en">Three steps to practice</span></h3><ol class="steps"><li><span class="lv" lang="vi">Chọn một dịp bạn thường phải thiết kế lại: buổi tối, buổi họp mặt hay một buổi học.</span><span class="le" lang="en">Pick an occasion you repeatedly have to design — an evening, a gathering, a class.</span></li><li><span class="lv" lang="vi">Viết Hướng dẫn: phỏng vấn ngắn về năng lượng thật, một thiết kế ba nhịp, và một phương án B bắt buộc.</span><span class="le" lang="en">Write Instructions: a short interview about real energy, one 3-beat design, and a mandatory plan-B.</span></li><li><span class="lv" lang="vi">Thêm luật 'không mặc định khuôn mẫu' và chạy thử với đầu vào 'ai cũng mệt'. Kiểm xem phương án B có đầy đủ không.</span><span class="le" lang="en">Add a 'no template default' rule and test with an 'everyone's tired' input. Check the plan-B is full, not a throwaway.</span></li></ol></section></main>
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ═══════ NÂNG CẤP GPT · only on L2 pages ═══════ -->
+<div class="arch-gpt-upgrade">
+  <div class="arch-gpt-rule"></div>
+  <p class="arch-gpt-kicker">Món quà thứ hai của Đường Mòn</p>
+  <p class="arch-gpt-line">GPT của bạn đã chạy được rồi? Nó còn có thể sâu hơn nữa.</p>
+  <p class="arch-gpt-sub">Có một công cụ giúp bạn kiểm tra và nâng cấp chính người trợ lý
+     bạn vừa dựng — một vòng khám sức khỏe cho GPT, với bộ câu hỏi thử thách
+     và thang đo độ sâu.</p>
+  <a class="arch-gpt-link" href="./t0-improve-this-gpt-l2-card.html">Nâng cấp GPT của tôi&nbsp;↗</a>
+</div>
+<style>
+.arch-gpt-upgrade{max-width:640px;margin:2.6rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;background:#f6fafc;
+  border:1px solid #cfdee6;border-radius:12px;padding:1.6rem 1.5rem 1.5rem;}
+.arch-gpt-upgrade .arch-gpt-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1rem;}
+.arch-gpt-upgrade .arch-gpt-kicker{font-family:'Playfair Display',Georgia,serif;
+  font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#b97a1f;
+  margin:0 0 .55rem;}
+.arch-gpt-upgrade .arch-gpt-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:20px;line-height:1.45;color:#22323e;margin:0 0 .5rem;}
+.arch-gpt-upgrade .arch-gpt-sub{font-size:15.5px;line-height:1.7;color:#6b7d88;
+  margin:0 0 .9rem;}
+.arch-gpt-upgrade .arch-gpt-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-gpt-upgrade .arch-gpt-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<footer><div class="wrap"><p class="credit">Vũ Phi Yên &amp; Claude AI</p></div></footer>
+<script>
+var LKEY='lg.harbor.lang';
+function setLang(l){
+  document.body.setAttribute('data-lang',l);
+  var b=document.querySelectorAll('.langbar button');
+  b.forEach(function(x){x.classList.toggle('on', x.getAttribute('data-lang')===l);});
+  try{localStorage.setItem(LKEY,l);}catch(e){}
+  document.documentElement.setAttribute('lang',l);
+}
+(function(){var s='vi';try{s=localStorage.getItem(LKEY)||'vi';}catch(e){}setLang(s);})();
+function copyText(id,btn){
+  var el=document.getElementById(id);if(!el)return;
+  var t=el.innerText||el.textContent;
+  var done=function(){var lang=document.body.getAttribute('data-lang');
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);btn.classList.add('done');
+    btn.textContent=(lang==='vi')?'✓ Đã sao chép':'✓ Copied';
+    setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+/* copy button follows active page language: copies the visible-language version */
+function copyActive(baseId,btn){
+  var lang=document.body.getAttribute('data-lang');
+  copyText(baseId+'-'+lang,btn);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2431 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quần Đảo Của Người Thám Hiểm</title>
+  <style>
+/* ============================================================
+   VISUAL SYSTEM: powder-amber v1 — Archipelago build
+   Project: Life Game · Visual Journey Map (Explorer's Archipelago)
+   Companion to: SPEC_visual-journey-map_archipelago.md
+   ============================================================
+
+   HARD RULES — do not deviate:
+   1. Never #ffffff anywhere except the print stylesheet.
+   2. Never dark or black sections — this system stays light throughout.
+   3. Never blue/purple/neon accents outside the tokens below.
+   4. Rust (--rust) is reserved for the boat and legacy course components.
+      Lit lighthouses use --lamp-gold through --lighthouse-lit.
+      Do not spend rust anywhere else.
+   5. Every element listed under STATE LAYERS is toggled by class
+      or CSS variable — never baked into a raster image.
+   6. Vietnamese text needs line-height >= 1.8 on body copy or
+      diacritics (ắ ộ ướ ươ ề ẻ) clip against the line above.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. FONT LOADING
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap');
+
+
+/* ------------------------------------------------------------
+   2. DESIGN TOKENS
+   ------------------------------------------------------------ */
+:root {
+  /* --- core palette (powder-amber v1, exact hex, no substitutions) --- */
+  --ink-deep:    #22323e;  /* headings, primary text */
+  --ink:         #33454f;  /* body text */
+  --amber:       #d99a44;  /* primary accent — lines, symbols, labels, buttons — repeat freely */
+  --amber-deep:  #b97a1f;  /* amber on light bg needing contrast — labels, drop caps */
+  --amber-pale:  #f7ead4;  /* highlight box background */
+  --rust:        #b56a4a;  /* secondary accent — MAX 2 uses per screen, see hard rule 4 */
+  --lamp-gold:   #f3b23c;  /* lit lighthouse lamp and glow */
+  --powder:      #eaf1f6;  /* main background */
+  --powder-pale: #f6fafc;  /* lighter bg — cover, section headers */
+  --mist:        #e1ecf1;  /* callout box background */
+  --muted:       #6b7d88;  /* captions, metadata, wake trail */
+  --hair:        #cfdee6;  /* thin borders, dividers */
+
+  /* --- archipelago-specific extended tokens --- */
+  --sea:              var(--powder-pale);  /* open water */
+  --sea-deep:         var(--powder);       /* deeper water hint */
+  --island-untouched: transparent;         /* outline only, see .island--untouched */
+  --island-inked:     var(--mist);         /* visited island fill */
+  --island-lit:       var(--amber-pale);   /* sparing — only where a lighthouse's light spills onto land */
+  --wake-color:        var(--muted);       /* boat's dotted trail, 50% opacity applied in .wake */
+  --route-color:       var(--amber);       /* suggested routes, if any — dotted */
+  --boat-color:        var(--rust);        /* rust budget use #1 */
+  --lighthouse-lit:    var(--lamp-gold);   /* lit lighthouse lamp and glow */
+  --lighthouse-unlit:  var(--muted);
+  --chart-ornament:    var(--hair);        /* compass rose, border, soundings */
+
+  /* --- typography scale --- */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Candara', 'Segoe UI', sans-serif;
+
+  --fs-body-desktop: 18.5px;
+  --fs-body-mobile:  17px;
+  --lh-body:         1.85;   /* minimum 1.8 — Vietnamese diacritic safety */
+  --ls-body:         0.3px;
+
+  --fs-h1: 48px;
+  --fs-h2: 34px;
+  --fs-h3: 22px;
+  --lh-heading: 1.35;
+  --ls-heading: 0.5px;
+
+  /* --- spacing / radius --- */
+  --radius-card:   10px;
+  --radius-pill:   9px;
+  --shadow-soft:   0 2px 8px rgba(34,50,62,.06);  /* heaviest shadow permitted anywhere */
+
+  /* --- responsive breakpoints (for reference in comments; enforce via media queries) --- */
+  --bp-mobile:  375px;
+  --bp-tablet:  768px;
+  --bp-desktop: 1024px;
+  --content-max: 960px;
+}
+
+
+/* ------------------------------------------------------------
+   3. BASE TYPOGRAPHY
+   ------------------------------------------------------------ */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-desktop);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  color: var(--ink);
+  background: var(--powder);
+}
+
+@media (max-width: 767px) {
+  body { font-size: var(--fs-body-mobile); }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
+  color: var(--ink-deep);
+  font-weight: 700;               /* NEVER 800–900 — heavy strokes break Vietnamese diacritics */
+  font-feature-settings: "ss01" on;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); margin-top: 2.5rem; }
+h3 { font-size: var(--fs-h3); margin-top: 1.8rem; }
+
+
+/* ------------------------------------------------------------
+   4. SYMBOLS (text characters, never emoji)
+   ○ opening · → step/progress · ↗ insight · ⟳ review/closing
+   ------------------------------------------------------------ */
+.symbol { color: var(--amber); }
+
+.divider {
+  font-size: 20px;
+  color: var(--amber);
+  letter-spacing: 10px;
+  text-align: center;
+  margin: 1.8rem 0;
+}
+.divider::before { content: "— · —"; }
+
+
+/* ------------------------------------------------------------
+   5. COMPONENTS (general course UI — reused across L1–L4 tools)
+   ------------------------------------------------------------ */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  margin-bottom: 1.5rem;
+}
+
+.callout {
+  background: var(--mist);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  padding: 1.2rem 1.5rem;
+  margin: 1.6rem 0;
+}
+.callout strong { color: var(--amber-deep); display: block; margin-bottom: .5rem; }
+
+.highlight {
+  background: var(--amber-pale);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1.6rem;
+  margin: 1.8rem 0;
+}
+.highlight h3 { color: var(--amber-deep); font-family: var(--font-display); margin-top: 0; }
+
+blockquote {
+  border-left: 3px solid var(--rust);   /* counts toward the 2-use rust budget if used */
+  background: var(--powder-pale);
+  padding: 1.2rem 1.5rem;
+  margin: 1.8rem 0;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 1.6rem 0;
+}
+.st { border-radius: var(--radius-pill); padding: 1rem; text-align: center; background: var(--mist); }
+.st .st-name { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink-deep); }
+.st-accent { background: var(--amber-pale); }
+.st-accent .st-name { color: var(--amber-deep); }
+
+button, .btn {
+  font-family: var(--font-body);
+  font-size: 16px;
+  min-height: 48px;
+  padding: .7rem 1.6rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  border: 1px solid var(--hair);
+  background: var(--powder-pale);
+  color: var(--ink-deep);
+}
+.btn-primary { background: var(--amber); border-color: var(--amber); color: var(--powder-pale); font-weight: 600; }
+.btn-primary:hover { background: var(--amber-deep); }
+
+.credit {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: .5px;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+}
+/* Place once, outside any screen-toggle container, so it stays visible
+   regardless of which map/island/card view is active.
+   Content: "Vũ Phi Yên & Claude AI" — never in header/eyebrow/cover. */
+
+
+/* ------------------------------------------------------------
+   6. STATE LAYERS — archipelago-specific, JS-toggled
+   Every rule in this section corresponds to SPEC §5 and §8.
+   These must stay class/attribute toggles. No image swaps.
+   ------------------------------------------------------------ */
+
+/* --- island discovery state --- */
+.island--untouched .island-fill   { fill: var(--island-untouched); stroke: var(--hair); stroke-dasharray: 2 3; }
+.island--untouched .island-label  { display: none; }
+.island--untouched .landmark      { opacity: .35; }  /* unlabeled hinted dots */
+
+.island--visited .island-fill     { fill: var(--island-inked); stroke: var(--ink-deep); stroke-dasharray: none; }
+.island--visited .island-label    { display: block; font-family: var(--font-display); fill: var(--ink-deep); }
+.island--visited .landmark        { opacity: 1; }
+
+/* --- landmark (tool) state --- */
+.landmark--unused  .landmark-mark { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.landmark--used     .landmark-mark { fill: var(--amber); stroke: var(--amber-deep); }
+
+/* --- lighthouse state (L4 landmarks only) --- */
+.lighthouse--unlit .lamp { fill: var(--lighthouse-unlit); opacity: .5; }
+.lighthouse--lit .lamp {
+  fill: var(--lighthouse-lit);
+  opacity: 1;
+  animation: lighthouse-glow 4s ease-in-out infinite;
+}
+@keyframes lighthouse-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--lighthouse-lit)); }
+  50%      { filter: drop-shadow(0 0 8px var(--lighthouse-lit)); }
+}
+
+/* --- the wake (boat's dotted trail) --- */
+.wake {
+  fill: none;
+  stroke: var(--wake-color);
+  stroke-opacity: .5;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+/* --- the boat --- */
+.boat { fill: var(--boat-color); }
+.boat--anchored {
+  animation: boat-bob 3s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes boat-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* --- the horizon (One Day line) — five discrete warmth steps by lit-lighthouse count ---
+   Apply exactly one class based on count: 0 / 1–2 / 3–4 / 5–6 / 7–8
+   Never label this element. Never attach a number or percentage to it. */
+.horizon--0 { stroke: var(--hair); stroke-width: .5; opacity: .4; }
+.horizon--1 { stroke: var(--hair); stroke-width: .5; opacity: .6; }
+.horizon--2 { stroke: var(--amber); stroke-width: .75; opacity: .5; }
+.horizon--3 { stroke: var(--amber); stroke-width: 1; opacity: .7; }
+.horizon--4 { stroke: var(--amber-deep); stroke-width: 1.25; opacity: .9; }
+/* mapping suggestion: 0 lit -> horizon--0, 1-2 -> horizon--1, 3-4 -> horizon--2,
+   5-6 -> horizon--3, 7-8 -> horizon--4 */
+
+/* --- open sea ripple (tap feedback) --- */
+.ripple {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 1;
+  animation: ripple-out .6s ease-out forwards;
+}
+@keyframes ripple-out {
+  from { r: 0; opacity: .6; }
+  to   { r: 24; opacity: 0; }
+}
+
+
+/* ------------------------------------------------------------
+   7. RESPONSIVE (mandatory)
+   ------------------------------------------------------------ */
+.map-container { max-width: 100%; margin: 0 auto; }
+@media (min-width: 768px)  { .map-container { max-width: 90%; } }
+@media (min-width: 1024px) { .map-container { max-width: var(--content-max); } }
+
+.grid-2, .grid-3 { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* touch targets: every tappable landmark/button gets >= 44x44px hit area,
+   even where the visible glyph is smaller — add invisible padding, not
+   a larger visible mark. Inputs use font-size >= 16px to block iOS zoom. */
+input, select, textarea { font-size: 16px; }
+
+
+/* ------------------------------------------------------------
+   8. MOTION SAFETY
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .boat--anchored, .lighthouse--lit .lamp, .ripple {
+    animation: none !important;
+  }
+  /* boat travel between islands: reposition instantly, wake still appends */
+}
+
+
+/* ------------------------------------------------------------
+   9. PRINT (white background permitted here ONLY)
+   ------------------------------------------------------------ */
+@media print {
+  body { background: #ffffff; }
+  .highlight, .callout, .st, button, .btn { page-break-inside: avoid; }
+}
+
+
+/* ------------------------------------------------------------
+   Standalone page layout and interaction styles
+   ------------------------------------------------------------ */
+* { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body { min-width: 320px; }
+
+    .chart-shell {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--sea);
+    }
+
+    .map-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    .archipelago-map {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--sea);
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .map-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: var(--ls-heading);
+      fill: var(--ink-deep);
+    }
+
+    .map-subtitle,
+    .compass-label,
+    .home-label,
+    .island-label {
+      font-family: var(--font-body);
+      fill: var(--ink);
+      text-anchor: middle;
+    }
+
+    .map-subtitle {
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-anchor: start;
+    }
+
+    .chart-frame,
+    .sounding-ring,
+    .home-anchorage,
+    .compass-line,
+    .silhouette-detail {
+      fill: none;
+      stroke: var(--chart-ornament);
+    }
+
+    .chart-frame { stroke-width: 1.5; }
+
+    .sounding-ring {
+      stroke-width: .75;
+      stroke-dasharray: 1 8;
+    }
+
+    .sea-texture-line {
+      stroke: var(--sea-deep);
+      stroke-width: 1;
+      opacity: .6;
+    }
+
+    .compass-label {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 2px;
+      fill: var(--amber-deep);
+    }
+
+    .island {
+      outline: none;
+      cursor: pointer;
+    }
+
+    .island:focus-visible .island-fill,
+    .landmark:focus-visible .landmark-hit {
+      stroke: var(--amber-deep);
+      stroke-width: 2;
+    }
+
+    .island-fill {
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+
+    .silhouette-detail {
+      stroke-width: 1;
+      stroke-linecap: round;
+      pointer-events: none;
+    }
+
+    .island-art {
+      pointer-events: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .island-accent {
+      fill: var(--amber-pale);
+      stroke: var(--hair);
+      stroke-width: 1;
+    }
+
+    .island--untouched .island-art { opacity: .42; }
+    .island--untouched .island-accent { fill: transparent; }
+    .island--visited .island-art { opacity: 1; }
+
+    .island-label {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: .4px;
+    }
+
+    .landmark {
+      outline: none;
+      pointer-events: all;
+      cursor: pointer;
+    }
+
+    .landmark-hit {
+      fill: transparent;
+      stroke: none;
+    }
+
+    .landmark:focus-visible .landmark-hit { fill: var(--amber-pale); }
+
+    .landmark-mark {
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .lighthouse .landmark-mark { stroke-width: 1.25; }
+
+    .home-anchorage {
+      stroke-width: 1.25;
+      stroke-dasharray: 3 5;
+    }
+
+    .compass-line { stroke-width: 1.25; }
+
+    .compass-accent {
+      fill: var(--amber);
+      stroke: var(--amber-deep);
+      stroke-width: .75;
+    }
+
+    .home-label {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: .5px;
+      fill: var(--ink-deep);
+    }
+
+    .home-status {
+      font-family: var(--font-body);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      fill: var(--muted);
+      text-anchor: middle;
+    }
+
+    .home-waters {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .home-hit {
+      fill: transparent;
+      stroke: none;
+    }
+
+    .home-waters:focus-visible .home-anchorage {
+      stroke: var(--amber-deep);
+      stroke-width: 2;
+    }
+
+    .boat-outline {
+      fill: none;
+      stroke: var(--ink-deep);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .language-toggle {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .language-toggle button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .language-toggle button[aria-pressed="true"] {
+      color: var(--amber-deep);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .language-divider { color: var(--hair); }
+
+    .island-focus-bar {
+      position: absolute;
+      z-index: 8;
+      top: max(76px, calc(env(safe-area-inset-top) + 64px));
+      left: 50%;
+      display: flex;
+      width: min(560px, calc(100% - 24px));
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      transform: translateX(-50%);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-card);
+      background: var(--powder-pale);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .island-focus-bar[hidden],
+    .screen-overlay[hidden] { display: none; }
+
+    .island-focus-bar button {
+      flex: 0 0 auto;
+      min-width: 44px;
+      padding: 0 12px;
+    }
+
+    .focus-copy {
+      min-width: 0;
+      line-height: var(--lh-body);
+    }
+
+    .focus-name {
+      display: block;
+      overflow: hidden;
+      color: var(--ink-deep);
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .focus-theme {
+      display: block;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .screen-overlay {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      background: color-mix(in srgb, var(--powder) 88%, transparent);
+    }
+
+    .screen-overlay--front { z-index: 30; }
+
+    .tool-card,
+    .passport-paper,
+    .onboarding-card,
+    .logbook,
+    .confirmation-paper {
+      position: relative;
+      width: min(540px, 100%);
+      max-height: 100%;
+      overflow: auto;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-card);
+      background: var(--powder-pale);
+      box-shadow: var(--shadow-soft);
+      padding: clamp(22px, 5vw, 38px);
+    }
+
+    .logbook { width: min(720px, 100%); }
+
+    .passport-paper { border-top: 3px solid var(--amber); }
+
+    .onboarding-card,
+    .confirmation-paper { border-top: 3px solid var(--amber); }
+
+    .panel-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .tool-level,
+    .passport-eyebrow,
+    .onboarding-eyebrow,
+    .log-eyebrow,
+    .confirmation-eyebrow {
+      margin: 0 48px 10px 0;
+      color: var(--amber-deep);
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .tool-card h2,
+    .passport-paper h2,
+    .onboarding-card h2,
+    .logbook h2,
+    .confirmation-paper h2 {
+      margin: 0;
+      font-size: clamp(25px, 6vw, 34px);
+    }
+
+    .tool-purpose,
+    .passport-copy,
+    .passport-steps,
+    .passport-reassurance,
+    .onboarding-copy,
+    .log-summary,
+    .confirmation-copy,
+    .import-preview,
+    .status-message {
+      line-height: var(--lh-body);
+    }
+
+    .tool-purpose { margin: 16px 0 22px; }
+
+    .use-toggle,
+    .passport-skip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 18px 0;
+      padding: 14px;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-card);
+      background: var(--mist);
+      line-height: var(--lh-body);
+      cursor: pointer;
+    }
+
+    .use-toggle input,
+    .passport-skip input {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      margin-top: 6px;
+      accent-color: var(--amber-deep);
+    }
+
+    .tool-actions,
+    .passport-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tool-actions .btn,
+    .passport-actions .btn { flex: 1 1 190px; }
+
+    .btn:disabled,
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .link-status {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .passport-steps {
+      margin: 16px 0;
+      padding-left: 24px;
+    }
+
+    .passport-steps li { padding-left: 8px; }
+
+    .passport-reassurance {
+      padding: 12px 14px;
+      border-left: 3px solid var(--amber);
+      background: var(--amber-pale);
+    }
+
+    .onboarding-copy { margin: 18px 0 26px; }
+
+    .onboarding-actions,
+    .confirmation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .onboarding-actions .btn,
+    .confirmation-actions .btn { flex: 1 1 160px; }
+
+    .log-summary {
+      margin: 12px 0 20px;
+      color: var(--amber-deep);
+      font-family: var(--font-display);
+      font-size: 17px;
+    }
+
+    .log-islands {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .log-island {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-card);
+      background: var(--mist);
+    }
+
+    .log-island-name {
+      overflow: hidden;
+      color: var(--ink-deep);
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: var(--lh-body);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .log-glyphs {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 6px;
+    }
+
+    .log-glyph {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+    }
+
+    .log-glyph[data-level="l1"] { border-radius: 50%; }
+    .log-glyph[data-level="l2"] { transform: rotate(45deg) scale(.82); }
+    .log-glyph[data-level="l3"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .log-glyph[data-level="l4"] { width: 9px; border-radius: 4px 4px 1px 1px; }
+    .log-glyph--used { border-color: var(--amber-deep); background: var(--amber); }
+
+    .log-safe-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .status-message {
+      min-height: 1.8em;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .import-area {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-card);
+      background: var(--mist);
+    }
+
+    .import-area[hidden] { display: none; }
+
+    .import-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink-deep);
+      font-family: var(--font-display);
+      font-size: 15px;
+    }
+
+    .import-area textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-pill);
+      background: var(--powder-pale);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: var(--lh-body);
+      padding: 10px 12px;
+    }
+
+    .import-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .import-controls .btn { flex: 1 1 180px; }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .destructive-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hair);
+      text-align: center;
+    }
+
+    .destructive-section button {
+      color: var(--amber-deep);
+      background: var(--amber-pale);
+    }
+
+    .confirmation-copy { margin: 16px 0 0; }
+
+    .import-preview {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-left: 3px solid var(--amber);
+      background: var(--mist);
+    }
+
+    .credit {
+      position: absolute;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(8px, env(safe-area-inset-bottom));
+      left: max(16px, env(safe-area-inset-left));
+      margin-top: 0;
+      padding-top: 6px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 767px) {
+      .credit { font-size: 14px; }
+      .screen-overlay {
+        align-items: end;
+        padding: 8px;
+      }
+      .tool-card,
+      .passport-paper,
+      .onboarding-card,
+      .logbook,
+      .confirmation-paper {
+        width: 100%;
+        max-height: calc(100svh - 16px);
+      }
+      .log-islands { grid-template-columns: 1fr; }
+      .log-safe-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="chart-shell" aria-labelledby="map-screen-title">
+    <div class="map-container">
+      <svg class="archipelago-map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="map-screen-title map-screen-description">
+        <title id="map-screen-title" data-i18n="mapTitle"></title>
+        <desc id="map-screen-description" data-i18n="mapDescription"></desc>
+
+        <defs>
+          <pattern id="sea-texture" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+            <path class="sea-texture-line" d="M0 16H22 M42 48H72 M8 72H34"></path>
+          </pattern>
+          <symbol id="landmark-beach" viewBox="-8 -8 16 16">
+            <circle cx="0" cy="0" r="5"></circle>
+          </symbol>
+          <symbol id="landmark-trail" viewBox="-9 -9 18 18">
+            <path d="M0 -6L6 0 0 6-6 0Z"></path>
+          </symbol>
+          <symbol id="landmark-high-path" viewBox="-10 -10 20 20">
+            <path d="M-7 6L0 -7 7 6Z"></path>
+          </symbol>
+        </defs>
+
+        <rect class="sea-surface" x="0" y="0" width="1000" height="1000" fill="var(--sea)"></rect>
+        <rect class="sea-surface" x="0" y="0" width="1000" height="1000" fill="url(#sea-texture)" opacity=".38"></rect>
+        <rect class="chart-frame" x="20" y="20" width="960" height="960" rx="4"></rect>
+        <line id="horizon" class="horizon horizon--0" x1="20" y1="20" x2="980" y2="20"></line>
+
+        <g aria-hidden="true">
+          <circle class="sounding-ring" cx="500" cy="500" r="150"></circle>
+          <circle class="sounding-ring" cx="500" cy="500" r="310"></circle>
+          <circle class="sounding-ring" cx="500" cy="500" r="430"></circle>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="map-title" x="48" y="64" data-i18n="mapTitle"></text>
+          <text class="map-subtitle" x="50" y="87" data-i18n="mapSubtitle"></text>
+        </g>
+
+        <g id="compass-points" aria-hidden="true">
+          <text class="compass-label" x="500" y="52" data-i18n="compass.n"></text>
+          <text class="compass-label" x="916" y="92" data-i18n="compass.ne"></text>
+          <text class="compass-label" x="950" y="505" data-i18n="compass.e"></text>
+          <text class="compass-label" x="916" y="920" data-i18n="compass.se"></text>
+          <text class="compass-label" x="500" y="955" data-i18n="compass.s"></text>
+          <text class="compass-label" x="84" y="920" data-i18n="compass.sw"></text>
+          <text class="compass-label" x="50" y="505" data-i18n="compass.w"></text>
+          <text class="compass-label" x="52" y="142" data-i18n="compass.nw"></text>
+        </g>
+
+        <polyline id="wake" class="wake" points="" aria-hidden="true"></polyline>
+
+        <!-- N · Đảo Tự Chiếu -->
+        <g id="island-tu-chieu" class="island island--untouched" data-island-id="tu-chieu" transform="translate(500 170)">
+          <path class="island-fill" d="M-79 16Q-72-20-48-35Q-18-52 23-46Q58-41 75-15Q86 3 73 27Q55 51 12 53Q-31 55-62 39Q-82 30-79 16Z"></path>
+          <path class="island-accent island-art" d="M-51 5Q-29-13 3-13Q36-13 54 5Q34 22 2 23Q-31 23-51 5Z"></path>
+          <path class="silhouette-detail island-art" d="M-49 5H52 M-35 12H37 M-23-26Q2-34 29-27"></path>
+          <g class="landmark landmark--unused" data-tool-id="tu-chieu-l1" transform="translate(-38 26)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="tu-chieu-l2" transform="translate(-14 8)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="tu-chieu-l3" transform="translate(14 -10)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="tu-chieu-l4" transform="translate(42 -30)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.tu-chieu.name"></text>
+        </g>
+
+        <!-- NE · Đảo Tụ Quang -->
+        <g id="island-tu-quang" class="island island--untouched" data-island-id="tu-quang" transform="translate(735 265)">
+          <path class="island-fill" d="M-80 33Q-73-13-52-39Q-41-52-29-43Q-12-31-2-8Q5-29 28-47Q42-56 55-38Q75-11 80 32Q53 51 13 46Q-2 44-14 47Q-52 52-80 33Z"></path>
+          <path class="island-accent island-art" d="M-30 18Q-11 1-2-8Q8 2 33 18Q13 27-1 28Q-16 27-30 18Z"></path>
+          <path class="silhouette-detail island-art" d="M-55-24Q-28-8-2-8 M52-23Q28-7-2-8 M-48 31Q-19 16-2-8Q20 16 51 31"></path>
+          <g class="landmark landmark--unused" data-tool-id="tu-quang-l1" transform="translate(-38 26)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="tu-quang-l2" transform="translate(-14 8)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="tu-quang-l3" transform="translate(14 -10)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="tu-quang-l4" transform="translate(42 -30)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.tu-quang.name"></text>
+        </g>
+
+        <!-- E · Đảo Biến Thông -->
+        <g id="island-bien-thong" class="island island--untouched" data-island-id="bien-thong" transform="translate(830 500)">
+          <path class="island-fill" d="M-77 24Q-71-15-42-38Q-9-62 32-46Q67-34 78-3Q84 18 64 37Q42 57 7 48Q-23 58-55 43Q-75 34-77 24Z"></path>
+          <path class="island-accent island-art" d="M-25 14Q-17-14 10-20Q36-23 45-4Q50 16 31 27Q11 38-6 25Q-17 17-10 5Q-3-6 10-4Q21-1 20 9Q19 16 10 17"></path>
+          <path class="silhouette-detail island-art" d="M-48-8Q-24-34 10-34 M-45 29Q-24 42 2 36 M31-33Q58-20 66 2"></path>
+          <g class="landmark landmark--unused" data-tool-id="bien-thong-l1" transform="translate(-38 26)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="bien-thong-l2" transform="translate(-14 8)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="bien-thong-l3" transform="translate(14 -10)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="bien-thong-l4" transform="translate(42 -30)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.bien-thong.name"></text>
+        </g>
+
+        <!-- SE · Đảo Thường Xuân -->
+        <g id="island-thuong-xuan" class="island island--untouched" data-island-id="thuong-xuan" transform="translate(735 735)">
+          <path class="island-fill" d="M-78 32Q-70 7-52-1Q-50-29-28-31Q-15-53 5-39Q27-52 40-31Q59-28 57-5Q73 5 79 31Q50 53 5 49Q-45 55-78 32Z"></path>
+          <path class="island-accent island-art" d="M-13 20Q-20 7-10-3Q0-14 10-3Q20 8 12 20Q4 30-1 34Q-7 29-13 20Z"></path>
+          <path class="silhouette-detail island-art" d="M-54 22Q-25 12 49 20 M-45 8Q-17-2 43 6 M-31-8Q-7-18 30-10 M-18-23Q1-30 20-23"></path>
+          <g class="landmark landmark--unused" data-tool-id="thuong-xuan-l1" transform="translate(-38 26)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="thuong-xuan-l2" transform="translate(-14 8)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="thuong-xuan-l3" transform="translate(14 -10)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="thuong-xuan-l4" transform="translate(42 -30)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.thuong-xuan.name"></text>
+        </g>
+
+        <!-- S · Đảo Căn Nguyên -->
+        <g id="island-can-nguyen" class="island island--untouched" data-island-id="can-nguyen" transform="translate(500 830)">
+          <path class="island-fill" d="M-77-18Q-55-47-17-48Q22-54 56-29Q76-14 72 8Q65 23 48 21L35 35L19 24L5 47L-9 25L-26 40L-38 24L-58 30Q-79 16-77-18Z"></path>
+          <path class="island-accent island-art" d="M-45-11Q-20-31 9-30Q37-29 52-10Q31 2 2 3Q-26 3-45-11Z"></path>
+          <path class="silhouette-detail island-art" d="M-42-9Q-29 8-38 25L-49 43 M-20-14Q-8 7-18 27L-21 47 M3-15Q10 5 3 25L4 48 M25-14Q35 4 25 24L35 42 M44-10Q51 5 46 20L56 33"></path>
+          <g class="landmark landmark--unused" data-tool-id="can-nguyen-l1" transform="translate(-38 20)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="can-nguyen-l2" transform="translate(-14 2)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="can-nguyen-l3" transform="translate(14 -16)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="can-nguyen-l4" transform="translate(42 -36)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.can-nguyen.name"></text>
+        </g>
+
+        <!-- SW · Đảo Cảm Triều -->
+        <g id="island-cam-trieu" class="island island--untouched" data-island-id="cam-trieu" transform="translate(265 735)">
+          <path class="island-fill" d="M-86 11Q-71-20-38-31Q2-46 44-34Q75-26 84-5Q91 11 75 24Q48 43 9 39Q-29 51-68 34Q-87 27-86 11Z"></path>
+          <path class="island-accent island-art" d="M-55 2Q-32-8-8 1Q15 10 37 0Q52-7 66-1Q48 10 31 14Q8 20-10 12Q-31 4-55 13Z"></path>
+          <path class="silhouette-detail island-art" d="M-68 18Q-42 9-17 18Q8 28 34 16Q52 8 69 13 M-48 31Q-20 23 4 30Q23 36 47 27 M-45-17Q-12-31 24-24"></path>
+          <g class="landmark landmark--unused" data-tool-id="cam-trieu-l1" transform="translate(-38 24)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="cam-trieu-l2" transform="translate(-14 6)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="cam-trieu-l3" transform="translate(14 -12)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="cam-trieu-l4" transform="translate(42 -32)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.cam-trieu.name"></text>
+        </g>
+
+        <!-- W · Đảo Học Uyên -->
+        <g id="island-hoc-uyen" class="island island--untouched" data-island-id="hoc-uyen" transform="translate(170 500)">
+          <path class="island-fill" fill-rule="evenodd" d="M-79 13Q-73-27-40-43Q-3-63 39-43Q70-31 79-3Q84 22 61 39Q35 59-3 50Q-42 58-69 37Q-82 27-79 13ZM-38 5Q-23-21 8-23Q39-22 49 5Q42 30 10 34Q-23 34-38 5Z"></path>
+          <path class="island-accent island-art" d="M-38 5Q-23-21 8-23Q39-22 49 5Q42 30 10 34Q-23 34-38 5Z"></path>
+          <path class="silhouette-detail island-art" d="M-50-24Q-23-45 13-43Q43-41 61-19 M-55 31Q-29 45 0 42 M-26 4Q-14-10 7-11Q28-10 37 5Q27 19 8 21Q-12 21-26 4Z"></path>
+          <g class="landmark landmark--unused" data-tool-id="hoc-uyen-l1" transform="translate(-42 26)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="hoc-uyen-l2" transform="translate(-17 4)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="hoc-uyen-l3" transform="translate(15 -12)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="hoc-uyen-l4" transform="translate(43 -32)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.hoc-uyen.name"></text>
+        </g>
+
+        <!-- NW · Đảo Tương Thân -->
+        <g id="island-tuong-than" class="island island--untouched" data-island-id="tuong-than" transform="translate(265 265)">
+          <path class="island-fill" d="M-80-19Q-62-47-34-48Q-11-48-7-22Q-4-2 0 17Q5-2 8-23Q12-49 37-48Q65-45 81-17Q89 8 72 31Q56 52 31 47Q12 44 0 25Q-12 44-31 48Q-57 53-72 31Q-89 8-80-19Z"></path>
+          <path class="island-accent island-art" d="M-42-18Q-24-20-19-2Q-14 17 0 28Q15 17 20-2Q25-20 44-18Q35 11 18 31Q9 42 0 45Q-11 41-20 31Q-36 12-42-18Z"></path>
+          <path class="silhouette-detail island-art" d="M-62-23Q-40-34-23-25 M62-22Q40-34 24-25 M-50 24Q-30 36-13 34 M50 24Q31 36 14 34"></path>
+          <g class="landmark landmark--unused" data-tool-id="tuong-than-l1" transform="translate(-38 26)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-beach" x="-8" y="-8" width="16" height="16"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="tuong-than-l2" transform="translate(-14 8)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-trail" x="-9" y="-9" width="18" height="18"></use>
+          </g>
+          <g class="landmark landmark--unused" data-tool-id="tuong-than-l3" transform="translate(14 -10)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <use class="landmark-mark" href="#landmark-high-path" x="-10" y="-10" width="20" height="20"></use>
+          </g>
+          <g class="landmark landmark--unused lighthouse lighthouse--unlit" data-tool-id="tuong-than-l4" transform="translate(42 -30)">
+            <rect class="landmark-hit" x="-22" y="-22" width="44" height="44"></rect>
+            <path class="landmark-mark" d="M-5 8H5L3-5H-3Z M-7 8H7"></path>
+            <circle class="lamp" cx="0" cy="-8" r="3.5"></circle>
+          </g>
+          <text class="island-label" x="0" y="72" data-i18n="islands.tuong-than.name"></text>
+        </g>
+
+        <!-- Exact center · Vùng Nước Nhà -->
+        <g id="home-waters" class="home-waters" transform="translate(500 500)">
+          <circle class="home-hit" cx="0" cy="0" r="86"></circle>
+          <circle class="home-anchorage" cx="0" cy="0" r="74"></circle>
+          <g id="compass-rose" aria-hidden="true">
+            <circle class="compass-line" cx="0" cy="0" r="47"></circle>
+            <path class="compass-line" d="M0-58V58M-58 0H58M-40-40L40 40M40-40L-40 40"></path>
+            <path class="compass-accent" d="M0-58L6-20 0-27-6-20Z"></path>
+            <circle class="compass-accent" cx="0" cy="0" r="3"></circle>
+          </g>
+          <g id="boat-position" transform="translate(0 5)">
+            <g id="boat" class="boat boat--anchored" aria-hidden="true">
+              <path d="M-25 10Q0 24 25 10L19 21Q0 34-19 21Z"></path>
+              <path d="M1-28L1 9H21Q12-10 1-28Z"></path>
+              <path d="M-2-22V9H-18Q-12-6-2-22Z"></path>
+              <path class="boat-outline" d="M0-32V10M-27 10H27M-21 23Q0 35 21 23"></path>
+            </g>
+          </g>
+          <text class="home-label" x="0" y="96" data-i18n="homeWaters"></text>
+          <text class="home-status" x="0" y="115" data-i18n="anchored"></text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="island-focus-bar" id="island-focus-bar" hidden>
+      <button type="button" id="chart-back-button"></button>
+      <div class="focus-copy">
+        <strong class="focus-name" id="focus-island-name"></strong>
+        <span class="focus-theme" id="focus-island-theme"></span>
+      </div>
+    </div>
+
+    <div class="screen-overlay" id="tool-overlay" hidden>
+      <section class="tool-card" role="dialog" aria-modal="true" aria-labelledby="tool-name" aria-describedby="tool-purpose">
+        <button class="panel-close" type="button" id="tool-card-close"><span aria-hidden="true">×</span></button>
+        <p class="tool-level" id="tool-level"></p>
+        <h2 id="tool-name"></h2>
+        <p class="tool-purpose" id="tool-purpose"></p>
+        <label class="use-toggle">
+          <input type="checkbox" id="tool-used-toggle">
+          <span id="tool-used-label"></span>
+        </label>
+        <div class="tool-actions">
+          <button class="btn btn-primary" type="button" id="tool-link-button"></button>
+        </div>
+        <p class="link-status" id="tool-link-status" hidden></p>
+      </section>
+    </div>
+
+    <div class="screen-overlay" id="passport-overlay" hidden>
+      <section class="passport-paper" role="dialog" aria-modal="true" aria-labelledby="passport-title" aria-describedby="passport-copy">
+        <button class="panel-close" type="button" id="passport-close"><span aria-hidden="true">×</span></button>
+        <p class="passport-eyebrow" id="passport-eyebrow"></p>
+        <h2 id="passport-title"></h2>
+        <p class="passport-copy" id="passport-copy"></p>
+        <ol class="passport-steps">
+          <li id="passport-step-one"></li>
+          <li id="passport-step-two"></li>
+        </ol>
+        <p class="passport-reassurance" id="passport-reassurance"></p>
+        <label class="passport-skip">
+          <input type="checkbox" id="passport-skip-toggle">
+          <span id="passport-skip-label"></span>
+        </label>
+        <div class="passport-actions">
+          <button class="btn" type="button" id="passport-back"></button>
+          <button class="btn btn-primary" type="button" id="passport-open-link"></button>
+        </div>
+        <p class="link-status" id="passport-link-status" hidden></p>
+      </section>
+    </div>
+
+    <div class="screen-overlay screen-overlay--front" id="onboarding-overlay" hidden>
+      <section class="onboarding-card" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" aria-describedby="onboarding-copy">
+        <p class="onboarding-eyebrow" id="onboarding-eyebrow"></p>
+        <h2 id="onboarding-title"></h2>
+        <p class="onboarding-copy" id="onboarding-copy"></p>
+        <div class="onboarding-actions">
+          <button class="btn" type="button" id="onboarding-skip"></button>
+          <button class="btn btn-primary" type="button" id="onboarding-next"></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="screen-overlay" id="log-overlay" hidden>
+      <section class="logbook" role="dialog" aria-modal="true" aria-labelledby="log-title" aria-describedby="log-summary">
+        <button class="panel-close" type="button" id="log-close"><span aria-hidden="true">×</span></button>
+        <p class="log-eyebrow" id="log-eyebrow"></p>
+        <h2 id="log-title"></h2>
+        <p class="log-summary" id="log-summary"></p>
+
+        <div class="log-islands" id="log-islands">
+          <article class="log-island" data-log-island="tu-chieu"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="tu-quang"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="bien-thong"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="thuong-xuan"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="can-nguyen"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="cam-trieu"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="hoc-uyen"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+          <article class="log-island" data-log-island="tuong-than"><span class="log-island-name"></span><span class="log-glyphs"><i class="log-glyph" data-level="l1"></i><i class="log-glyph" data-level="l2"></i><i class="log-glyph" data-level="l3"></i><i class="log-glyph" data-level="l4"></i></span></article>
+        </div>
+
+        <div class="log-safe-actions">
+          <button class="btn" type="button" id="export-download"></button>
+          <button class="btn" type="button" id="export-copy"></button>
+          <button class="btn" type="button" id="import-toggle"></button>
+        </div>
+        <p class="status-message" id="export-status" aria-live="polite"></p>
+
+        <div class="import-area" id="import-area" hidden>
+          <label class="import-label" for="import-json-input" id="import-paste-label"></label>
+          <textarea id="import-json-input" spellcheck="false"></textarea>
+          <div class="import-controls">
+            <label class="btn" for="import-file" id="import-file-label"></label>
+            <input class="file-input" type="file" id="import-file" accept="application/json,.json">
+            <button class="btn btn-primary" type="button" id="import-review"></button>
+          </div>
+          <p class="status-message" id="import-status" aria-live="polite"></p>
+        </div>
+
+        <div class="destructive-section">
+          <button type="button" id="restart-voyage"></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="screen-overlay screen-overlay--front" id="confirmation-overlay" hidden>
+      <section class="confirmation-paper" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-title" aria-describedby="confirmation-copy">
+        <p class="confirmation-eyebrow" id="confirmation-eyebrow"></p>
+        <h2 id="confirmation-title"></h2>
+        <p class="confirmation-copy" id="confirmation-copy"></p>
+        <p class="import-preview" id="confirmation-preview" hidden></p>
+        <div class="confirmation-actions">
+          <button class="btn" type="button" id="confirmation-cancel"></button>
+          <button class="btn btn-primary" type="button" id="confirmation-confirm"></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="language-toggle" id="language-toggle">
+      <button type="button" data-lang="vi" aria-pressed="true"></button>
+      <span class="language-divider" aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false"></button>
+    </div>
+
+    <footer class="credit" data-i18n="credit"></footer>
+  </main>
+
+  <script>
+    const STRINGS = {
+      vi: {
+        mapTitle: "Quần Đảo Của Người Thám Hiểm",
+        mapSubtitle: "Bản đồ hành trình Life Game",
+        mapDescription: "Tám hòn đảo xếp thành vòng tròn quanh Vùng Nước Nhà, nơi con thuyền đang thả neo.",
+        homeWaters: "Vùng Nước Nhà",
+        anchored: "Đang thả neo",
+        restart_voyage: "Bắt đầu lại hải trình",
+        languageToggle: "Chọn ngôn ngữ",
+        languageCodes: { vi: "vi", en: "en" },
+        credit: "Vũ Phi Yên & Claude AI",
+        compass: { n: "N", ne: "NE", e: "E", se: "SE", s: "S", sw: "SW", w: "W", nw: "NW" },
+        landmarks: { l1: "Bãi Cát", l2: "Đường Mòn", l3: "Dốc Cao", l4: "Hải Đăng" },
+        ui: {
+          backToChart: "← Bản đồ",
+          close: "Đóng",
+          usedToggle: "Tôi đã dùng thật công cụ này",
+          openTool: "Mở công cụ ↗",
+          linkPending: "Liên kết đang được cập nhật trong LINKS.",
+          toolDialog: "Thẻ công cụ"
+        },
+        passport: {
+          eyebrow: "Giấy Thông Hành",
+          title: "Nhiên liệu cho hải đăng",
+          copy: "Các hải đăng vận hành trên Claude. Một tài khoản Claude miễn phí là nhiên liệu để thắp ngọn đèn này.",
+          stepOne: "Tạo tài khoản hoặc đăng nhập tại claude.ai.",
+          stepTwo: "Quay lại đây và mở liên kết công cụ.",
+          reassurance: "Gói miễn phí là đủ. Dữ liệu của bạn ở lại trong tài khoản của chính bạn.",
+          skip: "Đã hiểu, lần sau đi thẳng",
+          back: "Quay lại thẻ",
+          open: "Mở công cụ trên Claude ↗"
+        },
+        onboarding: {
+          eyebrow: "Nhổ neo lần đầu",
+          panels: [
+            { title: "Một quần đảo mở, chọn hướng nào cũng được", copy: "Tám hòn đảo giữ tám vùng đất của Life Game. Bạn cứ bắt đầu ở hướng nào đang gọi mình." },
+            { title: "Chạm bờ rồi đi lên", copy: "Chọn một hòn đảo, con thuyền sẽ cập bến. Bốn dấu mốc dẫn bạn từ Bãi Cát lên tới Hải Đăng." },
+            { title: "Nhật ký thuộc về người đi biển", copy: "Nhật ký này của riêng bạn. Bạn tự đánh dấu công cụ mình đã thật sự dùng, và đây là một hải trình trung thực, không điểm số, không giám khảo." }
+          ],
+          skip: "Bỏ qua",
+          next: "Tiếp tục →",
+          begin: "Nhổ neo"
+        },
+        log: {
+          homeLabel: "Mở Nhật Ký Hải Trình",
+          eyebrow: "Nhật Ký Hải Trình",
+          title: "Những dấu chân đã để lại",
+          summary: "{islands} hòn đảo đã đặt chân · {lights} hải đăng đã thắp",
+          reached: "Đã dùng",
+          unreached: "Chưa dùng",
+          download: "Lưu về máy",
+          copy: "Sao chép để lưu",
+          import: "Khôi phục hải trình đã lưu",
+          downloaded: "Bản hải trình đã được tải xuống.",
+          copied: "Bản hải trình đã được sao chép.",
+          copyFailed: "Sao chép tự động chưa chạy được lần này. Bạn hãy dùng bản tải xuống nhé.",
+          pasteLabel: "Dán đoạn mã hải trình bạn đã sao chép trước đó",
+          pastePlaceholder: "Dán đoạn mã hải trình vào đây…",
+          chooseFile: "Chọn tệp hải trình đã lưu",
+          reviewImport: "Kiểm tra bản nhập",
+          invalidJson: "Đoạn mã hải trình này chưa đọc được.",
+          wrongVersion: "Đoạn này có vẻ chưa phải dữ liệu hải trình hợp lệ. Bạn kiểm tra lại phần đã dán giúp nhé.",
+          invalidShape: "Bản nhập thiếu cấu trúc hải trình cần thiết.",
+          fileReadFailed: "Tệp bạn chọn chưa đọc được.",
+          importEyebrow: "Xác nhận thay đổi",
+          importTitle: "Thay thế hải trình hiện tại?",
+          importCopy: "Bản nhập hợp lệ. Nếu tiếp tục, nó sẽ thay thế toàn bộ trạng thái đang lưu trên thiết bị này.",
+          importPreview: "Bản nhập: {islands} hòn đảo đã đặt chân · {lights} hải đăng đã thắp · {wake} điểm vệt sóng",
+          importConfirm: "Thay thế",
+          importDone: "Bản hải trình đã được khôi phục.",
+          resetEyebrow: "Vùng nước sâu",
+          resetTitle: "Bắt đầu lại hải trình?",
+          resetCopy: "Thao tác này sẽ xóa toàn bộ vệt sóng và tiến trình khám phá. Bạn có chắc chắn muốn bắt đầu lại từ Vùng Nước Nhà?",
+          resetConfirm: "Bắt đầu lại",
+          cancel: "Ở lại"
+        },
+        islands: {
+          "tu-chieu": { name: "Đảo Tự Chiếu", theme: "Kết nối với bản thân" },
+          "tu-quang": { name: "Đảo Tụ Quang", theme: "Sự chú tâm & năng suất" },
+          "bien-thong": { name: "Đảo Biến Thông", theme: "Thay đổi & khả thể" },
+          "thuong-xuan": { name: "Đảo Thường Xuân", theme: "Niềm vui & đời sống bền vững" },
+          "can-nguyen": { name: "Đảo Căn Nguyên", theme: "Thiên nhiên & cơ thể" },
+          "cam-trieu": { name: "Đảo Cảm Triều", theme: "Nghệ thuật cảm xúc" },
+          "hoc-uyen": { name: "Đảo Học Uyên", theme: "Học hỏi & tiêu hóa tri thức" },
+          "tuong-than": { name: "Đảo Tương Thân", theme: "Kết nối với người khác" }
+        },
+        tools: {
+          "tu-chieu-l1": { name: "Mirror Questions", purpose: "Một bộ câu hỏi soi chiếu cách bạn thật sự đang dùng sự chú tâm, so với cách bạn nghĩ mình đang dùng nó." },
+          "tu-chieu-l2": { name: "Values Collision Detector", purpose: "Một trợ lý được cấu hình để phát hiện lúc lịch trình hoặc lựa chọn của bạn âm thầm mâu thuẫn với một giá trị bạn coi là quan trọng." },
+          "tu-chieu-l3": { name: "Personal User Manual", purpose: "Một công cụ tĩnh để viết tài liệu “cách làm việc với tôi”, ghi lại nhịp điệu, tác nhân kích hoạt và nhu cầu của bạn, để trao cho người cộng tác." },
+          "tu-chieu-l4": { name: "Adjacent Possible Finder", purpose: "Một lượt quét toàn bộ vị thế hiện tại của bạn, gồm kỹ năng, mối quan hệ và tài sản, để tìm điều mới vừa trở nên khả thi chỉ trong một bước." },
+          "tu-quang-l1": { name: "Two-Minute Triage", purpose: "Một câu lệnh sắp xếp mọi việc trước mắt thành làm ngay / để sau / bỏ đi, trong khoảng hai phút." },
+          "tu-quang-l2": { name: "Weekly Preview Builder", purpose: "Một trợ lý được cấu hình để dẫn dắt buổi rà soát tuần ngắn, biến tuần sắp tới còn rời rạc thành một bức tranh có hình hài." },
+          "tu-quang-l3": { name: "Focus Guardian", purpose: "Một công cụ tĩnh giúp gọi tên và bảo vệ một ưu tiên trong một khung thời gian, rồi nhìn lại bạn đã giữ nó tốt đến đâu." },
+          "tu-quang-l4": { name: "Energy Ledger", purpose: "Một sổ ghi năng lượng trong ngày, làm lộ rõ điều gì thật sự bồi đắp và điều gì làm bạn hao hụt." },
+          "bien-thong-l1": { name: "Constraint Shift Scanner", purpose: "Một câu lệnh lập bản đồ nơi sự khan hiếm đã dịch chuyển: điều từng khó nay đã dễ, và điều gì vì thế mới trở nên khó." },
+          "bien-thong-l2": { name: "Opportunity Radar", purpose: "Một trợ lý hiểu hồ sơ của bạn, đọc bất cứ thứ gì bạn đưa vào, từ tin tuyển dụng, bài viết đến lời mời, để tìm xem có cơ hội thật sự cho bạn hay không." },
+          "bien-thong-l3": { name: "Transferable Capacity Map", purpose: "Một bản tự kiểm kê xếp kỹ năng của bạn theo độ bền, để thấy rõ năng lực nào dễ bị thay thế khi thị trường nén lại." },
+          "bien-thong-l4": { name: "Phòng Tập Ứng Biến", purpose: "Một công cụ sống đưa bạn diễn tập trước một kịch bản gián đoạn có thật trong công việc hay đời sống, để khi cơn sóng đến, bạn gặp nó lần thứ hai thay vì lần đầu." },
+          "thuong-xuan-l1": { name: "My Tarot Friend", purpose: "Một câu lệnh vui dùng hình ảnh kiểu tarot làm tấm gương soi lại chính mình, chứ chẳng bói toán tương lai." },
+          "thuong-xuan-l2": { name: "Love Evening Designer", purpose: "Một trợ lý thiết kế buổi tối cho người yêu, bạn bè hoặc gia đình, phù hợp với năng lượng và gu thực tế của cả hai." },
+          "thuong-xuan-l3": { name: "My Money Jars", purpose: "Một công cụ ngân sách tĩnh theo phương pháp phong bì-hũ, phân bổ và theo dõi chi tiêu qua các nhóm do bạn tự đặt tên." },
+          "thuong-xuan-l4": { name: "Futures Wind Tunnel", purpose: "Một công cụ đưa một quyết định thật đi qua bốn tương lai chung: tăng trưởng, giới hạn, sụp đổ và chuyển hóa, để lộ ra giả định đang ẩn bên trong." },
+          "can-nguyen-l1": { name: "Walk Prompter", purpose: "Một câu lệnh trao cho bạn một gợi ý quan sát ngắn và cụ thể để mang theo trong lần đi bộ ngoài trời kế tiếp." },
+          "can-nguyen-l2": { name: "Green Minutes Map", purpose: "Một trợ lý tìm và ghi lại những khoảng thời gian ngoài trời nhỏ vốn đã có sẵn trong tuần của bạn." },
+          "can-nguyen-l3": { name: "Seasonal Rhythm Guide", purpose: "Một công cụ tĩnh để nhận biết và lên kế hoạch theo các mùa riêng của năng lượng, tâm trạng và nhu cầu." },
+          "can-nguyen-l4": { name: "Sit Spot Journal", purpose: "Một người bạn đồng hành cho thực hành “sit spot”: bạn trở lại cùng một nơi ngoài trời và theo dõi những gì đổi thay theo thời gian." },
+          "cam-trieu-l1": { name: "Which Emotion Is This", purpose: "Một câu lệnh giúp gọi tên chính xác cảm giác còn mơ hồ, tách cảm xúc thật khỏi những suy nghĩ đang đội lốt cảm xúc." },
+          "cam-trieu-l2": { name: "Self-Talk Transcriber", purpose: "Một trợ lý bắt lại và viết lại lời độc thoại nội tâm trong lúc khó khăn, biến tự công kích thành tự dẫn dắt." },
+          "cam-trieu-l3": { name: "Emotion First-Aid Kit", purpose: "Một công cụ tĩnh đưa ra kỹ thuật neo giữ và điều hòa phù hợp với cường độ và loại cảm xúc bạn đang trải qua." },
+          "cam-trieu-l4": { name: "Failure Digestion Station", purpose: "Một công cụ dẫn một thất bại đi qua phân loại của Edmondson: cơ bản, phức hợp hay thông minh, để rút ra bài học mà không mang theo xấu hổ." },
+          "hoc-uyen-l1": { name: "Feynman Mirror", purpose: "Một câu lệnh mời bạn giải thích điều vừa học bằng ngôn ngữ giản dị, rồi phản chiếu lại nơi lời giải thích còn mơ hồ." },
+          "hoc-uyen-l2": { name: "Book-to-Practice Extractor", purpose: "Một trợ lý biến cuốn sách bạn đã đọc thành 2–3 thực hành cụ thể bạn sẽ thật sự thử, thay vì chỉ ghi chú." },
+          "hoc-uyen-l3": { name: "Personal Curriculum", purpose: "Một công cụ tĩnh để thiết kế và theo dõi lộ trình học tự định hướng của riêng bạn, theo từng mô-đun." },
+          "hoc-uyen-l4": { name: "The Unlearning Journal", purpose: "Một công cụ giúp nhận diện và chủ động cho nghỉ hưu một niềm tin hoặc thói quen đã lỗi thời, đồng thời theo dõi điều thay thế nó." },
+          "tuong-than-l1": { name: "Warm Rewrite", purpose: "Một câu lệnh viết lại bản nháp thẳng hoặc phản ứng mạnh, giữ nguyên luận điểm hay ranh giới nhưng giúp lời nói đến nơi ấm hơn." },
+          "tuong-than-l2": { name: "Difficult Conversation Rehearsal Room", purpose: "Một trợ lý nhập vai người kia trước cuộc trò chuyện khó, để bạn tập nói điều mình muốn nói." },
+          "tuong-than-l3": { name: "Conflict Decoder", purpose: "Một công cụ tự dẫn dắt giúp giải mã một xung đột bằng các nguyên tắc NVC, Gottman và khoa học quy kết." },
+          "tuong-than-l4": { name: "Relationship Garden", purpose: "Một bản theo dõi trực quan những mối quan hệ gần gũi nhất như các cây sống, mỗi cây cần được chăm theo nhịp bạn lựa chọn." }
+        }
+      },
+      en: {
+        mapTitle: "The Explorer's Archipelago",
+        mapSubtitle: "Life Game journey map",
+        mapDescription: "Eight islands form a ring around Home Waters, where the boat rests at anchor.",
+        homeWaters: "Home Waters",
+        anchored: "At anchor",
+        restart_voyage: "Start the voyage over",
+        languageToggle: "Choose language",
+        languageCodes: { vi: "vi", en: "en" },
+        credit: "Vũ Phi Yên & Claude AI",
+        compass: { n: "N", ne: "NE", e: "E", se: "SE", s: "S", sw: "SW", w: "W", nw: "NW" },
+        landmarks: { l1: "Beach", l2: "Trail", l3: "High Path", l4: "Lighthouse" },
+        ui: {
+          backToChart: "← Chart",
+          close: "Close",
+          usedToggle: "I have genuinely used this tool",
+          openTool: "Open tool ↗",
+          linkPending: "This link is waiting to be added in LINKS.",
+          toolDialog: "Tool card"
+        },
+        passport: {
+          eyebrow: "Passage Papers",
+          title: "Fuel for the lighthouse",
+          copy: "The lighthouses run on Claude. A free Claude account is the fuel that keeps this lantern lit.",
+          stepOne: "Create an account or sign in at claude.ai.",
+          stepTwo: "Return here and open the tool link.",
+          reassurance: "The free tier is enough. Your data stays in your own account.",
+          skip: "Got it, skip next time",
+          back: "Back to card",
+          open: "Open tool in Claude ↗"
+        },
+        onboarding: {
+          eyebrow: "First weighing of anchor",
+          panels: [
+            { title: "An archipelago with no first island", copy: "Eight islands hold eight territories of the Life Game. Begin in whichever direction is calling you." },
+            { title: "Land, then climb", copy: "Choose an island and the boat will make landfall. Four landmarks lead from the Beach to the Lighthouse." },
+            { title: "The log belongs to the sailor", copy: "You mark the tools you have genuinely used. There are no scores or judges — only an honest voyage." }
+          ],
+          skip: "Skip",
+          next: "Continue →",
+          begin: "Weigh anchor"
+        },
+        log: {
+          homeLabel: "Open the Ship's Log",
+          eyebrow: "Ship's Log",
+          title: "The marks left in your wake",
+          summary: "{islands} islands landed · {lights} lighthouses lit",
+          reached: "Used",
+          unreached: "Unused",
+          download: "Save to device",
+          copy: "Copy to save",
+          import: "Restore a saved voyage",
+          downloaded: "Your voyage file has been downloaded.",
+          copied: "Your voyage has been copied.",
+          copyFailed: "Automatic copy was unavailable. Please use the download instead.",
+          pasteLabel: "Paste the voyage code you copied earlier",
+          pastePlaceholder: "Paste voyage code here…",
+          chooseFile: "Choose saved voyage file",
+          reviewImport: "Review import",
+          invalidJson: "This voyage code could not be read.",
+          wrongVersion: "This doesn't look like valid voyage data. Check what you pasted.",
+          invalidShape: "The import is missing the required voyage structure.",
+          fileReadFailed: "The selected file could not be read.",
+          importEyebrow: "Confirm the change",
+          importTitle: "Replace the current voyage?",
+          importCopy: "The import is valid. Continuing will replace the complete state stored on this device.",
+          importPreview: "Import: {islands} islands landed · {lights} lighthouses lit · {wake} wake points",
+          importConfirm: "Replace voyage",
+          importDone: "The voyage has been restored.",
+          resetEyebrow: "Deep waters",
+          resetTitle: "Start the voyage over?",
+          resetCopy: "This will erase your entire wake and all discovery progress. Are you sure you want to start again from Home Waters?",
+          resetConfirm: "Start over",
+          cancel: "Stay"
+        },
+        islands: {
+          "tu-chieu": { name: "Isle of Self-Illumination", theme: "Connection to Self" },
+          "tu-quang": { name: "Isle of Gathered Light", theme: "Attention & Productivity" },
+          "bien-thong": { name: "Isle of the Turning Wind", theme: "Change & Possibility" },
+          "thuong-xuan": { name: "Isle of Evergreen Spring", theme: "Fun & Sustainable Living" },
+          "can-nguyen": { name: "Isle of Deep Roots", theme: "Nature & Body" },
+          "cam-trieu": { name: "Isle of the Feeling Tide", theme: "Emotional Craft" },
+          "hoc-uyen": { name: "Isle of the Deep Wellspring", theme: "Learning & Digestion" },
+          "tuong-than": { name: "Isle of Open Arms", theme: "Connection to Others" }
+        },
+        tools: {
+          "tu-chieu-l1": { name: "Mirror Questions", purpose: "A set of self-reflective questions holding up a mirror to how you actually spend attention, versus how you think you do." },
+          "tu-chieu-l2": { name: "Values Collision Detector", purpose: "A configured assistant that flags when your calendar or choices quietly contradict a value you have named as important." },
+          "tu-chieu-l3": { name: "Personal User Manual", purpose: "A static tool for writing a “how to work with me” document — your rhythms, triggers and needs — to share with collaborators." },
+          "tu-chieu-l4": { name: "Adjacent Possible Finder", purpose: "A scan of your full current position — skills, relationships and assets — surfacing what is newly reachable in one step." },
+          "tu-quang-l1": { name: "Two-Minute Triage", purpose: "A prompt that sorts everything on your plate into now / later / drop, in about two minutes." },
+          "tu-quang-l2": { name: "Weekly Preview Builder", purpose: "A configured assistant that runs a short weekly check-in, turning a scattered week ahead into a shaped preview." },
+          "tu-quang-l3": { name: "Focus Guardian", purpose: "A static tool for naming and protecting one priority for a time block, then reflecting on how well you held it." },
+          "tu-quang-l4": { name: "Energy Ledger", purpose: "A log of energy across the day, surfacing what actually replenishes you versus what drains you." },
+          "bien-thong-l1": { name: "Constraint Shift Scanner", purpose: "A prompt mapping where scarcity has moved in your field — what used to be hard that is now easy, and what is newly hard as a result." },
+          "bien-thong-l2": { name: "Opportunity Radar", purpose: "An assistant tuned to your profile that reads anything you paste — a posting, article or invitation — for whether there is a real opening for you." },
+          "bien-thong-l3": { name: "Transferable Capacity Map", purpose: "A self-inventory classifying your skills by durability and visualizing your portfolio's exposure to compression." },
+          "bien-thong-l4": { name: "Disruption Rehearsal Room", purpose: "A living tool for rehearsing a real work or life disruption before it arrives — so when the wave comes, you are meeting it for the second time." },
+          "thuong-xuan-l1": { name: "My Tarot Friend", purpose: "A playful prompt using tarot-style imagery as a mirror for reflection, not fortune-telling." },
+          "thuong-xuan-l2": { name: "Love Evening Designer", purpose: "A configured assistant that plans an evening for a partner, friend or family member that fits both people's real energy and taste." },
+          "thuong-xuan-l3": { name: "My Money Jars", purpose: "A static budgeting tool using the envelope-jar method to allocate and track spending across categories you name." },
+          "thuong-xuan-l4": { name: "Futures Wind Tunnel", purpose: "A tool running a real decision through four generic futures — growth, constraint, collapse and transformation — to reveal the hidden bet inside it." },
+          "can-nguyen-l1": { name: "Walk Prompter", purpose: "A prompt giving you a short, specific noticing cue to carry on your next walk outside." },
+          "can-nguyen-l2": { name: "Green Minutes Map", purpose: "A configured assistant that finds and logs small pockets of outdoor time already available in your week." },
+          "can-nguyen-l3": { name: "Seasonal Rhythm Guide", purpose: "A static tool for noticing and planning around your own seasonal patterns of energy, mood and need." },
+          "can-nguyen-l4": { name: "Sit Spot Journal", purpose: "A companion for the sit-spot nature practice — returning to the same outdoor place repeatedly and tracking what changes over time." },
+          "cam-trieu-l1": { name: "Which Emotion Is This", purpose: "A prompt that helps you name a fuzzy feeling precisely, separating the real emotion from thoughts in disguise." },
+          "cam-trieu-l2": { name: "Self-Talk Transcriber", purpose: "A configured assistant that catches and rewrites your inner monologue in a hard moment, turning self-attack into self-coaching." },
+          "cam-trieu-l3": { name: "Emotion First-Aid Kit", purpose: "A static tool offering grounding and regulation techniques matched to the intensity and type of what you are feeling." },
+          "cam-trieu-l4": { name: "Failure Digestion Station", purpose: "A tool walking a failure through Edmondson's taxonomy — basic, complex or intelligent — to extract the lesson without shame." },
+          "hoc-uyen-l1": { name: "Feynman Mirror", purpose: "A prompt that has you explain something just learned in plain language, then reflects where the explanation went vague." },
+          "hoc-uyen-l2": { name: "Book-to-Practice Extractor", purpose: "A configured assistant turning a book you have read into 2–3 concrete practices you will actually try, not just notes." },
+          "hoc-uyen-l3": { name: "Personal Curriculum", purpose: "A static tool for designing and tracking your own self-directed learning path, module by module." },
+          "hoc-uyen-l4": { name: "The Unlearning Journal", purpose: "A tool for identifying and deliberately retiring an outdated belief or habit, then tracking what replaces it." },
+          "tuong-than-l1": { name: "Warm Rewrite", purpose: "A prompt that rewrites a blunt or reactive draft while keeping the same point or boundary and helping it land warmer." },
+          "tuong-than-l2": { name: "Difficult Conversation Rehearsal Room", purpose: "A configured assistant that role-plays the other person before a hard conversation, so you can practice what you want to say." },
+          "tuong-than-l3": { name: "Conflict Decoder", purpose: "A guided self-contained tool that helps decode one conflict using NVC, Gottman and attribution-science principles." },
+          "tuong-than-l4": { name: "Relationship Garden", purpose: "A visual tracker of your closest relationships as living plants, each needing attention on a rhythm you set." }
+        }
+      }
+    };
+
+    const LINKS = {
+      "tu-chieu-l1": "./t5-l1-mirror-questions.html",
+      "tu-chieu-l2": "./t5-l2-values-collision-detector.html",
+      "tu-chieu-l3": "./t5-l3-personal-user-manual.html",
+      "tu-chieu-l4": "./t5-l4-adjacent-possible-finder.html",
+      "tu-quang-l1": "./t1-l1-two-minute-triage.html",
+      "tu-quang-l2": "./t1-l2-weekly-preview-builder.html",
+      "tu-quang-l3": "./t1-l3-focus-guardian.html",
+      "tu-quang-l4": "./t1-l4-energy-ledger.html",
+      "bien-thong-l1": "./t8-l1-constraint-shift-scanner.html",
+      "bien-thong-l2": "./t8-l2-opportunity-radar.html",
+      "bien-thong-l3": "./t8-l3-transferable-capacity-map.html",
+      "bien-thong-l4": "./t8-l4a-disruption-rehearsal-room.html",
+      "thuong-xuan-l1": "./t4-l1-my-tarot-friend.html",
+      "thuong-xuan-l2": "./t4-l2-love-evening-designer.html",
+      "thuong-xuan-l3": "./t4-l3-my-money-jars.html",
+      "thuong-xuan-l4": "./t4-l4-futures-wind-tunnel.html",
+      "can-nguyen-l1": "./t6-l1-walk-prompter.html",
+      "can-nguyen-l2": "./t6-l2-green-minutes-map.html",
+      "can-nguyen-l3": "./t6-l3-seasonal-rythm-guide.html",
+      "can-nguyen-l4": "./t6-l4-sit-spot-journal.html",
+      "cam-trieu-l1": "./t3-l1-which-emotion-is-this.html",
+      "cam-trieu-l2": "./t3-l2-self-talk-transcriber.html",
+      "cam-trieu-l3": "./t3-l3-emotion-first-aid-kit.html",
+      "cam-trieu-l4": "./t3-l4-failure-digestion-station.html",
+      "hoc-uyen-l1": "./t7-l1-feynman-mirror.html",
+      "hoc-uyen-l2": "./t7-l2-book-to-practice-extractor.html",
+      "hoc-uyen-l3": "./t7-l3-personal-curriculum.html",
+      "hoc-uyen-l4": "./t7-l4-unlearning-journal.html",
+      "tuong-than-l1": "./t2-l1-warm-rewrite.html",
+      "tuong-than-l2": "./t2-l2-difficult-conversation-rehearsal-room.html",
+      "tuong-than-l3": "./t2-l3-conflict-decoder.html",
+      "tuong-than-l4": "./t2-l4-relationship-garden.html"
+    };
+
+    const STORAGE_KEY = "ljmap.v1";
+    const ISLAND_IDS = [
+      "tu-chieu",
+      "tu-quang",
+      "bien-thong",
+      "thuong-xuan",
+      "can-nguyen",
+      "cam-trieu",
+      "hoc-uyen",
+      "tuong-than"
+    ];
+
+    const MAP_POINTS = {
+      home: [500, 500],
+      "tu-chieu": [500, 235],
+      "tu-quang": [682, 318],
+      "bien-thong": [765, 500],
+      "thuong-xuan": [682, 682],
+      "can-nguyen": [500, 765],
+      "cam-trieu": [318, 682],
+      "hoc-uyen": [235, 500],
+      "tuong-than": [318, 318]
+    };
+
+    const ISLAND_CENTERS = {
+      "tu-chieu": [500, 170],
+      "tu-quang": [735, 265],
+      "bien-thong": [830, 500],
+      "thuong-xuan": [735, 735],
+      "can-nguyen": [500, 830],
+      "cam-trieu": [265, 735],
+      "hoc-uyen": [170, 500],
+      "tuong-than": [265, 265]
+    };
+
+    function createInitialState() {
+      const islands = {};
+      ISLAND_IDS.forEach((id) => {
+        islands[id] = {
+          visited: false,
+          tools: { l1: false, l2: false, l3: false, l4: false }
+        };
+      });
+
+      return {
+        version: STORAGE_KEY,
+        lang: "vi",
+        onboarded: false,
+        passportSkip: false,
+        boat: { at: "home" },
+        wake: ["home"],
+        islands
+      };
+    }
+
+    function normalizeState(candidate) {
+      const normalized = createInitialState();
+      if (!candidate || candidate.version !== STORAGE_KEY) return normalized;
+
+      normalized.lang = STRINGS[candidate.lang] ? candidate.lang : "vi";
+      normalized.onboarded = Boolean(candidate.onboarded);
+      normalized.passportSkip = Boolean(candidate.passportSkip);
+      normalized.boat.at = MAP_POINTS[candidate.boat && candidate.boat.at] ? candidate.boat.at : "home";
+      normalized.wake = Array.isArray(candidate.wake)
+        ? candidate.wake.filter((point) => Boolean(MAP_POINTS[point]))
+        : ["home"];
+
+      ISLAND_IDS.forEach((islandId) => {
+        const sourceIsland = candidate.islands && candidate.islands[islandId];
+        normalized.islands[islandId].visited = Boolean(sourceIsland && sourceIsland.visited);
+        ["l1", "l2", "l3", "l4"].forEach((level) => {
+          normalized.islands[islandId].tools[level] = Boolean(sourceIsland && sourceIsland.tools && sourceIsland.tools[level]);
+        });
+      });
+
+      return normalized;
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const initialState = createInitialState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initialState));
+        return initialState;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        const normalized = normalizeState(parsed);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+        return normalized;
+      } catch (error) {
+        const initialState = createInitialState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initialState));
+        return initialState;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function replaceState(nextState) {
+      Object.keys(state).forEach((key) => delete state[key]);
+      Object.assign(state, nextState);
+      saveState();
+    }
+
+    function resolveString(dictionary, path) {
+      return path.split(".").reduce((value, key) => value && value[key], dictionary) || "";
+    }
+
+    function applyLanguage(lang) {
+      const dictionary = STRINGS[lang];
+      document.documentElement.lang = lang;
+      document.title = dictionary.mapTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = resolveString(dictionary, element.dataset.i18n);
+      });
+
+      const toggle = document.getElementById("language-toggle");
+      toggle.setAttribute("aria-label", dictionary.languageToggle);
+      toggle.querySelectorAll("button[data-lang]").forEach((button) => {
+        const buttonLang = button.dataset.lang;
+        button.textContent = dictionary.languageCodes[buttonLang];
+        button.setAttribute("aria-pressed", String(buttonLang === lang));
+      });
+
+      document.querySelectorAll(".island[data-island-id]").forEach((island) => {
+        const islandId = island.dataset.islandId;
+        island.setAttribute("aria-label", dictionary.islands[islandId].name);
+      });
+
+      document.querySelectorAll(".landmark[data-tool-id]").forEach((landmark) => {
+        const toolId = landmark.dataset.toolId;
+        const level = toolId.slice(-2);
+        landmark.setAttribute("aria-label", `${dictionary.landmarks[level]} · ${dictionary.tools[toolId].name}`);
+      });
+
+      refreshOpenUI();
+    }
+
+    let focusedIslandId = null;
+    let openToolId = null;
+    let isTraveling = false;
+    let onboardingStep = 0;
+    let confirmationMode = null;
+    let pendingImportState = null;
+    const state = loadState();
+
+    document.querySelectorAll("#language-toggle button[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const nextLanguage = button.dataset.lang;
+        if (nextLanguage === state.lang) return;
+        state.lang = nextLanguage;
+        saveState();
+        applyLanguage(nextLanguage);
+      });
+    });
+
+    const mapSvg = document.querySelector(".archipelago-map");
+    const wakePolyline = document.getElementById("wake");
+    const boatPosition = document.getElementById("boat-position");
+    const boat = document.getElementById("boat");
+    const horizon = document.getElementById("horizon");
+    const focusBar = document.getElementById("island-focus-bar");
+    const toolOverlay = document.getElementById("tool-overlay");
+    const passportOverlay = document.getElementById("passport-overlay");
+    const onboardingOverlay = document.getElementById("onboarding-overlay");
+    const logOverlay = document.getElementById("log-overlay");
+    const confirmationOverlay = document.getElementById("confirmation-overlay");
+    const homeWaters = document.getElementById("home-waters");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const FULL_VIEWBOX = [0, 0, 1000, 1000];
+    let viewAnimationFrame = null;
+
+    function parseToolId(toolId) {
+      const match = toolId.match(/^(.*)-(l[1-4])$/);
+      return match ? { islandId: match[1], level: match[2] } : null;
+    }
+
+    function pointText(point) {
+      return `${Number(point[0].toFixed(2))},${Number(point[1].toFixed(2))}`;
+    }
+
+    function setBoatPosition(point) {
+      boatPosition.setAttribute("transform", `translate(${point[0] - 500} ${point[1] - 495})`);
+    }
+
+    function wakePointsFromState() {
+      return state.wake.map((pointId) => MAP_POINTS[pointId]).filter(Boolean);
+    }
+
+    function renderMapState(options = {}) {
+      const positionBoat = options.positionBoat !== false;
+
+      ISLAND_IDS.forEach((islandId) => {
+        const islandState = state.islands[islandId];
+        const island = document.getElementById(`island-${islandId}`);
+        island.classList.toggle("island--visited", islandState.visited);
+        island.classList.toggle("island--untouched", !islandState.visited);
+
+        island.querySelectorAll(".landmark[data-tool-id]").forEach((landmark) => {
+          const parsed = parseToolId(landmark.dataset.toolId);
+          const used = Boolean(parsed && islandState.tools[parsed.level]);
+          landmark.classList.toggle("landmark--used", used);
+          landmark.classList.toggle("landmark--unused", !used);
+
+          if (parsed && parsed.level === "l4") {
+            landmark.classList.toggle("lighthouse--lit", used);
+            landmark.classList.toggle("lighthouse--unlit", !used);
+          }
+        });
+      });
+
+      wakePolyline.setAttribute("points", wakePointsFromState().map(pointText).join(" "));
+
+      if (positionBoat) setBoatPosition(MAP_POINTS[state.boat.at] || MAP_POINTS.home);
+      boat.classList.toggle("boat--anchored", !isTraveling);
+
+      const litCount = ISLAND_IDS.reduce((count, islandId) => {
+        return count + (state.islands[islandId].tools.l4 ? 1 : 0);
+      }, 0);
+      const horizonStep = litCount === 0 ? 0 : litCount <= 2 ? 1 : litCount <= 4 ? 2 : litCount <= 6 ? 3 : 4;
+      [0, 1, 2, 3, 4].forEach((step) => horizon.classList.remove(`horizon--${step}`));
+      horizon.classList.add(`horizon--${horizonStep}`);
+    }
+
+    function animateBoatJourney(fromPoint, toPoint) {
+      if (reducedMotion.matches) {
+        setBoatPosition(toPoint);
+        return Promise.resolve();
+      }
+
+      const duration = 1050;
+      const deltaX = toPoint[0] - fromPoint[0];
+      const deltaY = toPoint[1] - fromPoint[1];
+      const distance = Math.hypot(deltaX, deltaY) || 1;
+      const curveDirection = (fromPoint[0] + toPoint[1]) % 2 === 0 ? 1 : -1;
+      const curveAmount = Math.min(48, distance * .14) * curveDirection;
+      const controlPoint = [
+        (fromPoint[0] + toPoint[0]) / 2 - (deltaY / distance) * curveAmount,
+        (fromPoint[1] + toPoint[1]) / 2 + (deltaX / distance) * curveAmount
+      ];
+
+      return new Promise((resolve) => {
+        const startedAt = performance.now();
+
+        function frame(now) {
+          const rawProgress = Math.min(1, (now - startedAt) / duration);
+          const progress = rawProgress < .5
+            ? 2 * rawProgress * rawProgress
+            : 1 - Math.pow(-2 * rawProgress + 2, 2) / 2;
+          const inverse = 1 - progress;
+          const point = [
+            inverse * inverse * fromPoint[0] + 2 * inverse * progress * controlPoint[0] + progress * progress * toPoint[0],
+            inverse * inverse * fromPoint[1] + 2 * inverse * progress * controlPoint[1] + progress * progress * toPoint[1]
+          ];
+
+          setBoatPosition(point);
+
+          if (rawProgress < 1) requestAnimationFrame(frame);
+          else resolve();
+        }
+
+        requestAnimationFrame(frame);
+      });
+    }
+
+    function currentViewBox() {
+      return mapSvg.getAttribute("viewBox").split(/\s+/).map(Number);
+    }
+
+    function animateViewBox(target) {
+      if (viewAnimationFrame) cancelAnimationFrame(viewAnimationFrame);
+      const from = currentViewBox();
+
+      if (reducedMotion.matches) {
+        mapSvg.setAttribute("viewBox", target.join(" "));
+        return;
+      }
+
+      const duration = 420;
+      const startedAt = performance.now();
+
+      function frame(now) {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const next = from.map((value, index) => value + (target[index] - value) * eased);
+        mapSvg.setAttribute("viewBox", next.join(" "));
+        if (progress < 1) viewAnimationFrame = requestAnimationFrame(frame);
+        else viewAnimationFrame = null;
+      }
+
+      viewAnimationFrame = requestAnimationFrame(frame);
+    }
+
+    function focusIsland(islandId) {
+      const center = ISLAND_CENTERS[islandId];
+      if (!center) return;
+      focusedIslandId = islandId;
+      focusBar.hidden = false;
+      animateViewBox([center[0] - 150, center[1] - 150, 300, 300]);
+      refreshOpenUI();
+    }
+
+    function returnToChart() {
+      focusedIslandId = null;
+      focusBar.hidden = true;
+      animateViewBox(FULL_VIEWBOX);
+    }
+
+    async function travelToIsland(islandId) {
+      if (isTraveling || !ISLAND_IDS.includes(islandId)) return;
+      if (state.boat.at === islandId) {
+        focusIsland(islandId);
+        return;
+      }
+
+      isTraveling = true;
+      boat.classList.remove("boat--anchored");
+      const fromPoint = MAP_POINTS[state.boat.at] || MAP_POINTS.home;
+      const toPoint = MAP_POINTS[islandId];
+
+      await animateBoatJourney(fromPoint, toPoint);
+
+      state.boat.at = islandId;
+      state.wake.push(islandId);
+      state.islands[islandId].visited = true;
+      isTraveling = false;
+      saveState();
+      renderMapState();
+      focusIsland(islandId);
+    }
+
+    function formatString(template, values) {
+      return Object.entries(values).reduce((result, [key, value]) => {
+        return result.replaceAll(`{${key}}`, String(value));
+      }, template);
+    }
+
+    function voyageCounts(sourceState = state) {
+      const islands = ISLAND_IDS.reduce((count, islandId) => count + (sourceState.islands[islandId].visited ? 1 : 0), 0);
+      const lights = ISLAND_IDS.reduce((count, islandId) => count + (sourceState.islands[islandId].tools.l4 ? 1 : 0), 0);
+      return { islands, lights, wake: sourceState.wake.length };
+    }
+
+    function renderOnboarding() {
+      const dictionary = STRINGS[state.lang];
+      const panels = dictionary.onboarding.panels;
+      const panel = panels[Math.min(onboardingStep, panels.length - 1)];
+      document.getElementById("onboarding-eyebrow").textContent = dictionary.onboarding.eyebrow;
+      document.getElementById("onboarding-title").textContent = panel.title;
+      document.getElementById("onboarding-copy").textContent = panel.copy;
+      document.getElementById("onboarding-skip").textContent = dictionary.onboarding.skip;
+      document.getElementById("onboarding-next").textContent = onboardingStep === panels.length - 1
+        ? dictionary.onboarding.begin
+        : dictionary.onboarding.next;
+    }
+
+    function openOnboarding() {
+      if (state.onboarded) return;
+      onboardingStep = 0;
+      onboardingOverlay.hidden = false;
+      renderOnboarding();
+      document.getElementById("onboarding-next").focus();
+    }
+
+    function finishOnboarding() {
+      state.onboarded = true;
+      saveState();
+      onboardingOverlay.hidden = true;
+    }
+
+    function renderShipLog() {
+      const dictionary = STRINGS[state.lang];
+      const counts = voyageCounts();
+      homeWaters.setAttribute("aria-label", dictionary.log.homeLabel);
+      document.getElementById("log-close").setAttribute("aria-label", dictionary.ui.close);
+      document.getElementById("log-eyebrow").textContent = dictionary.log.eyebrow;
+      document.getElementById("log-title").textContent = dictionary.log.title;
+      document.getElementById("log-summary").textContent = formatString(dictionary.log.summary, counts);
+      document.getElementById("export-download").textContent = dictionary.log.download;
+      document.getElementById("export-copy").textContent = dictionary.log.copy;
+      document.getElementById("import-toggle").textContent = dictionary.log.import;
+      document.getElementById("import-paste-label").textContent = dictionary.log.pasteLabel;
+      document.getElementById("import-json-input").placeholder = dictionary.log.pastePlaceholder;
+      document.getElementById("import-file-label").textContent = dictionary.log.chooseFile;
+      document.getElementById("import-review").textContent = dictionary.log.reviewImport;
+      document.getElementById("restart-voyage").textContent = dictionary.restart_voyage;
+
+      document.querySelectorAll(".log-island[data-log-island]").forEach((row) => {
+        const islandId = row.dataset.logIsland;
+        const islandState = state.islands[islandId];
+        row.querySelector(".log-island-name").textContent = dictionary.islands[islandId].name;
+        row.querySelectorAll(".log-glyph[data-level]").forEach((glyph) => {
+          const used = islandState.tools[glyph.dataset.level];
+          glyph.classList.toggle("log-glyph--used", used);
+          glyph.setAttribute("aria-label", `${dictionary.landmarks[glyph.dataset.level]} · ${used ? dictionary.log.reached : dictionary.log.unreached}`);
+          glyph.setAttribute("role", "img");
+        });
+      });
+    }
+
+    function openShipLog() {
+      if (!onboardingOverlay.hidden) return;
+      logOverlay.hidden = false;
+      renderShipLog();
+      document.getElementById("log-close").focus();
+    }
+
+    function closeShipLog() {
+      logOverlay.hidden = true;
+      document.getElementById("import-area").hidden = true;
+    }
+
+    function exportStateJson() {
+      return JSON.stringify(state, null, 2);
+    }
+
+    function downloadStateJson() {
+      const dictionary = STRINGS[state.lang];
+      const blob = new Blob([exportStateJson()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "life-game-voyage.json";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById("export-status").textContent = dictionary.log.downloaded;
+    }
+
+    async function copyStateJson() {
+      const dictionary = STRINGS[state.lang];
+      const json = exportStateJson();
+      const status = document.getElementById("export-status");
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(json);
+        status.textContent = dictionary.log.copied;
+      } catch (error) {
+        const importArea = document.getElementById("import-area");
+        const textarea = document.getElementById("import-json-input");
+        importArea.hidden = false;
+        textarea.value = json;
+        textarea.focus();
+        textarea.select();
+        const copied = typeof document.execCommand === "function" && document.execCommand("copy");
+        status.textContent = copied ? dictionary.log.copied : dictionary.log.copyFailed;
+      }
+    }
+
+    function isCompleteImportShape(candidate) {
+      return Boolean(
+        candidate &&
+        STRINGS[candidate.lang] &&
+        typeof candidate.onboarded === "boolean" &&
+        candidate.boat && MAP_POINTS[candidate.boat.at] &&
+        Array.isArray(candidate.wake) &&
+        candidate.islands &&
+        ISLAND_IDS.every((islandId) => {
+          const island = candidate.islands[islandId];
+          return island && typeof island.visited === "boolean" && island.tools &&
+            ["l1", "l2", "l3", "l4"].every((level) => typeof island.tools[level] === "boolean");
+        })
+      );
+    }
+
+    function renderConfirmation() {
+      if (!confirmationMode) return;
+      const dictionary = STRINGS[state.lang];
+      const isImport = confirmationMode === "import";
+      document.getElementById("confirmation-eyebrow").textContent = isImport ? dictionary.log.importEyebrow : dictionary.log.resetEyebrow;
+      document.getElementById("confirmation-title").textContent = isImport ? dictionary.log.importTitle : dictionary.log.resetTitle;
+      document.getElementById("confirmation-copy").textContent = isImport ? dictionary.log.importCopy : dictionary.log.resetCopy;
+      document.getElementById("confirmation-cancel").textContent = dictionary.log.cancel;
+      document.getElementById("confirmation-confirm").textContent = isImport ? dictionary.log.importConfirm : dictionary.log.resetConfirm;
+      const preview = document.getElementById("confirmation-preview");
+      preview.hidden = !isImport;
+      preview.textContent = isImport && pendingImportState
+        ? formatString(dictionary.log.importPreview, voyageCounts(pendingImportState))
+        : "";
+    }
+
+    function openConfirmation(mode) {
+      confirmationMode = mode;
+      confirmationOverlay.hidden = false;
+      renderConfirmation();
+      document.getElementById("confirmation-cancel").focus();
+    }
+
+    function closeConfirmation() {
+      confirmationOverlay.hidden = true;
+      confirmationMode = null;
+      pendingImportState = null;
+    }
+
+    function resetVoyage() {
+      const resetState = createInitialState();
+      resetState.lang = state.lang;
+      resetState.onboarded = state.onboarded;
+      resetState.passportSkip = state.passportSkip;
+      resetState.wake = [];
+      replaceState(resetState);
+
+      isTraveling = false;
+      focusedIslandId = null;
+      openToolId = null;
+      focusBar.hidden = true;
+      toolOverlay.hidden = true;
+      passportOverlay.hidden = true;
+      confirmationOverlay.hidden = true;
+      confirmationMode = null;
+      mapSvg.setAttribute("viewBox", FULL_VIEWBOX.join(" "));
+      renderMapState();
+      applyLanguage(state.lang);
+      renderShipLog();
+    }
+
+    function applyPendingImport() {
+      if (!pendingImportState) return;
+      const imported = pendingImportState;
+      pendingImportState = null;
+      confirmationMode = null;
+      confirmationOverlay.hidden = true;
+      logOverlay.hidden = true;
+      toolOverlay.hidden = true;
+      passportOverlay.hidden = true;
+      isTraveling = false;
+      focusedIslandId = null;
+      openToolId = null;
+      focusBar.hidden = true;
+      mapSvg.setAttribute("viewBox", FULL_VIEWBOX.join(" "));
+      replaceState(imported);
+      renderMapState();
+      applyLanguage(state.lang);
+      document.getElementById("export-status").textContent = STRINGS[state.lang].log.importDone;
+      if (!state.onboarded) openOnboarding();
+    }
+
+    function reviewImport() {
+      const dictionary = STRINGS[state.lang];
+      const status = document.getElementById("import-status");
+      let candidate;
+      try {
+        candidate = JSON.parse(document.getElementById("import-json-input").value);
+      } catch (error) {
+        status.textContent = dictionary.log.invalidJson;
+        return;
+      }
+
+      if (candidate.version !== STORAGE_KEY) {
+        status.textContent = dictionary.log.wrongVersion;
+        return;
+      }
+      if (!isCompleteImportShape(candidate)) {
+        status.textContent = dictionary.log.invalidShape;
+        return;
+      }
+
+      status.textContent = "";
+      pendingImportState = normalizeState(candidate);
+      openConfirmation("import");
+    }
+
+    function refreshOpenUI() {
+      const dictionary = STRINGS[state.lang];
+      const backButton = document.getElementById("chart-back-button");
+      backButton.textContent = dictionary.ui.backToChart;
+
+      if (focusedIslandId) {
+        document.getElementById("focus-island-name").textContent = dictionary.islands[focusedIslandId].name;
+        document.getElementById("focus-island-theme").textContent = dictionary.islands[focusedIslandId].theme;
+      }
+
+      document.getElementById("tool-card-close").setAttribute("aria-label", dictionary.ui.close);
+      document.getElementById("passport-close").setAttribute("aria-label", dictionary.ui.close);
+
+      if (openToolId) {
+        const parsed = parseToolId(openToolId);
+        const tool = dictionary.tools[openToolId];
+        const isPlaceholder = LINKS[openToolId] === "TODO";
+        const isLighthouse = parsed.level === "l4";
+
+        document.getElementById("tool-level").textContent = `${parsed.level.toUpperCase()} · ${dictionary.landmarks[parsed.level]}`;
+        document.getElementById("tool-name").textContent = tool.name;
+        document.getElementById("tool-purpose").textContent = tool.purpose;
+        document.getElementById("tool-used-label").textContent = dictionary.ui.usedToggle;
+        document.getElementById("tool-used-toggle").checked = state.islands[parsed.islandId].tools[parsed.level];
+        document.getElementById("tool-link-button").textContent = dictionary.ui.openTool;
+        document.getElementById("tool-link-button").disabled = isPlaceholder && !isLighthouse;
+        document.getElementById("tool-link-status").textContent = dictionary.ui.linkPending;
+        document.getElementById("tool-link-status").hidden = !isPlaceholder;
+
+        document.getElementById("passport-eyebrow").textContent = dictionary.passport.eyebrow;
+        document.getElementById("passport-title").textContent = dictionary.passport.title;
+        document.getElementById("passport-copy").textContent = dictionary.passport.copy;
+        document.getElementById("passport-step-one").textContent = dictionary.passport.stepOne;
+        document.getElementById("passport-step-two").textContent = dictionary.passport.stepTwo;
+        document.getElementById("passport-reassurance").textContent = dictionary.passport.reassurance;
+        document.getElementById("passport-skip-label").textContent = dictionary.passport.skip;
+        document.getElementById("passport-skip-toggle").checked = state.passportSkip;
+        document.getElementById("passport-back").textContent = dictionary.passport.back;
+        document.getElementById("passport-open-link").textContent = dictionary.passport.open;
+        document.getElementById("passport-open-link").disabled = isPlaceholder;
+        document.getElementById("passport-link-status").textContent = dictionary.ui.linkPending;
+        document.getElementById("passport-link-status").hidden = !isPlaceholder;
+      }
+
+      renderOnboarding();
+      renderShipLog();
+      renderConfirmation();
+    }
+
+    function openToolCard(toolId) {
+      const parsed = parseToolId(toolId);
+      if (!parsed || !state.islands[parsed.islandId].visited) return;
+      openToolId = toolId;
+      passportOverlay.hidden = true;
+      toolOverlay.hidden = false;
+      refreshOpenUI();
+      document.getElementById("tool-card-close").focus();
+    }
+
+    function closeToolCard() {
+      toolOverlay.hidden = true;
+      passportOverlay.hidden = true;
+      openToolId = null;
+    }
+
+    function openPassport() {
+      if (!openToolId) return;
+      toolOverlay.hidden = true;
+      passportOverlay.hidden = false;
+      refreshOpenUI();
+      document.getElementById("passport-close").focus();
+    }
+
+    function returnToToolCard() {
+      passportOverlay.hidden = true;
+      if (openToolId) {
+        toolOverlay.hidden = false;
+        refreshOpenUI();
+        document.getElementById("tool-card-close").focus();
+      }
+    }
+
+    function launchConfiguredLink(toolId, statusElement) {
+      const url = LINKS[toolId];
+      if (!url || url === "TODO") {
+        statusElement.hidden = false;
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.querySelectorAll(".island[data-island-id]").forEach((island) => {
+      island.setAttribute("role", "button");
+      island.setAttribute("tabindex", "0");
+      const visit = () => travelToIsland(island.dataset.islandId);
+      island.addEventListener("click", visit);
+      island.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          visit();
+        }
+      });
+    });
+
+    document.querySelectorAll(".landmark[data-tool-id]").forEach((landmark) => {
+      landmark.setAttribute("role", "button");
+      landmark.setAttribute("tabindex", "0");
+      const activate = (event) => {
+        event.stopPropagation();
+        const parsed = parseToolId(landmark.dataset.toolId);
+        if (!state.islands[parsed.islandId].visited) travelToIsland(parsed.islandId);
+        else openToolCard(landmark.dataset.toolId);
+      };
+      landmark.addEventListener("click", activate);
+      landmark.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate(event);
+        }
+      });
+    });
+
+    homeWaters.setAttribute("role", "button");
+    homeWaters.setAttribute("tabindex", "0");
+    homeWaters.addEventListener("click", openShipLog);
+    homeWaters.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openShipLog();
+      }
+    });
+
+    mapSvg.addEventListener("click", (event) => {
+      if (reducedMotion.matches || !event.target.classList.contains("sea-surface")) return;
+      const bounds = mapSvg.getBoundingClientRect();
+      const viewBox = currentViewBox();
+      const x = viewBox[0] + ((event.clientX - bounds.left) / bounds.width) * viewBox[2];
+      const y = viewBox[1] + ((event.clientY - bounds.top) / bounds.height) * viewBox[3];
+      const ripple = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ripple.setAttribute("class", "ripple");
+      ripple.setAttribute("cx", x);
+      ripple.setAttribute("cy", y);
+      ripple.setAttribute("r", "0");
+      mapSvg.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 650);
+    });
+
+    document.getElementById("chart-back-button").addEventListener("click", returnToChart);
+    document.getElementById("tool-card-close").addEventListener("click", closeToolCard);
+    document.getElementById("passport-close").addEventListener("click", returnToToolCard);
+    document.getElementById("passport-back").addEventListener("click", returnToToolCard);
+
+    document.getElementById("tool-used-toggle").addEventListener("change", (event) => {
+      if (!openToolId) return;
+      const parsed = parseToolId(openToolId);
+      state.islands[parsed.islandId].tools[parsed.level] = event.target.checked;
+      saveState();
+      renderMapState();
+      refreshOpenUI();
+    });
+
+    document.getElementById("tool-link-button").addEventListener("click", () => {
+      if (!openToolId) return;
+      const parsed = parseToolId(openToolId);
+      if (parsed.level === "l4" && !state.passportSkip) openPassport();
+      else launchConfiguredLink(openToolId, document.getElementById("tool-link-status"));
+    });
+
+    document.getElementById("passport-skip-toggle").addEventListener("change", (event) => {
+      state.passportSkip = event.target.checked;
+      saveState();
+    });
+
+    document.getElementById("passport-open-link").addEventListener("click", () => {
+      if (!openToolId) return;
+      launchConfiguredLink(openToolId, document.getElementById("passport-link-status"));
+    });
+
+    document.getElementById("onboarding-skip").addEventListener("click", finishOnboarding);
+    document.getElementById("onboarding-next").addEventListener("click", () => {
+      if (onboardingStep >= STRINGS[state.lang].onboarding.panels.length - 1) finishOnboarding();
+      else {
+        onboardingStep += 1;
+        renderOnboarding();
+      }
+    });
+
+    document.getElementById("log-close").addEventListener("click", closeShipLog);
+    document.getElementById("export-download").addEventListener("click", downloadStateJson);
+    document.getElementById("export-copy").addEventListener("click", copyStateJson);
+    document.getElementById("import-toggle").addEventListener("click", () => {
+      const importArea = document.getElementById("import-area");
+      importArea.hidden = !importArea.hidden;
+      if (!importArea.hidden) document.getElementById("import-json-input").focus();
+    });
+    document.getElementById("import-review").addEventListener("click", reviewImport);
+    document.getElementById("import-file").addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        document.getElementById("import-json-input").value = await file.text();
+        document.getElementById("import-status").textContent = "";
+      } catch (error) {
+        document.getElementById("import-status").textContent = STRINGS[state.lang].log.fileReadFailed;
+      }
+    });
+    document.getElementById("restart-voyage").addEventListener("click", () => openConfirmation("reset"));
+    document.getElementById("confirmation-cancel").addEventListener("click", closeConfirmation);
+    document.getElementById("confirmation-confirm").addEventListener("click", () => {
+      if (confirmationMode === "reset") resetVoyage();
+      else if (confirmationMode === "import") applyPendingImport();
+    });
+
+    toolOverlay.addEventListener("click", (event) => {
+      if (event.target === toolOverlay) closeToolCard();
+    });
+
+    passportOverlay.addEventListener("click", (event) => {
+      if (event.target === passportOverlay) returnToToolCard();
+    });
+
+    logOverlay.addEventListener("click", (event) => {
+      if (event.target === logOverlay) closeShipLog();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!onboardingOverlay.hidden) return;
+      if (!confirmationOverlay.hidden) closeConfirmation();
+      else if (!logOverlay.hidden) closeShipLog();
+      else if (!passportOverlay.hidden) returnToToolCard();
+      else if (!toolOverlay.hidden) closeToolCard();
+      else if (focusedIslandId) returnToChart();
+    });
+
+    applyLanguage(state.lang);
+    renderMapState();
+    if (!state.onboarded) openOnboarding();
+  </script>
+</body>
+</html>

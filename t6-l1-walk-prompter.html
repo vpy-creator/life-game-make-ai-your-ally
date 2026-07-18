@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walk Prompter · Gợi Ý Cho Lần Đi Bộ — Life Game L1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-deep:   #22323e;
+    --ink:        #33454f;
+    --amber:      #d99a44;
+    --amber-deep: #b97a1f;
+    --amber-pale: #f7ead4;
+    --rust:       #b56a4a;
+    --powder:     #eaf1f6;
+    --powder-pale:#f6fafc;
+    --mist:       #e1ecf1;
+    --muted:      #6b7d88;
+    --hair:       #cfdee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Candara', 'Segoe UI', sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+    letter-spacing: 0.3px;
+    color: var(--ink);
+    background: var(--powder);
+    padding: 1.2rem 1rem 2rem;
+  }
+  .wrap { max-width: 840px; margin: 0 auto; }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.5px;
+    line-height: 1.35;
+    color: var(--ink-deep);
+    font-feature-settings: "ss01" on;
+    font-weight: 700;
+  }
+  h1 { font-size: 30px; }
+  h2 { font-size: 21px; margin-top: 2.2rem; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+  .eyebrow {
+    font-family: 'Playfair Display', serif; font-size: 12px;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--amber-deep);
+    padding-top: .6rem;
+  }
+  .lang-toggle { display: flex; gap: 6px; flex-shrink: 0; }
+  .lang-toggle button {
+    font-family: 'Candara', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600;
+    min-height: 44px; min-width: 52px; padding: .4rem .9rem;
+    border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--hair); background: var(--powder-pale); color: var(--ink-deep);
+  }
+  .lang-toggle button.active { background: var(--amber); border-color: var(--amber); color: var(--powder-pale); }
+
+  .card {
+    background: var(--powder-pale); border: 1px solid var(--hair); border-radius: 12px;
+    padding: 1.6rem 1.3rem 1.8rem;
+    box-shadow: 0 2px 8px rgba(34,50,62,.06);
+  }
+  .meta { font-size: 13.5px; color: var(--muted); margin-top: .5rem; }
+  .lede { margin-top: 1.1rem; font-size: 17.5px; }
+
+  .glyph { font-size: 18px; color: var(--amber); letter-spacing: 10px; text-align: center; margin: 1.8rem 0 0; }
+
+  .callout {
+    background: var(--mist); border-left: 3px solid var(--amber);
+    border-radius: 0 6px 6px 0; padding: 1.1rem 1.3rem; margin: 1.2rem 0 0;
+  }
+  .callout strong { color: var(--amber-deep); display: block; margin-bottom: .4rem; }
+  .callout ul { list-style: none; }
+  .callout li { padding-left: 1.2em; position: relative; }
+  .callout li::before { content: "·"; position: absolute; left: .2em; color: var(--amber); font-weight: 700; }
+
+  .highlight {
+    background: var(--amber-pale); border: 1px solid var(--hair); border-radius: 10px;
+    padding: 1.3rem 1.3rem 1.5rem; margin: 1.2rem 0 0;
+  }
+  .highlight h3 { color: var(--amber-deep); font-size: 18px; margin-bottom: .8rem; }
+  .prompt-box {
+    background: var(--powder-pale); border: 1px solid var(--hair); border-radius: 8px;
+    padding: 1.1rem 1.2rem; font-size: 15.5px; line-height: 1.8;
+    white-space: pre-wrap; word-break: break-word;
+    font-family: 'Candara', 'Segoe UI', sans-serif; color: var(--ink);
+  }
+  .copy-btn {
+    font-family: 'Candara', 'Segoe UI', sans-serif; font-size: 16px; font-weight: 600;
+    min-height: 48px; width: 100%; margin-top: .9rem;
+    padding: .7rem 1.6rem; border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--amber); background: var(--amber); color: var(--powder-pale);
+  }
+  .copy-btn:hover { background: var(--amber-deep); border-color: var(--amber-deep); }
+
+  blockquote {
+    border-left: 3px solid var(--rust); background: var(--powder-pale);
+    padding: 1rem 1.3rem; margin: 1.2rem 0 0; border-radius: 0 6px 6px 0; font-style: italic;
+  }
+  blockquote .bq-label { font-style: normal; font-weight: 700; color: var(--rust); display: block; margin-bottom: .3rem; font-size: 15px; }
+
+  .var-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 1.2rem; }
+  .var-item { background: var(--mist); border-radius: 9px; padding: 1rem 1.2rem; }
+  .var-item .var-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--ink-deep); display: block; margin-bottom: .3rem; }
+
+  .sym { color: var(--amber); }
+  .good-list { list-style: none; margin-top: .8rem; }
+  .good-list li { padding-left: 1.5em; position: relative; margin-bottom: .3rem; }
+  .good-list li::before { content: "→"; position: absolute; left: 0; color: var(--amber); }
+
+  .credit {
+    text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .5px;
+    margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--hair);
+  }
+
+  [data-lang] { display: none; }
+  body.vi [data-lang="vi"] { display: block; }
+  body.en [data-lang="en"] { display: block; }
+
+  @media (min-width: 768px) {
+    body { font-size: 18.5px; padding: 2.5rem 2rem 3rem; }
+    h1 { font-size: 42px; }
+    h2 { font-size: 26px; }
+    .card { padding: 2.4rem 2.6rem 2.6rem; }
+    .prompt-box { font-size: 16px; }
+    .copy-btn { width: auto; }
+    .var-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    .card { box-shadow: none; }
+    .card, .callout, .highlight, blockquote, .var-item { page-break-inside: avoid; }
+    .lang-toggle, .copy-btn { display: none; }
+  }
+</style>
+</head>
+<body class="vi">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="eyebrow">
+      <span data-lang="vi" style="display:inline;">Life Game · Chủ đề 6 · Thiên nhiên &amp; Cơ thể</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- ══════════ VIETNAMESE ══════════ -->
+    <div data-lang="vi">
+      <h1>Gợi Ý Cho Lần Đi Bộ</h1>
+      <p class="meta">Walk Prompter · Cấp độ 1 · Prompt dùng ngay · v1</p>
+
+      <p class="lede"><span class="sym">○</span>&nbsp; Một gợi ý quan sát ngắn, cụ thể để mang theo trong lần đi bộ tiếp theo. Đây là một nhiệm vụ chú ý giác quan duy nhất, đủ nhỏ để nắm trong tay, đủ sắc để biến một lần đi bộ thường ngày thành năm phút hiện diện thật sự. Cơ chế rất dung dị: tâm trí được trao đúng một việc để làm, và thân thể được trả về đúng nơi nó đang đứng.</p>
+
+      <div class="callout">
+        <strong>Khi nào dùng</strong>
+        <ul>
+          <li>Trước bất kỳ lần đi bộ nào bạn đã định làm: đi làm, đi việc vặt, giải lao</li>
+          <li>Khi muốn bước ra ngoài nhưng đầu óc vẫn còn ở trong nhà</li>
+        </ul>
+      </div>
+
+      <div class="highlight">
+        <h3><span class="sym">→</span> Prompt (sao chép và dán)</h3>
+        <div class="prompt-box" id="prompt-vi">Bạn là một người gợi ý cho lần đi bộ. Cho tôi đúng MỘT gợi ý quan sát cho lần đi bộ sắp tới — một điều cụ thể để chú ý, không phải lời khuyên chung chung "hãy hiện diện."
+
+Nơi tôi đi bộ: [MÔ TẢ — con phố, công viên, khu dân cư, trung tâm thương mại, bất cứ đâu]
+Thời gian: [SỐ PHÚT]
+
+Quy tắc:
+- Chỉ một gợi ý, một câu, cụ thể và thuộc giác quan (một âm thanh, một màu sắc, một kết cấu, một hoa văn, một mùi hương) — không bao giờ trừu tượng ("để ý hơi thở" quá mơ hồ; "đếm xem có bao nhiêu sắc xanh lá khác nhau" là đúng hướng)
+- Phù hợp với môi trường tôi mô tả — đừng gợi ý tiếng chim hót cho một bãi đỗ xe trong nhà
+- Không hướng dẫn gì thêm ngoài nhiệm vụ quan sát đó — không kỹ thuật thở, không nhịp độ, không tư thế
+- Kết bằng một dòng: điều này luyện gì (sự chú ý, lòng biết ơn, sự tò mò — gọi tên trong ba từ hoặc ít hơn)
+- Trả lời bằng ngôn ngữ tôi đã viết</div>
+        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-vi', this, 'Đã sao chép ✓', 'Sao chép prompt')">Sao chép prompt</button>
+      </div>
+
+      <h2><span class="sym">↗</span> Đầu ra tốt trông như thế nào</h2>
+      <ul class="good-list">
+        <li>Đúng một gợi ý cụ thể, thuộc giác quan... một gợi ý thôi, thay cho cả danh sách</li>
+        <li>Khớp riêng với môi trường bạn đã mô tả</li>
+        <li>Dòng ba-từ-hoặc-ít-hơn gọi tên điều nó luyện</li>
+      </ul>
+
+      <blockquote>
+        <span class="bq-label">Câu sửa khi đầu ra yếu</span>
+        Nếu quá trừu tượng: "Mơ hồ quá — cho tôi thứ tôi có thể đếm được hoặc chỉ tay vào được."
+      </blockquote>
+
+      <h2><span class="sym">⟳</span> Biến thể</h2>
+      <div class="var-grid">
+        <div class="var-item">
+          <span class="var-name">Bản cùng tuyến đường</span>
+          "Tôi hay đi tuyến này, cho tôi một gợi ý tôi chưa dùng" (dán các gợi ý trước đó)
+        </div>
+        <div class="var-item">
+          <span class="var-name">Bản trẻ em</span>
+          Đổi "gợi ý quan sát" thành "một món trong trò săn tìm kho báu nhỏ"
+        </div>
+      </div>
+
+      <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
+      <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">Lần đi bộ tiếp theo của bạn là khi nào? Prompt này vừa khít túi áo.</p>
+    </div>
+
+    <!-- ══════════ ENGLISH ══════════ -->
+    <div data-lang="en">
+      <h1>Walk Prompter</h1>
+      <p class="meta">Theme 6 · Connection to Nature &amp; Body · Level 1 · Prompt only · v1</p>
+
+      <p class="lede"><span class="sym">○</span>&nbsp; One short, specific noticing-prompt to carry on your next walk outside. A single sensory, attentional task, small enough to hold in one hand, sharp enough to turn a routine walk into five minutes of real presence. The mechanism is simple: the mind is given exactly one job, and the body is returned to the exact place where it stands.</p>
+
+      <div class="callout">
+        <strong>When to use</strong>
+        <ul>
+          <li>Before any walk you're about to take anyway: commute, errand, break</li>
+          <li>When you want to step outside but your mind is still indoors</li>
+        </ul>
+      </div>
+
+      <div class="highlight">
+        <h3><span class="sym">→</span> The Prompt (copy-paste)</h3>
+        <div class="prompt-box" id="prompt-en">You are a walk prompter. Give me exactly ONE noticing-prompt for the walk I'm about to take — a specific thing to pay attention to, not general advice to "be present."
+
+Where I'm walking: [DESCRIBE — street, park, neighborhood, indoor mall, anywhere]
+How long: [MINUTES]
+
+Rules:
+- One prompt only, one sentence, concrete and sensory (a sound, a color, a texture, a pattern, a smell) — never abstract ("notice your breath" is too vague; "count how many different shades of green you see" is right)
+- Fit the environment I described — don't suggest birdsong for a parking garage
+- No instructions beyond the one noticing-task — no breathing technique, no pace, no posture
+- End with one line: what this trains (attention, gratitude, curiosity — name it in three words or fewer)
+- Respond in the language I wrote in</div>
+        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-en', this, 'Copied ✓', 'Copy prompt')">Copy prompt</button>
+      </div>
+
+      <h2><span class="sym">↗</span> What good output looks like</h2>
+      <ul class="good-list">
+        <li>Exactly one concrete, sensory prompt, never a list</li>
+        <li>Fits the stated environment specifically</li>
+        <li>A three-word-or-fewer line naming what it trains</li>
+      </ul>
+
+      <blockquote>
+        <span class="bq-label">Weak-output repair line</span>
+        If too abstract: "Too vague — give me something I can literally count or point to."
+      </blockquote>
+
+      <h2><span class="sym">⟳</span> Variations</h2>
+      <div class="var-grid">
+        <div class="var-item">
+          <span class="var-name">Same-route version</span>
+          "I walk this route often — give me a prompt I haven't used before" (paste prior prompts)
+        </div>
+        <div class="var-item">
+          <span class="var-name">Kid version</span>
+          Swap "noticing-prompt" for "a tiny scavenger-hunt item"
+        </div>
+      </div>
+
+      <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
+      <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">When is your next walk? This prompt fits in a pocket.</p>
+    </div>
+
+  </div>
+
+  <!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+       LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+       Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+       Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+       để biết lá thư đến từ công cụ nào.
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="arch-letter-invite">
+    <div class="arch-letter-rule"></div>
+    <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+    <a class="arch-letter-link"
+       href="./t0-letter-from-the-archipelago.html"
+       target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+  </div>
+  <style>
+  .arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+    font-family:'Candara','Segoe UI',sans-serif;}
+  .arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+    opacity:.6;margin:0 auto 1.05rem;}
+  .arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+    font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+  .arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+    text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+    transition:color .18s ease,border-color .18s ease;}
+  .arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+  </style>
+  <p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+function setLang(lang) {
+  document.body.className = lang;
+  document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+}
+function copyPrompt(id, btn, doneText, resetText) {
+  var text = document.getElementById(id).innerText;
+  function done() {
+    btn.textContent = doneText;
+    setTimeout(function () { btn.textContent = resetText; }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+  } else { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

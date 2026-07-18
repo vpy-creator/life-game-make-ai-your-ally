@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phân Loại Hai Phút · Two-Minute Triage · Life Game L1</title>
+<meta name="description" content="Life Game · Đảo Tụ Quang · Bãi Cát (L1) · Phân Loại Hai Phút: prompt, giải phẫu, và cách xắn tay áo vào tự tạo phiên bản của riêng bạn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-deep:#22323e; --ink:#33454f;
+  --amber:#d99a44; --amber-deep:#b97a1f; --amber-pale:#f7ead4;
+  --rust:#b56a4a;
+  --powder:#eaf1f6; --powder-pale:#f6fafc; --mist:#e1ecf1;
+  --muted:#6b7d88; --hair:#cfdee6;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Candara','Segoe UI',sans-serif;
+  font-size:17px; line-height:1.85; letter-spacing:0.3px;
+  color:var(--ink); background:var(--powder);
+}
+@media(min-width:768px){ body{font-size:18.5px;} }
+
+h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+  letter-spacing:0.5px; line-height:1.35; color:var(--ink-deep);
+  font-feature-settings:"ss01" on; font-weight:700;
+}
+h1{font-size:34px;} h2{font-size:26px;} h3{font-size:20px;}
+@media(min-width:768px){ h1{font-size:44px;} h2{font-size:30px;} h3{font-size:22px;} }
+
+.wrap{max-width:840px; margin:0 auto; padding:0 20px;}
+section{padding:2.8rem 0 0.6rem;}
+p{margin-bottom:1.1rem;}
+
+/* language toggle */
+html[data-lang="vi"] .en{display:none!important;}
+html[data-lang="en"] .vi{display:none!important;}
+.lang-switch{
+  position:fixed; top:14px; right:16px; z-index:50;
+  background:var(--powder-pale); border:1px solid var(--hair); border-radius:9px;
+  padding:6px 12px; font-size:14px; color:var(--muted); letter-spacing:1px;
+  box-shadow:0 2px 8px rgba(34,50,62,.06);
+}
+.lang-switch button{
+  background:none; border:none; min-height:auto; padding:4px 6px;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:14px;
+  color:var(--muted); cursor:pointer; letter-spacing:1px;
+}
+.lang-switch button.active{color:var(--amber-deep); font-weight:700;}
+
+/* hero */
+.hero{background:var(--powder-pale); padding:4rem 0 2.2rem; border-bottom:1px solid var(--hair);}
+.eyebrow{
+  font-family:'Playfair Display',serif; font-size:12px; letter-spacing:4px;
+  text-transform:uppercase; color:var(--amber-deep); margin-bottom:1.3rem;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.eyebrow svg{width:26px; height:26px; flex:0 0 auto;}
+.hero .sub{color:var(--muted); font-size:1.02em; max-width:640px; margin-top:.9rem;}
+.hero .backlink{font-size:.85em; letter-spacing:.5px; margin-top:1.2rem;}
+.hero .backlink a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--hair);}
+.hero .backlink a:hover{color:var(--amber-deep); border-color:var(--amber);}
+
+.glyph{font-size:20px; color:var(--amber); letter-spacing:10px; text-align:center; margin:2.2rem 0 0;}
+.sec-mark{color:var(--amber); font-size:0.85em; margin-right:.55rem;}
+
+.callout{background:var(--mist); border-left:3px solid var(--amber);
+  border-radius:0 6px 6px 0; padding:1.2rem 1.5rem; margin:1.6rem 0;}
+.callout strong{color:var(--amber-deep); display:block; margin-bottom:.4rem;}
+.callout p:last-child{margin-bottom:0;}
+
+.highlight{background:var(--amber-pale); border:1px solid var(--hair); border-radius:10px;
+  padding:1.5rem 1.6rem; margin:1.8rem 0;}
+.highlight h3{color:var(--amber-deep); margin-top:0; margin-bottom:.6rem;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* when-to-use list */
+.uses{list-style:none; margin:1.2rem 0;}
+.uses li{padding-left:1.6rem; position:relative; margin-bottom:.7rem;}
+.uses li::before{content:"→"; position:absolute; left:0; color:var(--amber);}
+
+/* prompt block */
+.promptbox{position:relative; background:var(--powder-pale); border:1px solid var(--hair);
+  border-radius:10px; margin:1.6rem 0; overflow:hidden;}
+.promptbox .pb-head{display:flex; justify-content:space-between; align-items:center;
+  padding:.7rem 1.1rem; border-bottom:1px solid var(--hair); background:var(--mist);}
+.promptbox .pb-label{font-family:'Playfair Display',serif; font-size:12px;
+  letter-spacing:3px; text-transform:uppercase; color:var(--amber-deep);}
+.copybtn{font-family:'Candara','Segoe UI',sans-serif; font-size:14px; font-weight:600;
+  min-height:38px; padding:.35rem 1rem; border-radius:8px; cursor:pointer;
+  background:var(--amber); border:1px solid var(--amber); color:var(--powder-pale); letter-spacing:.4px;}
+.copybtn:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+.copybtn.copied{background:var(--powder-pale); color:var(--amber-deep); border-color:var(--amber);}
+.promptbox pre{
+  font-family:'JetBrains Mono',Consolas,monospace; font-size:13.5px; line-height:1.75;
+  white-space:pre-wrap; word-wrap:break-word; padding:1.2rem 1.3rem; color:var(--ink);
+}
+@media(min-width:768px){ .promptbox pre{font-size:14px; padding:1.4rem 1.6rem;} }
+
+/* anatomy */
+.anatomy{background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px;
+  padding:1.3rem 1.4rem; margin:1.6rem 0;
+  font-family:'JetBrains Mono',Consolas,monospace; font-size:13px; line-height:1.9;
+  white-space:pre-wrap; word-wrap:break-word; color:var(--ink);}
+@media(min-width:768px){ .anatomy{font-size:13.5px; padding:1.5rem 1.7rem;} }
+.mk{display:inline-flex; width:21px; height:21px; border-radius:50%;
+  background:var(--amber); color:var(--powder-pale);
+  font-family:'Candara','Segoe UI',sans-serif; font-size:12.5px; font-weight:700;
+  align-items:center; justify-content:center; vertical-align:middle;
+  margin-right:5px; flex:0 0 auto;}
+.anotes{margin:1.6rem 0;}
+.anote{display:flex; gap:13px; align-items:flex-start; margin-bottom:1.25rem;}
+.anote .mk{width:26px; height:26px; font-size:14px; margin-top:.3rem; margin-right:0;}
+.anote h3{font-size:18px; margin-bottom:.15rem;}
+@media(min-width:768px){ .anote h3{font-size:19px;} }
+.anote p{margin-bottom:0; font-size:.95em; line-height:1.75;}
+
+/* design notes */
+.dnotes{list-style:none; margin:1.4rem 0;}
+.dnotes li{padding-left:1.7rem; position:relative; margin-bottom:1.1rem;}
+.dnotes li::before{content:"↗"; position:absolute; left:0; color:var(--amber); font-weight:700;}
+.dnotes strong{color:var(--ink-deep);}
+
+/* repair */
+blockquote{border-left:3px solid var(--rust); background:var(--powder-pale);
+  padding:1.2rem 1.5rem; margin:1.6rem 0; border-radius:0 6px 6px 0; font-style:italic;}
+blockquote p{margin-bottom:0;}
+
+/* variations */
+.vars{list-style:none; margin:1.2rem 0;}
+.vars li{padding-left:1.6rem; position:relative; margin-bottom:.8rem;}
+.vars li::before{content:"·"; position:absolute; left:.3rem; color:var(--amber); font-weight:700;}
+
+/* build-your-own micro-practice steps */
+.micro{counter-reset:mstep; margin:1.4rem 0 0;}
+.micro .mstep{display:flex; gap:13px; align-items:flex-start; margin-bottom:.9rem;}
+.micro .mstep::before{
+  counter-increment:mstep; content:counter(mstep);
+  flex:0 0 30px; height:30px; border-radius:50%;
+  background:var(--mist); color:var(--amber-deep);
+  font-family:'Playfair Display',serif; font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin-top:.15rem;}
+.micro .mstep p{margin-bottom:0; font-size:.96em;}
+
+/* footer nav + credit */
+.mapback{text-align:center; padding:2.6rem 0 0;}
+.mapback a{display:inline-block; font-size:1em; color:var(--amber-deep); text-decoration:none;
+  border:1px solid var(--hair); background:var(--powder-pale); border-radius:9px;
+  padding:.65rem 1.5rem; min-height:44px; letter-spacing:.4px;}
+.mapback a:hover{border-color:var(--amber);}
+.credit{text-align:center; font-size:12px; color:var(--muted); letter-spacing:.5px;
+  margin:2rem auto 0; padding:1rem 20px 2rem; border-top:1px solid var(--hair); max-width:840px;}
+
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+@media print{ body{background:#fff;} .lang-switch,.copybtn,.mapback{display:none;}
+  .promptbox,.anatomy,.highlight,.callout{page-break-inside:avoid;} }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
+  <button id="btn-vi" class="active" onclick="setLang('vi')">vi</button><span aria-hidden="true">·</span><button id="btn-en" onclick="setLang('en')">en</button>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#d99a44" stroke-width="2" stroke-linecap="round">
+        <path d="M4 22 q4.5 -5 9 0 t9 0 t9 0"/>
+        <path d="M7 27.5 q4.5 -5 9 0 t9 0"/>
+        <circle cx="12" cy="14" r="1.4" fill="#d99a44" stroke="none"/>
+        <circle cx="19" cy="12" r="1.4" fill="#d99a44" stroke="none"/>
+        <circle cx="26" cy="14" r="1.4" fill="#d99a44" stroke="none"/>
+      </svg>
+      <span class="vi">Life Game · Đảo Tụ Quang · Bãi Cát · L1</span>
+      <span class="en">Life Game · Isle of Gathered Light · The Beach — L1</span>
+    </div>
+    <h1><span class="vi">Phân Loại Hai Phút</span><span class="en">Two-Minute Triage</span></h1>
+    <p class="sub vi">Mọi thứ đang chất trong đầu bạn được xếp vào đúng ba giỏ (<em>ngay · sau · bỏ</em>) chỉ trong khoảng hai phút. Ở đây chẳng cần lý thuyết ưu tiên hay ma trận, chỉ một đống lộn xộn hóa thành ba danh sách ngắn, nhìn thấy được.</p>
+    <p class="sub en">Everything piling up in your head gets sorted into exactly three bins — <em>now · later · drop</em> — in about two minutes. No prioritization theory, no matrix: just one undifferentiated pile turned into three short, visible lists.</p>
+    <p class="backlink"><a href="./t0-archipelago.html"><span class="vi">⟳ Trở về hải đồ</span><span class="en">⟳ Back to the chart</span></a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ═══════════ 1 · WHEN TO USE ═══════════ -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Khi nào dùng</span><span class="en">When to use</span></h2>
+  <ul class="uses">
+    <li><span class="vi">Đầu ngày, khi danh sách việc cần làm nghe như một mớ tiếng ồn.</span><span class="en">Start of day, when the to-do list feels like noise.</span></li>
+    <li><span class="vi">Ngay sau một cuộc họp hoặc một loạt tin nhắn vừa dồn thêm sáu việc cùng lúc.</span><span class="en">Right after a meeting or inbox dump that added six things at once.</span></li>
+    <li><span class="vi">Bất cứ lúc nào thấy "không biết bắt đầu từ đâu".</span><span class="en">Any moment of "I don't know where to start."</span></li>
+  </ul>
+</section>
+
+<!-- ═══════════ 2 · THE PROMPT ═══════════ -->
+<section>
+  <h2><span class="sec-mark">→</span><span class="vi">Prompt: sao chép và dùng ngay</span><span class="en">The Prompt — copy and use at once</span></h2>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Prompt · Phân Loại Hai Phút</span><span class="en">Prompt · Two-Minute Triage</span></span>
+      <button class="copybtn" onclick="copyText('prompt', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="prompt-vi">Bạn là một người bạn đồng hành phân loại hai phút. Việc của bạn: sắp xếp mọi thứ tôi sắp liệt kê vào đúng ba giỏ: NGAY, SAU, BỎ. Nhanh, không tranh luận.
+
+Mọi thứ trên bàn tôi lúc này: [LIỆT KÊ HẾT: công việc, ý nghĩ dở dang, nghĩa vụ, tin nhắn chưa trả lời. Đừng sắp xếp trước, chỉ liệt kê ra.]
+
+Sắp xếp theo logic này:
+- NGAY: thật sự cần làm hôm nay hoặc ngày mai, và có tính thời hạn hoặc đang chặn một việc khác
+- SAU: có thật, nhưng không có hạn chót thành thật trong tuần này. Hãy cho mỗi việc một mốc "khi nào" tương đối (tuần này / tháng này / một ngày nào đó)
+- BỎ: không thật sự là việc của tôi, không còn quan trọng, hoặc chưa bao giờ có khả năng xảy ra. Nói thẳng, đừng giảm nhẹ
+
+Quy tắc:
+- Mỗi việc trong danh sách của tôi chỉ nằm trong đúng một giỏ. Đừng bịa việc mới, đừng gộp hai việc làm một
+- Giỏ NGAY tối đa 3 việc. Nếu có nhiều hơn đủ điều kiện, cho tôi biết những việc nào đang cạnh tranh nhau và hỏi tôi chọn
+- Với mỗi việc BỎ, cho một lý do thật vì sao an toàn để buông
+- Nếu việc nào tôi liệt kê không rõ ràng hoặc khó hiểu, hỏi lại tôi một câu cụ thể về việc đó trước khi sắp xếp. Đừng đoán và đừng bỏ qua trong im lặng
+- Trả lời bằng ngôn ngữ tôi đã viết</pre>
+<pre class="en" id="prompt-en">You are a two-minute triage partner. Your job: sort everything I'm about to list into exactly three bins — NOW, LATER, DROP — fast, no debate.
+
+Everything on my plate right now: [DUMP EVERYTHING — tasks, half-thoughts, obligations, messages you haven't answered. Don't organize it first, just list it.]
+
+Sort it using this logic:
+- NOW: true today or tomorrow, and either time-sensitive or blocking something else
+- LATER: real, but has no honest deadline this week — give each item a rough "when" (this week / this month / someday)
+- DROP: not actually mine to do, no longer matters, or was never going to happen — say it plainly, don't soften it
+
+Rules:
+- Every item from my list goes in exactly one bin — don't invent new items, don't merge two into one
+- NOW gets no more than 3 items — if more qualify, tell me which ones are competing and ask me to pick
+- For DROP items, one honest line each on why it's safe to let go
+- If any item I listed is unclear or ambiguous, ask me a clarifying question about that specific item before sorting it — don't guess and don't skip it silently
+- Respond in the language I wrote in</pre>
+  </div>
+
+  <p style="color:var(--muted); font-size:.9em;"><span class="vi">Dán vào bất kỳ AI chat nào (ChatGPT, Claude, hay Gemini) rồi trút hết mọi thứ vào phần trong ngoặc vuông. Càng lộn xộn càng tốt.</span><span class="en">Paste into any AI chat — ChatGPT, Claude, or Gemini — then dump everything into the bracketed part. The messier the better.</span></p>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 3 · ANATOMY ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Giải phẫu: vì sao prompt này được thiết kế như vậy</span><span class="en">Anatomy — why this prompt is designed the way it is</span></h2>
+
+  <p class="vi">Cùng một prompt, giờ được mở ra như một bản vẽ. Sáu bộ phận dưới đây xuất hiện trong hầu hết mọi prompt tốt, và mỗi bộ phận mang một quyết định thiết kế.</p>
+  <p class="en">The same prompt, now opened up like a blueprint. The six parts below appear in almost every good prompt — and each carries a design decision.</p>
+
+  <div class="anatomy vi"><span class="mk">1</span>Bạn là một người bạn đồng hành phân loại hai phút. <span class="mk">2</span>Việc của bạn: sắp xếp mọi thứ tôi sắp liệt kê vào đúng ba giỏ: NGAY, SAU, BỎ. Nhanh, không tranh luận.
+
+<span class="mk">3</span>Mọi thứ trên bàn tôi lúc này: [LIỆT KÊ HẾT… Đừng sắp xếp trước, chỉ liệt kê ra.]
+
+<span class="mk">4</span>Sắp xếp theo logic này:
+- NGAY: … có tính thời hạn hoặc đang chặn một việc khác
+- SAU: … cho mỗi việc một mốc "khi nào" tương đối
+- BỎ: … nói thẳng, đừng giảm nhẹ
+
+<span class="mk">5</span>Quy tắc:
+- Mỗi việc… chỉ nằm trong đúng một giỏ…
+- Giỏ NGAY tối đa 3 việc. Nếu nhiều hơn… hỏi tôi chọn
+- Với mỗi việc BỎ, cho một lý do thật…
+<span class="mk">6</span>- Nếu việc nào không rõ ràng, hỏi lại tôi một câu cụ thể… đừng đoán và đừng bỏ qua trong im lặng
+- Trả lời bằng ngôn ngữ tôi đã viết</div>
+
+  <div class="anatomy en"><span class="mk">1</span>You are a two-minute triage partner. <span class="mk">2</span>Your job: sort everything I'm about to list into exactly three bins — NOW, LATER, DROP — fast, no debate.
+
+<span class="mk">3</span>Everything on my plate right now: [DUMP EVERYTHING… Don't organize it first, just list it.]
+
+<span class="mk">4</span>Sort it using this logic:
+- NOW: … time-sensitive or blocking something else
+- LATER: … give each item a rough "when"
+- DROP: … say it plainly, don't soften it
+
+<span class="mk">5</span>Rules:
+- Every item goes in exactly one bin…
+- NOW gets no more than 3 items — if more qualify… ask me to pick
+- For DROP items, one honest line each…
+<span class="mk">6</span>- If any item is unclear, ask me a clarifying question… don't guess and don't skip it silently
+- Respond in the language I wrote in</div>
+
+  <div class="anotes">
+    <div class="anote"><span class="mk">1</span><div>
+      <h3><span class="vi">Dòng vai</span><span class="en">The role line</span></h3>
+      <p class="vi">"Người bạn đồng hành phân loại <em>hai phút</em>": con số cài luôn tốc độ vào danh tính. Vai không chỉ nói AI <em>là ai</em>, mà còn nói nó làm việc <em>nhanh cỡ nào</em>. Một cái tên khéo mang theo nhịp độ.</p>
+      <p class="en">"A <em>two-minute</em> triage partner" — the number builds speed right into the identity. The role says not only <em>who</em> the AI is, but <em>how fast</em> it works. A well-chosen name carries a tempo.</p>
+    </div></div>
+    <div class="anote"><span class="mk">2</span><div>
+      <h3><span class="vi">Việc-trong-một-câu</span><span class="en">The job-in-one-sentence</span></h3>
+      <p class="vi">"Đúng ba giỏ. Nhanh, không tranh luận." Câu này khóa cả cấu trúc đầu ra (ba giỏ) lẫn thái độ (không tranh luận) ngay từ đầu. Điều quan trọng nhất được đặt ở nơi AI đọc kỹ nhất.</p>
+      <p class="en">"Exactly three bins — fast, no debate." This sentence locks both the output structure (three bins) and the stance (no debate) at the very start. What matters most sits where the AI reads most closely.</p>
+    </div></div>
+    <div class="anote"><span class="mk">3</span><div>
+      <h3><span class="vi">Ô nhập liệu</span><span class="en">The input slot</span></h3>
+      <p class="vi">Ngoặc vuông ở đây làm một việc khác thường: nó bảo bạn <em>đừng</em> sắp xếp trước. Ô nhập tốt định hình cả hành vi của người dùng. Ở đây, nó cho phép bạn lộn xộn, vì phân loại là việc của AI, không phải của bạn.</p>
+      <p class="en">The brackets here do something unusual: they tell you <em>not</em> to organize first. A good input slot shapes the user's behavior too — here, it gives you permission to be messy, because sorting is the AI's job, not yours.</p>
+    </div></div>
+    <div class="anote"><span class="mk">4</span><div>
+      <h3><span class="vi">Logic phân loại</span><span class="en">The sorting logic</span></h3>
+      <p class="vi">Đây là "bộ não" của prompt: ba định nghĩa sắc, mỗi giỏ một tiêu chí kiểm được. Chỗ tinh tế nằm ở giỏ BỎ: nó không chỉ phân loại, nó đòi một lý do thật. Prompt tốt biến một thao tác máy móc thành một khoảnh khắc thành thật.</p>
+      <p class="en">This is the prompt's "brain": three sharp definitions, each bin a testable criterion. The subtlety is in the DROP bin — it doesn't just sort, it demands an honest reason. A good prompt turns a mechanical operation into a moment of honesty.</p>
+    </div></div>
+    <div class="anote"><span class="mk">5</span><div>
+      <h3><span class="vi">Khối quy tắc</span><span class="en">The rules block</span></h3>
+      <p class="vi">Nơi phán đoán của người thiết kế sống. Trần "tối đa 3 việc ở NGAY" là quy tắc quan trọng nhất: nó chặn đúng thất bại kinh điển của mọi danh sách ưu tiên: khi mọi thứ đều khẩn cấp thì chẳng gì khẩn cấp cả. Giới hạn cứng buộc sự lựa chọn thật diễn ra.</p>
+      <p class="en">Where the designer's judgment lives. The "NOW gets no more than 3" ceiling is the most important rule: it blocks the classic failure of every priority list — when everything is urgent, nothing is. A hard limit forces a real choice to happen.</p>
+    </div></div>
+    <div class="anote"><span class="mk">6</span><div>
+      <h3><span class="vi">Lan can an toàn</span><span class="en">The guardrails</span></h3>
+      <p class="vi">Quy tắc cuối xử lý những chỗ dễ trượt: việc mơ hồ (hỏi lại, đừng đoán) và ngôn ngữ. "Đừng bỏ qua trong im lặng" là lan can tinh tế: nó chặn kiểu thất bại thầm lặng khi AI lặng lẽ đánh rơi một việc khó xếp.</p>
+      <p class="en">The last rule handles the slippery spots: ambiguous items (ask, don't guess) and language. "Don't skip it silently" is a subtle guardrail — it blocks the quiet failure where an AI just drops a hard-to-sort item without telling you.</p>
+    </div></div>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 4 · DESIGN NOTES ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Ghi chú thiết kế: ba lựa chọn tinh tế của riêng công cụ này</span><span class="en">Design notes — three fine-grained choices unique to this tool</span></h2>
+
+  <ul class="dnotes">
+    <li><span class="vi"><strong>Vì sao đúng ba giỏ, không phải bốn hay năm.</strong> Ba là con số một hơi thở nắm trọn. Ma trận Eisenhower có bốn ô và cần dừng lại suy nghĩ; bộ ba ngay-sau-bỏ chạy nhanh hơn cả sự do dự. Ở một công cụ hai phút, tốc độ chính là tính năng, và tốc độ ấy đến từ sự tối giản.</span><span class="en"><strong>Why exactly three bins, not four or five.</strong> Three is the number one breath can hold. The Eisenhower matrix has four quadrants and demands a pause to think; the now-later-drop triad runs faster than hesitation. In a two-minute tool, speed is the feature — and speed comes from fewness.</span></li>
+    <li><span class="vi"><strong>Vì sao giỏ BỎ đòi một lý do thật.</strong> Buông một việc mà không nói thành lời thì nó cứ lởn vởn quay lại. Một câu trung thực, "việc này chưa bao giờ là của bạn", khép lại vòng lặp trong đầu. Giỏ BỎ không phải chỗ vứt rác; nó là nghi thức cho phép mình thôi gánh.</span><span class="en"><strong>Why the DROP bin demands a real reason.</strong> Letting something go without naming why leaves it circling back. One honest line — "this was never yours to carry" — closes the loop in your head. The DROP bin isn't a trash chute; it's a small ritual of permission to stop carrying.</span></li>
+    <li><span class="vi"><strong>Vì sao trần 3 việc lại hỏi thay vì tự cắt.</strong> Khi có quá nhiều việc đòi vào NGAY, prompt không tự chọn hộ, nó trả câu hỏi phân định lại cho bạn. Quyền quyết điều gì thật sự quan trọng ở lại với bạn; AI chỉ ép khoảnh khắc lựa chọn phải xảy ra, thay vì để bạn né nó.</span><span class="en"><strong>Why the 3-item ceiling asks rather than cuts.</strong> When too many things demand NOW, the prompt doesn't choose for you — it hands the tie-break question back. The authority over what truly matters stays with you; the AI only forces the moment of choice to happen, rather than letting you dodge it.</span></li>
+  </ul>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 5 · REPAIR LINE ═══════════ -->
+<section>
+  <h2><span class="sec-mark">⟳</span><span class="vi">Bánh lái: khi đầu ra bị trôi</span><span class="en">The rudder — when output drifts</span></h2>
+  <p class="vi">Prompt nào cũng có lúc trôi. Với công cụ này, kiểu trôi thường gặp nhất: giỏ NGAY phình ra quá ba việc. Khi đó, gửi đúng một câu:</p>
+  <p class="en">Every prompt drifts sometimes. With this tool, the most common drift: the NOW bin swells past three items. When it does, send exactly one line:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Câu sửa</span><span class="en">Repair line</span></span>
+      <button class="copybtn" onclick="copyText('repair', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="repair-vi">Nhiều quá ở NGAY: hãy hỏi tôi câu phân định thay vì tự quyết.</pre>
+<pre class="en" id="repair-en">Too many in NOW — ask me the tie-break question instead of deciding for me.</pre>
+  </div>
+</section>
+
+<!-- ═══════════ 6 · VARIATIONS ═══════════ -->
+<section>
+  <h2><span class="sec-mark">→</span><span class="vi">Biến thể</span><span class="en">Variations</span></h2>
+  <ul class="vars">
+    <li><span class="vi"><strong>Bản buổi tối:</strong> đổi "lúc này" thành "trước ngày mai", vẫn cùng logic, thêm khung cuối ngày để dọn đầu trước khi ngủ.</span><span class="en"><strong>Evening version:</strong> swap "right now" for "before tomorrow" — same logic, an end-of-day frame to clear the head before sleep.</span></li>
+    <li><span class="vi"><strong>Bản nhóm:</strong> "bàn của tôi" thành "bàn của cả nhóm tuần này", NGAY tối đa một việc mỗi người.</span><span class="en"><strong>Team version:</strong> "my plate" becomes "our team's plate this week," NOW capped at one item per person.</span></li>
+  </ul>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 7 · BUILD YOUR OWN ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Xắn tay áo vào tự tạo</span><span class="en">Roll up your sleeves — build your own</span></h2>
+
+  <p class="vi">Bạn vừa đọc bản vẽ, giờ đến lượt bạn cầm bút. Sáu bộ phận trong phần giải phẫu ghép lại thành một bộ khung dùng được cho <em>bất kỳ</em> việc phân loại nhanh nào bạn cần:</p>
+  <p class="en">You have read the blueprint — now the pen is yours. The six parts from the anatomy assemble into a frame that works for <em>any</em> fast-sorting job you need:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Bộ khung 6 ô</span><span class="en">The 6-slot frame</span></span>
+      <button class="copybtn" onclick="copyText('frame', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="frame-vi">[1 · VAI] Bạn là ________ (kèm con số cài tốc độ, nếu tốc độ quan trọng).
+[2 · VIỆC] Việc của bạn: xếp mọi thứ tôi liệt kê vào đúng ___ giỏ (________). Nhanh, không tranh luận.
+[3 · Ô NHẬP] Chất liệu của tôi: [LIỆT KÊ HẾT, và tự nhắc mình: đừng sắp xếp trước]
+[4 · LOGIC] Xếp theo logic này:
+- Giỏ A: ________
+- Giỏ B: ________
+- Giỏ C: ________ (giỏ "buông", đòi một lý do thật cho mỗi món)
+[5 · QUY TẮC]
+- Mỗi món chỉ vào đúng một giỏ; đừng bịa, đừng gộp.
+- Giỏ quan trọng nhất tối đa ___ món. Nếu nhiều hơn, HỎI tôi chọn, đừng tự cắt.
+[6 · LAN CAN]
+- Món nào không rõ, hỏi lại tôi, đừng đoán, đừng lặng lẽ bỏ qua.
+- Trả lời bằng ngôn ngữ tôi đã viết.</pre>
+<pre class="en" id="frame-en">[1 · ROLE] You are ________ (with a number that sets the speed, if speed matters).
+[2 · JOB] Your job: sort everything I list into exactly ___ bins — ________ — fast, no debate.
+[3 · INPUT SLOT] My material: [DUMP EVERYTHING — and remind yourself: don't organize first]
+[4 · LOGIC] Sort using this logic:
+- Bin A: ________
+- Bin B: ________
+- Bin C: ________ (the "let go" bin — demand a real reason for each)
+[5 · RULES]
+- Every item goes in exactly one bin; don't invent, don't merge.
+- The most important bin caps at ___ items — if more, ASK me to pick, don't cut for me.
+[6 · GUARDRAILS]
+- Anything unclear, ask me — don't guess, don't skip it silently.
+- Respond in the language I wrote in.</pre>
+  </div>
+
+  <p class="vi">Và đây là bộ khung ấy được lấp đầy cho một chủ đề hoàn toàn khác, phân loại một hộp thư điện tử tràn ngập:</p>
+  <p class="en">And here is that same frame filled in for an entirely different subject — sorting an overflowing inbox:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Ví dụ · Phân Loại Hộp Thư</span><span class="en">Example · Inbox Triage</span></span>
+      <button class="copybtn" onclick="copyText('example', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="example-vi">Bạn là một người phân loại hộp thư ba phút. Việc của bạn: xếp các email tôi dán vào đúng ba giỏ: TRẢ LỜI, GIAO ĐI, LƯU TRỮ. Nhanh, không tranh luận.
+
+Các email của tôi: [DÁN TIÊU ĐỀ VÀ DÒNG ĐẦU, đừng sắp xếp trước]
+
+Xếp theo logic này:
+- TRẢ LỜI: chỉ mình tôi trả lời được, và có hệ quả nếu chậm
+- GIAO ĐI: người khác làm tốt hơn hoặc đúng vai hơn, ghi rõ giao cho ai
+- LƯU TRỮ: không cần hành động, nói thẳng vì sao an toàn để cất đi
+
+Quy tắc:
+- Mỗi email chỉ vào một giỏ; đừng bịa email không có.
+- Giỏ TRẢ LỜI tối đa 5 email. Nếu nhiều hơn, hỏi tôi cái nào gấp nhất.
+- Email nào mơ hồ về mức khẩn, hỏi lại tôi, đừng đoán.
+- Trả lời bằng ngôn ngữ tôi đã viết.</pre>
+<pre class="en" id="example-en">You are a three-minute inbox sorter. Your job: sort the emails I paste into exactly three bins — REPLY · HAND OFF · ARCHIVE — fast, no debate.
+
+My emails: [PASTE SUBJECT LINES AND FIRST LINES — don't organize first]
+
+Sort using this logic:
+- REPLY: only I can answer, and there's a cost to delay
+- HAND OFF: someone else does it better or owns it more — name who
+- ARCHIVE: no action needed — say plainly why it's safe to file away
+
+Rules:
+- Every email goes in one bin; don't invent emails that aren't there.
+- REPLY caps at 5 emails — if more, ask me which are most urgent.
+- Any email vague about its urgency, ask me — don't guess.
+- Respond in the language I wrote in.</pre>
+  </div>
+
+  <div class="highlight">
+    <h3><span class="vi">Bài thực hành 10 phút</span><span class="en">A 10-minute practice</span></h3>
+    <div class="micro">
+      <div class="mstep"><p><span class="vi">Chọn một đống lộn xộn có thật trong đời bạn cần phân loại: hộp thư, danh sách mua sắm, ảnh trong máy, ý tưởng dự án.</span><span class="en">Pick a real messy pile in your life that needs sorting: an inbox, a shopping list, photos on your phone, project ideas.</span></p></div>
+      <div class="mstep"><p><span class="vi">Điền sáu ô. Ô số 4 xứng đáng suy nghĩ lâu nhất: ba giỏ nào chia trọn được đống này, và giỏ nào là giỏ "buông"?</span><span class="en">Fill the six slots. Slot 4 deserves the longest thought: which three bins fully divide this pile, and which one is the "let go" bin?</span></p></div>
+      <div class="mstep"><p><span class="vi">Dán vào AI chat và dùng thật, một lần.</span><span class="en">Paste it into an AI chat and use it for real, once.</span></p></div>
+      <div class="mstep"><p><span class="vi">Quan sát chỗ nó trượt, rồi thêm đúng một quy tắc chặn chỗ ấy. Chúc mừng: bạn vừa làm đúng công việc của người thiết kế prompt.</span><span class="en">Watch where it slides — then add exactly one rule to block that spot. Congratulations: you have just done the real work of a prompt designer.</span></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+
+
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('btn-vi').classList.toggle('active', l==='vi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try{ localStorage.setItem('lg.harbor.lang', l); }catch(e){}
+}
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('lg.harbor.lang'); }catch(e){}
+  if(saved === 'en' || saved === 'vi'){ setLang(saved); }
+})();
+
+function copyText(id, btn){
+  var lang = document.documentElement.getAttribute('data-lang');
+  var el = document.getElementById(id + '-' + lang);
+  if(!el) return;
+  var text = el.textContent;
+  function done(){
+    var orig = btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML = (lang === 'vi') ? '✓ Đã sao chép' : '✓ Copied';
+    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = orig; }, 1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+</script>
+
+</body>
+</html>

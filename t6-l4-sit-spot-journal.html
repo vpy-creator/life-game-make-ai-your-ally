@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<div style="max-width:680px;margin:0 auto;padding:1.4rem 1.2rem 0;">
+<div style="background:#f7ead4;border:1px solid #cfdee6;border-radius:10px;padding:1.3rem 1.4rem;font-family:'Candara','Segoe UI',sans-serif;">
+<p style="font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#b97a1f;margin:0 0 .6rem;">○ Trước khi bắt đầu</p>
+<p style="font-size:16px;line-height:1.85;letter-spacing:.3px;color:#33454f;margin:0 0 1rem;">Công cụ này (bản L4 đầy đủ, có AI hoạt động live bên trong) thực sự chạy trên nền tảng Claude AI. Nếu chưa có tài khoản, bạn tạo một tài khoản Claude miễn phí và đăng nhập tại claude.ai. Sau đó nhấn nút bên dưới để mở Nhật Ký Chỗ Ngồi phiên bản đầy đủ. Trong lúc chờ đợi, bạn có thể dùng ở đây, phiên bản ở mức L3 - sao lưu tại trình duyệt này.</p>
+<a href="https://claude.ai/public/artifacts/9c3be636-3898-46ba-9872-d2fc1eec928c" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#d99a44;color:#f6fafc;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;font-weight:600;padding:.6rem 1.6rem;border-radius:9px;text-decoration:none;">Mở Nhật Ký Chỗ Ngồi L4 →</a>
+</div>
+</div>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhật Ký Chỗ Ngồi · Sit Spot Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:680px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}.spin{animation:none}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.3rem;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+button:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover:not(:disabled){background:var(--amber-deep);}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem;}
+.row.spread{justify-content:space-between;}
+textarea,input[type=text]{width:100%;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;
+line-height:1.8;color:var(--ink);background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;padding:.8rem 1rem;}
+textarea{min-height:130px;resize:vertical;}
+textarea:focus,input:focus{outline:2px solid var(--amber);outline-offset:1px;}
+.counter{font-size:13px;color:var(--muted);margin-top:.3rem;}
+.counter.ok{color:var(--amber-deep);}
+.wgroup{display:flex;gap:8px;margin:.8rem 0;flex-wrap:wrap;}
+.wchip{border:1px solid var(--hair);background:var(--powder-pale);border-radius:18px;
+padding:.4rem 1rem;font-size:15px;min-height:44px;}
+.wchip.on{background:var(--amber-pale);border-color:var(--amber-deep);color:var(--amber-deep);font-weight:600;}
+.spothead{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.9rem 1.2rem;margin-bottom:1rem;}
+.spothead .nm{font-family:'Playfair Display',serif;font-weight:700;color:var(--amber-deep);}
+.sit{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.8rem 1rem;margin:.6rem 0;}
+.sit .tm{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-deep);
+font-family:'Playfair Display',serif;}
+.sit .wx{font-size:13px;color:var(--muted);font-style:italic;}
+.loading{text-align:center;padding:3rem 1rem;}
+.spin{display:inline-block;font-size:34px;color:var(--amber);animation:rot 2s linear infinite;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1.2rem 1.3rem;margin:1.2rem 0;}
+.highlight h3{color:var(--amber-deep);margin:0 0 .5rem;}
+.r-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--amber-deep);
+font-family:'Playfair Display',serif;margin-top:.9rem;}
+.r-watch{background:var(--amber-pale);border-radius:8px;padding:.6rem .9rem;margin-top:.3rem;}
+.readitem{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.9rem 1.1rem;margin:.7rem 0;cursor:pointer;}
+.readitem .t{font-size:13px;color:var(--amber-deep);font-family:'Playfair Display',serif;
+letter-spacing:1.5px;text-transform:uppercase;}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+.muted-text{color:var(--muted);font-size:14px;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+.center{text-align:center;}
+hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{padding:2.4rem 2rem 4rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- S1 WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
+<p class="muted-text" data-s="privacy"></p>
+<div class="row">
+<button class="btn-primary" id="startBtn" onclick="startFlow()"></button>
+</div>
+<div class="row"><button class="btn-ghost" id="resetBtn" onclick="askReset()" style="display:none"></button></div>
+<div id="resetConfirm" style="display:none">
+<p class="notice" data-s="resetWarn"></p>
+<input type="text" id="resetWord" autocomplete="off">
+<div class="row"><button class="btn-primary" onclick="doReset()" data-s="resetDo"></button>
+<button onclick="cancelReset()" data-s="cancel"></button></div>
+</div>
+</section>
+
+<!-- S2 SPOT SETUP -->
+<section class="screen" id="s2">
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<h2 data-s="s2title"></h2>
+<p data-s="s2nameHint" class="muted-text"></p>
+<input type="text" id="spotName" maxlength="80" oninput="checkSpot()">
+<p data-s="s2descHint" class="muted-text" style="margin-top:1rem"></p>
+<textarea id="spotDesc" oninput="checkSpot()"></textarea>
+<div class="counter" id="spotCount"></div>
+<div class="row spread">
+<button onclick="go('s1')" data-s="back"></button>
+<button class="btn-primary" id="spotNext" onclick="saveSpot()" disabled data-s="claim"></button>
+</div>
+</section>
+
+<!-- S3 JOURNAL HUB -->
+<section class="screen" id="s3">
+<div class="eyebrow">→ <span data-s="s3eyebrow"></span></div>
+<div class="spothead"><span class="nm" id="spotNm"></span><p class="muted-text" id="spotDs"></p></div>
+<h2 data-s="s3title"></h2>
+<p class="muted-text" data-s="s3hint"></p>
+<div class="wgroup" id="wGroup"></div>
+<textarea id="sitBox" oninput="checkSit()"></textarea>
+<div class="counter" id="sitCount"></div>
+<div class="row">
+<button class="btn-primary" id="sitBtn" onclick="addSit()" disabled data-s="logSit"></button>
+</div>
+<hr>
+<div id="sitList"></div>
+<div class="row">
+<button class="btn-primary" id="readBtn" onclick="toReading()"></button>
+<button onclick="go('s5')" id="archBtn" style="display:none" data-s="toReadings"></button>
+<button onclick="go('s6')" data-s="toExport"></button>
+<button onclick="go('s1')" data-s="home"></button>
+</div>
+<p class="muted-text" id="readGateNote" style="display:none"></p>
+</section>
+
+<!-- S4 READING (API) -->
+<section class="screen" id="s4">
+<div class="eyebrow">↗ <span data-s="s4eyebrow"></span></div>
+<div id="reading" class="loading"><div class="spin">⟳</div><p data-s="readingMsg"></p></div>
+<div id="retryCard" style="display:none">
+<div class="highlight"><h3 data-s="retryTitle"></h3><p data-s="retryBody"></p></div>
+<div class="row"><button class="btn-primary" onclick="runReading()" data-s="retryBtn"></button>
+<button onclick="go('s3')" data-s="backJournal"></button></div>
+</div>
+<div id="readResult" style="display:none">
+<h2 data-s="resultTitle"></h2>
+<p class="r-label" data-s="placeLabel"></p><p id="rPlace"></p>
+<p class="r-label" data-s="youLabel"></p><p id="rYou"></p>
+<p class="r-label" data-s="threadLabel"></p><p id="rThread"></p>
+<p class="r-label" data-s="watchLabel"></p><p class="r-watch" id="rWatch"></p>
+<div class="row center" style="justify-content:center">
+<button class="btn-primary" onclick="keepReading()" data-s="keep"></button>
+</div>
+</div>
+</section>
+
+<!-- S5 READINGS ARCHIVE -->
+<section class="screen" id="s5">
+<div class="eyebrow">⟳ <span data-s="s5eyebrow"></span></div>
+<h2 data-s="s5title"></h2>
+<p class="muted-text" data-s="s5hint"></p>
+<div id="readList"></div>
+<div id="readDetail" style="display:none"></div>
+<div class="row">
+<button class="btn-primary" onclick="go('s3')" data-s="backJournal"></button>
+</div>
+</section>
+
+<!-- S6 EXPORT / IMPORT -->
+<section class="screen" id="s6">
+<div class="eyebrow">→ <span data-s="s6eyebrow"></span></div>
+<h2 data-s="s6title"></h2>
+<p data-s="s6body"></p>
+<div class="row">
+<button class="btn-primary" onclick="copyText()" id="copyBtn"></button>
+<button onclick="exportJSON()" data-s="exportBtn"></button>
+</div>
+<hr>
+<h3 data-s="importTitle"></h3>
+<p class="muted-text" data-s="importBody"></p>
+<input type="file" id="importFile" accept=".json,application/json" onchange="importJSON(event)"
+style="margin:.6rem 0;font-size:16px;">
+<p class="notice" id="importMsg" style="display:none"></p>
+<div class="row"><button onclick="go('s3')" data-s="backJournal"></button></div>
+</section>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 6 · Cấp 4",title:"Nhật Ký Chỗ Ngồi",
+promise:"Một chỗ ngồi ngoài trời. Quay lại nhiều lần. Nơi ấy đổi thay, và người ngồi cũng đổi thay.",
+howTitle:"↗ Nhật ký vận hành như thế nào",
+howBody:"Bạn chọn MỘT chỗ ngồi ngoài trời: góc ban công, ghế đá công viên, gốc cây quen. Mỗi lần quay lại, ngồi yên vài phút rồi ghi những gì bạn nhận thấy. Khi nhật ký đủ dày, trợ lý AI đọc toàn bộ và trả về: điều gì đang đổi thay ở nơi ấy, điều gì đang đổi thay trong CÁCH BẠN NHÌN, một sợi chỉ xuyên suốt, và một điều cụ thể để rình xem trong lần ngồi tới.",
+privacy:"Mọi thứ lưu riêng trong tài khoản Claude của bạn. Một chỗ ngồi mỗi lần: thực hành này thuộc về chiều sâu, và chiều sâu cần sự chung thủy.",
+start:"Nhận một chỗ ngồi",startContinue:"Về chỗ ngồi",
+resetBtn:"Xóa toàn bộ và bắt đầu lại",
+resetWarn:"Việc này xóa vĩnh viễn chỗ ngồi, mọi lần ngồi và mọi bản đọc. Gõ XÓA để xác nhận.",
+resetDo:"Xóa vĩnh viễn",cancel:"Thôi",resetWord:"XÓA",
+s2eyebrow:"Nhận chỗ",s2title:"Chỗ ngồi của bạn ở đâu?",
+s2nameHint:"Đặt tên cho nó, một cái tên riêng của bạn. Tên là đủ, địa chỉ để sau.",
+s2descHint:"Tả nơi ấy: có gì ở đó, nhìn ra đâu, vì sao bạn chọn nó. Tối thiểu 80 ký tự.",
+descNeed:"Cần ít nhất 80 ký tự, hiện có ",descOk:"Đủ rồi: ",
+back:"← Quay lại",claim:"Nhận chỗ này →",
+s3eyebrow:"Nhật ký",s3title:"Ghi một lần ngồi",
+s3hint:"Vừa ngồi xong? Ghi những gì bạn nhận thấy: âm thanh, chuyển động, ánh sáng, sinh vật, đổi khác so với lần trước. Tối thiểu 60 ký tự. Chọn thời tiết nếu muốn.",
+weathers:["Nắng","Mây","Mưa","Gió","Lạnh","Nóng"],
+sitNeed:"Cần ít nhất 60 ký tự, hiện có ",sitOk:"Đủ rồi: ",
+logSit:"Ghi lần ngồi ✓",
+readBtn:"Đọc nhật ký ↗",readBtnLocked:"Đọc nhật ký (chưa đủ)",
+gateFirst:"Cần ít nhất 4 lần ngồi để đọc lần đầu, hiện có ",
+gateMore:"Cần thêm ",gateMore2:" lần ngồi mới kể từ bản đọc trước.",
+sitOf:"Lần ngồi ",
+toReadings:"Các bản đọc",toExport:"Xuất / Nhập",home:"Trang đầu",
+s4eyebrow:"Đọc nhật ký",readingMsg:"Đang đọc những lần ngồi của bạn…",
+retryTitle:"Cần thử lại",retryBody:"Kết nối chưa thành. Nhật ký của bạn vẫn còn nguyên.",
+retryBtn:"Thử lại",backJournal:"← Về nhật ký",
+resultTitle:"Bản đọc nhật ký",
+placeLabel:"Nơi ấy đang đổi thay",youLabel:"Cách bạn nhìn đang đổi thay",
+threadLabel:"Sợi chỉ xuyên suốt",watchLabel:"↗ Rình xem lần tới",
+keep:"Lưu bản đọc ✓",
+s5eyebrow:"Lưu trữ",s5title:"Các bản đọc",
+s5hint:"Chạm vào một bản đọc để xem lại.",
+noReads:"Chưa có bản đọc nào.",
+readOf:"Bản đọc ",onSits:" lần ngồi",
+s6eyebrow:"Mang theo",s6title:"Xuất và nhập",
+s6body:"Sao chép nhật ký thành văn bản, hoặc tải bản lưu JSON, phòng khi đổi thiết bị hay tài khoản.",
+copyBtn:"Sao chép văn bản",copied:"Đã sao chép ✓",exportBtn:"Tải bản lưu JSON",
+importTitle:"Nhập bản lưu",importBody:"Chọn tệp JSON đã xuất trước đây. Các lần ngồi và bản đọc sẽ được gộp vào, không ghi đè.",
+importOk:"Đã nhập: ",importN:" mục.",importBad:"Tệp chưa đúng định dạng bản lưu của nhật ký này.",
+textHeader:"NHẬT KÝ CHỖ NGỒI · ",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
+en:{
+eyebrow:"Life Game · Theme 6 · Level 4",title:"Sit Spot Journal",
+promise:"One outdoor spot. Return again and again. The place changes — and so does the one who sits.",
+howTitle:"↗ How the journal works",
+howBody:"You choose ONE outdoor sitting spot — a balcony corner, a park bench, a familiar tree. Each time you return, sit still for a few minutes, then write what you noticed. When the journal is thick enough, the AI assistant reads all of it and returns: what is changing in the place, what is changing in HOW YOU SEE, one thread running through it all, and one specific thing to watch for on your next sit.",
+privacy:"Everything is stored privately in your own Claude account. One spot at a time — this practice belongs to depth, not quantity.",
+start:"Claim a spot",startContinue:"Return to the spot",
+resetBtn:"Erase everything and start over",
+resetWarn:"This permanently erases the spot, every sit, and every reading. Type ERASE to confirm.",
+resetDo:"Erase permanently",cancel:"Cancel",resetWord:"ERASE",
+s2eyebrow:"Claiming",s2title:"Where is your spot?",
+s2nameHint:"Give it a name — your own name for it, no address needed.",
+s2descHint:"Describe it: what's there, what it looks out on, why you chose it. Minimum 80 characters.",
+descNeed:"At least 80 characters — currently ",descOk:"Enough — ",
+back:"← Back",claim:"Claim this spot →",
+s3eyebrow:"Journal",s3title:"Log a sit",
+s3hint:"Just finished sitting? Write what you noticed — sounds, movement, light, creatures, anything different from last time. Minimum 60 characters. Tag the weather if you like.",
+weathers:["Sun","Cloud","Rain","Wind","Cold","Hot"],
+sitNeed:"At least 60 characters — currently ",sitOk:"Enough — ",
+logSit:"Log this sit ✓",
+readBtn:"Read the journal ↗",readBtnLocked:"Read the journal (not yet)",
+gateFirst:"At least 4 sits are needed for a first reading — currently ",
+gateMore:"Need ",gateMore2:" more sits since the last reading.",
+sitOf:"Sit of ",
+toReadings:"Readings",toExport:"Export / Import",home:"Home",
+s4eyebrow:"Reading",readingMsg:"Reading your sits…",
+retryTitle:"Needs another try",retryBody:"The connection didn't hold. Your journal is intact.",
+retryBtn:"Retry",backJournal:"← Back to journal",
+resultTitle:"The reading",
+placeLabel:"What's changing in the place",youLabel:"What's changing in how you see",
+threadLabel:"The running thread",watchLabel:"↗ Watch for this next time",
+keep:"Keep this reading ✓",
+s5eyebrow:"Archive",s5title:"Readings",
+s5hint:"Tap a reading to review it.",
+noReads:"No readings yet.",
+readOf:"Reading of ",onSits:" sits",
+s6eyebrow:"Take it with you",s6title:"Export and import",
+s6body:"Copy the journal as text, or download a JSON backup — insurance for a new device or account.",
+copyBtn:"Copy as text",copied:"Copied ✓",exportBtn:"Download JSON backup",
+importTitle:"Import a backup",importBody:"Choose a previously exported JSON file. Sits and readings merge in — nothing is overwritten.",
+importOk:"Imported: ",importN:" items.",importBad:"That file isn't in this journal's format.",
+textHeader:"SIT SPOT JOURNAL — ",
+storageWarn:"Couldn't save this time — everything still works within this session."}};
+
+const FIRST_GATE=4, MORE_GATE=3;
+let state={version:1,lang:"vi",spot:null,sits:[],readings:[],lastReadCount:0};
+let pickedW=null,pendingRead=null;
+
+function S(){return STRINGS[state.lang];}
+async function loadState(){
+  try{const r=await window.storage.get("ssj_state");
+    if(r&&r.value){const p=JSON.parse(r.value);if(p&&p.version===1)state=p;}
+  }catch(e){}
+}
+async function saveState(){
+  try{await window.storage.set("ssj_state",JSON.stringify(state));}
+  catch(e){flashNotice(S().storageWarn);}
+}
+function flashNotice(msg){
+  const n=document.createElement("p");n.className="notice";n.textContent=msg;
+  document.querySelector(".screen.on").prepend(n);setTimeout(()=>n.remove(),4000);
+}
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(el=>{
+    const k=el.getAttribute("data-s");if(s[k])el.textContent=s[k];});
+  document.getElementById("langVi").classList.toggle("on",state.lang==="vi");
+  document.getElementById("langEn").classList.toggle("on",state.lang==="en");
+  document.getElementById("startBtn").textContent=state.spot?s.startContinue:s.start;
+  document.getElementById("copyBtn").textContent=s.copyBtn;
+  document.getElementById("resetBtn").style.display=state.spot?"":"none";
+  document.getElementById("resetBtn").textContent=s.resetBtn;
+  document.documentElement.lang=state.lang;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s3")renderJournal();
+  if(cur&&cur.id==="s5")renderReadings();
+  if(cur&&cur.id==="s4"&&pendingRead)showReading();
+}
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  window.scrollTo({top:0});
+  if(id==="s3")renderJournal();
+  if(id==="s5")renderReadings();
+  if(id==="s1")applyStrings();
+}
+
+/* ---------- S1 ---------- */
+function startFlow(){
+  if(state.spot)go("s3");
+  else{document.getElementById("spotName").value="";
+    document.getElementById("spotDesc").value="";checkSpot();go("s2");}
+}
+function askReset(){document.getElementById("resetConfirm").style.display="";
+  document.getElementById("resetWord").value="";}
+function cancelReset(){document.getElementById("resetConfirm").style.display="none";}
+async function doReset(){
+  if(document.getElementById("resetWord").value.trim().toUpperCase()!==S().resetWord)return;
+  state.spot=null;state.sits=[];state.readings=[];state.lastReadCount=0;
+  try{await window.storage.delete("ssj_state");}catch(e){}
+  await saveState();cancelReset();applyStrings();
+}
+
+/* ---------- S2 SPOT ---------- */
+function checkSpot(){
+  const nm=document.getElementById("spotName").value.trim();
+  const ds=document.getElementById("spotDesc").value;
+  const s=S(),n=ds.length,ok=n>=80&&nm.length>=2;
+  const c=document.getElementById("spotCount");
+  c.textContent=(n>=80?s.descOk:s.descNeed)+n+" / 80";
+  c.classList.toggle("ok",n>=80);
+  document.getElementById("spotNext").disabled=!ok;
+}
+async function saveSpot(){
+  state.spot={name:document.getElementById("spotName").value.trim(),
+    description:document.getElementById("spotDesc").value,
+    startedAt:new Date().toISOString()};
+  await saveState();go("s3");
+}
+
+/* ---------- S3 JOURNAL ---------- */
+function renderW(){
+  const s=S(),g=document.getElementById("wGroup");g.innerHTML="";
+  s.weathers.forEach((w,i)=>{
+    const b=document.createElement("button");
+    b.className="wchip"+(pickedW===i?" on":"");
+    b.textContent=w;
+    b.onclick=()=>{pickedW=(pickedW===i?null:i);renderW();};
+    g.appendChild(b);});
+}
+function checkSit(){
+  const v=document.getElementById("sitBox").value;
+  const s=S(),n=v.length,ok=n>=60;
+  const c=document.getElementById("sitCount");
+  c.textContent=(ok?s.sitOk:s.sitNeed)+n+" / 60";
+  c.classList.toggle("ok",ok);
+  document.getElementById("sitBtn").disabled=!ok;
+}
+async function addSit(){
+  const note=document.getElementById("sitBox").value;
+  state.sits.push({id:"t_"+Date.now(),at:new Date().toISOString(),
+    note:note,weather:pickedW!==null?pickedW:null});
+  document.getElementById("sitBox").value="";pickedW=null;
+  await saveState();renderJournal();
+}
+function renderJournal(){
+  const s=S();
+  document.getElementById("spotNm").textContent=state.spot?state.spot.name:"";
+  document.getElementById("spotDs").textContent=state.spot?state.spot.description:"";
+  renderW();checkSit();
+  const list=document.getElementById("sitList");list.innerHTML="";
+  state.sits.slice().reverse().forEach(t=>{
+    const d=document.createElement("div");d.className="sit";
+    const tm=document.createElement("p");tm.className="tm";
+    tm.textContent=s.sitOf+t.at.slice(0,10);
+    if(t.weather!==null&&s.weathers[t.weather]){
+      const wx=document.createElement("span");wx.className="wx";
+      wx.textContent=" · "+s.weathers[t.weather];tm.appendChild(wx);}
+    const p=document.createElement("p");p.textContent=t.note;
+    d.appendChild(tm);d.appendChild(p);list.appendChild(d);});
+  const n=state.sits.length,newSince=n-state.lastReadCount;
+  const btn=document.getElementById("readBtn"),note=document.getElementById("readGateNote");
+  const firstOk=n>=FIRST_GATE;
+  const moreOk=state.readings.length===0||newSince>=MORE_GATE;
+  if(firstOk&&moreOk){btn.textContent=s.readBtn;btn.disabled=false;note.style.display="none";}
+  else{btn.textContent=s.readBtnLocked;btn.disabled=true;note.style.display="";
+    note.textContent=!firstOk?s.gateFirst+n+" / "+FIRST_GATE
+      :s.gateMore+(MORE_GATE-newSince)+s.gateMore2;}
+  document.getElementById("archBtn").style.display=state.readings.length?"":"none";
+}
+
+/* ---------- S4 : THE API MOMENT ---------- */
+function toReading(){go("s4");runReading();}
+function buildPrompt(){
+  const s=S();
+  const lines=state.sits.map(t=>
+    t.at.slice(0,10)+(t.weather!==null&&s.weathers[t.weather]?" ("+STRINGS.en.weathers[t.weather]+")":"")
+    +" — "+t.note).join("\n\n");
+  return `You are the reading engine inside "Sit Spot Journal", a nature-connection tool by Vietnamese psychologist TS. BS. Vũ Phi Yên, based on the classic "sit spot" practice: returning to one outdoor place repeatedly and observing.
+
+THE SPOT (their words): ${state.spot.name} — ${state.spot.description}
+
+THEIR SITS, in order (${state.sits.length} entries; each is date, optional weather, and what they noticed):
+${lines}
+
+Read the whole journal along TWO axes and return:
+- "place_changes": 2-4 sentences on what is changing IN THE PLACE across their sits — seasons turning, light shifting, creatures appearing or leaving, human traces. Cite their own observations verbatim as evidence. Only claim what their notes actually show.
+- "you_changes": 2-4 sentences on what is changing IN THE OBSERVER — are their notes getting more specific, noticing smaller things, naming sounds they missed at first, lingering on different senses? This is the mirror axis: the journal records the place, but it also records the quality of their attention. Cite the evolution with examples from early vs. late entries. Be honest — if their attention hasn't shifted yet, say what stage it's at without flattery.
+- "thread": ONE quiet thread that runs through multiple sits — a recurring creature, a sound, a preoccupation in their writing, a time-of-day pattern. Something they likely haven't noticed connecting.
+- "watch_for": ONE specific, concrete thing to watch for on the NEXT sit — grounded in the thread or the season (e.g., "the same bird usually arrives in your first ten minutes — this time, watch what it does after landing"). It must be checkable in a single sit.
+- If the journal is thin, say which axis needs more sits and what kind of noticing would feed it.
+- Tone: quiet, precise, zero mysticism-inflation. The practice is ordinary attention, honored.
+- Respond in ${state.lang==="vi"?"Vietnamese":"English"}.
+
+Respond ONLY with a JSON object, no markdown fences, no preamble:
+{"place_changes":"...","you_changes":"...","thread":"...","watch_for":"..."}`;
+}
+async function runReading(){
+  document.getElementById("reading").style.display="";
+  document.getElementById("retryCard").style.display="none";
+  document.getElementById("readResult").style.display="none";
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1500,
+        messages:[{role:"user",content:buildPrompt()}]})});
+    const data=await res.json();
+    const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+    const parsed=JSON.parse(text.replace(/```json|```/g,"").trim());
+    const ok=["place_changes","you_changes","thread","watch_for"]
+      .every(k=>typeof parsed[k]==="string"&&parsed[k].trim());
+    if(!ok)throw new Error("fields");
+    pendingRead=parsed;showReading();
+  }catch(e){
+    document.getElementById("reading").style.display="none";
+    document.getElementById("retryCard").style.display="";
+  }
+}
+function showReading(){
+  document.getElementById("reading").style.display="none";
+  document.getElementById("readResult").style.display="";
+  document.getElementById("rPlace").textContent=pendingRead.place_changes;
+  document.getElementById("rYou").textContent=pendingRead.you_changes;
+  document.getElementById("rThread").textContent=pendingRead.thread;
+  document.getElementById("rWatch").textContent=pendingRead.watch_for;
+}
+async function keepReading(){
+  state.readings.push({id:"r_"+Date.now(),createdAt:new Date().toISOString(),
+    sitCount:state.sits.length,
+    place_changes:pendingRead.place_changes,you_changes:pendingRead.you_changes,
+    thread:pendingRead.thread,watch_for:pendingRead.watch_for});
+  state.lastReadCount=state.sits.length;
+  pendingRead=null;
+  await saveState();go("s5");
+}
+
+/* ---------- S5 READINGS ---------- */
+function renderReadings(){
+  const s=S(),list=document.getElementById("readList");list.innerHTML="";
+  document.getElementById("readDetail").style.display="none";
+  if(!state.readings.length){const p=document.createElement("p");p.className="muted-text";
+    p.textContent=s.noReads;list.appendChild(p);}
+  state.readings.slice().reverse().forEach(r=>{
+    const it=document.createElement("div");it.className="readitem";
+    it.setAttribute("role","button");it.setAttribute("tabindex","0");
+    const t=document.createElement("p");t.className="t";
+    t.textContent=s.readOf+r.createdAt.slice(0,10)+" · "+r.sitCount+s.onSits;
+    const p=document.createElement("p");p.className="muted-text";
+    p.textContent=r.thread.slice(0,110)+(r.thread.length>110?"…":"");
+    it.appendChild(t);it.appendChild(p);
+    it.onclick=()=>showRead(r);
+    it.onkeydown=e=>{if(e.key==="Enter")showRead(r);};
+    list.appendChild(it);});
+}
+function showRead(r){
+  const s=S(),box=document.getElementById("readDetail");box.style.display="";box.innerHTML="";
+  [["placeLabel","place_changes"],["youLabel","you_changes"],
+   ["threadLabel","thread"],["watchLabel","watch_for"]].forEach(pair=>{
+    const l=document.createElement("p");l.className="r-label";l.textContent=s[pair[0]];box.appendChild(l);
+    const p=document.createElement("p");p.textContent=r[pair[1]];
+    if(pair[1]==="watch_for")p.className="r-watch";box.appendChild(p);});
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ---------- S6 EXPORT / IMPORT ---------- */
+function journalAsText(){
+  const s=S();let out=s.textHeader+(state.spot?state.spot.name:"")+" — "
+    +new Date().toISOString().slice(0,10)+"\n\n";
+  state.sits.forEach(t=>{
+    out+=t.at.slice(0,10)
+      +(t.weather!==null&&s.weathers[t.weather]?" · "+s.weathers[t.weather]:"")
+      +"\n"+t.note+"\n\n";});
+  state.readings.forEach(r=>{
+    out+="=== "+s.readOf+r.createdAt.slice(0,10)+" ===\n";
+    out+=s.threadLabel+": "+r.thread+"\n"+s.watchLabel.replace("↗ ","")+": "+r.watch_for+"\n\n";});
+  return out;
+}
+async function copyText(){
+  try{await navigator.clipboard.writeText(journalAsText());}
+  catch(e){const ta=document.createElement("textarea");ta.value=journalAsText();
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  document.getElementById("copyBtn").textContent=S().copied;
+  setTimeout(applyStrings,2000);
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="sit-spot-journal-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+}
+function importJSON(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const msg=document.getElementById("importMsg");
+  const reader=new FileReader();
+  reader.onload=async()=>{
+    try{
+      const p=JSON.parse(reader.result);
+      if(!p||p.version!==1||!Array.isArray(p.sits))throw new Error("format");
+      const sids=new Set(state.sits.map(x=>x.id));
+      const rids=new Set(state.readings.map(x=>x.id));
+      let added=0;
+      p.sits.forEach(t=>{
+        if(t&&t.id&&!sids.has(t.id)&&typeof t.note==="string"){
+          state.sits.push(t);sids.add(t.id);added++;}});
+      (p.readings||[]).forEach(r=>{
+        if(r&&r.id&&!rids.has(r.id)){state.readings.push(r);rids.add(r.id);added++;}});
+      state.sits.sort((a,b)=>a.at<b.at?-1:1);
+      state.readings.sort((a,b)=>a.createdAt<b.createdAt?-1:1);
+      if(!state.spot&&p.spot)state.spot=p.spot;
+      state.lastReadCount=Math.min(state.lastReadCount,state.sits.length);
+      await saveState();
+      msg.style.display="";msg.textContent=S().importOk+added+S().importN;
+    }catch(e){msg.style.display="";msg.textContent=S().importBad;}
+    ev.target.value="";
+  };
+  reader.readAsText(f);
+}
+
+/* ---------- INIT ---------- */
+(async function(){
+  await loadState();
+  applyStrings();
+  go("s1");
+})();
+</script>
+</body>
+</html>

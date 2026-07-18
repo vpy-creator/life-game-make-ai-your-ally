@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<div style="max-width:680px;margin:0 auto;padding:1.4rem 1.2rem 0;">
+<div style="background:#f7ead4;border:1px solid #cfdee6;border-radius:10px;padding:1.3rem 1.4rem;font-family:'Candara','Segoe UI',sans-serif;">
+<p style="font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#b97a1f;margin:0 0 .6rem;">○ Trước khi bắt đầu</p>
+<p style="font-size:16px;line-height:1.85;letter-spacing:.3px;color:#33454f;margin:0 0 1rem;">Công cụ này (bản L4 đầy đủ, có AI hoạt động live bên trong) thực sự chạy trên nền tảng Claude AI. Nếu chưa có tài khoản, bạn tạo một tài khoản Claude miễn phí và đăng nhập tại claude.ai. Sau đó nhấn nút bên dưới để mở Sổ Cái Năng Lượng phiên bản đầy đủ. Trong lúc chờ đợi, bạn có thể dùng ở đây, phiên bản ở mức L3 - sao lưu tại trình duyệt này.</p>
+<a href="https://claude.ai/public/artifacts/28cb9a44-bdad-47cc-8021-92d02fab18b5" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#d99a44;color:#f6fafc;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;font-weight:600;padding:.6rem 1.6rem;border-radius:9px;text-decoration:none;">Mở Sổ Cái Năng Lượng L4 →</a>
+</div>
+</div>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Cái Năng Lượng · Energy Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:680px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}.spin{animation:none}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.3rem;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+button:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover:not(:disabled){background:var(--amber-deep);}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem;}
+.row.spread{justify-content:space-between;}
+input[type=text]{width:100%;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;
+line-height:1.8;color:var(--ink);background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;padding:.8rem 1rem;}
+input:focus{outline:2px solid var(--amber);outline-offset:1px;}
+.lvlgroup{display:flex;gap:8px;margin:.8rem 0;flex-wrap:wrap;}
+.lvl{flex:1;min-width:56px;min-height:56px;border-radius:10px;border:1px solid var(--hair);
+background:var(--powder-pale);text-align:center;line-height:1.3;padding:.4rem;}
+.lvl .sym{display:block;font-size:20px;font-family:'Playfair Display',serif;font-weight:700;}
+.lvl .lb{font-size:11px;color:var(--muted);}
+.lvl.on{border-width:2px;font-weight:600;}
+.lvl.lm2.on{background:#f0ddd5;border-color:var(--rust);}
+.lvl.lm1.on{background:var(--mist);border-color:var(--muted);}
+.lvl.l0.on{background:var(--powder);border-color:var(--hair);}
+.lvl.l1.on{background:var(--amber-pale);border-color:var(--amber);}
+.lvl.l2.on{background:var(--amber-pale);border-color:var(--amber-deep);}
+.entry{display:flex;align-items:center;gap:10px;background:var(--powder-pale);
+border:1px solid var(--hair);border-radius:10px;padding:.6rem .9rem;margin:.5rem 0;}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+.dot.lm2{background:var(--rust);}
+.dot.lm1{background:var(--muted);}
+.dot.l0{background:var(--hair);}
+.dot.l1{background:var(--amber);}
+.dot.l2{background:var(--amber-deep);}
+.entry .act{flex:1;line-height:1.5;}
+.entry .tm{font-size:12px;color:var(--muted);white-space:nowrap;}
+.entry .del{min-height:36px;min-width:36px;padding:0;border-radius:50%;border:none;
+background:var(--mist);color:var(--muted);font-size:14px;}
+.daybar{display:flex;gap:3px;align-items:center;margin:.3rem 0 1rem;}
+.seg{height:10px;border-radius:3px;flex:1;max-width:26px;}
+.datehead{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--amber-deep);
+font-family:'Playfair Display',serif;margin-top:1.2rem;}
+.loading{text-align:center;padding:3rem 1rem;}
+.spin{display:inline-block;font-size:34px;color:var(--amber);animation:rot 2s linear infinite;}
+@keyframes rot{to{transform:rotate(360deg)}}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1.2rem 1.3rem;margin:1.2rem 0;}
+.highlight h3{color:var(--amber-deep);margin:0 0 .5rem;}
+.r-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--amber-deep);
+font-family:'Playfair Display',serif;margin-top:.9rem;}
+.r-exp{background:var(--amber-pale);border-radius:8px;padding:.6rem .9rem;margin-top:.3rem;}
+.readitem{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.9rem 1.1rem;margin:.7rem 0;cursor:pointer;}
+.readitem .t{font-size:13px;color:var(--amber-deep);font-family:'Playfair Display',serif;
+letter-spacing:1.5px;text-transform:uppercase;}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+.muted-text{color:var(--muted);font-size:14px;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+.center{text-align:center;}
+hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{padding:2.4rem 2rem 4rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- S1 WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
+<p class="muted-text" data-s="privacy"></p>
+<div class="row">
+<button class="btn-primary" onclick="go('s2')" id="startBtn"></button>
+</div>
+<div class="row"><button class="btn-ghost" id="resetBtn" onclick="askReset()" style="display:none"></button></div>
+<div id="resetConfirm" style="display:none">
+<p class="notice" data-s="resetWarn"></p>
+<input type="text" id="resetWord" autocomplete="off">
+<div class="row"><button class="btn-primary" onclick="doReset()" data-s="resetDo"></button>
+<button onclick="cancelReset()" data-s="cancel"></button></div>
+</div>
+</section>
+
+<!-- S2 LEDGER (HUB) -->
+<section class="screen" id="s2">
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<h2 data-s="s2title"></h2>
+<p class="muted-text" data-s="s2hint"></p>
+<input type="text" id="actBox" maxlength="120" oninput="checkAdd()">
+<div class="lvlgroup" id="lvlGroup"></div>
+<div class="row">
+<button class="btn-primary" id="addBtn" onclick="addEntry()" disabled data-s="log"></button>
+</div>
+<hr>
+<div id="ledgerList"></div>
+<div class="row">
+<button class="btn-primary" id="readBtn" onclick="toReading()"></button>
+<button onclick="go('s4')" id="archBtn" style="display:none" data-s="toReadings"></button>
+<button onclick="go('s5')" data-s="toExport"></button>
+<button onclick="go('s1')" data-s="home"></button>
+</div>
+<p class="muted-text" id="readGateNote" style="display:none"></p>
+</section>
+
+<!-- S3 READING (API) -->
+<section class="screen" id="s3">
+<div class="eyebrow">↗ <span data-s="s3eyebrow"></span></div>
+<div id="reading" class="loading"><div class="spin">⟳</div><p data-s="readingMsg"></p></div>
+<div id="retryCard" style="display:none">
+<div class="highlight"><h3 data-s="retryTitle"></h3><p data-s="retryBody"></p></div>
+<div class="row"><button class="btn-primary" onclick="runReading()" data-s="retryBtn"></button>
+<button onclick="go('s2')" data-s="backLedger"></button></div>
+</div>
+<div id="readResult" style="display:none">
+<h2 data-s="resultTitle"></h2>
+<p class="r-label" data-s="chargersLabel"></p><p id="rChargers"></p>
+<p class="r-label" data-s="drainersLabel"></p><p id="rDrainers"></p>
+<p class="r-label" data-s="hiddenLabel"></p><p id="rHidden"></p>
+<p class="r-label" data-s="expLabel"></p><p class="r-exp" id="rExp"></p>
+<div class="row center" style="justify-content:center">
+<button class="btn-primary" onclick="keepReading()" data-s="keep"></button>
+</div>
+</div>
+</section>
+
+<!-- S4 READINGS ARCHIVE -->
+<section class="screen" id="s4">
+<div class="eyebrow">⟳ <span data-s="s4eyebrow"></span></div>
+<h2 data-s="s4title"></h2>
+<p class="muted-text" data-s="s4hint"></p>
+<div id="readList"></div>
+<div id="readDetail" style="display:none"></div>
+<div class="row">
+<button class="btn-primary" onclick="go('s2')" data-s="backLedger"></button>
+</div>
+</section>
+
+<!-- S5 EXPORT / IMPORT -->
+<section class="screen" id="s5">
+<div class="eyebrow">→ <span data-s="s5eyebrow"></span></div>
+<h2 data-s="s5title"></h2>
+<p data-s="s5body"></p>
+<div class="row">
+<button class="btn-primary" onclick="copyText()" id="copyBtn"></button>
+<button onclick="exportJSON()" data-s="exportBtn"></button>
+</div>
+<hr>
+<h3 data-s="importTitle"></h3>
+<p class="muted-text" data-s="importBody"></p>
+<input type="file" id="importFile" accept=".json,application/json" onchange="importJSON(event)"
+style="margin:.6rem 0;font-size:16px;">
+<p class="notice" id="importMsg" style="display:none"></p>
+<div class="row"><button onclick="go('s2')" data-s="backLedger"></button></div>
+</section>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 1 · Cấp 4",title:"Sổ Cái Năng Lượng",
+promise:"Tiền có sổ cái. Năng lượng của bạn, thứ tài sản quý hơn, thì chưa. Sổ này ghi từng khoản thu chi, rồi đọc ra quy luật.",
+howTitle:"↗ Sổ cái vận hành như thế nào",
+howBody:"Mỗi lần để ý thấy năng lượng đổi (sau một cuộc họp, một cuộc gọi, một giấc trưa) bạn ghi một dòng: việc gì, nạp hay rút, mức nào. Vài giây thôi. Khi sổ đủ dày, trợ lý AI đọc toàn bộ và trả về: điều gì thật sự nạp cho bạn, điều gì âm thầm rút, một quy luật khó thấy, và một thí nghiệm 7 ngày.",
+privacy:"Mọi thứ lưu riêng trong tài khoản Claude của bạn. Sổ chỉ hữu ích khi bạn ghi thật, kể cả những khoản rút khó thừa nhận.",
+start:"Mở sổ",
+resetBtn:"Xóa toàn bộ và bắt đầu lại",
+resetWarn:"Việc này xóa vĩnh viễn mọi ghi chép và mọi lần đọc sổ. Gõ XÓA để xác nhận.",
+resetDo:"Xóa vĩnh viễn",cancel:"Thôi",resetWord:"XÓA",
+s2eyebrow:"Sổ cái",s2title:"Ghi một khoản",
+s2hint:"Việc gì vừa xảy ra? Ghi ngắn, rồi chọn xem nó đã làm gì với năng lượng của bạn.",
+levels:[{s:"−−",l:"Kiệt"},{s:"−",l:"Hao"},{s:"·",l:"Trung tính"},{s:"+",l:"Nạp"},{s:"++",l:"Đầy"}],
+log:"Ghi vào sổ ✓",
+today:"Hôm nay",
+readBtn:"Đọc sổ ↗",readBtnLocked:"Đọc sổ (chưa đủ)",
+gateFirst:"Cần ít nhất 8 ghi chép để đọc sổ lần đầu, hiện có ",
+gateMore:"Cần thêm ",gateMore2:" ghi chép mới kể từ lần đọc trước.",
+toReadings:"Các lần đọc",toExport:"Xuất / Nhập",home:"Trang đầu",
+s3eyebrow:"Đọc sổ",readingMsg:"Đang đọc sổ cái của bạn…",
+retryTitle:"Cần thử lại",retryBody:"Kết nối chưa thành. Sổ của bạn vẫn còn nguyên.",
+retryBtn:"Thử lại",backLedger:"← Về sổ cái",
+resultTitle:"Bản đọc sổ",
+chargersLabel:"Nguồn nạp thật",drainersLabel:"Khoản rút thầm lặng",
+hiddenLabel:"Quy luật khó thấy",expLabel:"↗ Thí nghiệm 7 ngày",
+keep:"Lưu bản đọc ✓",
+s4eyebrow:"Lưu trữ",s4title:"Các bản đọc sổ",
+s4hint:"Chạm vào một bản đọc để xem lại.",
+noReads:"Chưa có bản đọc nào.",
+readOf:"Bản đọc ",onEntries:" ghi chép",
+s5eyebrow:"Mang theo",s5title:"Xuất và nhập",
+s5body:"Sao chép sổ thành văn bản, hoặc tải bản lưu JSON, phòng khi đổi thiết bị hay tài khoản.",
+copyBtn:"Sao chép văn bản",copied:"Đã sao chép ✓",exportBtn:"Tải bản lưu JSON",
+importTitle:"Nhập bản lưu",importBody:"Chọn tệp JSON đã xuất trước đây. Ghi chép và bản đọc sẽ được gộp vào, không ghi đè.",
+importOk:"Đã nhập: ",importN:" mục.",importBad:"Tệp chưa đúng định dạng bản lưu của sổ này.",
+textHeader:"SỔ CÁI NĂNG LƯỢNG · ",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
+en:{
+eyebrow:"Life Game · Theme 1 · Level 4",title:"Energy Ledger",
+promise:"Money gets a ledger. Your energy — the scarcer asset — doesn't. This one records every deposit and withdrawal, then reads the pattern.",
+howTitle:"↗ How the ledger works",
+howBody:"Each time you notice your energy shift — after a meeting, a call, a nap — you log one line: what happened, deposit or withdrawal, how much. Seconds each. When the ledger is thick enough, the AI assistant reads all of it and returns: what genuinely recharges you, what quietly drains you, one hard-to-see pattern, and a 7-day experiment.",
+privacy:"Everything is stored privately in your own Claude account. The ledger only works if you log honestly — including the withdrawals that are hard to admit.",
+start:"Open the ledger",
+resetBtn:"Erase everything and start over",
+resetWarn:"This permanently erases every entry and every reading. Type ERASE to confirm.",
+resetDo:"Erase permanently",cancel:"Cancel",resetWord:"ERASE",
+s2eyebrow:"The ledger",s2title:"Log an entry",
+s2hint:"What just happened? Keep it short — then mark what it did to your energy.",
+levels:[{s:"−−",l:"Drained"},{s:"−",l:"Dip"},{s:"·",l:"Neutral"},{s:"+",l:"Charge"},{s:"++",l:"Full"}],
+log:"Log it ✓",
+today:"Today",
+readBtn:"Read the ledger ↗",readBtnLocked:"Read the ledger (not yet)",
+gateFirst:"At least 8 entries are needed for a first reading — currently ",
+gateMore:"Need ",gateMore2:" more new entries since the last reading.",
+toReadings:"Readings",toExport:"Export / Import",home:"Home",
+s3eyebrow:"Reading",readingMsg:"Reading your ledger…",
+retryTitle:"Needs another try",retryBody:"The connection didn't hold. Your ledger is intact.",
+retryBtn:"Retry",backLedger:"← Back to ledger",
+resultTitle:"The reading",
+chargersLabel:"True chargers",drainersLabel:"Silent withdrawals",
+hiddenLabel:"The hard-to-see pattern",expLabel:"↗ 7-day experiment",
+keep:"Keep this reading ✓",
+s4eyebrow:"Archive",s4title:"Ledger readings",
+s4hint:"Tap a reading to review it.",
+noReads:"No readings yet.",
+readOf:"Reading of ",onEntries:" entries",
+s5eyebrow:"Take it with you",s5title:"Export and import",
+s5body:"Copy the ledger as text, or download a JSON backup — insurance for a new device or account.",
+copyBtn:"Copy as text",copied:"Copied ✓",exportBtn:"Download JSON backup",
+importTitle:"Import a backup",importBody:"Choose a previously exported JSON file. Entries and readings merge in — nothing is overwritten.",
+importOk:"Imported: ",importN:" items.",importBad:"That file isn't in this ledger's format.",
+textHeader:"ENERGY LEDGER — ",
+storageWarn:"Couldn't save this time — everything still works within this session."}};
+
+const LVLS=[-2,-1,0,1,2];
+const LCLASS={"-2":"lm2","-1":"lm1","0":"l0","1":"l1","2":"l2"};
+const LCOLOR={"-2":"var(--rust)","-1":"var(--muted)","0":"var(--hair)","1":"var(--amber)","2":"var(--amber-deep)"};
+const FIRST_GATE=8, MORE_GATE=5;
+let state={version:1,lang:"vi",entries:[],readings:[],lastReadCount:0};
+let pickedLvl=null,pendingRead=null;
+
+function S(){return STRINGS[state.lang];}
+async function loadState(){
+  try{const r=await window.storage.get("enl_state");
+    if(r&&r.value){const p=JSON.parse(r.value);if(p&&p.version===1)state=p;}
+  }catch(e){}
+}
+async function saveState(){
+  try{await window.storage.set("enl_state",JSON.stringify(state));}
+  catch(e){flashNotice(S().storageWarn);}
+}
+function flashNotice(msg){
+  const n=document.createElement("p");n.className="notice";n.textContent=msg;
+  document.querySelector(".screen.on").prepend(n);setTimeout(()=>n.remove(),4000);
+}
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(el=>{
+    const k=el.getAttribute("data-s");if(s[k])el.textContent=s[k];});
+  document.getElementById("langVi").classList.toggle("on",state.lang==="vi");
+  document.getElementById("langEn").classList.toggle("on",state.lang==="en");
+  document.getElementById("startBtn").textContent=s.start;
+  document.getElementById("copyBtn").textContent=s.copyBtn;
+  document.getElementById("resetBtn").style.display=state.entries.length?"":"none";
+  document.getElementById("resetBtn").textContent=s.resetBtn;
+  document.documentElement.lang=state.lang;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s2")renderLedger();
+  if(cur&&cur.id==="s4")renderReadings();
+  if(cur&&cur.id==="s3"&&pendingRead)showReading();
+}
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  window.scrollTo({top:0});
+  if(id==="s2")renderLedger();
+  if(id==="s4")renderReadings();
+  if(id==="s1")applyStrings();
+}
+
+/* ---------- S1 ---------- */
+function askReset(){document.getElementById("resetConfirm").style.display="";
+  document.getElementById("resetWord").value="";}
+function cancelReset(){document.getElementById("resetConfirm").style.display="none";}
+async function doReset(){
+  if(document.getElementById("resetWord").value.trim().toUpperCase()!==S().resetWord)return;
+  state.entries=[];state.readings=[];state.lastReadCount=0;
+  try{await window.storage.delete("enl_state");}catch(e){}
+  await saveState();cancelReset();applyStrings();
+}
+
+/* ---------- S2 LEDGER ---------- */
+function renderLvls(){
+  const s=S(),g=document.getElementById("lvlGroup");g.innerHTML="";
+  LVLS.forEach((v,i)=>{
+    const b=document.createElement("button");
+    b.className="lvl "+LCLASS[String(v)]+(pickedLvl===v?" on":"");
+    const sym=document.createElement("span");sym.className="sym";sym.textContent=s.levels[i].s;
+    const lb=document.createElement("span");lb.className="lb";lb.textContent=s.levels[i].l;
+    b.appendChild(sym);b.appendChild(lb);
+    b.onclick=()=>{pickedLvl=v;renderLvls();checkAdd();};
+    g.appendChild(b);});
+}
+function checkAdd(){
+  const act=document.getElementById("actBox").value.trim();
+  document.getElementById("addBtn").disabled=!(act.length>=3&&pickedLvl!==null);
+}
+async function addEntry(){
+  const act=document.getElementById("actBox").value.trim();
+  state.entries.push({id:"e_"+Date.now(),at:new Date().toISOString(),
+    activity:act,level:pickedLvl});
+  document.getElementById("actBox").value="";pickedLvl=null;
+  await saveState();renderLedger();
+}
+function renderLedger(){
+  renderLvls();checkAdd();
+  const s=S(),list=document.getElementById("ledgerList");list.innerHTML="";
+  const byDay={};
+  state.entries.forEach(e=>{
+    const d=e.at.slice(0,10);(byDay[d]=byDay[d]||[]).push(e);});
+  Object.keys(byDay).sort().reverse().slice(0,7).forEach(day=>{
+    const head=document.createElement("p");head.className="datehead";
+    head.textContent=(day===new Date().toISOString().slice(0,10)?s.today:day);
+    list.appendChild(head);
+    const bar=document.createElement("div");bar.className="daybar";
+    byDay[day].forEach(e=>{
+      const seg=document.createElement("span");seg.className="seg";
+      seg.style.background=LCOLOR[String(e.level)];
+      bar.appendChild(seg);});
+    list.appendChild(bar);
+    byDay[day].slice().reverse().forEach(e=>{
+      const it=document.createElement("div");it.className="entry";
+      const dot=document.createElement("span");dot.className="dot "+LCLASS[String(e.level)];
+      const act=document.createElement("span");act.className="act";act.textContent=e.activity;
+      const tm=document.createElement("span");tm.className="tm";tm.textContent=e.at.slice(11,16);
+      const del=document.createElement("button");del.className="del";del.textContent="×";
+      del.setAttribute("aria-label","delete");
+      del.onclick=async()=>{state.entries=state.entries.filter(x=>x.id!==e.id);
+        await saveState();renderLedger();};
+      it.appendChild(dot);it.appendChild(act);it.appendChild(tm);it.appendChild(del);
+      list.appendChild(it);});
+  });
+  const n=state.entries.length,newSince=n-state.lastReadCount;
+  const btn=document.getElementById("readBtn"),note=document.getElementById("readGateNote");
+  const firstOk=n>=FIRST_GATE;
+  const moreOk=state.readings.length===0||newSince>=MORE_GATE;
+  if(firstOk&&moreOk){btn.textContent=s.readBtn;btn.disabled=false;note.style.display="none";}
+  else{btn.textContent=s.readBtnLocked;btn.disabled=true;note.style.display="";
+    note.textContent=!firstOk?s.gateFirst+n+" / "+FIRST_GATE
+      :s.gateMore+(MORE_GATE-newSince)+s.gateMore2;}
+  document.getElementById("archBtn").style.display=state.readings.length?"":"none";
+}
+
+/* ---------- S3 : THE API MOMENT ---------- */
+function toReading(){go("s3");runReading();}
+function buildPrompt(){
+  const lines=state.entries.map(e=>
+    e.at.slice(0,16).replace("T"," ")+" · "+e.activity+" · "+(e.level>0?"+":"")+e.level).join("\n");
+  return `You are the reading engine inside "Energy Ledger", a self-knowledge tool by Vietnamese psychologist TS. BS. Vũ Phi Yên. The user has logged energy entries: each line is "date time · activity · level" where level runs from -2 (drained) to +2 (fully charged).
+
+THEIR LEDGER (${state.entries.length} entries):
+${lines}
+
+Read the whole ledger and return:
+- "chargers": 2-4 sentences naming what GENUINELY recharges this person — cite their specific activities verbatim as evidence. Distinguish real chargers from mere neutrals.
+- "drainers": 2-4 sentences naming the silent withdrawals — especially recurring ones they may not have connected. Cite entries verbatim. Honest, never judgmental.
+- "hidden_pattern": ONE non-obvious pattern a person can't easily see in their own data — timing effects (what precedes drains), sequence effects (what recovers what), people effects, day-of-week rhythms. Only claim what the data actually shows; if the ledger is thin, say what pattern is EMERGING and what to log more of to confirm it.
+- "experiment": ONE concrete 7-day experiment — a specific rearrangement (move X before Y, add a buffer after Z, protect one hour) that tests the pattern. Something implementable Monday morning, not a virtue.
+- Ground every claim in their entries. Generic wellness advice is a failure.
+- Respond in ${state.lang==="vi"?"Vietnamese":"English"}.
+
+Respond ONLY with a JSON object, no markdown fences, no preamble:
+{"chargers":"...","drainers":"...","hidden_pattern":"...","experiment":"..."}`;
+}
+async function runReading(){
+  document.getElementById("reading").style.display="";
+  document.getElementById("retryCard").style.display="none";
+  document.getElementById("readResult").style.display="none";
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1500,
+        messages:[{role:"user",content:buildPrompt()}]})});
+    const data=await res.json();
+    const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+    const parsed=JSON.parse(text.replace(/```json|```/g,"").trim());
+    const ok=["chargers","drainers","hidden_pattern","experiment"]
+      .every(k=>typeof parsed[k]==="string"&&parsed[k].trim());
+    if(!ok)throw new Error("fields");
+    pendingRead=parsed;showReading();
+  }catch(e){
+    document.getElementById("reading").style.display="none";
+    document.getElementById("retryCard").style.display="";
+  }
+}
+function showReading(){
+  document.getElementById("reading").style.display="none";
+  document.getElementById("readResult").style.display="";
+  document.getElementById("rChargers").textContent=pendingRead.chargers;
+  document.getElementById("rDrainers").textContent=pendingRead.drainers;
+  document.getElementById("rHidden").textContent=pendingRead.hidden_pattern;
+  document.getElementById("rExp").textContent=pendingRead.experiment;
+}
+async function keepReading(){
+  state.readings.push({id:"r_"+Date.now(),createdAt:new Date().toISOString(),
+    entryCount:state.entries.length,
+    chargers:pendingRead.chargers,drainers:pendingRead.drainers,
+    hidden_pattern:pendingRead.hidden_pattern,experiment:pendingRead.experiment});
+  state.lastReadCount=state.entries.length;
+  pendingRead=null;
+  await saveState();go("s4");
+}
+
+/* ---------- S4 READINGS ---------- */
+function renderReadings(){
+  const s=S(),list=document.getElementById("readList");list.innerHTML="";
+  document.getElementById("readDetail").style.display="none";
+  if(!state.readings.length){const p=document.createElement("p");p.className="muted-text";
+    p.textContent=s.noReads;list.appendChild(p);}
+  state.readings.slice().reverse().forEach(r=>{
+    const it=document.createElement("div");it.className="readitem";
+    it.setAttribute("role","button");it.setAttribute("tabindex","0");
+    const t=document.createElement("p");t.className="t";
+    t.textContent=s.readOf+r.createdAt.slice(0,10)+" · "+r.entryCount+s.onEntries;
+    const p=document.createElement("p");p.className="muted-text";
+    p.textContent=r.hidden_pattern.slice(0,110)+(r.hidden_pattern.length>110?"…":"");
+    it.appendChild(t);it.appendChild(p);
+    it.onclick=()=>showRead(r);
+    it.onkeydown=e=>{if(e.key==="Enter")showRead(r);};
+    list.appendChild(it);});
+}
+function showRead(r){
+  const s=S(),box=document.getElementById("readDetail");box.style.display="";box.innerHTML="";
+  [["chargersLabel","chargers"],["drainersLabel","drainers"],
+   ["hiddenLabel","hidden_pattern"],["expLabel","experiment"]].forEach(pair=>{
+    const l=document.createElement("p");l.className="r-label";l.textContent=s[pair[0]];box.appendChild(l);
+    const p=document.createElement("p");p.textContent=r[pair[1]];
+    if(pair[1]==="experiment")p.className="r-exp";box.appendChild(p);});
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ---------- S5 EXPORT / IMPORT ---------- */
+function ledgerAsText(){
+  const s=S();let out=s.textHeader+new Date().toISOString().slice(0,10)+"\n\n";
+  state.entries.forEach(e=>{
+    out+=e.at.slice(0,16).replace("T"," ")+"  "+(e.level>0?"+":"")+e.level+"  "+e.activity+"\n";});
+  state.readings.forEach(r=>{
+    out+="\n=== "+s.readOf+r.createdAt.slice(0,10)+" ===\n";
+    out+=s.hiddenLabel+": "+r.hidden_pattern+"\n"+s.expLabel.replace("↗ ","")+": "+r.experiment+"\n";});
+  return out;
+}
+async function copyText(){
+  try{await navigator.clipboard.writeText(ledgerAsText());}
+  catch(e){const ta=document.createElement("textarea");ta.value=ledgerAsText();
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  document.getElementById("copyBtn").textContent=S().copied;
+  setTimeout(applyStrings,2000);
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="energy-ledger-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+}
+function importJSON(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const msg=document.getElementById("importMsg");
+  const reader=new FileReader();
+  reader.onload=async()=>{
+    try{
+      const p=JSON.parse(reader.result);
+      if(!p||p.version!==1||!Array.isArray(p.entries))throw new Error("format");
+      const eids=new Set(state.entries.map(x=>x.id));
+      const rids=new Set(state.readings.map(x=>x.id));
+      let added=0;
+      p.entries.forEach(e=>{
+        if(e&&e.id&&!eids.has(e.id)&&typeof e.activity==="string"){
+          state.entries.push(e);eids.add(e.id);added++;}});
+      (p.readings||[]).forEach(r=>{
+        if(r&&r.id&&!rids.has(r.id)){state.readings.push(r);rids.add(r.id);added++;}});
+      state.entries.sort((a,b)=>a.at<b.at?-1:1);
+      state.readings.sort((a,b)=>a.createdAt<b.createdAt?-1:1);
+      state.lastReadCount=Math.min(state.lastReadCount,state.entries.length);
+      await saveState();
+      msg.style.display="";msg.textContent=S().importOk+added+S().importN;
+    }catch(e){msg.style.display="";msg.textContent=S().importBad;}
+    ev.target.value="";
+  };
+  reader.readAsText(f);
+}
+
+/* ---------- INIT ---------- */
+(async function(){
+  await loadState();
+  applyStrings();
+  go("s1");
+})();
+</script>
+</body>
+</html>

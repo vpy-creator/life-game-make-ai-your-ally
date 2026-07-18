@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giải Mã Xung Đột · Conflict Decoder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:640px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}.breath{animation:none;transform:scale(.85)}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+.intro{font-size:15.5px;color:var(--ink);margin:.6rem 0 1.2rem;}
+.muted-text{color:var(--muted);font-size:14px;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover{background:var(--amber-deep);}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.4rem;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+.callout{background:var(--mist);border-left:3px solid var(--amber);
+border-radius:0 6px 6px 0;padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.4rem;}
+.boundary{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1.1rem 1.3rem;margin:1.4rem 0;font-size:15px;}
+.boundary h3{color:var(--amber-deep);margin-bottom:.3rem;}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+label,.fl{display:block;font-family:'Playfair Display',serif;font-size:12.5px;
+letter-spacing:1.5px;text-transform:uppercase;color:var(--amber-deep);margin:1.1rem 0 .45rem;}
+input[type=text],textarea,select{width:100%;padding:.7rem .85rem;background:var(--powder-pale);
+border:1px solid var(--hair);border-radius:8px;font-family:'Candara','Segoe UI',sans-serif;
+font-size:16px;color:var(--ink);line-height:1.6;}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--amber);
+box-shadow:0 0 0 2px rgba(217,154,68,.18);}
+textarea{resize:vertical;min-height:110px;}
+input[type=range]{width:100%;accent-color:var(--amber);min-height:44px;}
+.heatline{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);}
+.heatval{font-family:'Playfair Display',serif;font-size:26px;color:var(--amber-deep);}
+.stepmark{font-family:'Playfair Display',serif;font-size:11px;letter-spacing:3px;
+text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .6rem;}
+.chip{padding:.5rem .95rem;border:1px solid var(--hair);border-radius:20px;
+background:var(--powder-pale);cursor:pointer;font-size:14.5px;color:var(--ink);min-height:44px;}
+.chip.sel{background:var(--amber-deep);color:var(--powder-pale);border-color:var(--amber-deep);}
+.chipcat{font-family:'Playfair Display',serif;font-size:10.5px;letter-spacing:2px;
+text-transform:uppercase;color:var(--amber-deep);margin:.9rem 0 .2rem;}
+/* judgment highlighter */
+.judge{margin-top:.5rem;font-size:14px;padding:.7rem .9rem;background:var(--mist);
+border-radius:6px;border-left:3px solid var(--rust);display:none;}
+.judge.show{display:block;}
+.jw{color:var(--amber-deep);font-weight:600;background:rgba(217,154,68,.18);
+padding:0 3px;border-radius:3px;}
+/* faux card */
+.fauxcard{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1rem 1.2rem;margin:.7rem 0;font-size:15px;display:none;}
+.fauxcard.show{display:block;}
+.fauxcard .fh{font-family:'Playfair Display',serif;font-size:12.5px;letter-spacing:1.5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:.4rem;}
+/* hypotheses */
+.hyp{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1rem 1.1rem;margin:.7rem 0;}
+.hyp .hn{font-family:'Playfair Display',serif;font-size:14px;color:var(--amber-deep);
+letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;}
+.circrow{display:flex;align-items:flex-start;gap:.6rem;margin-top:.6rem;font-size:14.5px;}
+.circrow input[type=checkbox]{width:18px;height:18px;margin-top:.35rem;flex-shrink:0;accent-color:var(--amber-deep);}
+/* temperature cards */
+.tempcard{background:var(--powder-pale);border:1px solid var(--hair);border-radius:12px;
+padding:1rem 1.2rem;margin:.7rem 0;cursor:pointer;}
+.tempcard.sel{border-color:var(--amber-deep);background:var(--amber-pale);}
+.tempcard .tn{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink-deep);}
+.tempcard .td{font-size:14.5px;margin:.3rem 0;}
+.tempcard .tm{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.tempcard .tm b{color:var(--amber-deep);font-weight:600;}
+.scaffold{background:var(--mist);border-radius:8px;padding:.8rem 1rem;margin:.8rem 0;
+font-size:14.5px;font-style:italic;display:none;}
+.scaffold.show{display:block;}
+/* gates */
+.gate{padding:.9rem 1rem;background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;margin-bottom:.6rem;}
+.gate.gpass{border-left:3px solid var(--amber);}
+.gate.gwarn{border-left:3px solid var(--rust);background:var(--mist);}
+.gate .gh{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;}
+.gate input[type=checkbox]{width:18px;height:18px;margin-top:.35rem;flex-shrink:0;accent-color:var(--amber-deep);}
+.gate .gl{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink-deep);}
+.gate .ghint{font-size:13.5px;color:var(--muted);margin-top:.35rem;line-height:1.55;}
+.gate .gauto{font-size:13.5px;margin-top:.35rem;}
+/* breath */
+.breath{width:170px;height:170px;border-radius:50%;margin:1.4rem auto;
+background:radial-gradient(circle,var(--amber) 0%,var(--amber-deep) 100%);
+opacity:.85;animation:breathe 8s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(.58);opacity:.5;}50%{transform:scale(1);opacity:.9;}}
+.breathline{text-align:center;color:var(--amber-deep);font-family:'Playfair Display',serif;font-size:16px;}
+/* log list */
+.rec{display:flex;justify-content:space-between;align-items:center;gap:.6rem;
+padding:.85rem 1rem;background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;margin-bottom:.55rem;cursor:pointer;}
+.rec:hover{border-color:var(--amber);}
+.rec .rl{flex:1;min-width:0;}
+.rec .rn{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink-deep);
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rec .rm{font-size:12.5px;color:var(--muted);}
+.badge{font-family:'Playfair Display',serif;font-size:10.5px;letter-spacing:1.5px;
+text-transform:uppercase;padding:.25rem .6rem;border-radius:12px;flex-shrink:0;}
+.b-warm{background:rgba(217,154,68,.18);color:var(--amber-deep);}
+.b-steady{background:var(--mist);color:var(--muted);}
+.b-firm{background:rgba(181,106,74,.15);color:var(--rust);}
+.b-draft{background:var(--hair);color:var(--muted);}
+.b-hold{background:var(--amber-pale);color:var(--amber-deep);}
+/* dashboard */
+.dash{display:grid;grid-template-columns:1fr;gap:1rem;margin:1.1rem 0;}
+.dcard{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;padding:1rem 1.1rem;}
+.dtitle{font-family:'Playfair Display',serif;font-size:11.5px;letter-spacing:1.5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:.6rem;}
+.brow{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;font-size:13.5px;}
+.blabel{width:96px;flex-shrink:0;}
+.btrack{flex:1;height:10px;background:var(--mist);border-radius:5px;overflow:hidden;}
+.bfill{height:100%;border-radius:5px;background:var(--amber);transition:width .6s;}
+.bval{width:34px;text-align:right;color:var(--muted);font-size:12.5px;}
+.bignum{font-family:'Playfair Display',serif;font-size:40px;color:var(--amber-deep);line-height:1.1;}
+.bigsub{font-size:13px;color:var(--muted);line-height:1.5;}
+/* detail */
+.dsec{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1rem 1.2rem;margin:.7rem 0;font-size:15.5px;}
+.dsec .dl{font-family:'Playfair Display',serif;font-size:11.5px;letter-spacing:1.5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:.35rem;}
+.collbox{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1rem 1.2rem;margin:.7rem 0;font-family:'Playfair Display',serif;
+font-size:17px;font-style:italic;color:var(--ink-deep);}
+/* reference */
+.reftable{width:100%;border-collapse:collapse;font-size:14px;margin:.6rem 0 1.2rem;}
+.reftable th{font-family:'Playfair Display',serif;font-size:11px;letter-spacing:1.5px;
+text-transform:uppercase;color:var(--amber-deep);text-align:left;padding:.45rem .5rem;
+border-bottom:1px solid var(--hair);}
+.reftable td{padding:.45rem .5rem;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.6;}
+.supportline{font-size:14px;color:var(--muted);font-style:italic;text-align:center;
+margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--hair);}
+.footer{max-width:640px;margin:0 auto;padding:0 1.2rem 1rem;font-size:12px;color:var(--muted);line-height:1.65;}
+.footer strong{color:var(--amber-deep);font-family:'Playfair Display',serif;font-size:11.5px;
+letter-spacing:1.5px;text-transform:uppercase;}
+.footer a{color:var(--amber-deep);text-decoration:none;border-bottom:1px dashed var(--amber);}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{padding:2.4rem 2rem 4rem;}.dash{grid-template-columns:1fr 1fr;}}
+@media print{body{background:#fff;}.langrow,.row,.btn,button{display:none;}
+.dsec,.collbox,.gate,.hyp{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- S1 · WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span class="intro" style="margin:0;display:block;" data-s="howBody"></span></div>
+<p class="muted-text" data-s="privacy"></p>
+<div class="boundary"><h3 data-s="boundaryTitle"></h3><span data-s="boundaryBody"></span></div>
+<div class="row">
+<button class="btn-primary" onclick="startNew()" data-s="startBtn"></button>
+<button onclick="go('s10')" data-s="logBtn"></button>
+</div>
+<div class="row"><button class="btn-ghost" onclick="go('s12')" data-s="refBtn"></button></div>
+</section>
+
+<!-- S2 · STEP 1: NAME + RELATION + HEAT -->
+<section class="screen" id="s2">
+<p class="stepmark" id="mark2"></p>
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<h2 data-s="s2title"></h2>
+<p class="intro" data-s="s2intro"></p>
+<label data-s="nameLabel"></label>
+<input type="text" id="fName" maxlength="80">
+<label data-s="relLabel"></label>
+<select id="fRel"></select>
+<label data-s="heatLabel"></label>
+<p class="intro" data-s="heatIntro"></p>
+<div class="heatline"><span data-s="heatLow"></span><span class="heatval" id="heatVal">5</span><span data-s="heatHigh"></span></div>
+<input type="range" id="fHeat" min="1" max="10" value="5" oninput="document.getElementById('heatVal').textContent=this.value">
+<div class="row">
+<button class="btn-ghost" onclick="goHome()" data-s="cancel"></button>
+<button class="btn-primary" onclick="fromSetup()" data-s="next"></button>
+</div>
+</section>
+
+<!-- S2B · COOLING GATE -->
+<section class="screen" id="s2b">
+<div class="eyebrow">○ <span data-s="coolEyebrow"></span></div>
+<h2 data-s="coolTitle"></h2>
+<p class="intro" data-s="coolBody"></p>
+<div class="breath" aria-hidden="true"></div>
+<p class="breathline" data-s="breathLine"></p>
+<p class="muted-text" style="text-align:center;" id="breathCount"></p>
+<label data-s="remeasure"></label>
+<div class="heatline"><span data-s="heatLow"></span><span class="heatval" id="heat2Val">5</span><span data-s="heatHigh"></span></div>
+<input type="range" id="fHeat2" min="1" max="10" value="5" oninput="document.getElementById('heat2Val').textContent=this.value">
+<div id="stillHot" style="display:none">
+<div class="boundary"><h3 data-s="stillHotTitle"></h3><span data-s="stillHotBody"></span>
+<div class="circrow" style="margin-top:.8rem;"><input type="checkbox" id="fHold">
+<span data-s="holdLabel" onclick="document.getElementById('fHold').click()"></span></div>
+</div>
+</div>
+<div class="row">
+<button class="btn-ghost" onclick="saveDraftHome()" data-s="saveLater"></button>
+<button class="btn-primary" onclick="fromCooling()" data-s="next"></button>
+</div>
+</section>
+
+<!-- S3 · STEP 2: CAMERA -->
+<section class="screen" id="s3">
+<p class="stepmark" id="mark3"></p>
+<div class="eyebrow">→ <span data-s="s3eyebrow"></span></div>
+<h2 data-s="s3title"></h2>
+<p class="intro" data-s="s3intro"></p>
+<label data-s="cameraLabel"></label>
+<textarea id="fCamera" oninput="checkJudgment()"></textarea>
+<div class="judge" id="judgeBox"></div>
+<div class="row">
+<button class="btn-ghost" onclick="nav(-1)" data-s="back"></button>
+<button class="btn-primary" onclick="nav(1)" data-s="next"></button>
+</div>
+</section>
+
+<!-- S4 · STEP 3: FEELINGS → NEEDS -->
+<section class="screen" id="s4">
+<p class="stepmark" id="mark4"></p>
+<div class="eyebrow">→ <span data-s="s4eyebrow"></span></div>
+<h2 data-s="s4title"></h2>
+<p class="intro" data-s="s4intro"></p>
+<label data-s="fauxLabel"></label>
+<select id="fFaux" onchange="showFaux(this.value)"></select>
+<div class="fauxcard" id="fauxCard"></div>
+<label data-s="feelingsLabel"></label>
+<div id="feelChips"></div>
+<label data-s="needsLabel"></label>
+<div id="needChips"></div>
+<div class="row">
+<button class="btn-ghost" onclick="nav(-1)" data-s="back"></button>
+<button class="btn-primary" onclick="nav(1)" data-s="next"></button>
+</div>
+</section>
+
+<!-- S5 · STEP 4: THREE HYPOTHESES -->
+<section class="screen" id="s5">
+<p class="stepmark" id="mark5"></p>
+<div class="eyebrow">→ <span data-s="s5eyebrow"></span></div>
+<h2 data-s="s5title"></h2>
+<p class="intro" data-s="s5intro"></p>
+<div id="hypBox"></div>
+<p class="notice" id="circWarn" style="display:none" data-s="circWarn"></p>
+<div class="row">
+<button class="btn-ghost" onclick="nav(-1)" data-s="back"></button>
+<button class="btn-primary" onclick="fromHyps()" data-s="next"></button>
+</div>
+</section>
+
+<!-- S6 · STEP 5: COLLISION -->
+<section class="screen" id="s6">
+<p class="stepmark" id="mark6"></p>
+<div class="eyebrow">↗ <span data-s="s6eyebrow"></span></div>
+<h2 data-s="s6title"></h2>
+<p class="intro" data-s="s6intro"></p>
+<label data-s="collisionLabel"></label>
+<textarea id="fCollision" style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:16.5px;"></textarea>
+<p class="muted-text" data-s="collisionHint"></p>
+<div class="row">
+<button class="btn-ghost" onclick="nav(-1)" data-s="back"></button>
+<button class="btn-primary" onclick="nav(1)" data-s="next"></button>
+</div>
+</section>
+
+<!-- S7 · STEP 6: TEMPERATURE + OPENING LINE -->
+<section class="screen" id="s7">
+<p class="stepmark" id="mark7"></p>
+<div class="eyebrow">↗ <span data-s="s7eyebrow"></span></div>
+<h2 data-s="s7title"></h2>
+<p class="intro" data-s="s7intro"></p>
+<div id="tempBox"></div>
+<div class="scaffold" id="scafBox"></div>
+<label data-s="lineLabel"></label>
+<textarea id="fLine"></textarea>
+<div class="row">
+<button class="btn-ghost" onclick="nav(-1)" data-s="back"></button>
+<button class="btn-primary" onclick="toGates()" data-s="gatesBtn"></button>
+</div>
+</section>
+
+<!-- S8 · STEP 7: FOUR GATES -->
+<section class="screen" id="s8">
+<p class="stepmark" id="mark8"></p>
+<div class="eyebrow">⟳ <span data-s="s8eyebrow"></span></div>
+<h2 data-s="s8title"></h2>
+<p class="intro" data-s="s8intro"></p>
+<div class="collbox" id="lineEcho"></div>
+<div id="gateBox"></div>
+<p class="notice" id="gateWarn" style="display:none" data-s="gateWarn"></p>
+<div class="row">
+<button class="btn-ghost" onclick="nav(-1)" data-s="editLine"></button>
+<button class="btn-primary" onclick="saveComplete()" data-s="saveBtn"></button>
+</div>
+</section>
+
+<!-- S10 · LOG + DASHBOARD -->
+<section class="screen" id="s10">
+<div class="eyebrow">⟳ <span data-s="s10eyebrow"></span></div>
+<h2 data-s="s10title"></h2>
+<div id="dashBox"></div>
+<h3 style="margin-top:1.4rem;" data-s="listTitle"></h3>
+<div id="recList"></div>
+<div class="row">
+<button class="btn-primary" onclick="goHome()" data-s="home"></button>
+<button onclick="exportJSON()" data-s="exportBtn"></button>
+</div>
+<div style="margin-top:1.2rem;">
+<h3 data-s="importTitle"></h3>
+<p class="muted-text" data-s="importBody"></p>
+<input type="file" id="importFile" accept=".json,application/json" onchange="importJSON(event)" style="margin-top:.5rem;font-size:14px;">
+<p class="notice" id="importMsg" style="display:none"></p>
+</div>
+<div class="row"><button class="btn-ghost" id="resetBtn" onclick="askReset()"></button></div>
+<div id="resetConfirm" style="display:none">
+<p class="notice" data-s="resetWarn"></p>
+<input type="text" id="resetWord" autocomplete="off">
+<div class="row"><button onclick="doReset()" data-s="resetDo"></button>
+<button class="btn-primary" onclick="cancelReset()" data-s="cancel"></button></div>
+</div>
+<p class="supportline" data-s="supportLine"></p>
+</section>
+
+<!-- S11 · DETAIL -->
+<section class="screen" id="s11">
+<div class="eyebrow">↗ <span data-s="s11eyebrow"></span></div>
+<div id="detailBox"></div>
+<label data-s="outcomeLabel"></label>
+<p class="muted-text" data-s="outcomeHint"></p>
+<textarea id="fOutcome" style="min-height:80px;"></textarea>
+<div class="row">
+<button class="btn-primary" onclick="saveOutcome()" data-s="outcomeSave"></button>
+<button onclick="copySummary(this)" data-s="copyBtn"></button>
+</div>
+<div class="row">
+<button class="btn-ghost" onclick="go('s10')" data-s="backLog"></button>
+<button class="btn-ghost" onclick="askDelete()" data-s="deleteBtn"></button>
+</div>
+<div id="deleteConfirm" style="display:none">
+<p class="notice" data-s="deleteWarn"></p>
+<div class="row"><button onclick="doDelete()" data-s="deleteDo"></button>
+<button class="btn-primary" onclick="document.getElementById('deleteConfirm').style.display='none'" data-s="cancel"></button></div>
+</div>
+</section>
+
+<!-- S12 · REFERENCE LIBRARIES -->
+<section class="screen" id="s12">
+<div class="eyebrow">○ <span data-s="s12eyebrow"></span></div>
+<h2 data-s="s12title"></h2>
+<p class="intro" data-s="s12intro"></p>
+<h3 data-s="refNeedsTitle"></h3>
+<p class="intro" data-s="refNeedsIntro"></p>
+<div id="refNeeds"></div>
+<h3 style="margin-top:1.6rem;" data-s="refFauxTitle"></h3>
+<p class="intro" data-s="refFauxIntro"></p>
+<div id="refFaux"></div>
+<h3 style="margin-top:1.6rem;" data-s="refGatesTitle"></h3>
+<div id="refGates"></div>
+<div class="row"><button class="btn-primary" onclick="goHome()" data-s="home"></button></div>
+</section>
+
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<div class="footer">
+<div>
+<strong data-s="aboutTitle"></strong>
+<p style="margin-top:.3rem;" data-s="aboutBody"></p>
+</div>
+<div style="margin-top:.8rem;">
+<strong data-s="refsTitle"></strong>
+<p style="margin-top:.3rem;font-size:11px;">
+Rosenberg, M. B. (2015). <em>Nonviolent Communication: A Language of Life</em> (3rd ed.). PuddleDancer Press. ·
+Gottman, J. M. &amp; Silver, N. (1999). <em>The Seven Principles for Making Marriage Work</em>. Crown. ·
+Carrère, S. &amp; Gottman, J. M. (1999). Predicting divorce among newlyweds from the first three minutes of a marital conflict discussion. <em>Family Process</em>, 38(3). ·
+Ross, L. (1977). The intuitive psychologist and his shortcomings. <em>Advances in Experimental Social Psychology</em>, 10. ·
+Eyal, T., Steffel, M., &amp; Epley, N. (2018). Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective. <em>Journal of Personality and Social Psychology</em>, 114(4). ·
+Finkel, E. J., Slotter, E. B., Luchies, L. B., Walton, G. M., &amp; Gross, J. J. (2013). A brief intervention to promote conflict reappraisal preserves marital quality over time. <em>Psychological Science</em>, 24(8). ·
+Lieberman, M. D. et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity. <em>Psychological Science</em>, 18(5). ·
+Neff, K. D. (2003). Self-compassion. <em>Self and Identity</em>, 2(2).
+</p>
+</div>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html?from=t2-l3"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+</div>
+
+<script>
+/* ==================== SHARED LIBRARIES (bilingual data) ==================== */
+
+const NEEDS=[
+{cat:{vi:"Kết nối",en:"Connection"},items:[
+ {vi:"sự kết nối",en:"connection"},{vi:"sự thuộc về",en:"belonging"},
+ {vi:"được nhìn thấy",en:"being seen"},{vi:"được thấu hiểu",en:"being understood"},
+ {vi:"được yêu thương",en:"love"},{vi:"sự gần gũi",en:"closeness"}]},
+{cat:{vi:"Tôn trọng & phẩm giá",en:"Respect & dignity"},items:[
+ {vi:"sự tôn trọng",en:"respect"},{vi:"được coi trọng",en:"mattering"},
+ {vi:"sự công nhận",en:"recognition"},{vi:"phẩm giá",en:"dignity"}]},
+{cat:{vi:"Tin cậy & an toàn",en:"Trust & safety"},items:[
+ {vi:"sự tin cậy",en:"trust"},{vi:"sự an toàn",en:"safety"},
+ {vi:"sự trung thực",en:"honesty"},{vi:"sự nhất quán",en:"consistency"}]},
+{cat:{vi:"Tự chủ",en:"Autonomy"},items:[
+ {vi:"sự tự chủ",en:"autonomy"},{vi:"sự chọn lựa",en:"choice"},
+ {vi:"không gian riêng",en:"space, privacy"},{vi:"sự độc lập",en:"independence"}]},
+{cat:{vi:"Ý nghĩa & đóng góp",en:"Meaning & contribution"},items:[
+ {vi:"ý nghĩa",en:"meaning"},{vi:"sự đóng góp",en:"contribution"},
+ {vi:"mục đích",en:"purpose"},{vi:"sự học hỏi",en:"growth, learning"}]},
+{cat:{vi:"Thực tế",en:"Practical"},items:[
+ {vi:"sự rõ ràng",en:"clarity"},{vi:"sự công bằng",en:"fairness"},
+ {vi:"trật tự",en:"order"},{vi:"sự nghỉ ngơi",en:"rest"},
+ {vi:"sự hỗ trợ",en:"support"},{vi:"sự hợp tác",en:"cooperation"}]},
+{cat:{vi:"Nhẹ nhõm & niềm vui",en:"Ease & joy"},items:[
+ {vi:"sự nhẹ nhõm",en:"ease"},{vi:"niềm vui",en:"joy"},{vi:"sự chơi đùa",en:"play"}]}];
+
+const FEELINGS=[
+{cat:{vi:"Nhóm giận",en:"Anger family"},items:[
+ {vi:"giận",en:"angry"},{vi:"bực bội",en:"annoyed"},{vi:"khó chịu",en:"irritated"},
+ {vi:"phẫn nộ",en:"outraged"},{vi:"cay đắng",en:"bitter"}]},
+{cat:{vi:"Nhóm buồn",en:"Sadness family"},items:[
+ {vi:"buồn",en:"sad"},{vi:"tổn thương",en:"hurt"},{vi:"cô đơn",en:"lonely"},
+ {vi:"thất vọng",en:"disappointed"},{vi:"nặng lòng",en:"heavy-hearted"}]},
+{cat:{vi:"Nhóm sợ",en:"Fear family"},items:[
+ {vi:"sợ",en:"afraid"},{vi:"lo lắng",en:"worried"},{vi:"bất an",en:"anxious"},
+ {vi:"hoang mang",en:"unsettled"}]},
+{cat:{vi:"Nhóm dễ tổn thương",en:"Vulnerability"},items:[
+ {vi:"xấu hổ",en:"ashamed"},{vi:"nhỏ bé",en:"small"},{vi:"dễ tổn thương",en:"vulnerable"}]},
+{cat:{vi:"Nhóm mệt",en:"Tired"},items:[
+ {vi:"mệt",en:"tired"},{vi:"kiệt sức",en:"exhausted"},{vi:"uể oải",en:"drained"}]},
+{cat:{vi:"Nhóm bối rối",en:"Confusion"},items:[
+ {vi:"bối rối",en:"confused"},{vi:"mù mờ",en:"unclear"}]}];
+
+const FAUX=[
+{vi:"Bị phớt lờ",en:"Ignored",rf:{vi:"cô đơn, buồn",en:"lonely, sad"},rn:{vi:"được nhìn thấy, được coi trọng",en:"being seen, mattering"}},
+{vi:"Bị phản bội",en:"Betrayed",rf:{vi:"tổn thương, sợ",en:"hurt, afraid"},rn:{vi:"sự tin cậy, sự trung thực",en:"trust, honesty"}},
+{vi:"Bị lợi dụng",en:"Used",rf:{vi:"giận, buồn",en:"angry, sad"},rn:{vi:"sự công bằng, sự tôn trọng",en:"fairness, respect"}},
+{vi:"Bị hiểu lầm",en:"Misunderstood",rf:{vi:"thất vọng, cô đơn",en:"disappointed, lonely"},rn:{vi:"được thấu hiểu",en:"being understood"}},
+{vi:"Bị kiểm soát",en:"Controlled",rf:{vi:"giận, ngột ngạt",en:"angry, suffocated"},rn:{vi:"sự tự chủ, không gian riêng",en:"autonomy, space"}},
+{vi:"Bị chỉ trích",en:"Criticized",rf:{vi:"tổn thương, xấu hổ",en:"hurt, ashamed"},rn:{vi:"được chấp nhận, được nhìn với thiện chí",en:"acceptance, good-faith view"}},
+{vi:"Bị bỏ rơi",en:"Abandoned",rf:{vi:"sợ, buồn",en:"afraid, sad"},rn:{vi:"sự kết nối, sự thuộc về",en:"connection, belonging"}},
+{vi:"Bị áp đặt",en:"Imposed on",rf:{vi:"giận, mệt",en:"angry, tired"},rn:{vi:"sự tự chủ, sự đồng thuận",en:"autonomy, agreement"}},
+{vi:"Không được tôn trọng",en:"Disrespected",rf:{vi:"giận, tổn thương",en:"angry, hurt"},rn:{vi:"được coi trọng, phẩm giá",en:"mattering, dignity"}},
+{vi:"Bị thao túng",en:"Manipulated",rf:{vi:"giận, mất tin",en:"angry, distrusting"},rn:{vi:"sự trung thực, sự tự chủ",en:"honesty, autonomy"}},
+{vi:"Bị đổ lỗi",en:"Blamed",rf:{vi:"tổn thương, giận",en:"hurt, angry"},rn:{vi:"được nhìn với thiện chí, sự công bằng",en:"good-faith view, fairness"}},
+{vi:"Bị bỏ mặc",en:"Left out",rf:{vi:"cô đơn, buồn",en:"lonely, sad"},rn:{vi:"sự thuộc về, sự kết nối",en:"belonging, connection"}}];
+
+const RELATIONS=[
+{id:"partner",vi:"Bạn đời",en:"Partner"},{id:"parent",vi:"Cha mẹ",en:"Parent"},
+{id:"inlaw",vi:"Cha mẹ chồng, vợ",en:"In-law"},{id:"child",vi:"Con",en:"Child"},
+{id:"sibling",vi:"Anh chị em",en:"Sibling"},{id:"friend",vi:"Bạn",en:"Friend"},
+{id:"boss",vi:"Cấp trên",en:"Boss"},{id:"colleague",vi:"Đồng nghiệp",en:"Colleague"},
+{id:"subordinate",vi:"Cấp dưới",en:"Subordinate"},{id:"client",vi:"Khách hàng",en:"Client"},
+{id:"other",vi:"Khác",en:"Other"}];
+
+const JUDGE_VI=["luôn luôn","lúc nào cũng","không bao giờ","chưa bao giờ","cố tình","vô tâm","ích kỷ","lạnh lùng","kiểm soát","trẻ con","ngu ngốc","lười biếng","độc ác","thao túng","thiếu tôn trọng","khinh thường","láo","hỗn","tồi tệ","vô lý","đáng ghét","xấu tính"];
+const JUDGE_EN=["always","never","deliberately","obviously","carelessly","selfish","cold","controlling","immature","stupid","lazy","cruel","manipulative","disrespectful","typical of","as usual","ridiculous","pathetic"];
+const CONTEMPT_VI=/(anh|em|bạn|con|cô|chú|bác|chị|dì|mày|ông|bà)\s+(luôn luôn|lúc nào cũng|không bao giờ|chưa bao giờ)/i;
+const CONTEMPT_EN=/\byou\s+(always|never)\b/i;
+const ABSOLUTE_VI=/(luôn luôn|lúc nào cũng|không bao giờ|chưa bao giờ|toàn là|suốt ngày)/i;
+const ABSOLUTE_EN=/\b(always|never|every single time|constantly)\b/i;
+const QWORD_VI=/(không|nhỉ|sao|gì|thế nào|ra sao|được chứ|nhé|đúng chứ)/i;
+const QWORD_EN=/\b(what|how|would|could|do you|are you|is there|can we|will you)\b/i;
+
+/* ==================== STRINGS ==================== */
+
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 2 · Cấp 3",
+title:"Giải Mã Xung Đột",
+promise:"Mỗi va chạm giữa hai con người đều có một cấu trúc nằm bên dưới: một nhu cầu của bạn và một nhu cầu của họ đang cùng đòi được nuôi, trong một hoàn cảnh chỉ nuôi nổi một bên. Công cụ này dẫn bạn qua bảy bước để tự tay tháo một va chạm ra thành từng bộ phận, nhìn rõ cấu trúc ấy, rồi soạn một câu mở lời mà bạn có thể nói ra thành tiếng.",
+howTitle:"○ Công cụ này vận hành như thế nào",
+howBody:"Bạn làm toàn bộ việc suy nghĩ; công cụ giữ khung, giữ nhịp, và giữ những thư viện đã được nghiên cứu tâm lý học kiểm chứng. Hành trình đi qua bảy bước, khoảng mười lăm đến hai mươi phút cho lần đầu: đặt tên va chạm và đo nhiệt độ cảm xúc, viết lại sự việc bằng con mắt máy quay, dịch cảm xúc thành nhu cầu, đặt ba giả thuyết về những gì đang diễn ra bên trong người kia, gọi tên điểm va chạm bằng một câu duy nhất, chọn nhiệt độ cho lời mở, và cuối cùng đưa câu ấy qua Bốn Cửa kiểm tra trước khi nói ra. Mỗi lần giải mã được lưu lại thành một hồ sơ, và sau vài hồ sơ, sổ tổng kết sẽ cho bạn thấy hình dạng thói quen của chính mình trong xung đột.",
+privacy:"Toàn bộ ghi chép nằm riêng tư trong trình duyệt này, ở yên trong máy bạn, thuộc về một mình bạn. Bạn có thể xuất bản sao lưu bất cứ lúc nào.",
+boundaryTitle:"Ranh giới của công cụ",
+boundaryBody:"Công cụ này dành cho những va chạm giữa hai người vẫn an toàn bên nhau. Khi xuất hiện nỗi sợ cho sự an toàn của bạn, sự kiểm soát, lời đe dọa, hay bạo lực, chuyện đã vượt khỏi phạm vi giao tiếp: lúc ấy, tìm đến một người thân đáng tin cậy hoặc một chuyên gia được đào tạo chính là bước đi đúng, và là bước đi can đảm.",
+startBtn:"◆ Bắt đầu giải mã một va chạm",
+logBtn:"Sổ của bạn",refBtn:"Xem thư viện tham khảo",
+next:"Tiếp →",back:"← Lùi",home:"Về trang đầu",cancel:"Hủy",
+/* S2 */
+s2eyebrow:"Bước 1 · Đặt tên và đo nhiệt",
+s2title:"Va chạm này là gì, và đang nóng đến đâu?",
+s2intro:"Một va chạm được đặt tên là một va chạm đã bắt đầu được nhìn từ bên ngoài. Hãy chọn một cái tên ngắn gọn và trung tính, như tên một hồ sơ bạn sắp mở ra xem xét, thay cho một lời kết tội.",
+nameLabel:"Tên ngắn cho va chạm",
+relLabel:"Với ai? Mối quan hệ là gì?",
+heatLabel:"Nhiệt độ lúc này",
+heatIntro:"Tâm lý học gọi trạng thái quá tải cảm xúc là ngập lụt: tim đập trên dưới một trăm nhịp mỗi phút, adrenaline tràn vào máu, và phần não biết lắng nghe tạm thời đóng cửa (Gottman). Ở trạng thái ấy, mọi câu chữ viết ra đều mang dấu vân tay của cơn lũ. Hãy đo cho thật, vì con số này quyết định bước tiếp theo.",
+heatLow:"Nguội",heatHigh:"Bỏng rát",
+/* Cooling */
+coolEyebrow:"Bước làm mát",
+coolTitle:"Trước khi giải mã, xin làm mát",
+coolBody:"Hệ thần kinh của bạn đang ngập lụt, và một hệ thần kinh ngập lụt đọc sót sắc thái, khép cửa với điều mơ hồ, chỉ còn nghe được tín hiệu nguy hiểm. Nghiên cứu của Gottman cho thấy cơ thể cần khoảng hai mươi phút để trở về đường nền, với một điều kiện quan trọng: trong hai mươi phút ấy, tâm trí cần được đặt vào một việc khác hẳn. Đi bộ, rửa chén, tưới cây đều tốt; ngồi ôn lại cuộc cãi và soạn sẵn lời đáp trả sẽ giữ nhịp tim ở nguyên trên đỉnh lũ. Vòng tròn dưới đây mời bạn sáu nhịp thở trọn vẹn để bắt đầu hạ nhiệt ngay tại chỗ.",
+breathLine:"Hít vào khi vòng tròn phồng ra · Thở ra khi vòng tròn co lại",
+breathCycle:"vòng thở",
+remeasure:"Thở xong, xin đo lại nhiệt độ",
+stillHotTitle:"Nhiệt độ vẫn còn cao",
+stillHotBody:"Bạn có hai lối đi, cả hai đều tử tế với chính mình: để dành hồ sơ này và quay lại sau khi đã thật sự nguội, hoặc tiếp tục hôm nay chỉ để hiểu, kèm một giao ước rõ ràng với bản thân: hôm nay chưa gửi gì, chưa nói gì. Câu chữ soạn trong cơn lũ được phép nằm nghỉ qua một đêm.",
+holdLabel:"Tôi giao ước: hôm nay tôi giải mã chỉ để hiểu, và tôi sẽ chưa gửi gì, chưa nói gì.",
+saveLater:"Để dành, quay lại sau",
+/* S3 Camera */
+s3eyebrow:"Bước 2 · Máy quay",
+s3title:"Chuyện gì đã thật sự xảy ra?",
+s3intro:"Marshall Rosenberg, cha đẻ của Giao tiếp Trắc ẩn, xem việc tách quan sát khỏi phán xét là kỹ năng nền của mọi cuộc đối thoại: “anh về trễ ba buổi tối trong tuần này” là điều máy quay ghi được, còn “anh vô tâm” là bản án ta gắn thêm vào. Người nghe một quan sát thì còn đứng lại được để nói tiếp; người nghe một bản án thì lập tức dựng khiên. Hãy viết lại sự việc đúng như một chiếc máy quay trung thực ghi nhận: lời nói nguyên văn, hành động nhìn thấy được, mốc thời gian cụ thể. Công cụ sẽ tô sáng những chữ mang màu phán xét mà bạn có thể đã lồng vào, để bạn thấy hai lớp ấy tách rời nhau.",
+cameraLabel:"Phiên bản máy quay",
+judgeTitle:"Máy quay ghi được sự việc; những chữ dưới đây là phần bình luận đã lồng vào: ",
+judgeTail:" Bạn có thể giữ chúng nếu thấy đúng, và biết rõ chúng thuộc lớp phán xét là đủ.",
+/* S4 Feelings */
+s4eyebrow:"Bước 3 · Cảm xúc và nhu cầu",
+s4title:"Bạn đang cảm thấy gì, và bên dưới là nhu cầu nào?",
+s4intro:"Gọi đúng tên một cảm xúc là đã hạ được một phần sức nặng của nó: nghiên cứu hình ảnh não của Lieberman và cộng sự (2007) cho thấy việc đặt lời chính xác cho cảm xúc làm dịu hạch hạnh nhân, trung tâm báo động của não bộ. Phần này mời bạn hai việc nối tiếp nhau: chọn cho đúng những cảm xúc thật đang có mặt, rồi lần xuống nhu cầu phổ quát nằm bên dưới chúng. Xin cẩn thận với các cảm-xúc-giả: những chữ như “bị phớt lờ”, “bị phản bội” mang hình dạng cảm xúc, nhưng lõi bên trong là một suy nghĩ về người kia. Nếu bạn định dùng một chữ như vậy, chọn nó ở ô đầu tiên, và công cụ sẽ chỉ ra cảm xúc thật cùng nhu cầu nằm bên dưới.",
+fauxLabel:"Nếu bạn định nói “tôi cảm thấy bị...”, chọn chữ ấy ở đây",
+fauxNone:"– Tôi sẽ tự chọn cảm xúc thật –",
+fauxHead:"Chuyển đổi",
+fauxFeel:"Cảm xúc thật thường có mặt: ",
+fauxNeed:"Nhu cầu nằm bên dưới: ",
+feelingsLabel:"Chọn 1 đến 3 cảm xúc thật",
+needsLabel:"Chọn 1 đến 3 nhu cầu bên dưới cảm xúc của bạn",
+/* S5 Hypotheses */
+s5eyebrow:"Bước 4 · Ba giả thuyết",
+s5title:"Điều gì có thể đang diễn ra bên trong họ?",
+s5intro:"Não người mang một thiên kiến rất mạnh mà tâm lý học gọi tên là lỗi quy kết căn bản (Ross, 1977): ta giải thích hành vi của người khác bằng tính cách (“cô ấy vô tâm”) và giải thích hành vi của chính mình bằng hoàn cảnh (“tôi đang quá tải”). Bước này đi ngược thiên kiến ấy bằng một yêu cầu cứng: trong ba giả thuyết về những gì đang diễn ra bên trong người kia, ít nhất một giả thuyết phải đặt trên hoàn cảnh, nghĩa là trên áp lực họ đang chịu, nỗi sợ họ đang mang, hay phần tác động của họ mà chính họ chưa nhìn thấy. Với mỗi giả thuyết, hãy chọn thêm nhu cầu mà hành vi ấy có thể đang bảo vệ. Cả ba đều là giả thuyết mở, xếp ngang hàng nhau; người duy nhất biết câu trả lời là người kia, và hỏi họ chính là bước cuối của toàn bộ phương pháp.",
+hypName:"Giả thuyết",
+hypPh:"Có thể họ đang...",
+circLabel:"Giả thuyết này đặt trên hoàn cảnh (áp lực, nỗi sợ, điều họ chưa biết), thay cho tính cách.",
+needSelLabel:"Nhu cầu mà giả thuyết này có thể đang bảo vệ",
+needNone:"– Chọn một nhu cầu –",
+circWarn:"Xin đánh dấu ít nhất một giả thuyết là “hoàn cảnh” trước khi đi tiếp. Đây chính là chỗ phương pháp gỡ thiên kiến quy kết.",
+/* S6 Collision */
+s6eyebrow:"Bước 5 · Điểm va chạm",
+s6title:"Gọi tên cấu trúc bằng một câu",
+s6intro:"Đây là trái tim của toàn bộ phương pháp. Nghiên cứu của Finkel và cộng sự (2013) cho thấy chỉ ba lần viết bảy phút mỗi năm, trong đó người viết nhìn cuộc xung đột bằng con mắt của một người quan sát trung lập có thiện chí với cả hai bên, đủ để chặn đứng đà suy giảm chất lượng của một mối quan hệ qua thời gian. Câu va chạm bạn sắp viết chính là bài tập ấy thu nhỏ: một câu duy nhất, đứng ở vị trí người quan sát, gọi tên nhu cầu nào của bạn đang va vào nhu cầu nào của họ, và hoàn cảnh hiện tại đang nuôi bên nào, bỏ đói bên nào. Khi câu này thành hình, xung đột đổi hình dạng: từ “tôi đối đầu họ” thành “hai chúng tôi cùng đối diện một cấu trúc”.",
+collisionLabel:"Câu va chạm · công cụ đã ráp nháp từ lựa chọn của bạn, xin chỉnh cho vừa",
+collisionHint:"Một câu là đủ. Câu tốt nhắc đến nhu cầu của cả hai phía và giữ giọng của người quan sát có thiện chí.",
+collTpl:"Nhu cầu của tôi về {a} đang va vào điều có thể là nhu cầu của người kia về {b}; hoàn cảnh hiện tại đang nuôi một bên và bỏ đói bên còn lại.",
+/* S7 Temperature + line */
+s7eyebrow:"Bước 6 · Nhiệt độ và câu mở lời",
+s7title:"Chọn nhiệt độ, rồi soạn câu mở lời",
+s7intro:"Carrère và Gottman (1999) chỉ cần quan sát ba phút đầu của một cuộc trao đổi xung đột để dự đoán với độ chính xác đáng kinh ngạc cặp đôi nào sẽ chia tay trong sáu năm tiếp theo: cuộc nói chuyện hầu như luôn kết thúc theo đúng cách nó bắt đầu. Vì vậy, toàn bộ phần còn lại của phương pháp dồn vào một câu duy nhất: câu mở lời. Trước khi soạn, hãy chọn nhiệt độ vừa với hai thứ cùng lúc: mục tiêu của bạn cho mối quan hệ này sáu tháng nữa, và sức thật của bạn ngay hôm nay.",
+tempcards:[
+{id:"warm",nm:"ẤM",
+ desc:"Dẫn bằng sự quan tâm và một chút tổn thương thật, đặt việc hàn gắn lên trước vấn đề.",
+ protect:"Bảo vệ: mối quan hệ và sự gần gũi.",
+ risk:"Rủi ro: phần mềm của bạn lộ ra trước khi biết người kia có đỡ lấy hay chưa.",
+ when:"Chọn khi: mối quan hệ quý hơn vấn đề.",
+ scaffold:"“[Câu quan tâm mở đầu], và mình muốn nói thật: mình đang cảm thấy [cảm xúc]. Điều mình đang cần là [nhu cầu]. [Câu hỏi mời họ nói]?”"},
+{id:"steady",nm:"VỮNG",
+ desc:"Điềm tĩnh, tập trung vào sự việc, mỗi chữ đều làm việc.",
+ protect:"Bảo vệ: sự rõ ràng và tiến độ chung.",
+ risk:"Rủi ro: có thể nghe xa cách nếu người kia đang chờ hơi ấm.",
+ when:"Chọn khi: bối cảnh công việc, hoặc va chạm lần đầu.",
+ scaffold:"“Về [việc cụ thể]: mình để ý [quan sát máy quay]. Điều mình cần là [nhu cầu]. [Câu hỏi]?”"},
+{id:"firm",nm:"CỨNG",
+ desc:"Giữ một ranh giới rõ ràng, với đầy đủ sự tôn trọng.",
+ protect:"Bảo vệ: phẩm giá và giới hạn của bạn.",
+ risk:"Rủi ro: dễ bị nghe thành tối hậu thư nếu thiếu câu hỏi mở ở cuối.",
+ when:"Chọn khi: ranh giới đã bị vượt qua nhiều lần.",
+ scaffold:"“[Công nhận một điều thật về họ], và mình cần nói rõ: [mô tả sự việc lặp lại]. Cách mình làm việc: [ranh giới của mình]. [Câu hỏi mở]?”"}],
+lineLabel:"Câu mở lời của bạn",
+lineEmpty:"Xin soạn câu mở lời trước khi qua Bốn Cửa. Khung mẫu phía trên sẵn sàng đỡ tay bạn.",
+gatesBtn:"Kiểm tra Bốn Cửa →",
+/* S8 Gates */
+s8eyebrow:"Bước 7 · Bốn Cửa",
+s8title:"Đưa câu mở lời qua Bốn Cửa",
+s8intro:"Bốn Cửa là bốn ràng buộc rút từ nghiên cứu về những lời mở đầu giữ được cuộc nói chuyện. Máy kiểm được phần dễ bằng vài luật đơn giản, và kết quả tự động chỉ là gợi ý; phần khó, chỉ bạn kiểm được, nên mỗi cửa cần chính tay bạn đánh dấu sau khi đã cân nhắc xong.",
+gates:[
+{nm:"Cửa 1 · Câu bắt đầu từ “tôi”",
+ hint:"Câu đứng trên trải nghiệm của bạn, thay cho ngón tay chỉ về phía họ. “Mình thấy...” mở cửa; “Anh đã...” đặt người nghe vào ghế bị cáo ngay từ chữ đầu tiên."},
+{nm:"Cửa 2 · Mô tả, với sự việc cụ thể",
+ hint:"Những chữ trọn gói kiểu “lúc nào cũng”, “không bao giờ” biến một sự việc thành một bản án về con người, và người nghe sẽ cãi bản án thay cho việc nghe sự việc."},
+{nm:"Cửa 3 · Sạch bóng khinh miệt và mỉa mai",
+ hint:"Gottman xếp sự khinh miệt là chất dự báo đổ vỡ mạnh nhất trong mọi tín hiệu ông đo được. Mỉa mai là chất giọng, máy đọc sót được; cửa này cần chính tai bạn đọc lại câu thành tiếng."},
+{nm:"Cửa 4 · Kết bằng một câu hỏi thật",
+ hint:"Eyal, Steffel và Epley (2018) cho thấy muốn hiểu lòng người khác, hỏi thẳng chính xác hơn hẳn việc tự đặt mình vào chỗ họ mà đoán. Câu hỏi thật mời họ nói điều quan trọng với họ, và bạn sẵn lòng nghe câu trả lời."}],
+gAuto1pass:"↗ Máy đọc thấy câu đứng từ ngôi “tôi / mình”.",
+gAuto1warn:"Máy chưa thấy “tôi” hay “mình” ở phần mở đầu. Xin đọc lại: câu đang đứng từ phía ai?",
+gAuto2pass:"↗ Máy chưa tìm thấy chữ trọn gói nào.",
+gAuto2warn:"Máy tìm thấy chữ trọn gói: ",
+gAuto3pass:"↗ Máy chưa thấy khuôn “[người] + lúc nào cũng...”. Phần mỉa mai xin nhờ tai bạn.",
+gAuto3warn:"Máy thấy khuôn buộc tội trọn gói hướng về người nghe. Xin viết lại phần ấy thành mô tả sự việc.",
+gAuto4pass:"↗ Câu kết bằng dấu hỏi và có từ để hỏi.",
+gAuto4warn:"Máy chưa thấy câu hỏi ở cuối. Một câu hỏi thật là cánh cửa mời người kia bước vào cuộc nói chuyện.",
+gConfirm:"Tôi đã cân nhắc và câu của tôi qua được cửa này.",
+gateWarn:"Xin đánh dấu đủ bốn cửa trước khi lưu. Cửa nào chưa qua được, quay lại sửa câu là một bước tiến, và là bước tiến quý.",
+editLine:"← Sửa câu",
+saveBtn:"Lưu hồ sơ ◆",
+/* S10 Log */
+s10eyebrow:"Sổ của bạn",
+s10title:"Sổ giải mã và hình dạng của bạn trong xung đột",
+listTitle:"Các hồ sơ",
+listEmpty:"Chưa có hồ sơ nào. Va chạm đầu tiên được giải mã sẽ nằm ở đây.",
+dashEmpty:"Sổ tổng kết sẽ hiện ra khi bạn có từ ba hồ sơ hoàn tất. Từng va chạm là một câu chuyện; từ ba hồ sơ trở lên, chúng bắt đầu thành một hình dạng.",
+statTemp:"Nhiệt độ bạn hay chọn",
+statNeed:"Nhu cầu lên tiếng nhiều nhất",
+statCirc:"Giả thuyết hoàn cảnh",
+statCircSub:"phần trăm giả thuyết bạn đặt trên hoàn cảnh thay cho tính cách. Con số này lớn dần theo thời gian là dấu hiệu thiên kiến quy kết đang được tháo ra.",
+statHeat:"Làm mát",
+statHeatSub:"nhiệt độ trung bình trước và sau bước làm mát, ở những lần bạn đi qua nó.",
+badgeDraft:"nháp",badgeHold:"chưa gửi",
+exportBtn:"Tải bản sao lưu JSON",
+importTitle:"Khôi phục từ bản sao lưu",
+importBody:"Chọn tệp JSON đã xuất trước đây. Dữ liệu trong tệp sẽ thay thế dữ liệu hiện tại.",
+importOk:"Đã khôi phục xong.",
+importBad:"Tệp chưa đọc được. Xin kiểm tra lại đúng tệp sao lưu của công cụ này.",
+resetBtn:"Xóa toàn bộ dữ liệu",
+resetWarn:"Thao tác này xóa vĩnh viễn mọi hồ sơ trên máy này. Gõ chữ XOA để xác nhận.",
+resetDo:"Xóa vĩnh viễn",
+supportLine:"Nếu một va chạm chạm đến an toàn của bạn, hoặc lặp lại đến mức kiệt sức, ngồi cùng một chuyên gia tâm lý chính là bước giải mã đúng tiếp theo.",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; công cụ vẫn hoạt động trọn phiên này. Xin xuất bản sao lưu sớm.",
+/* S11 Detail */
+s11eyebrow:"Hồ sơ",
+dCamera:"Phiên bản máy quay",dFeelings:"Cảm xúc",dNeeds:"Nhu cầu của tôi",
+dHyps:"Ba giả thuyết về người kia",dCirc:"hoàn cảnh",dChar:"tính cách",
+dCollision:"Điểm va chạm",dLine:"Câu mở lời",dHeat:"Nhiệt độ",
+holdNotice:"Hồ sơ này được giải mã trong lúc còn nóng, với giao ước chưa gửi gì trong hôm ấy. Trước khi dùng câu mở lời, xin đọc lại bằng cái đầu đã nguội.",
+outcomeLabel:"Sau cuộc nói chuyện",
+outcomeHint:"Khi bạn đã mở lời ngoài đời thật, quay lại đây ghi vài dòng: điều gì xảy ra, điều gì làm bạn ngạc nhiên. Vòng ghi nhận này biến từng va chạm thành bài học nằm lại với bạn.",
+outcomeSave:"Lưu ghi nhận",
+copyBtn:"Sao chép bản giải mã",copied:"Đã sao chép ✓",
+copyHint:"Bản sao chép dùng để dán vào Claude khi bạn muốn tập dượt cuộc nói chuyện với một người đóng vai bên kia.",
+backLog:"← Về sổ",deleteBtn:"Xóa hồ sơ này",
+deleteWarn:"Hồ sơ sẽ bị xóa vĩnh viễn khỏi máy này.",
+deleteDo:"Xóa vĩnh viễn",
+rehearseHead:"BẢN GIẢI MÃ XUNG ĐỘT · dán vào Claude kèm lời mời: “Hãy đóng vai người kia một cách chân thực và tử tế để tôi tập cuộc nói chuyện này.”",
+/* S12 Reference */
+s12eyebrow:"Thư viện tham khảo",
+s12title:"Các từ điển nằm bên trong công cụ",
+s12intro:"Đọc trước để làm quen, hoặc quay lại mỗi khi bí từ. Chọn từ một thư viện được sắp xếp sẵn dễ hơn nhiều so với đứng trước một ô trống, và đó là chủ đích của thiết kế này.",
+refNeedsTitle:"Nhu cầu phổ quát",
+refNeedsIntro:"Phát triển từ Marshall Rosenberg (Giao tiếp Trắc ẩn). Nhu cầu là điều mọi con người ở mọi nền văn hóa đều cần; chúng khác với chiến lược, tức là cách cụ thể ta chọn để đáp ứng chúng, và phần lớn xung đột là cuộc va giữa hai chiến lược chứ hai nhu cầu thì hầu như luôn đứng chung được với nhau.",
+refFauxTitle:"Cảm-xúc-giả và cách chuyển",
+refFauxIntro:"Những chữ mang hình dạng cảm xúc nhưng lõi là một suy nghĩ về người kia. Chuyển được chúng thành cảm xúc thật cộng nhu cầu, cuộc nói chuyện mới có đường tiến.",
+refFauxH:["Cảm-xúc-giả","Cảm xúc thật","Nhu cầu bên dưới"],
+refGatesTitle:"Bốn Cửa của câu mở lời",
+aboutTitle:"Về công cụ này",
+aboutBody:"Giải Mã Xung Đột · Life Game, Chủ đề 2 (Các mối quan hệ) · Cấp 3: HTML tĩnh, chạy hoàn toàn trong trình duyệt, không AI khi vận hành, không gửi dữ liệu đi đâu. Phương pháp và ví dụ đầy đủ tại phiyenvu.com. Thiết kế bởi TS. BS. Vũ Phi Yên · Life Game: Biến AI thành đồng minh.",
+refsTitle:"Nền tảng lý thuyết"
+},
+en:{
+eyebrow:"Life Game · Theme 2 · Level 3",
+title:"Conflict Decoder",
+promise:"Every friction between two people has a structure beneath it: one need of yours and one need of theirs both asking to be fed, inside a situation that currently feeds only one. This tool walks you through seven steps to take a friction apart with your own hands, see that structure clearly, and draft an opening line you could actually say out loud.",
+howTitle:"○ How this tool works",
+howBody:"You do all of the thinking; the tool holds the frame, the pace, and the libraries that psychological research has tested. The journey runs through seven steps, about fifteen to twenty minutes the first time: name the friction and measure its emotional heat, rewrite the event through a camera's eye, translate feelings into needs, form three hypotheses about what may be happening inside the other person, name the collision in a single sentence, choose a temperature for your opening, and finally pass that line through the Four Gates before it leaves your mouth. Every decode is saved as a record, and after a few records the log begins to show you the shape of your own habits in conflict.",
+privacy:"Everything you write stays private in this browser, on this device, belonging to you alone. You can export a backup at any time.",
+boundaryTitle:"The tool's boundary",
+boundaryBody:"This tool is for frictions between two people who remain safe with each other. Where there is fear for your safety, control, threats, or violence, the matter has left the territory of communication: reaching a trusted person or a trained professional is the right next step, and a brave one.",
+startBtn:"◆ Begin decoding a friction",
+logBtn:"Your log",refBtn:"Reference libraries",
+next:"Next →",back:"← Back",home:"Back to start",cancel:"Cancel",
+s2eyebrow:"Step 1 · Name it, measure it",
+s2title:"What is this friction, and how hot is it?",
+s2intro:"A named friction is a friction you have already begun to see from the outside. Choose a short, neutral name, like the label of a case file you are about to open, rather than a verdict.",
+nameLabel:"A short name for this friction",
+relLabel:"With whom? What is the relationship?",
+heatLabel:"The heat right now",
+heatIntro:"Psychology calls the overloaded state flooding: heart rate around one hundred beats per minute, adrenaline in the bloodstream, and the listening part of the brain temporarily closed (Gottman). In that state, every sentence you draft carries the flood's fingerprints. Measure honestly, because this number decides the next step.",
+heatLow:"Cool",heatHigh:"Burning",
+coolEyebrow:"Cooling step",
+coolTitle:"Before decoding, please cool",
+coolBody:"Your nervous system is flooded, and a flooded nervous system misses nuance, closes against ambiguity, and hears only danger signals. Gottman's research shows the body needs about twenty minutes to return to baseline, on one important condition: during those twenty minutes the mind must be given something genuinely different to do. A walk, the dishes, watering plants all work; replaying the argument and rehearsing comebacks keeps the heart rate right at the crest of the flood. The circle below offers you six full breath cycles to begin the cooling here and now.",
+breathLine:"In as the circle expands · Out as it contracts",
+breathCycle:"breath cycles",
+remeasure:"After breathing, measure the heat again",
+stillHotTitle:"The heat is still high",
+stillHotBody:"Two kind paths are open: set this file aside and return once you have truly cooled, or continue today for understanding only, with a clear agreement to yourself: nothing gets sent, nothing gets said, today. Sentences drafted inside a flood have earned a night's rest.",
+holdLabel:"My agreement: today I decode only to understand, and I will send nothing and say nothing yet.",
+saveLater:"Save for later",
+s3eyebrow:"Step 2 · The camera",
+s3title:"What actually happened?",
+s3intro:"Marshall Rosenberg, father of Nonviolent Communication, considered separating observation from evaluation the ground skill of every dialogue: \"you came home late three evenings this week\" is what a camera records, while \"you are careless\" is the verdict we attach. A person who hears an observation can stay in the conversation; a person who hears a verdict raises a shield at once. Rewrite the event exactly as an honest camera would record it: verbatim words, visible actions, specific timing. The tool will highlight the judgment-colored words you may have folded in, so you can watch the two layers come apart.",
+cameraLabel:"The camera version",
+judgeTitle:"The camera records the event; the words below are commentary folded in: ",
+judgeTail:" You may keep them if they feel true; knowing they belong to the judgment layer is enough.",
+s4eyebrow:"Step 3 · Feeling and need",
+s4title:"What are you feeling, and what need lives beneath it?",
+s4intro:"Naming a feeling precisely already lowers part of its weight: brain-imaging research by Lieberman and colleagues (2007) shows that putting accurate words to an emotion calms the amygdala, the brain's alarm center. This step invites two moves in sequence: choose the real feelings that are present, then trace down to the universal needs beneath them. Watch for faux-feelings: words like \"ignored\" or \"betrayed\" wear the shape of a feeling, but their core is a thought about the other person. If you were about to use one, choose it in the first box and the tool will show the real feeling and the need underneath.",
+fauxLabel:"If you were about to say \"I feel ...-ed\", choose that word here",
+fauxNone:"– I'll pick real feelings myself –",
+fauxHead:"The conversion",
+fauxFeel:"Real feelings usually present: ",
+fauxNeed:"The needs beneath: ",
+feelingsLabel:"Pick 1 to 3 real feelings",
+needsLabel:"Pick 1 to 3 needs beneath your feelings",
+s5eyebrow:"Step 4 · Three hypotheses",
+s5title:"What might be happening inside them?",
+s5intro:"The human brain carries a strong bias that psychology names the fundamental attribution error (Ross, 1977): we explain other people's behavior by character (\"she is careless\") and our own by circumstance (\"I was overwhelmed\"). This step pushes back with one hard requirement: of your three hypotheses about what may be happening inside the other person, at least one must rest on circumstance, meaning the pressure they are under, the fear they carry, or the impact they simply have not seen. For each hypothesis, also choose the need it might be protecting. All three remain open questions, held side by side; the only person who knows the answer is the other person, and asking them is the final step of the whole method.",
+hypName:"Hypothesis",
+hypPh:"Perhaps they are...",
+circLabel:"This hypothesis rests on circumstance (pressure, fear, what they haven't seen), rather than character.",
+needSelLabel:"The need this hypothesis might be protecting",
+needNone:"– Choose a need –",
+circWarn:"Please mark at least one hypothesis as circumstantial before continuing. This is exactly where the method unwinds the attribution bias.",
+s6eyebrow:"Step 5 · The collision",
+s6title:"Name the structure in one sentence",
+s6intro:"This is the heart of the entire method. Research by Finkel and colleagues (2013) found that three seven-minute writing sessions a year, in which people viewed their conflict through the eyes of a neutral observer who wants the best for both sides, were enough to halt the usual decline of relationship quality over time. The collision sentence you are about to write is that exercise in miniature: one sentence, standing in the observer's position, naming which need of yours is colliding with which need of theirs, and which side the current situation feeds while starving the other. Once this sentence takes shape, the conflict changes form: from \"me against them\" to \"the two of us facing a structure together\".",
+collisionLabel:"The collision sentence · drafted from your choices, refine until it fits",
+collisionHint:"One sentence is enough. A good one names both sides' needs and keeps the voice of a well-wishing observer.",
+collTpl:"My need for {a} is colliding with what may be their need for {b}; the current situation feeds one side and starves the other.",
+s7eyebrow:"Step 6 · Temperature and opening line",
+s7title:"Choose the temperature, then draft the opening line",
+s7intro:"Carrère and Gottman (1999) needed only the first three minutes of a conflict conversation to predict, with startling accuracy, which couples would divorce within six years: a conversation almost always ends the way it begins. So everything the method has built now concentrates into a single sentence: the opening line. Before drafting, choose a temperature that fits two things at once: your goal for this relationship six months from now, and your honest capacity today.",
+tempcards:[
+{id:"warm",nm:"WARM",
+ desc:"Leads with care and a little real vulnerability, placing repair before the issue.",
+ protect:"Protects: the relationship and its closeness.",
+ risk:"Risks: your soft side shows before you know whether they will hold it.",
+ when:"Choose when: the relationship matters more than the issue.",
+ scaffold:"\"[Care opener], and I want to say something honestly: I'm feeling [feeling]. What I need is [need]. [Question inviting them]?\""},
+{id:"steady",nm:"STEADY",
+ desc:"Calm and issue-focused; every word does its job.",
+ protect:"Protects: clarity and shared progress.",
+ risk:"Risks: can sound distant if the other person was waiting for warmth.",
+ when:"Choose when: work contexts, or a first-time friction.",
+ scaffold:"\"About [specific matter]: I noticed [camera observation]. What I need is [need]. [Question]?\""},
+{id:"firm",nm:"FIRM",
+ desc:"Holds a clear boundary with full respect intact.",
+ protect:"Protects: your dignity and your limits.",
+ risk:"Risks: easily heard as an ultimatum if the open question at the end is missing.",
+ when:"Choose when: a line has been crossed repeatedly.",
+ scaffold:"\"[Acknowledge something true about them], and I need to be clear: [describe the repeated pattern]. Here is how I work: [my boundary]. [Open question]?\""}],
+lineLabel:"Your opening line",
+lineEmpty:"Please draft your opening line before running the Four Gates. The scaffold above is there to help.",
+gatesBtn:"Run the Four Gates →",
+s8eyebrow:"Step 7 · The Four Gates",
+s8title:"Pass your line through the Four Gates",
+s8intro:"The Four Gates are four constraints drawn from research on the openings that keep a conversation alive. The machine checks the easy part with a few simple rules, and its result is only a hint; the hard part only you can check, so each gate asks for your own mark once you have truly weighed it.",
+gates:[
+{nm:"Gate 1 · The line starts from \"I\"",
+ hint:"The sentence stands on your experience, in place of a finger pointing at them. \"I noticed...\" opens a door; \"You did...\" seats the listener in the dock from the first word."},
+{nm:"Gate 2 · It describes, with specifics",
+ hint:"Package words like \"always\" and \"never\" turn one event into a verdict on a whole person, and the listener will argue the verdict instead of hearing the event."},
+{nm:"Gate 3 · Clean of contempt and sarcasm",
+ hint:"Gottman ranks contempt as the single strongest predictor of relational collapse among everything he measured. Sarcasm is tone, and machines misread tone; this gate needs your own ear, reading the line aloud."},
+{nm:"Gate 4 · It ends with a real question",
+ hint:"Eyal, Steffel and Epley (2018) showed that to understand another mind, asking directly beats imagining yourself in their place. A real question invites them to say what matters to them, and you are willing to hear the answer."}],
+gAuto1pass:"↗ The machine sees the line standing in first person.",
+gAuto1warn:"The machine cannot find \"I\" near the start. Read again: whose position is the sentence standing on?",
+gAuto2pass:"↗ The machine found no package words.",
+gAuto2warn:"The machine found package words: ",
+gAuto3pass:"↗ No \"you always...\" pattern found. Sarcasm is left to your ear.",
+gAuto3warn:"The machine found a whole-person accusation aimed at the listener. Please rewrite that part as a description of the event.",
+gAuto4pass:"↗ The line ends with a question mark and a question word.",
+gAuto4warn:"The machine sees no question at the end. A real question is the door that invites the other person in.",
+gConfirm:"I have weighed this and my line passes this gate.",
+gateWarn:"Please mark all four gates before saving. Where a gate will not open, going back to revise the line is progress, and precious progress at that.",
+editLine:"← Edit the line",
+saveBtn:"Save the record ◆",
+s10eyebrow:"Your log",
+s10title:"Your decodes, and your shape in conflict",
+listTitle:"Records",
+listEmpty:"No records yet. The first friction you decode will live here.",
+dashEmpty:"The summary appears once three records are complete. Each friction is a story; from three onward, they begin to form a shape.",
+statTemp:"The temperature you tend to choose",
+statNeed:"Your most frequent needs",
+statCirc:"Circumstantial hypotheses",
+statCircSub:"the share of your hypotheses resting on circumstance rather than character. Watching this number grow over time is watching the attribution bias come undone.",
+statHeat:"Cooling",
+statHeatSub:"average heat before and after the cooling step, across the times you passed through it.",
+badgeDraft:"draft",badgeHold:"not sent",
+exportBtn:"Download JSON backup",
+importTitle:"Restore from backup",
+importBody:"Choose a JSON file exported earlier. Its data will replace the current data.",
+importOk:"Restored.",
+importBad:"Could not read the file. Please check it is a backup from this tool.",
+resetBtn:"Erase all data",
+resetWarn:"This permanently erases every record on this device. Type ERASE to confirm.",
+resetDo:"Erase permanently",
+supportLine:"If a friction touches your safety, or repeats until you are exhausted, sitting with a professional is exactly the right next decoding step.",
+storageWarn:"Browser storage is refusing to save; the tool still works for this session. Please export a backup soon.",
+s11eyebrow:"Record",
+dCamera:"Camera version",dFeelings:"Feelings",dNeeds:"My needs",
+dHyps:"Three hypotheses about them",dCirc:"circumstance",dChar:"character",
+dCollision:"The collision",dLine:"Opening line",dHeat:"Heat",
+holdNotice:"This record was decoded while still hot, under an agreement to send nothing that day. Before using the opening line, please reread it with a cooled head.",
+outcomeLabel:"After the conversation",
+outcomeHint:"Once you have spoken the line in real life, come back and write a few lines: what happened, what surprised you. This closing loop turns each friction into a lesson that stays with you.",
+outcomeSave:"Save the note",
+copyBtn:"Copy the decode",copied:"Copied ✓",
+copyHint:"Paste the copy into Claude when you want to rehearse the conversation with someone playing the other side.",
+backLog:"← Back to log",deleteBtn:"Delete this record",
+deleteWarn:"This record will be permanently deleted from this device.",
+deleteDo:"Delete permanently",
+rehearseHead:"CONFLICT DECODE · paste into Claude with the invitation: \"Play the other person realistically and kindly so I can rehearse this conversation.\"",
+s12eyebrow:"Reference libraries",
+s12title:"The dictionaries inside the tool",
+s12intro:"Read ahead to get familiar, or return whenever the right word will not come. Choosing from an organized library is far easier than facing an empty box, and that ease is deliberate design.",
+refNeedsTitle:"Universal needs",
+refNeedsIntro:"Developed from Marshall Rosenberg (Nonviolent Communication). Needs are what every human in every culture requires; they differ from strategies, the specific ways we choose to meet them, and most conflict is a collision of two strategies while the two needs themselves can almost always stand together.",
+refFauxTitle:"Faux-feelings and their conversion",
+refFauxIntro:"Words that wear the shape of a feeling while their core is a thought about the other person. Converting them into real feeling plus need is what gives a conversation a road forward.",
+refFauxH:["Faux-feeling","Real feelings","Needs beneath"],
+refGatesTitle:"The Four Gates of an opening line",
+aboutTitle:"About this tool",
+aboutBody:"Conflict Decoder · Life Game, Theme 2 (Relationships) · Level 3: static HTML, runs entirely in your browser, no AI at runtime, no data sent anywhere. Full method and worked examples at phiyenvu.com. Designed by TS. BS. Vũ Phi Yên · Life Game: Turning AI to Your Best Ally.",
+refsTitle:"Theoretical foundations"
+}};
+
+/* ==================== STATE ==================== */
+
+const KEY="cdec.v1";
+let state={version:1,lang:"vi",conflicts:[]};
+let cur=null,jpos=0,breathTimer=null;
+const JSTEPS=["s2","s3","s4","s5","s6","s7","s8"];
+const ALLNEEDS=[],ALLFEELS=[];
+NEEDS.forEach(g=>g.items.forEach(it=>ALLNEEDS.push(it)));
+FEELINGS.forEach(g=>g.items.forEach(it=>ALLFEELS.push(it)));
+
+function el(id){return document.getElementById(id);}
+function S(){return STRINGS[state.lang];}
+function L(o){return o[state.lang];}
+function uid(){return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function loadState(){try{const r=localStorage.getItem(KEY);
+  if(r){const p=JSON.parse(r);if(p&&p.version===1)state=p;}}catch(e){}}
+function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){flash(S().storageWarn);}}
+function flash(msg){const n=document.createElement("p");n.className="notice";
+  n.textContent=msg;(document.querySelector(".screen.on")||document.body).prepend(n);
+  setTimeout(()=>n.remove(),4200);}
+
+/* ==================== LANGUAGE ==================== */
+
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(x=>{
+    const k=x.getAttribute("data-s");
+    if(typeof s[k]==="string")x.textContent=s[k];});
+  el("langVi").classList.toggle("on",state.lang==="vi");
+  el("langEn").classList.toggle("on",state.lang==="en");
+  document.documentElement.lang=state.lang;
+  el("resetBtn").textContent=s.resetBtn;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const on=document.querySelector(".screen.on");
+  if(!on)return;
+  if(on.id==="s2")renderSetup();
+  if(on.id==="s3")renderCamera();
+  if(on.id==="s4")renderFeelings();
+  if(on.id==="s5")renderHyps();
+  if(on.id==="s6")renderCollision(true);
+  if(on.id==="s7")renderTemp();
+  if(on.id==="s8")renderGates();
+  if(on.id==="s10")renderLog();
+  if(on.id==="s11")renderDetail(cur?cur.id:null);
+  if(on.id==="s12")renderRef();
+}
+
+/* ==================== NAVIGATION ==================== */
+
+function go(id){
+  if(breathTimer){clearInterval(breathTimer);breathTimer=null;}
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  el(id).classList.add("on");window.scrollTo({top:0});
+  applyStrings();
+  if(id==="s10")renderLog();
+  if(id==="s12")renderRef();
+}
+function goHome(){
+  if(cur&&cur.status==="draft"&&!cur.name&&!cur.camera&&!cur.line){
+    state.conflicts=state.conflicts.filter(x=>x.id!==cur.id);saveState();}
+  cur=null;go("s1");}
+function stepMark(n){return (state.lang==="vi"?"Bước ":"Step ")+n+" / 7";}
+function jgo(pos){
+  jpos=Math.max(0,Math.min(JSTEPS.length-1,pos));
+  if(cur){cur.step=jpos;persistCur();}
+  const id=JSTEPS[jpos];go(id);
+  el("mark"+id.slice(1)).textContent=stepMark(jpos+1);
+  if(id==="s2")renderSetup();
+  if(id==="s3")renderCamera();
+  if(id==="s4")renderFeelings();
+  if(id==="s5")renderHyps();
+  if(id==="s6")renderCollision(false);
+  if(id==="s7")renderTemp();
+  if(id==="s8")renderGates();
+}
+function nav(dir){collectScreen(JSTEPS[jpos]);jgo(jpos+dir);}
+
+/* ==================== RECORD LIFECYCLE ==================== */
+
+function freshRec(){return{id:uid(),createdAt:new Date().toISOString(),
+  updatedAt:new Date().toISOString(),status:"draft",step:0,
+  name:"",rel:"",heat:5,heat2:null,understandOnly:false,
+  camera:"",faux:"",feelings:[],needs:[],
+  hyps:[{t:"",c:false,n:""},{t:"",c:false,n:""},{t:"",c:false,n:""}],
+  collision:"",temp:null,line:"",gatesOk:[false,false,false,false],outcome:""};}
+function startNew(){cur=freshRec();state.conflicts.push(cur);jgo(0);}
+function persistCur(){if(!cur)return;cur.updatedAt=new Date().toISOString();saveState();}
+function saveDraftHome(){collectVisible();persistCur();cur=null;goHome();}
+function collectVisible(){const on=document.querySelector(".screen.on");
+  if(on&&JSTEPS.includes(on.id))collectScreen(on.id);
+  if(on&&on.id==="s2b"){cur.heat2=parseInt(el("fHeat2").value,10);}}
+
+function collectScreen(id){
+  if(!cur)return;
+  if(id==="s2"){cur.name=el("fName").value.trim();cur.rel=el("fRel").value;
+    cur.heat=parseInt(el("fHeat").value,10);}
+  if(id==="s3"){cur.camera=el("fCamera").value.trim();}
+  if(id==="s4"){cur.faux=el("fFaux").value;}
+  if(id==="s5"){for(let i=0;i<3;i++){
+    cur.hyps[i].t=el("hypT"+i).value.trim();
+    cur.hyps[i].c=el("hypC"+i).checked;
+    cur.hyps[i].n=el("hypN"+i).value;}}
+  if(id==="s6"){cur.collision=el("fCollision").value.trim();}
+  if(id==="s7"){cur.line=el("fLine").value.trim();}
+  persistCur();
+}
+
+/* ==================== S2 SETUP ==================== */
+
+function renderSetup(){
+  el("fName").value=cur.name||"";
+  const sel=el("fRel");sel.innerHTML="";
+  const o0=document.createElement("option");o0.value="";o0.textContent="...";sel.appendChild(o0);
+  RELATIONS.forEach(r=>{const o=document.createElement("option");
+    o.value=r.id;o.textContent=L(r);sel.appendChild(o);});
+  sel.value=cur.rel||"";
+  el("fHeat").value=cur.heat||5;el("heatVal").textContent=cur.heat||5;
+  el("mark2").textContent=stepMark(1);
+}
+function fromSetup(){
+  collectScreen("s2");
+  if(cur.heat>=8){go("s2b");renderCooling();}
+  else jgo(1);
+}
+
+/* ==================== S2B COOLING ==================== */
+
+function renderCooling(){
+  el("fHeat2").value=cur.heat;el("heat2Val").textContent=cur.heat;
+  el("stillHot").style.display="none";el("fHold").checked=false;
+  let n=0;el("breathCount").textContent="";
+  breathTimer=setInterval(()=>{n++;
+    el("breathCount").textContent=Math.min(n,6)+" / 6 "+S().breathCycle;
+    if(n>=6){clearInterval(breathTimer);breathTimer=null;}},8000);
+}
+function fromCooling(){
+  cur.heat2=parseInt(el("fHeat2").value,10);
+  if(cur.heat2>=8){
+    if(!el("fHold").checked){el("stillHot").style.display="";return;}
+    cur.understandOnly=true;
+  }else{cur.understandOnly=false;}
+  persistCur();jgo(1);
+}
+
+/* ==================== S3 CAMERA ==================== */
+
+function renderCamera(){el("fCamera").value=cur.camera||"";checkJudgment();}
+function checkJudgment(){
+  const txt=el("fCamera").value.toLowerCase();
+  const words=(state.lang==="vi"?JUDGE_VI:JUDGE_EN).concat(state.lang==="vi"?JUDGE_EN:JUDGE_VI);
+  const found=[];
+  words.forEach(w=>{if(txt.includes(w.toLowerCase())&&!found.includes(w))found.push(w);});
+  const box=el("judgeBox");
+  if(!found.length){box.classList.remove("show");box.innerHTML="";return;}
+  box.classList.add("show");box.innerHTML="";
+  box.appendChild(document.createTextNode(S().judgeTitle));
+  found.forEach((w,i)=>{const sp=document.createElement("span");sp.className="jw";
+    sp.textContent=w;box.appendChild(sp);
+    if(i<found.length-1)box.appendChild(document.createTextNode(" · "));});
+  box.appendChild(document.createTextNode(S().judgeTail));
+}
+
+/* ==================== S4 FEELINGS & NEEDS ==================== */
+
+function renderFeelings(){
+  const sel=el("fFaux");sel.innerHTML="";
+  const o0=document.createElement("option");o0.value="";o0.textContent=S().fauxNone;sel.appendChild(o0);
+  FAUX.forEach((f,i)=>{const o=document.createElement("option");
+    o.value=String(i);o.textContent=L(f);sel.appendChild(o);});
+  sel.value=cur.faux||"";showFaux(sel.value);
+  buildChips("feelChips",FEELINGS,ALLFEELS,cur.feelings);
+  buildChips("needChips",NEEDS,ALLNEEDS,cur.needs);
+}
+function showFaux(v){
+  cur.faux=v;persistCur();
+  const c=el("fauxCard");
+  if(v===""){c.classList.remove("show");c.innerHTML="";return;}
+  const f=FAUX[parseInt(v,10)];c.classList.add("show");c.innerHTML="";
+  const h=document.createElement("div");h.className="fh";
+  h.textContent=S().fauxHead+" · “"+L(f)+"”";c.appendChild(h);
+  const p1=document.createElement("div");p1.textContent=S().fauxFeel+L(f.rf)+".";c.appendChild(p1);
+  const p2=document.createElement("div");p2.textContent=S().fauxNeed+L(f.rn)+".";c.appendChild(p2);
+}
+function buildChips(boxId,groups,flat,selArr){
+  const box=el(boxId);box.innerHTML="";
+  let idx=0;
+  groups.forEach(g=>{
+    const cat=document.createElement("div");cat.className="chipcat";cat.textContent=L(g.cat);
+    box.appendChild(cat);
+    const wrapd=document.createElement("div");wrapd.className="chips";
+    g.items.forEach(()=>{
+      const i=idx++;const it=flat[i];
+      const c=document.createElement("button");c.type="button";c.className="chip";
+      c.textContent=L(it);
+      if(selArr.includes(i))c.classList.add("sel");
+      c.onclick=()=>{const p=selArr.indexOf(i);
+        if(p>=0){selArr.splice(p,1);c.classList.remove("sel");}
+        else if(selArr.length<3){selArr.push(i);c.classList.add("sel");}
+        persistCur();};
+      wrapd.appendChild(c);});
+    box.appendChild(wrapd);});
+}
+
+/* ==================== S5 HYPOTHESES ==================== */
+
+function renderHyps(){
+  const box=el("hypBox");box.innerHTML="";el("circWarn").style.display="none";
+  for(let i=0;i<3;i++){
+    const h=cur.hyps[i];
+    const d=document.createElement("div");d.className="hyp";
+    const hn=document.createElement("div");hn.className="hn";
+    hn.textContent=S().hypName+" "+(i+1);d.appendChild(hn);
+    const ta=document.createElement("textarea");ta.id="hypT"+i;ta.style.minHeight="64px";
+    ta.placeholder=S().hypPh;ta.value=h.t||"";d.appendChild(ta);
+    const lab=document.createElement("label");lab.textContent=S().needSelLabel;d.appendChild(lab);
+    const sel=document.createElement("select");sel.id="hypN"+i;
+    const o0=document.createElement("option");o0.value="";o0.textContent=S().needNone;sel.appendChild(o0);
+    ALLNEEDS.forEach((n,j)=>{const o=document.createElement("option");
+      o.value=String(j);o.textContent=L(n);sel.appendChild(o);});
+    sel.value=h.n||"";d.appendChild(sel);
+    const cr=document.createElement("div");cr.className="circrow";
+    const cb=document.createElement("input");cb.type="checkbox";cb.id="hypC"+i;cb.checked=!!h.c;
+    const sp=document.createElement("span");sp.textContent=S().circLabel;
+    sp.style.cursor="pointer";sp.onclick=()=>cb.click();
+    cr.appendChild(cb);cr.appendChild(sp);d.appendChild(cr);
+    box.appendChild(d);}
+}
+function fromHyps(){
+  collectScreen("s5");
+  const anyCirc=cur.hyps.some(h=>h.c&&h.t);
+  if(!anyCirc){el("circWarn").style.display="";return;}
+  jgo(jpos+1);
+}
+
+/* ==================== S6 COLLISION ==================== */
+
+function buildCollision(){
+  const a=cur.needs.length?L(ALLNEEDS[cur.needs[0]]):"...";
+  const hyp=cur.hyps.find(h=>h.n!=="");
+  const b=hyp?L(ALLNEEDS[parseInt(hyp.n,10)]):"...";
+  return S().collTpl.replace("{a}",a).replace("{b}",b);
+}
+function renderCollision(rebuild){
+  if(!cur.collision||rebuild&&cur.collision===cur._autoColl){
+    cur._autoColl=buildCollision();cur.collision=cur._autoColl;}
+  el("fCollision").value=cur.collision;
+}
+
+/* ==================== S7 TEMPERATURE + LINE ==================== */
+
+function renderTemp(){
+  const box=el("tempBox");box.innerHTML="";
+  S().tempcards.forEach(t=>{
+    const d=document.createElement("div");d.className="tempcard"+(cur.temp===t.id?" sel":"");
+    const tn=document.createElement("div");tn.className="tn";tn.textContent=t.nm;d.appendChild(tn);
+    const td=document.createElement("div");td.className="td";td.textContent=t.desc;d.appendChild(td);
+    const tm=document.createElement("div");tm.className="tm";
+    [t.protect,t.risk,t.when].forEach(x=>{const r=document.createElement("div");
+      const parts=x.split(":");const b=document.createElement("b");
+      b.textContent=parts[0]+":";r.appendChild(b);
+      r.appendChild(document.createTextNode(parts.slice(1).join(":")));tm.appendChild(r);});
+    d.appendChild(tm);
+    d.onclick=()=>{cur.line=el("fLine").value.trim();cur.temp=t.id;persistCur();renderTemp();};
+    box.appendChild(d);});
+  const sc=el("scafBox");
+  if(cur.temp){const t=S().tempcards.find(x=>x.id===cur.temp);
+    sc.classList.add("show");sc.textContent="→ "+t.scaffold;}
+  else{sc.classList.remove("show");sc.textContent="";}
+  el("fLine").value=cur.line||"";
+}
+function toGates(){
+  collectScreen("s7");
+  if(!cur.line){flash(S().lineEmpty);return;}
+  jgo(jpos+1);
+}
+
+/* ==================== S8 FOUR GATES ==================== */
+
+function gateAuto(line){
+  const vi=state.lang==="vi";const low=line.toLowerCase();
+  const r=[];
+  const head=low.slice(0,40);
+  r.push({pass:vi?/(tôi|mình|em|con|tớ|tui)/.test(head):/\bi\b|\bi'/.test(head)});
+  const abs=low.match(ABSOLUTE_VI)||low.match(ABSOLUTE_EN);
+  r.push({pass:!abs,extra:abs?abs[0]:""});
+  r.push({pass:!(CONTEMPT_VI.test(low)||CONTEMPT_EN.test(low))});
+  const trimmed=line.trim();
+  const endsQ=/\?\s*$|\?[”"')\]]*\s*$/.test(trimmed);
+  const hasQw=QWORD_VI.test(low)||QWORD_EN.test(low);
+  r.push({pass:endsQ&&hasQw});
+  return r;
+}
+function renderGates(){
+  el("lineEcho").textContent="“"+cur.line+"”";
+  el("gateWarn").style.display="none";
+  const auto=gateAuto(cur.line);
+  const box=el("gateBox");box.innerHTML="";
+  const s=S();
+  s.gates.forEach((g,i)=>{
+    const a=auto[i];
+    const d=document.createElement("div");d.className="gate "+(a.pass?"gpass":"gwarn");
+    const gh=document.createElement("div");gh.className="gh";
+    const cb=document.createElement("input");cb.type="checkbox";cb.id="gate"+i;
+    cb.checked=!!cur.gatesOk[i];
+    cb.onchange=()=>{cur.gatesOk[i]=cb.checked;persistCur();};
+    const gl=document.createElement("div");
+    const t1=document.createElement("div");t1.className="gl";t1.textContent=g.nm;gl.appendChild(t1);
+    const hint=document.createElement("div");hint.className="ghint";hint.textContent=g.hint;gl.appendChild(hint);
+    const ga=document.createElement("div");ga.className="gauto";
+    ga.style.color=a.pass?"var(--amber-deep)":"var(--rust)";
+    ga.textContent=s["gAuto"+(i+1)+(a.pass?"pass":"warn")]+(a.extra?("“"+a.extra+"”"):"");
+    gl.appendChild(ga);
+    const cf=document.createElement("div");cf.className="ghint";cf.textContent="☑ "+s.gConfirm;
+    gl.appendChild(cf);
+    gh.appendChild(cb);gh.appendChild(gl);
+    gh.onclick=(e)=>{if(e.target!==cb){cb.click();}};
+    d.appendChild(gh);box.appendChild(d);});
+}
+function saveComplete(){
+  if(!cur.gatesOk.every(Boolean)){el("gateWarn").style.display="";return;}
+  cur.status="done";persistCur();
+  const id=cur.id;go("s11");renderDetail(id);
+}
+
+/* ==================== S10 LOG + DASHBOARD ==================== */
+
+function tempName(id){const t=S().tempcards.find(x=>x.id===id);return t?t.nm:"";}
+function renderLog(){
+  const s=S();
+  const done=state.conflicts.filter(c=>c.status==="done");
+  const dash=el("dashBox");dash.innerHTML="";
+  if(done.length<3){
+    const p=document.createElement("p");p.className="intro";p.textContent=s.dashEmpty;
+    dash.appendChild(p);
+  }else{
+    const grid=document.createElement("div");grid.className="dash";
+    /* temperature distribution */
+    const d1=document.createElement("div");d1.className="dcard";
+    const t1=document.createElement("div");t1.className="dtitle";t1.textContent=s.statTemp;d1.appendChild(t1);
+    ["warm","steady","firm"].forEach(k=>{
+      const n=done.filter(c=>c.temp===k).length;
+      const row=document.createElement("div");row.className="brow";
+      const lb=document.createElement("span");lb.className="blabel";lb.textContent=tempName(k);
+      const tr=document.createElement("div");tr.className="btrack";
+      const f=document.createElement("div");f.className="bfill";
+      f.style.width=(done.length?Math.round(n/done.length*100):0)+"%";
+      if(k==="steady")f.style.background="var(--muted)";
+      if(k==="firm")f.style.background="var(--rust)";
+      tr.appendChild(f);
+      const v=document.createElement("span");v.className="bval";v.textContent=n;
+      row.appendChild(lb);row.appendChild(tr);row.appendChild(v);d1.appendChild(row);});
+    grid.appendChild(d1);
+    /* top needs */
+    const cnt={};done.forEach(c=>c.needs.forEach(i=>{cnt[i]=(cnt[i]||0)+1;}));
+    const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3);
+    const d2=document.createElement("div");d2.className="dcard";
+    const t2=document.createElement("div");t2.className="dtitle";t2.textContent=s.statNeed;d2.appendChild(t2);
+    const mx=top.length?cnt[top[0]]:1;
+    top.forEach(i=>{
+      const row=document.createElement("div");row.className="brow";
+      const lb=document.createElement("span");lb.className="blabel";lb.textContent=L(ALLNEEDS[i]);
+      lb.style.width="130px";
+      const tr=document.createElement("div");tr.className="btrack";
+      const f=document.createElement("div");f.className="bfill";
+      f.style.width=Math.round(cnt[i]/mx*100)+"%";tr.appendChild(f);
+      const v=document.createElement("span");v.className="bval";v.textContent=cnt[i];
+      row.appendChild(lb);row.appendChild(tr);row.appendChild(v);d2.appendChild(row);});
+    grid.appendChild(d2);
+    /* circumstantial percent */
+    let hAll=0,hCirc=0;
+    done.forEach(c=>c.hyps.forEach(h=>{if(h.t){hAll++;if(h.c)hCirc++;}}));
+    const d3=document.createElement("div");d3.className="dcard";
+    const t3=document.createElement("div");t3.className="dtitle";t3.textContent=s.statCirc;d3.appendChild(t3);
+    const bn=document.createElement("div");bn.className="bignum";
+    bn.textContent=hAll?Math.round(hCirc/hAll*100)+"%":"–";d3.appendChild(bn);
+    const bs=document.createElement("div");bs.className="bigsub";bs.textContent=s.statCircSub;d3.appendChild(bs);
+    grid.appendChild(d3);
+    /* cooling */
+    const cooled=done.filter(c=>c.heat2!==null&&c.heat2!==undefined);
+    const d4=document.createElement("div");d4.className="dcard";
+    const t4=document.createElement("div");t4.className="dtitle";t4.textContent=s.statHeat;d4.appendChild(t4);
+    const bn4=document.createElement("div");bn4.className="bignum";
+    if(cooled.length){
+      const a=(cooled.reduce((x,c)=>x+c.heat,0)/cooled.length).toFixed(1);
+      const b=(cooled.reduce((x,c)=>x+c.heat2,0)/cooled.length).toFixed(1);
+      bn4.textContent=a+" → "+b;
+    }else bn4.textContent="–";
+    d4.appendChild(bn4);
+    const bs4=document.createElement("div");bs4.className="bigsub";bs4.textContent=s.statHeatSub;d4.appendChild(bs4);
+    grid.appendChild(d4);
+    dash.appendChild(grid);
+  }
+  /* record list */
+  const list=el("recList");list.innerHTML="";
+  if(!state.conflicts.length){
+    const p=document.createElement("p");p.className="muted-text";p.textContent=s.listEmpty;
+    list.appendChild(p);}
+  state.conflicts.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).forEach(c=>{
+    const d=document.createElement("div");d.className="rec";
+    const rl=document.createElement("div");rl.className="rl";
+    const rn=document.createElement("div");rn.className="rn";
+    rn.textContent=c.name||("("+s.badgeDraft+")");rl.appendChild(rn);
+    const rm=document.createElement("div");rm.className="rm";
+    const rel=RELATIONS.find(r=>r.id===c.rel);
+    rm.textContent=c.createdAt.slice(0,10)+(rel?" · "+L(rel):"");rl.appendChild(rm);
+    d.appendChild(rl);
+    if(c.status==="done"&&c.temp){
+      const b=document.createElement("span");b.className="badge b-"+c.temp;
+      b.textContent=tempName(c.temp);d.appendChild(b);}
+    if(c.status==="draft"){
+      const b=document.createElement("span");b.className="badge b-draft";
+      b.textContent=s.badgeDraft;d.appendChild(b);}
+    if(c.understandOnly&&!c.outcome){
+      const b=document.createElement("span");b.className="badge b-hold";
+      b.textContent=s.badgeHold;d.appendChild(b);}
+    d.onclick=()=>{cur=c;
+      if(c.status==="draft"){jgo(c.step||0);}
+      else{go("s11");renderDetail(c.id);}};
+    list.appendChild(d);});
+  el("resetBtn").textContent=s.resetBtn;
+  el("resetConfirm").style.display="none";
+}
+
+/* ==================== S11 DETAIL ==================== */
+
+function renderDetail(id){
+  const c=state.conflicts.find(x=>x.id===id);if(!c)return;cur=c;
+  const s=S();const box=el("detailBox");box.innerHTML="";
+  const h=document.createElement("h2");h.textContent=c.name;box.appendChild(h);
+  const meta=document.createElement("p");meta.className="muted-text";
+  const rel=RELATIONS.find(r=>r.id===c.rel);
+  meta.textContent=c.createdAt.slice(0,10)+(rel?" · "+L(rel):"")
+    +" · "+s.dHeat+" "+c.heat+(c.heat2!==null&&c.heat2!==undefined?" → "+c.heat2:"");
+  box.appendChild(meta);
+  if(c.understandOnly){const n=document.createElement("p");n.className="notice";
+    n.textContent=s.holdNotice;box.appendChild(n);}
+  function sec(label,text){if(!text)return;
+    const d=document.createElement("div");d.className="dsec";
+    const dl=document.createElement("div");dl.className="dl";dl.textContent=label;
+    const dt=document.createElement("div");dt.textContent=text;
+    d.appendChild(dl);d.appendChild(dt);box.appendChild(d);}
+  sec(s.dCamera,c.camera);
+  sec(s.dFeelings,c.feelings.map(i=>L(ALLFEELS[i])).join(", "));
+  sec(s.dNeeds,c.needs.map(i=>L(ALLNEEDS[i])).join(", "));
+  const hy=c.hyps.filter(x=>x.t).map((x,i)=>(i+1)+". "+x.t
+    +" ["+(x.c?s.dCirc:s.dChar)+(x.n!==""?" · "+L(ALLNEEDS[parseInt(x.n,10)]):"")+"]").join("\n");
+  sec(s.dHyps,hy);
+  if(c.collision){const d=document.createElement("div");d.className="collbox";
+    d.textContent=c.collision;box.appendChild(d);}
+  sec(s.dLine+(c.temp?" · "+tempName(c.temp):""),c.line);
+  const hint=document.createElement("p");hint.className="muted-text";
+  hint.textContent=s.copyHint;box.appendChild(hint);
+  el("fOutcome").value=c.outcome||"";
+}
+function saveOutcome(){if(!cur)return;
+  cur.outcome=el("fOutcome").value.trim();persistCur();renderLog();flash("✓");}
+function summaryText(){
+  const c=cur,s=S();const rel=RELATIONS.find(r=>r.id===c.rel);
+  let out=s.rehearseHead+"\n\n";
+  out+=s.title+" · "+c.name+(rel?" ("+L(rel)+")":"")+"\n";
+  out+=s.dHeat+": "+c.heat+(c.heat2!==null&&c.heat2!==undefined?" → "+c.heat2:"")+"\n\n";
+  out+=s.dCamera+":\n"+c.camera+"\n\n";
+  out+=s.dFeelings+": "+c.feelings.map(i=>L(ALLFEELS[i])).join(", ")+"\n";
+  out+=s.dNeeds+": "+c.needs.map(i=>L(ALLNEEDS[i])).join(", ")+"\n\n";
+  out+=s.dHyps+":\n"+c.hyps.filter(x=>x.t).map((x,i)=>(i+1)+". "+x.t
+    +" ["+(x.c?s.dCirc:s.dChar)+(x.n!==""?" · "+L(ALLNEEDS[parseInt(x.n,10)]):"")+"]").join("\n")+"\n\n";
+  out+=s.dCollision+": "+c.collision+"\n\n";
+  out+=s.dLine+(c.temp?" ("+tempName(c.temp)+")":"")+": "+c.line+"\n";
+  return out;
+}
+function copySummary(btn){
+  const txt=summaryText(),s=S();
+  function done(){const t=btn.textContent;btn.textContent=s.copied;
+    setTimeout(()=>{btn.textContent=s.copyBtn;},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement("textarea");ta.value=text;
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}catch(e){}
+  document.body.removeChild(ta);
+}
+function askDelete(){el("deleteConfirm").style.display="";}
+function doDelete(){
+  state.conflicts=state.conflicts.filter(x=>x.id!==cur.id);
+  cur=null;saveState();go("s10");
+}
+
+/* ==================== EXPORT / IMPORT / RESET ==================== */
+
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="conflict-decoder-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function importJSON(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const m=el("importMsg");m.style.display="";
+    try{const p=JSON.parse(rd.result);
+      if(p&&p.version===1&&Array.isArray(p.conflicts)){
+        state=p;saveState();applyStrings();renderLog();m.textContent=S().importOk;}
+      else m.textContent=S().importBad;
+    }catch(e){m.textContent=S().importBad;}};
+  rd.readAsText(f);ev.target.value="";
+}
+function askReset(){el("resetConfirm").style.display="";el("resetWord").value="";}
+function cancelReset(){el("resetConfirm").style.display="none";}
+function doReset(){
+  const w=el("resetWord").value.trim().toUpperCase();
+  if(w==="XOA"||w==="XÓA"||w==="ERASE"){
+    state={version:1,lang:state.lang,conflicts:[]};saveState();renderLog();}
+  el("resetConfirm").style.display="none";
+}
+
+/* ==================== S12 REFERENCE ==================== */
+
+function renderRef(){
+  const nb=el("refNeeds");nb.innerHTML="";
+  NEEDS.forEach(g=>{
+    const cat=document.createElement("div");cat.className="chipcat";cat.textContent=L(g.cat);
+    nb.appendChild(cat);
+    const p=document.createElement("p");p.style.fontSize="15px";p.style.margin="0 0 .4rem";
+    p.textContent=g.items.map(i=>L(i)).join(" · ");nb.appendChild(p);});
+  const fb=el("refFaux");fb.innerHTML="";
+  const tb=document.createElement("table");tb.className="reftable";
+  const tr0=document.createElement("tr");
+  S().refFauxH.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr0.appendChild(th);});
+  tb.appendChild(tr0);
+  FAUX.forEach(f=>{const tr=document.createElement("tr");
+    [L(f),L(f.rf),L(f.rn)].forEach(t=>{const td=document.createElement("td");
+      td.textContent=t;tr.appendChild(td);});
+    tb.appendChild(tr);});
+  fb.appendChild(tb);
+  const gb=el("refGates");gb.innerHTML="";
+  S().gates.forEach(g=>{
+    const d=document.createElement("div");d.className="gate gpass";
+    const t1=document.createElement("div");t1.className="gl";t1.textContent=g.nm;d.appendChild(t1);
+    const t2=document.createElement("div");t2.className="ghint";t2.textContent=g.hint;d.appendChild(t2);
+    gb.appendChild(d);});
+}
+
+/* ==================== INIT ==================== */
+
+loadState();applyStrings();go("s1");
+</script>
+</body>
+</html>

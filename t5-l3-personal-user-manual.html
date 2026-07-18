@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng Dẫn Sử Dụng Tôi · Personal User Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:680px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.3rem;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+button:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover:not(:disabled){background:var(--amber-deep);}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem;}
+input[type=text],textarea{width:100%;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;
+line-height:1.8;color:var(--ink);background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;padding:.8rem 1rem;}
+textarea{resize:vertical;min-height:130px;}
+input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;}
+label.fl{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+color:var(--amber-deep);font-family:'Playfair Display',serif;margin:1.1rem 0 .3rem;}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+.muted-text{color:var(--muted);font-size:14px;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+/* section dots */
+.dots{display:flex;gap:8px;justify-content:center;margin:1rem 0;flex-wrap:wrap;}
+.dot{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--hair);
+background:var(--powder-pale);font-family:'Playfair Display',serif;font-weight:700;font-size:15px;}
+.dot.on{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);}
+.dot.filled{border-color:var(--amber-deep);color:var(--amber-deep);}
+.dot.on.filled{color:var(--powder-pale);}
+/* nudges + examples */
+.nudge{font-style:italic;color:var(--muted);font-size:15px;margin:.2rem 0;}
+.exbox{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.8rem 1rem;margin:.8rem 0;}
+.exbox .t{font-size:12px;letter-spacing:2px;text-transform:uppercase;
+color:var(--amber-deep);font-family:'Playfair Display',serif;margin-bottom:.3rem;}
+.exline{display:block;width:100%;text-align:left;background:var(--powder-pale);
+border:1px solid var(--hair);border-radius:8px;padding:.5rem .8rem;margin:.4rem 0;
+font-size:14.5px;line-height:1.6;min-height:44px;cursor:pointer;}
+.exline:hover{border-color:var(--amber);}
+.savemark{font-size:12px;color:var(--muted);text-align:right;min-height:18px;}
+/* preview */
+.pvwrap{display:block;}
+.onepager{background:var(--powder-pale);border:1px solid var(--hair);border-radius:12px;
+padding:1.6rem 1.6rem 1.2rem;margin:1rem 0;}
+.onepager h2{font-size:26px;margin-bottom:.2rem;}
+.onepager .pv-eyebrow{font-family:'Playfair Display',serif;font-size:11px;letter-spacing:4px;
+text-transform:uppercase;color:var(--amber-deep);}
+.onepager .sec{margin:1rem 0 0;}
+.onepager .sec .st{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;
+color:var(--amber-deep);letter-spacing:.5px;}
+.onepager .sec p{font-size:15.5px;line-height:1.75;white-space:pre-wrap;}
+.onepager .pv-foot{font-size:11px;color:var(--muted);margin-top:1.4rem;
+padding-top:.6rem;border-top:1px solid var(--hair);text-align:center;}
+@media(min-width:1024px){
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+#pvToggleBtn{display:none;}
+.pvpane{position:sticky;top:1rem;}
+}
+@media(max-width:1023px){.pvpane{display:none;}}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{max-width:1100px;padding:2.4rem 2rem 4rem;}}
+/* print: only the one-pager */
+@media print{
+body{background:#fff;}
+body *{visibility:hidden;}
+#printPage,#printPage *{visibility:visible;}
+#printPage{position:absolute;left:0;top:0;width:100%;background:#fff;border:none;}
+#printPage .sec{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- S1 WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
+<p class="muted-text" data-s="privacy"></p>
+<label class="fl" data-s="nameLabel"></label>
+<input type="text" id="nameBox" maxlength="60">
+<div class="row"><button class="btn-primary" onclick="startWrite()" id="startBtn"></button></div>
+</section>
+
+<!-- S2 WRITER (+ side preview ≥1024) -->
+<section class="screen" id="s2">
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<div class="dots" id="dots"></div>
+<div class="split">
+<div>
+<h2 id="secTitle"></h2>
+<div id="nudges"></div>
+<div class="exbox"><p class="t" data-s="exTitle"></p><div id="exLines"></div></div>
+<textarea id="secBox" maxlength="900"></textarea>
+<p class="savemark" id="saveMark"></p>
+<div class="row">
+<button onclick="prevSec()" id="prevBtn">←</button>
+<button class="btn-primary" onclick="nextSec()" id="nextBtn">→</button>
+<button id="pvToggleBtn" onclick="go('s3')" data-s="pvToggle"></button>
+<button onclick="go('s4')" data-s="toExport"></button>
+<button class="btn-ghost" onclick="go('s1')" data-s="home"></button>
+</div>
+</div>
+<div class="pvpane"><div class="onepager" id="pvSide"></div></div>
+</div>
+</section>
+
+<!-- S3 PREVIEW (mobile) -->
+<section class="screen" id="s3">
+<div class="eyebrow">↗ <span data-s="s3eyebrow"></span></div>
+<div class="onepager" id="pvFull"></div>
+<div class="row">
+<button class="btn-primary" onclick="go('s2')" data-s="backWrite"></button>
+<button onclick="go('s4')" data-s="toExport"></button>
+</div>
+</section>
+
+<!-- S4 EXPORT -->
+<section class="screen" id="s4">
+<div class="eyebrow">→ <span data-s="s4eyebrow"></span></div>
+<h2 data-s="s4title"></h2>
+<p data-s="s4body"></p>
+<p class="notice" id="gateNote" style="display:none"></p>
+<div class="row">
+<button class="btn-primary" id="printBtn" onclick="printPage()" data-s="printBtn"></button>
+<button id="mdBtn" onclick="copyMD()"></button>
+<button id="txtBtn" onclick="copyTXT()"></button>
+</div>
+<div class="row"><button onclick="go('s2')" data-s="backWrite"></button></div>
+<div class="onepager" id="printPage" style="margin-top:1.5rem;"></div>
+</section>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+const SEC_KEYS=["hours","comms","urgent","triggers","feedback","improving"];
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 5 · Cấp 3",title:"Hướng Dẫn Sử Dụng Tôi",
+promise:"Cái máy pha cà phê còn có tờ hướng dẫn, vậy mà đồng nghiệp phải tự mò cách làm việc với ta bằng phép thử và sai. Trang này viết sẵn điều họ cần biết: nhịp của bạn, kênh của bạn, nút nhạy của bạn. Viết cho người khác đọc... và trong lúc viết, chính mình cũng rõ mình hơn.",
+howTitle:"↗ Cuốn hướng dẫn vận hành như thế nào",
+howBody:"Sáu mục cố định, mỗi mục có vài câu hỏi gợi và hai dòng ví dụ thật: chạm vào ví dụ để chèn, rồi sửa theo mình. Viết mục nào trước cũng được, mọi thứ tự lưu. Đủ hai mục là xuất được: bản in một trang, bản markdown, bản chữ thường. Trang xuất ra là tài liệu CỦA BẠN, mang tên bạn, chia sẻ nó là một bước tin nhau.",
+privacy:"Mọi thứ lưu ngay trong trình duyệt này, thuộc về bạn.",
+nameLabel:"Tên bạn (hiện trên đầu trang hướng dẫn)",
+startNew:"Bắt đầu viết ○",startCont:"Viết tiếp ○",
+s2eyebrow:"Bàn viết",
+exTitle:"Ví dụ thật · chạm để chèn rồi sửa",
+saved:"đã lưu ✓",
+pvToggle:"Xem trước",toExport:"Xuất bản",home:"Trang đầu",
+s3eyebrow:"Xem trước",backWrite:"← Về bàn viết",
+s4eyebrow:"Xuất bản",s4title:"Mang trang này đi",
+s4body:"Bản in một trang cho buổi gặp nhóm, bản markdown cho tài liệu chung, bản chữ thường để dán vào đâu tùy bạn.",
+gateNote:"Trang hướng dẫn cần ít nhất 2 mục, mỗi mục từ 40 ký tự, rồi mới xuất được. Trang trống chia sẻ ra còn khó làm việc hơn là chưa có trang.",
+printBtn:"In một trang",mdBtn:"Chép Markdown",txtBtn:"Chép chữ thường",copied:"Đã chép ✓",
+pvHeadEyebrow:"Hướng dẫn sử dụng",
+pvUntitled:"(chưa có tên)",
+pvFoot:"Trang này do chính chủ viết. Cảm ơn bạn đã đọc để làm việc với nhau dễ hơn.",
+mdTitle:"Hướng dẫn sử dụng ",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; bàn viết vẫn hoạt động trọn phiên này.",
+secs:{
+hours:{t:"Giờ tốt nhất của tôi",
+n:["Khi nào đầu óc bạn sắc nhất?","Khi nào chỉ nên giao việc nhẹ?"],
+ex:["Deep work tốt nhất 8–11h sáng; sau 15h tôi hợp với việc trao đổi hơn là viết.","Tối muộn là giờ ý tưởng của tôi, nhưng quyết định quan trọng xin để buổi sáng."]},
+comms:{t:"Cách tôi giao tiếp",
+n:["Kênh nào cho việc gì?","Bạn trả lời nhanh hay gom lô?"],
+ex:["Nhắn tin cho việc nhanh, email cho việc cần suy nghĩ; tôi trả lời email theo lô 2 lần một ngày.","Gặp mặt cho việc khó nói; mọi thứ khác cứ nhắn, tôi đọc hết."]},
+urgent:{t:"Điều gì là khẩn với tôi",
+n:["Từ nào làm bạn dừng mọi thứ?","Điều gì người khác coi là khẩn mà bạn thì thấy chờ được?"],
+ex:["Gọi điện = khẩn thật. Mọi thứ khác chờ được vài giờ.","Chữ 'gấp' trong tiêu đề email đã mất thiêng với tôi; muốn tôi dừng việc, gọi thẳng."]},
+triggers:{t:"Điểm kích hoạt của tôi và cách nhận ra sớm",
+n:["Điều gì khiến bạn đóng lại hoặc gắt lên?","Người tinh ý sẽ thấy dấu hiệu gì trước tiên?"],
+ex:["Bị thay đổi kế hoạch phút chót làm tôi cộc; dấu hiệu sớm là câu trả lời của tôi cụt dần.","Họp kéo dài quá giờ làm tôi tắt tiếng; thấy tôi im hẳn là hệ thống đang quá tải."]},
+feedback:{t:"Cách góp ý cho tôi",
+n:["Trực tiếp hay cần dạo đầu?","Riêng tư hay trong nhóm? Ngay lúc đó hay để sau?"],
+ex:["Nói thẳng, riêng tư, càng sớm càng tốt; xin đừng gói trong lời khen.","Góp ý bằng văn bản trước rồi hẹn nói chuyện; tôi cần một nhịp để tiêu hóa."]},
+improving:{t:"Điều tôi đang tập cải thiện",
+n:["Điều gì bạn biết mình còn yếu và đang thật sự tập?","Người khác giúp được bằng cách nào?"],
+ex:["Tôi đang tập nói 'chưa biết' sớm hơn thay cho việc im lặng nghiên cứu; cứ hỏi thẳng tiến độ.","Tôi đang tập giao việc thay cho ôm việc; thấy tôi ôm nhiều quá thì nhắc giùm."]}}},
+en:{
+eyebrow:"Life Game · Theme 5 · Level 3",title:"Personal User Manual",
+promise:"The coffee machine ships with a manual, yet colleagues have to reverse-engineer how to work with us by trial and error. This page writes down what they need: your rhythms, your channels, your sensitive buttons. Written for others to read... and in the writing, you get clearer to yourself.",
+howTitle:"↗ How the manual works",
+howBody:"Six fixed sections, each with a few nudge questions and two real example lines: tap an example to insert it, then edit it into your own. Write in any order, everything autosaves. Two sections done unlocks export: a one-page print, markdown, plain text. The exported page is YOUR document, carrying your name — sharing it is a trust move.",
+privacy:"Everything is stored right in this browser and belongs to you.",
+nameLabel:"Your name (appears at the top of the manual)",
+startNew:"Start writing ○",startCont:"Continue writing ○",
+s2eyebrow:"The desk",
+exTitle:"Real examples · tap to insert, then edit",
+saved:"saved ✓",
+pvToggle:"Preview",toExport:"Export",home:"Home",
+s3eyebrow:"Preview",backWrite:"← Back to the desk",
+s4eyebrow:"Export",s4title:"Take this page along",
+s4body:"A one-page print for the team meeting, markdown for shared docs, plain text to paste anywhere.",
+gateNote:"The manual needs at least 2 sections of 40+ characters each before export unlocks. A blank manual shared is harder to work with than none.",
+printBtn:"Print one-pager",mdBtn:"Copy Markdown",txtBtn:"Copy plain text",copied:"Copied ✓",
+pvHeadEyebrow:"User manual",
+pvUntitled:"(unnamed)",
+pvFoot:"Written by its owner. Thank you for reading — it makes working together easier.",
+mdTitle:"User manual for ",
+storageWarn:"Browser storage is refusing to save; the desk still works for this session.",
+secs:{
+hours:{t:"My best hours",
+n:["When is your mind at its sharpest?","When should you only be handed light work?"],
+ex:["Mornings before 11 are my sharpest; late afternoon suits conversations better than drafting.","Late evening is my idea hour, but important decisions belong to my mornings."]},
+comms:{t:"How I communicate",
+n:["Which channel for which kind of thing?","Do you reply fast or in batches?"],
+ex:["Chat for quick things, email for anything needing thought — I batch email twice a day.","Face-to-face for hard conversations; everything else, just message me, I read it all."]},
+urgent:{t:"What reads as urgent to me",
+n:["Which word makes you drop everything?","What do others call urgent that you find waitable?"],
+ex:["A phone call means truly urgent. Everything else can wait a few hours.","The word 'urgent' in a subject line has lost its magic with me; to stop my work, call."]},
+triggers:{t:"My triggers and how to spot them early",
+n:["What makes you shut down or snap?","What early sign would an observant person catch first?"],
+ex:["Last-minute plan changes make me curt — the early sign is my replies getting shorter.","Meetings running over time mute me; when I go fully quiet, the system is overloaded."]},
+feedback:{t:"How to give me feedback",
+n:["Direct, or with a warm-up?","Private or in the group? In the moment or later?"],
+ex:["Direct, private, soon — please don't wrap it in praise.","Written feedback first, then a talk; I need a beat to digest."]},
+improving:{t:"What I'm working on improving",
+n:["What do you know you're weak at and genuinely practicing?","How can others help?"],
+ex:["I'm practicing saying 'I don't know yet' earlier instead of going quiet — feel free to ask for status directly.","I'm practicing delegating over hoarding tasks; if you see me hoarding, say so."]}}}};
+/* ---------- state ---------- */
+const KEY="pum.v1";
+let state={version:1,lang:"vi",profile:{name:""},
+  sections:{hours:"",comms:"",urgent:"",triggers:"",feedback:"",improving:""},updatedAt:null};
+let curSec=0,saveTimer=null;
+function el(id){return document.getElementById(id);}
+function S(){return STRINGS[state.lang];}
+function loadState(){try{const r=localStorage.getItem(KEY);
+  if(r){const p=JSON.parse(r);if(p&&p.version===1)state=p;}}catch(e){}}
+function saveState(){state.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){flashNotice(S().storageWarn);}}
+function flashNotice(msg){const n=document.createElement("p");n.className="notice";
+  n.textContent=msg;(document.querySelector(".screen.on")||document.body).prepend(n);
+  setTimeout(()=>n.remove(),4000);}
+function filledCount(){return SEC_KEYS.filter(k=>state.sections[k].trim().length>=40).length;}
+function anyContent(){return SEC_KEYS.some(k=>state.sections[k].trim())||state.profile.name;}
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(x=>{
+    const k=x.getAttribute("data-s");if(typeof s[k]==="string")x.textContent=s[k];});
+  el("langVi").classList.toggle("on",state.lang==="vi");
+  el("langEn").classList.toggle("on",state.lang==="en");
+  el("startBtn").textContent=anyContent()?s.startCont:s.startNew;
+  el("mdBtn").textContent=s.mdBtn;el("txtBtn").textContent=s.txtBtn;
+  document.documentElement.lang=state.lang;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s2")renderSec();
+  if(cur&&cur.id==="s3")renderPreview(el("pvFull"));
+  if(cur&&cur.id==="s4")renderExport();
+}
+function go(id){
+  flushSave();
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  el(id).classList.add("on");window.scrollTo({top:0});
+  if(id==="s1")applyStrings();
+  if(id==="s2")renderSec();
+  if(id==="s3")renderPreview(el("pvFull"));
+  if(id==="s4")renderExport();
+}
+/* ---------- writer ---------- */
+function startWrite(){
+  state.profile.name=el("nameBox").value.trim()||state.profile.name;
+  saveState();go("s2");
+}
+function renderSec(){
+  const s=S(),k=SEC_KEYS[curSec],def=s.secs[k];
+  const dots=el("dots");dots.innerHTML="";
+  SEC_KEYS.forEach((sk,i)=>{
+    const d=document.createElement("button");d.className="dot";
+    if(i===curSec)d.classList.add("on");
+    if(state.sections[sk].trim().length>=40)d.classList.add("filled");
+    d.textContent=i+1;
+    d.setAttribute("aria-label",s.secs[sk].t);
+    d.onclick=()=>{flushSave();curSec=i;renderSec();};
+    dots.appendChild(d);});
+  el("secTitle").textContent=def.t;
+  const nb=el("nudges");nb.innerHTML="";
+  def.n.forEach(n=>{const p=document.createElement("p");p.className="nudge";
+    p.textContent="· "+n;nb.appendChild(p);});
+  const ex=el("exLines");ex.innerHTML="";
+  def.ex.forEach(line=>{
+    const b=document.createElement("button");b.className="exline";
+    b.textContent="“"+line+"”";
+    b.onclick=()=>{
+      const box=el("secBox");
+      box.value=(box.value.trim()?box.value.trim()+"\n":"")+line;
+      box.focus();queueSave();};
+    ex.appendChild(b);});
+  el("secBox").value=state.sections[k];
+  el("saveMark").textContent="";
+  el("prevBtn").disabled=curSec===0;
+  el("nextBtn").disabled=curSec===SEC_KEYS.length-1;
+  renderPreview(el("pvSide"));
+  applyStrings();
+}
+function queueSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(flushSave,2000);
+}
+function flushSave(){
+  clearTimeout(saveTimer);saveTimer=null;
+  const box=el("secBox");
+  if(!box)return;
+  const k=SEC_KEYS[curSec];
+  if(state.sections[k]!==box.value){
+    state.sections[k]=box.value;saveState();
+    el("saveMark").textContent=S().saved;
+    renderPreview(el("pvSide"));
+  }
+}
+function prevSec(){if(curSec>0){flushSave();curSec--;renderSec();}}
+function nextSec(){if(curSec<SEC_KEYS.length-1){flushSave();curSec++;renderSec();}}
+/* ---------- preview / one-pager ---------- */
+function renderPreview(host){
+  if(!host)return;
+  const s=S();host.innerHTML="";
+  const ey=document.createElement("p");ey.className="pv-eyebrow";ey.textContent=s.pvHeadEyebrow;
+  const h=document.createElement("h2");h.textContent=state.profile.name||s.pvUntitled;
+  host.appendChild(ey);host.appendChild(h);
+  SEC_KEYS.forEach(k=>{
+    const v=state.sections[k].trim();
+    if(!v)return;                       /* empty sections never ship */
+    const d=document.createElement("div");d.className="sec";
+    const st=document.createElement("p");st.className="st";st.textContent=s.secs[k].t;
+    const p=document.createElement("p");p.textContent=v;
+    d.appendChild(st);d.appendChild(p);host.appendChild(d);});
+  const f=document.createElement("p");f.className="pv-foot";f.textContent=s.pvFoot;
+  host.appendChild(f);
+}
+/* ---------- export (Gate: ≥2 sections ≥40 chars) ---------- */
+function renderExport(){
+  const s=S(),ok=filledCount()>=2;
+  el("gateNote").style.display=ok?"none":"";
+  el("gateNote").textContent=s.gateNote;
+  el("printBtn").disabled=!ok;
+  el("mdBtn").disabled=!ok;el("txtBtn").disabled=!ok;
+  renderPreview(el("printPage"));
+  applyStrings();
+}
+function printPage(){
+  if(filledCount()<2)return;
+  renderPreview(el("printPage"));
+  window.print();
+}
+function manualMD(){
+  const s=S();
+  let out="# "+s.mdTitle+(state.profile.name||s.pvUntitled)+"\n\n";
+  SEC_KEYS.forEach(k=>{
+    const v=state.sections[k].trim();if(!v)return;
+    out+="## "+s.secs[k].t+"\n\n"+v+"\n\n";});
+  return out.trim()+"\n";
+}
+function manualTXT(){
+  const s=S();
+  let out=s.mdTitle.toUpperCase()+(state.profile.name||s.pvUntitled)+"\n\n";
+  SEC_KEYS.forEach(k=>{
+    const v=state.sections[k].trim();if(!v)return;
+    out+=s.secs[k].t.toUpperCase()+"\n"+v+"\n\n";});
+  return out.trim()+"\n";
+}
+async function copyAny(btnId,text){
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  const s=S(),b=el(btnId),orig=btnId==="mdBtn"?s.mdBtn:s.txtBtn;
+  b.textContent=s.copied;setTimeout(()=>{b.textContent=orig;},2000);
+}
+function copyMD(){if(filledCount()>=2)copyAny("mdBtn",manualMD());}
+function copyTXT(){if(filledCount()>=2)copyAny("txtBtn",manualTXT());}
+/* ---------- events / init ---------- */
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="secBox")queueSave();});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="nameBox"){
+  state.profile.name=e.target.value.trim();queueSave();}});
+window.addEventListener("beforeunload",flushSave);
+loadState();
+el("nameBox").value=state.profile.name;
+applyStrings();go("s1");
+</script>
+</body>
+</html>

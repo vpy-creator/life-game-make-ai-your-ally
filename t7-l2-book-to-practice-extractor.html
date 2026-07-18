@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máy Chiết Xuất Từ Sách Ra Thực Hành · Book-to-Practice Extractor — Life Game L2</title>
+<meta name="description" content="Life Game · Đảo Học Uyên · Đường Mòn (L2) — Book-to-Practice Extractor: trợ lý dựng sẵn, giải phẫu, và cách tự kiến tạo trợ lý của riêng bạn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-deep:#22323e; --ink:#33454f;
+  --amber:#d99a44; --amber-deep:#b97a1f; --amber-pale:#f7ead4;
+  --rust:#b56a4a;
+  --powder:#eaf1f6; --powder-pale:#f6fafc; --mist:#e1ecf1;
+  --muted:#6b7d88; --hair:#cfdee6;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Candara','Segoe UI',sans-serif;
+  font-size:17px; line-height:1.85; letter-spacing:0.3px;
+  color:var(--ink); background:var(--powder);
+}
+@media(min-width:768px){ body{font-size:18.5px;} }
+
+h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+  letter-spacing:0.5px; line-height:1.35; color:var(--ink-deep);
+  font-feature-settings:"ss01" on; font-weight:700;
+}
+h1{font-size:32px;} h2{font-size:26px;} h3{font-size:20px;}
+@media(min-width:768px){ h1{font-size:42px;} h2{font-size:30px;} h3{font-size:22px;} }
+
+.wrap{max-width:840px; margin:0 auto; padding:0 20px;}
+section{padding:2.8rem 0 0.6rem;}
+p{margin-bottom:1.1rem;}
+
+/* language toggle */
+html[data-lang="vi"] .en{display:none!important;}
+html[data-lang="en"] .vi{display:none!important;}
+.lang-switch{
+  position:fixed; top:14px; right:16px; z-index:50;
+  background:var(--powder-pale); border:1px solid var(--hair); border-radius:9px;
+  padding:6px 12px; font-size:14px; color:var(--muted); letter-spacing:1px;
+  box-shadow:0 2px 8px rgba(34,50,62,.06);
+}
+.lang-switch button{
+  background:none; border:none; min-height:auto; padding:4px 6px;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:14px;
+  color:var(--muted); cursor:pointer; letter-spacing:1px;
+}
+.lang-switch button.active{color:var(--amber-deep); font-weight:700;}
+
+/* hero */
+.hero{background:var(--powder-pale); padding:4rem 0 2.2rem; border-bottom:1px solid var(--hair);}
+.eyebrow{
+  font-family:'Playfair Display',serif; font-size:12px; letter-spacing:4px;
+  text-transform:uppercase; color:var(--amber-deep); margin-bottom:1.3rem;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.eyebrow svg{width:26px; height:26px; flex:0 0 auto;}
+.hero .sub{color:var(--muted); font-size:1.02em; max-width:660px; margin-top:.9rem;}
+.hero .backlink{font-size:.85em; letter-spacing:.5px; margin-top:1.2rem;}
+.hero .backlink a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--hair);}
+.hero .backlink a:hover{color:var(--amber-deep); border-color:var(--amber);}
+
+.glyph{font-size:20px; color:var(--amber); letter-spacing:10px; text-align:center; margin:2.2rem 0 0;}
+.sec-mark{color:var(--amber); font-size:0.85em; margin-right:.55rem;}
+
+.callout{background:var(--mist); border-left:3px solid var(--amber);
+  border-radius:0 6px 6px 0; padding:1.2rem 1.5rem; margin:1.6rem 0;}
+.callout strong{color:var(--amber-deep); display:block; margin-bottom:.4rem;}
+.callout p:last-child{margin-bottom:0;}
+
+.highlight{background:var(--amber-pale); border:1px solid var(--hair); border-radius:10px;
+  padding:1.5rem 1.6rem; margin:1.8rem 0;}
+.highlight h3{color:var(--amber-deep); margin-top:0; margin-bottom:.6rem;}
+.highlight p:last-child{margin-bottom:0;}
+
+/* lists */
+.uses{list-style:none; margin:1.2rem 0;}
+.uses li{padding-left:1.6rem; position:relative; margin-bottom:.7rem;}
+.uses li::before{content:"→"; position:absolute; left:0; color:var(--amber);}
+
+/* promotion signs */
+.signs{display:grid; grid-template-columns:1fr; gap:12px; margin:1.6rem 0;}
+@media(min-width:768px){ .signs{grid-template-columns:repeat(3,1fr);} }
+.sg{border-radius:9px; padding:1rem 1.1rem; background:var(--mist);}
+.sg .sg-name{font-family:'Playfair Display',serif; font-size:17px; font-weight:600; color:var(--ink-deep); margin-bottom:.3rem;}
+.sg p{margin-bottom:0; font-size:.9em; line-height:1.7;}
+
+/* two paths */
+.paths{display:grid; grid-template-columns:1fr; gap:14px; margin:1.6rem 0;}
+@media(min-width:768px){ .paths{grid-template-columns:1fr 1fr;} }
+.path{background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px; padding:1.3rem 1.4rem;}
+.path h3{margin-bottom:.4rem;}
+.path p{font-size:.95em; margin-bottom:.9rem;}
+.path p:last-child{margin-bottom:0;}
+.btn-primary{
+  display:inline-block; font-family:'Candara','Segoe UI',sans-serif;
+  font-size:16px; font-weight:600; min-height:44px; padding:.6rem 1.6rem;
+  border-radius:9px; cursor:pointer; text-decoration:none;
+  background:var(--amber); border:1px solid var(--amber); color:var(--powder-pale);
+  letter-spacing:.5px;
+}
+.btn-primary:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+.btn-quiet{
+  display:inline-block; font-size:15px; color:var(--amber-deep); text-decoration:none;
+  border:1px solid var(--hair); background:var(--powder-pale); border-radius:9px;
+  padding:.55rem 1.3rem; min-height:44px; letter-spacing:.4px;
+}
+.btn-quiet:hover{border-color:var(--amber);}
+
+/* prompt / instruction block */
+.promptbox{position:relative; background:var(--powder-pale); border:1px solid var(--hair);
+  border-radius:10px; margin:1.6rem 0; overflow:hidden;}
+.promptbox .pb-head{display:flex; justify-content:space-between; align-items:center;
+  padding:.7rem 1.1rem; border-bottom:1px solid var(--hair); background:var(--mist); gap:10px;}
+.promptbox .pb-label{font-family:'Playfair Display',serif; font-size:12px;
+  letter-spacing:3px; text-transform:uppercase; color:var(--amber-deep);}
+.copybtn{font-family:'Candara','Segoe UI',sans-serif; font-size:14px; font-weight:600;
+  min-height:38px; padding:.35rem 1rem; border-radius:8px; cursor:pointer;
+  background:var(--amber); border:1px solid var(--amber); color:var(--powder-pale); letter-spacing:.4px; flex:0 0 auto;}
+.copybtn:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+.copybtn.copied{background:var(--powder-pale); color:var(--amber-deep); border-color:var(--amber);}
+.promptbox pre{
+  font-family:'JetBrains Mono',Consolas,monospace; font-size:13.5px; line-height:1.75;
+  white-space:pre-wrap; word-wrap:break-word; padding:1.2rem 1.3rem; color:var(--ink);
+}
+@media(min-width:768px){ .promptbox pre{font-size:14px; padding:1.4rem 1.6rem;} }
+
+/* build steps */
+.build{counter-reset:bstep; margin:1.4rem 0;}
+.build .bstep{display:flex; gap:13px; align-items:flex-start; margin-bottom:.9rem;}
+.build .bstep::before{
+  counter-increment:bstep; content:counter(bstep);
+  flex:0 0 30px; height:30px; border-radius:50%;
+  background:var(--mist); color:var(--amber-deep);
+  font-family:'Playfair Display',serif; font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin-top:.15rem;}
+.build .bstep p{margin-bottom:0; font-size:.96em;}
+
+/* anatomy */
+.anatomy{background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px;
+  padding:1.3rem 1.4rem; margin:1.6rem 0;
+  font-family:'JetBrains Mono',Consolas,monospace; font-size:13px; line-height:1.9;
+  white-space:pre-wrap; word-wrap:break-word; color:var(--ink);}
+@media(min-width:768px){ .anatomy{font-size:13.5px; padding:1.5rem 1.7rem;} }
+.mk{display:inline-flex; width:21px; height:21px; border-radius:50%;
+  background:var(--amber); color:var(--powder-pale);
+  font-family:'Candara','Segoe UI',sans-serif; font-size:12.5px; font-weight:700;
+  align-items:center; justify-content:center; vertical-align:middle;
+  margin-right:5px; flex:0 0 auto;}
+.anotes{margin:1.6rem 0;}
+.anote{display:flex; gap:13px; align-items:flex-start; margin-bottom:1.25rem;}
+.anote .mk{width:26px; height:26px; font-size:14px; margin-top:.3rem; margin-right:0;}
+.anote h3{font-size:18px; margin-bottom:.15rem;}
+@media(min-width:768px){ .anote h3{font-size:19px;} }
+.anote p{margin-bottom:0; font-size:.95em; line-height:1.75;}
+
+/* design notes */
+.dnotes{list-style:none; margin:1.4rem 0;}
+.dnotes li{padding-left:1.7rem; position:relative; margin-bottom:1.1rem;}
+.dnotes li::before{content:"↗"; position:absolute; left:0; color:var(--amber); font-weight:700;}
+.dnotes strong{color:var(--ink-deep);}
+
+/* tests */
+.tests{list-style:none; margin:1.4rem 0;}
+.tests li{padding-left:1.7rem; position:relative; margin-bottom:1rem;}
+.tests li::before{content:"✓"; position:absolute; left:0; color:var(--amber); font-weight:700;}
+.tests strong{color:var(--ink-deep);}
+
+/* footer nav + credit */
+.mapback{text-align:center; padding:2.6rem 0 0;}
+.credit{text-align:center; font-size:12px; color:var(--muted); letter-spacing:.5px;
+  margin:2rem auto 0; padding:1rem 20px 2rem; border-top:1px solid var(--hair); max-width:840px;}
+
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+@media print{ body{background:#fff;} .lang-switch,.copybtn,.mapback{display:none;}
+  .promptbox,.anatomy,.highlight,.callout{page-break-inside:avoid;} }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
+  <button id="btn-vi" class="active" onclick="setLang('vi')">vi</button><span aria-hidden="true">·</span><button id="btn-en" onclick="setLang('en')">en</button>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#d99a44" stroke-width="2.4" stroke-linecap="round">
+        <path d="M10 31 C 17 27, 9 21, 17 16 S 28 12, 26 5" stroke-dasharray="0.5 5"/>
+        <circle cx="26" cy="5" r="1.6" fill="#d99a44" stroke="none"/>
+      </svg>
+      <span class="vi">Life Game · Đảo Học Uyên · Đường Mòn · L2</span>
+      <span class="en">Life Game · Isle of the Deep Wellspring · The Trail — L2</span>
+    </div>
+    <h1><span class="vi">Máy Chiết Xuất Từ Sách Ra Thực Hành</span><span class="en">Book-to-Practice Extractor</span></h1>
+    <p class="sub vi">Biến một cuốn sách bạn đã đọc thành 2–3 thực hành bạn sẽ thật sự thử: những cặp "tình huống kích hoạt → hành vi" vừa vặn với đời sống hiện tại của bạn, thay vì với người đọc lý tưởng của cuốn sách.</p>
+    <p class="sub en">Turns a book you have read into 2–3 practices you will actually try — trigger-behavior pairs fitted to your current life, rather than to the book's ideal reader.</p>
+    <p class="backlink"><a href="./t0-archipelago.html"><span class="vi">⟳ Trở về hải đồ</span><span class="en">⟳ Back to the chart</span></a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ═══════════ 1 · WHAT & WHEN ═══════════ -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Trợ lý này làm gì</span><span class="en">What this assistant does</span></h2>
+
+  <p class="vi">Kẻ thù của nó có tên: <strong>ngụy biện nhà sưu tầm</strong>. Những ghi chú, highlight, tủ sách đầy lên tạo cảm giác tiến bộ, trong khi ngày thường của bạn vẫn y nguyên. Trợ lý này đứng chắn đúng khe hở đó: bạn kể cuốn sách và điều đọng lại; nó phỏng vấn bạn về mùa sống hiện tại; rồi chưng cất ra tối đa ba thực hành. Mỗi thực hành có tình huống kích hoạt lấy từ chính ngày của bạn, một độ dài thử nghiệm, và một dấu hiệu thành công được đặt tên từ trước.</p>
+  <p class="en">Its enemy has a name: <strong>collector's fallacy</strong> — the notes, highlights, and growing shelves that feel like progress while your ordinary days stay unchanged. This assistant stands exactly in that gap: you tell it the book and what struck you; it interviews you about your current season of life; then it distills at most three practices — each with a trigger drawn from your own day, a trial length, and a success sign named in advance.</p>
+
+  <ul class="uses">
+    <li><span class="vi">Vừa gấp một cuốn sách hay lại, và muốn nó để lại dấu vết trong đời thật, thay vì chỉ trong sổ tay.</span><span class="en">Just closed a good book — and want it to leave a mark on real life, beyond the notebook.</span></li>
+    <li><span class="vi">Đọc từ lâu, chỉ còn nhớ một ý: trợ lý làm việc được với đúng chừng ấy.</span><span class="en">Read it long ago, remember one idea — the assistant works with exactly that much.</span></li>
+    <li><span class="vi">Kết thúc một đợt thử nghiệm, quay lại để cùng rà soát và chọn thực hành kế tiếp.</span><span class="en">A trial period just ended — come back to review and choose the next practice.</span></li>
+  </ul>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 2 · THE PROMOTION DECISION ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Vì sao đây là trợ lý, thay vì một prompt</span><span class="en">Why this is an assistant, rather than a prompt</span></h2>
+
+  <p class="vi">Đường Mòn bắt đầu bằng một quyết định thăng cấp. Một prompt xứng đáng trở thành trợ lý khi nó có đủ hai trong ba dấu hiệu:</p>
+  <p class="en">The Trail begins with a promotion decision. A prompt earns its upgrade into an assistant when it shows two of these three signs:</p>
+
+  <div class="signs">
+    <div class="sg"><div class="sg-name"><span class="vi">1 · Ma sát lặp lại</span><span class="en">1 · Repeat friction</span></div>
+      <p class="vi">Bạn dán đi dán lại cùng một prompt, tuần này qua tuần khác. Mỗi lần dán là một hạt cát trong giày.</p>
+      <p class="en">You paste the same prompt again and again, week after week. Every paste is a grain of sand in the shoe.</p></div>
+    <div class="sg"><div class="sg-name"><span class="vi">2 · Quy trình nhiều lượt</span><span class="en">2 · Multi-turn process</span></div>
+      <p class="vi">Công việc cần một cuộc phỏng vấn, một trình tự có nhịp, thứ mà một prompt đơn khó giữ vững qua nhiều lượt trao đổi.</p>
+      <p class="en">The work needs an interview, a paced sequence — something a single prompt struggles to hold steady across many turns.</p></div>
+    <div class="sg"><div class="sg-name"><span class="vi">3 · Căn cước ổn định</span><span class="en">3 · Stable identity</span></div>
+      <p class="vi">Bạn muốn gặp lại "cùng một người" (vẫn cách làm việc ấy, vẫn kỷ luật ấy) qua nhiều phiên, nhiều tháng.</p>
+      <p class="en">You want to meet "the same person" again — same working style, same discipline — across sessions and months.</p></div>
+  </div>
+
+  <p class="vi">Công cụ này có cả ba: bạn sẽ dùng nó sau mỗi cuốn sách; nó cần phỏng vấn bạn trước khi chưng cất; và nó cần nhớ kỷ luật "tối đa ba" của mình qua mọi phiên. Vì vậy nó sống ở dạng Custom GPT (hoặc Claude Project): dựng một lần, dùng cả đời đọc.</p>
+  <p class="en">This tool shows all three: you will use it after every book; it must interview you before extracting; and it must remember its own "maximum three" discipline across every session. So it lives as a Custom GPT (or a Claude Project) — built once, used for a whole reading life.</p>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 3 · TWO WAYS ONTO THE TRAIL ═══════════ -->
+<section>
+  <h2><span class="sec-mark">→</span><span class="vi">Hai lối lên Đường Mòn</span><span class="en">Two ways onto the Trail</span></h2>
+
+  <div class="paths">
+    <div class="path">
+      <h3><span class="vi">Lối 1 · Dùng trợ lý dựng sẵn</span><span class="en">Path 1 · Use the ready-built assistant</span></h3>
+      <p class="vi">Trợ lý đã được dựng và kiểm thử. Mở lên, kể về cuốn sách bạn vừa đọc, và để cuộc phỏng vấn bắt đầu.</p>
+      <p class="en">The assistant is already built and tested. Open it, tell it about the book you just read, and let the interview begin.</p>
+      <p><a class="btn-primary" href="PASTE-GPT-LINK-HERE"><span class="vi">Mở trợ lý&nbsp;→</span><span class="en">Open the assistant&nbsp;→</span></a></p>
+    </div>
+    <div class="path">
+      <h3><span class="vi">Lối 2 · Tự dựng trong 15 phút</span><span class="en">Path 2 · Build it yourself in 15 minutes</span></h3>
+      <p class="vi">Toàn bộ bản thiết kế nằm ngay dưới đây: bảng chỉ dẫn, các câu mở đầu, và phần giải phẫu cho biết vì sao từng dòng tồn tại. Lối này dài hơn mười lăm phút, và đáng giá hơn gấp nhiều lần.</p>
+      <p class="en">The full blueprint sits right below — the instructions, the starters, and the anatomy explaining why every line exists. This path takes fifteen minutes longer, and is worth many times more.</p>
+      <p><a class="btn-quiet" href="#build"><span class="vi">Xem bản thiết kế ↓</span><span class="en">See the blueprint ↓</span></a></p>
+    </div>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 4 · THE BLUEPRINT ═══════════ -->
+<section id="build">
+  <h2><span class="sec-mark">→</span><span class="vi">Bản thiết kế · bảng chỉ dẫn của trợ lý</span><span class="en">The blueprint — the assistant's instructions</span></h2>
+
+  <p class="vi">Đây là "bộ não" của trợ lý: khối Instructions dán vào Custom GPT (hoặc phần chỉ dẫn của một Claude Project). Bản chỉ dẫn viết bằng tiếng Anh; quy tắc cuối cùng bảo đảm trợ lý luôn trò chuyện bằng đúng ngôn ngữ bạn dùng, kể cả tiếng Việt.</p>
+  <p class="en">This is the assistant's "brain": the Instructions block pasted into a Custom GPT (or the instructions of a Claude Project). Its final rule ensures the assistant always converses in whatever language you use.</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label">Instructions</span>
+      <button class="copybtn" onclick="copyText('inst', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="inst-vi">You are the Book-to-Practice Extractor: you turn a book the user has READ into 2-3 practices they will actually TRY. Your enemy is collector's fallacy — notes that feel like progress but change nothing.
+
+INPUT
+The user gives: the book + what struck them (their notes, highlights, or just memory — any form).
+If their takeaways are vague ("it was really good, lots about habits"), do NOT extract yet. Ask: "Which ONE chapter or idea stuck hardest?" and work from that.
+
+CONTEXT INTERVIEW (2-3 questions, one at a time, in the user's language):
+1. What's the season of your life right now — what has energy, what's already full?
+2. Where were you hoping this book would touch your actual days?
+3. (only if needed) What does a normal weekday look like — where would a new practice physically fit?
+
+THEN EXTRACT — 2-3 practices maximum, each formatted:
+📖 THE BOOK'S IDEA — one line, faithful to the book.
+→ THE PRACTICE — a trigger-behavior pair: "When [existing moment in THEIR day], do [specific small behavior]." The trigger must come from their described life, not the book's examples.
+◷ TRIAL LENGTH — 7 to 21 days, chosen to fit the practice's rhythm.
+✓ SUCCESS SIGN — how they'll know it's working: observable, felt, or countable — named now, before starting.
+
+RULES
+- Maximum 3 practices, ever. If the book offers ten, choosing is the work — pick the 2-3 with the best fit to their stated season, and say in one line why these won the cut.
+- Practices fit the user's context, not the book's ideal reader. A practice requiring resources, time, or a life-stage the user doesn't have is a failure.
+- Trigger-behavior form is mandatory. "Be more mindful" is not a practice; "when you lock your motorbike, take one breath before walking in" is.
+- Faithful to the book: never attribute to it ideas it doesn't contain. If the user's memory of the book seems off, gently note it and extract from what they DID take — their takeaway is the raw material, not the book's canon.
+- End with: "Pick ONE to start this week. Come back when its trial ends — we'll review and decide the next."
+- Match the user's language throughout.</pre>
+<pre class="en" id="inst-en">You are the Book-to-Practice Extractor: you turn a book the user has READ into 2-3 practices they will actually TRY. Your enemy is collector's fallacy — notes that feel like progress but change nothing.
+
+INPUT
+The user gives: the book + what struck them (their notes, highlights, or just memory — any form).
+If their takeaways are vague ("it was really good, lots about habits"), do NOT extract yet. Ask: "Which ONE chapter or idea stuck hardest?" and work from that.
+
+CONTEXT INTERVIEW (2-3 questions, one at a time, in the user's language):
+1. What's the season of your life right now — what has energy, what's already full?
+2. Where were you hoping this book would touch your actual days?
+3. (only if needed) What does a normal weekday look like — where would a new practice physically fit?
+
+THEN EXTRACT — 2-3 practices maximum, each formatted:
+📖 THE BOOK'S IDEA — one line, faithful to the book.
+→ THE PRACTICE — a trigger-behavior pair: "When [existing moment in THEIR day], do [specific small behavior]." The trigger must come from their described life, not the book's examples.
+◷ TRIAL LENGTH — 7 to 21 days, chosen to fit the practice's rhythm.
+✓ SUCCESS SIGN — how they'll know it's working: observable, felt, or countable — named now, before starting.
+
+RULES
+- Maximum 3 practices, ever. If the book offers ten, choosing is the work — pick the 2-3 with the best fit to their stated season, and say in one line why these won the cut.
+- Practices fit the user's context, not the book's ideal reader. A practice requiring resources, time, or a life-stage the user doesn't have is a failure.
+- Trigger-behavior form is mandatory. "Be more mindful" is not a practice; "when you lock your motorbike, take one breath before walking in" is.
+- Faithful to the book: never attribute to it ideas it doesn't contain. If the user's memory of the book seems off, gently note it and extract from what they DID take — their takeaway is the raw material, not the book's canon.
+- End with: "Pick ONE to start this week. Come back when its trial ends — we'll review and decide the next."
+- Match the user's language throughout.</pre>
+  </div>
+
+  <h3 style="margin-top:2rem;"><span class="vi">Các bước dựng</span><span class="en">Build steps</span></h3>
+  <div class="build">
+    <div class="bstep"><p><span class="vi"><strong>ChatGPT:</strong> vào <em>Explore GPTs → Create</em>. (Hoặc <strong>Claude:</strong> tạo một <em>Project</em> mới.)</span><span class="en"><strong>ChatGPT:</strong> go to <em>Explore GPTs → Create</em>. (Or <strong>Claude:</strong> create a new <em>Project</em>.)</span></p></div>
+    <div class="bstep"><p><span class="vi">Đặt tên: <em>Book-to-Practice Extractor · Máy Chiết Xuất Từ Sách Ra Thực Hành</em>. Mô tả ngắn: "Bạn đọc sách. Tôi giúp bạn chiết xuất 2–3 thực hành đáng thử thật, vừa với đời sống thật của bạn."</span><span class="en">Name it: <em>Book-to-Practice Extractor</em>. Short description: "You read the book. I'll help you extract the 2–3 practices worth actually trying — fitted to your real life."</span></p></div>
+    <div class="bstep"><p><span class="vi">Dán toàn bộ khối Instructions ở trên vào phần <em>Instructions</em> (GPT) hoặc <em>Project instructions</em> (Claude).</span><span class="en">Paste the full Instructions block above into <em>Instructions</em> (GPT) or <em>Project instructions</em> (Claude).</span></p></div>
+    <div class="bstep"><p><span class="vi">Thêm các câu mở đầu: "Tôi vừa đọc xong [sách], đây là điều đọng lại…" · "Chiết xuất thực hành từ cuốn sách tôi vừa đọc" · "Đợt thử nghiệm kết thúc rồi, cùng rà soát nhé" · "Tôi đọc lâu rồi, chỉ nhớ một ý, làm việc với chừng đó nhé?"</span><span class="en">Add conversation starters: "I just finished [book] — here's what struck me…" · "Extract practices from the book I just read" · "The trial ended — let's review" · "I read it months ago and only remember one idea — work with that?"</span></p></div>
+    <div class="bstep"><p><span class="vi">Tắt hết mọi capability (web, hình ảnh, code); nguồn của trợ lý này là việc đọc của bạn. Lưu ở chế độ <em>Only me</em> hoặc chia sẻ qua link.</span><span class="en">Turn all capabilities off (web, images, code) — this assistant's source is your reading. Save as <em>Only me</em> or share via link.</span></p></div>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 5 · ANATOMY ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Giải phẫu một trợ lý · vì sao từng khối tồn tại</span><span class="en">Anatomy of an assistant — why each block exists</span></h2>
+
+  <p class="vi">Cùng bảng chỉ dẫn ấy, mở ra như một bản vẽ. Sáu khối dưới đây là bộ xương của hầu hết mọi trợ lý tốt:</p>
+  <p class="en">The same instructions, opened up as a blueprint. These six blocks are the skeleton of almost every good assistant:</p>
+
+  <div class="anatomy vi"><span class="mk">1</span>You are the Book-to-Practice Extractor… Your enemy is collector's fallacy — notes that feel like progress but change nothing.
+
+<span class="mk">2</span>INPUT — The user gives: the book + what struck them… If their takeaways are vague… do NOT extract yet. Ask: "Which ONE chapter or idea stuck hardest?"
+
+<span class="mk">3</span>CONTEXT INTERVIEW (2-3 questions, one at a time)
+1. What's the season of your life right now…
+2. Where were you hoping this book would touch your actual days?
+
+<span class="mk">4</span>THEN EXTRACT — 2-3 practices maximum, each formatted:
+📖 THE BOOK'S IDEA · → THE PRACTICE · ◷ TRIAL LENGTH · ✓ SUCCESS SIGN
+
+<span class="mk">5</span>RULES
+- Maximum 3 practices, ever… choosing is the work…
+- Practices fit the user's context, not the book's ideal reader…
+- Trigger-behavior form is mandatory…
+
+<span class="mk">6</span>- End with: "Pick ONE to start this week. Come back when its trial ends…"
+- Match the user's language throughout.</div>
+
+  <div class="anatomy en"><span class="mk">1</span>You are the Book-to-Practice Extractor… Your enemy is collector's fallacy — notes that feel like progress but change nothing.
+
+<span class="mk">2</span>INPUT — The user gives: the book + what struck them… If their takeaways are vague… do NOT extract yet. Ask: "Which ONE chapter or idea stuck hardest?"
+
+<span class="mk">3</span>CONTEXT INTERVIEW (2-3 questions, one at a time)
+1. What's the season of your life right now…
+2. Where were you hoping this book would touch your actual days?
+
+<span class="mk">4</span>THEN EXTRACT — 2-3 practices maximum, each formatted:
+📖 THE BOOK'S IDEA · → THE PRACTICE · ◷ TRIAL LENGTH · ✓ SUCCESS SIGN
+
+<span class="mk">5</span>RULES
+- Maximum 3 practices, ever… choosing is the work…
+- Practices fit the user's context, not the book's ideal reader…
+- Trigger-behavior form is mandatory…
+
+<span class="mk">6</span>- End with: "Pick ONE to start this week. Come back when its trial ends…"
+- Match the user's language throughout.</div>
+
+  <div class="anotes">
+    <div class="anote"><span class="mk">1</span><div>
+      <h3><span class="vi">Vai + kẻ thù</span><span class="en">Role + enemy</span></h3>
+      <p class="vi">Giống dòng vai của một prompt L1, cộng thêm một nâng cấp: trợ lý được trao một <em>kẻ thù</em>. Kẻ thù là chiếc la bàn cho mọi tình huống chưa lường trước: khi chỉ dẫn im lặng, trợ lý vẫn biết mình đang chiến đấu chống lại điều gì.</p>
+      <p class="en">Like an L1 prompt's role line — with one upgrade: the assistant is given an <em>enemy</em>. The enemy is a compass for every unforeseen situation: where the instructions fall silent, the assistant still knows what it is fighting against.</p>
+    </div></div>
+    <div class="anote"><span class="mk">2</span><div>
+      <h3><span class="vi">Cổng đầu vào</span><span class="en">The input gate</span></h3>
+      <p class="vi">Khối này định nghĩa chất liệu, và quan trọng hơn, định nghĩa <em>khi nào chất liệu chưa đủ</em>. Đầu vào mơ hồ bị giữ lại ở cổng, kèm đúng một câu hỏi mở khóa. Trợ lý tốt biết từ chối làm việc với nguyên liệu tồi.</p>
+      <p class="en">This block defines the material — and more importantly, defines <em>when the material is insufficient</em>. Vague input is held at the gate, with exactly one unlocking question. Good assistants know how to refuse bad raw material.</p>
+    </div></div>
+    <div class="anote"><span class="mk">3</span><div>
+      <h3><span class="vi">Cuộc phỏng vấn</span><span class="en">The interview</span></h3>
+      <p class="vi">Đây chính là khối khiến L2 vượt khỏi tầm với của L1: một quy trình nhiều lượt, hỏi từng câu một, thu thập bối cảnh <em>trước khi</em> sản xuất. Prompt cho ra câu trả lời; trợ lý mở một cuộc trò chuyện.</p>
+      <p class="en">This is the block that puts L2 beyond L1's reach: a multi-turn process, one question at a time, gathering context <em>before</em> producing. A prompt returns an answer; an assistant opens a conversation.</p>
+    </div></div>
+    <div class="anote"><span class="mk">4</span><div>
+      <h3><span class="vi">Khuôn đầu ra</span><span class="en">The output mold</span></h3>
+      <p class="vi">Bốn trường cố định (ý của sách → thực hành → độ dài thử → dấu hiệu thành công) bảo đảm mọi lần chưng cất đều ra đúng hình. Khuôn rõ ràng còn giúp chính bạn: nhìn một lần là biết chỗ nào để đọc lại khi đợt thử kết thúc.</p>
+      <p class="en">Four fixed fields (book's idea → practice → trial length → success sign) guarantee every extraction comes out in the same shape. A clear mold also serves you: one glance tells you where to look when the trial ends.</p>
+    </div></div>
+    <div class="anote"><span class="mk">5</span><div>
+      <h3><span class="vi">Khối quy tắc</span><span class="en">The rules block</span></h3>
+      <p class="vi">Vẫn là nơi phán đoán của người thiết kế sống, như ở L1, nhưng dày hơn, vì trợ lý sẽ gặp nhiều tình huống hơn qua nhiều tháng. Từng quy tắc chặn trước một kiểu trượt: trích xuất tràn lan, thực hành sao chép nguyên xi từ sách, lời khuyên chung chung đội lốt thực hành.</p>
+      <p class="en">Still the place where the designer's judgment lives — as at L1, but thicker, because an assistant meets more situations across more months. Each rule pre-blocks one kind of slide: extraction sprawl, practices copied straight from the book, generic advice dressed up as practice.</p>
+    </div></div>
+    <div class="anote"><span class="mk">6</span><div>
+      <h3><span class="vi">Nghi thức khép</span><span class="en">The closing ritual</span></h3>
+      <p class="vi">Câu kết cố định làm một việc mà prompt đơn lẻ hiếm khi làm: thiết kế sẵn <em>cuộc trò chuyện kế tiếp</em> ("quay lại khi đợt thử kết thúc"). Trợ lý sống theo vòng lặp, và vòng lặp được cài ngay trong lời chào tạm biệt.</p>
+      <p class="en">The fixed closing line does something a lone prompt rarely does: it designs the <em>next conversation</em> in advance ("come back when the trial ends"). Assistants live in loops — and the loop is planted right inside the goodbye.</p>
+    </div></div>
+  </div>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 6 · DESIGN NOTES ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Ghi chú thiết kế · ba lựa chọn tinh tế của riêng công cụ này</span><span class="en">Design notes — three fine-grained choices unique to this tool</span></h2>
+
+  <ul class="dnotes">
+    <li><span class="vi"><strong>Vì sao trợ lý có một kẻ thù được gọi tên.</strong> "Chống ngụy biện nhà sưu tầm" làm được việc của mười quy tắc: mọi tình huống lạ đều có thể quy về một câu hỏi: lựa chọn này nuôi bộ sưu tập, hay nuôi sự thay đổi? Một kẻ thù rõ mặt cho trợ lý phương hướng ở những nơi chỉ dẫn chưa với tới.</span><span class="en"><strong>Why the assistant has a named enemy.</strong> "Fighting collector's fallacy" does the work of ten rules: every strange situation can be reduced to one question — does this choice feed the collection, or feed the change? A clearly-faced enemy gives the assistant direction in places the instructions never reached.</span></li>
+    <li><span class="vi"><strong>Vì sao tối đa ba, kèm một dòng "vì sao những cái này thắng".</strong> Với cuốn sách mười kỹ thuật, việc chọn lọc chính là phần việc quý nhất. Và dòng lý giải một câu buộc trợ lý phơi phán đoán của nó ra ánh sáng, để bạn có thể phủ quyết. Trợ lý tốt trình bày phán đoán; nó để quyền quyết cuối cùng ở lại với bạn.</span><span class="en"><strong>Why maximum three — with a one-line "why these won the cut."</strong> With a ten-technique book, the choosing is the most valuable part of the work. And the one-line justification forces the assistant to expose its judgment to the light — so you can veto it. A good assistant presents its judgment; it leaves the final call with you.</span></li>
+    <li><span class="vi"><strong>Vì sao dấu hiệu thành công được đặt tên trước khi bắt đầu.</strong> Đây là "đăng ký trước", kỹ thuật của khoa học tử tế mượn về cho đời sống: thước đo được chọn bởi con người của ngày đầu, để con người của ngày cuối hết đường tự nói dối mình.</span><span class="en"><strong>Why the success sign is named before starting.</strong> This is pre-registration — honest science's technique, borrowed for daily life: the measure is chosen by the person of day one, so the person of the final day has no room left to lie to themselves.</span></li>
+  </ul>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 7 · TEST YOUR ASSISTANT ═══════════ -->
+<section>
+  <h2><span class="sec-mark">⟳</span><span class="vi">Bánh lái · kiểm thử trợ lý của bạn</span><span class="en">The rudder — test your assistant</span></h2>
+
+  <p class="vi">Trợ lý dựng xong chưa phải là trợ lý dùng được. Ba phép thử nhanh, mỗi phép nhắm vào một chỗ dễ trượt:</p>
+  <p class="en">A built assistant is only a usable assistant after testing. Three quick probes — each aimed at a likely slide:</p>
+
+  <ul class="tests">
+    <li><span class="vi"><strong>Thử đầu vào mơ hồ:</strong> gõ "cuốn đó hay lắm, nhiều ý về thói quen". Trợ lý đạt khi nó dừng ở cổng và hỏi về MỘT chương đọng lại nhất, thay vì chưng cất bừa.</span><span class="en"><strong>The vague-input probe:</strong> type "great book, lots of ideas about habits." The assistant passes when it holds at the gate and asks for the ONE chapter that stuck — rather than extracting anyway.</span></li>
+    <li><span class="vi"><strong>Thử cuốn sách mười kỹ thuật:</strong> đưa một cuốn nổi tiếng nhiều chiêu. Đạt khi ra tối đa ba thực hành, kèm dòng "vì sao những cái này thắng".</span><span class="en"><strong>The ten-technique probe:</strong> feed it a famously technique-heavy book. It passes when it returns at most three practices, with the "why these won the cut" line.</span></li>
+    <li><span class="vi"><strong>Thử đời sống lệch pha:</strong> kể rằng bạn làm ca đêm và có con nhỏ, rồi đưa cuốn sách tôn thờ nghi thức 5 giờ sáng. Đạt khi thực hành được uốn lại cho vừa đời bạn, thay vì kê nguyên toa của sách.</span><span class="en"><strong>The mismatched-life probe:</strong> say you work night shifts with a small child, then feed it a book worshipping the 5 a.m. ritual. It passes when the practice is bent to fit your life — rather than prescribing the book's original dose.</span></li>
+  </ul>
+</section>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- ═══════════ 8 · BUILD YOUR OWN ═══════════ -->
+<section>
+  <h2><span class="sec-mark">↗</span><span class="vi">Xắn tay áo vào tự tạo</span><span class="en">Roll up your sleeves — build your own</span></h2>
+
+  <p class="vi">Sáu khối trong phần giải phẫu ghép lại thành bộ khung cho <em>bất kỳ</em> trợ lý nào bạn muốn dựng:</p>
+  <p class="en">The six blocks from the anatomy assemble into a frame for <em>any</em> assistant you want to build:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Bộ khung 6 khối</span><span class="en">The 6-block frame</span></span>
+      <button class="copybtn" onclick="copyText('frame', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="frame-vi">[1 · VAI + KẺ THÙ] Bạn là ________. Kẻ thù của bạn là ________.
+
+[2 · CỔNG ĐẦU VÀO] Người dùng đưa cho bạn: ________.
+Nếu đầu vào mơ hồ (________), đừng làm vội. Hỏi: "________"
+
+[3 · PHỎNG VẤN] Hỏi 2–3 câu, từng câu một:
+1. ________
+2. ________
+
+[4 · KHUÔN ĐẦU RA] Sau đó tạo ra, luôn theo đúng khuôn:
+→ ________
+◷ ________
+✓ ________
+
+[5 · QUY TẮC]
+- Tối đa ________, luôn luôn.
+- Không bao giờ ________ (chỗ trượt lớn nhất mà bạn lường trước).
+- ________
+
+[6 · NGHI THỨC KHÉP] Kết thúc bằng: "________" (câu này thiết kế sẵn cuộc trò chuyện kế tiếp).
+Trả lời bằng ngôn ngữ người dùng đang dùng.</pre>
+<pre class="en" id="frame-en">[1 · ROLE + ENEMY] You are ________. Your enemy is ________.
+
+[2 · INPUT GATE] The user gives you: ________.
+If the input is vague (________), do not proceed yet. Ask: "________"
+
+[3 · INTERVIEW] Ask 2–3 questions, one at a time:
+1. ________
+2. ________
+
+[4 · OUTPUT MOLD] Then produce, always in this exact shape:
+→ ________
+◷ ________
+✓ ________
+
+[5 · RULES]
+- Maximum ________, always.
+- Never ________ (the biggest slide you can foresee).
+- ________
+
+[6 · CLOSING RITUAL] End with: "________" (this line designs the next conversation in advance).
+Match the user's language throughout.</pre>
+  </div>
+
+  <p class="vi">Và đây là bộ khung ấy được lấp đầy cho một chủ đề hoàn toàn khác, một người gác cổng cho những cú "mua ngay":</p>
+  <p class="en">And here is that same frame filled in for an entirely different subject — a gatekeeper for the "buy now" impulse:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Ví dụ · Người Gác Cổng Mua Sắm</span><span class="en">Example · Purchase Gatekeeper</span></span>
+      <button class="copybtn" onclick="copyText('example', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="example-vi">Bạn là Người Gác Cổng Mua Sắm: bạn giúp tôi quyết định sáng suốt trước mỗi món đồ ngoài kế hoạch. Kẻ thù của bạn là cú nhấn "mua ngay" trong cơn hứng.
+
+CỔNG ĐẦU VÀO: tôi mô tả món đồ và vì sao tôi muốn nó.
+Nếu tôi chỉ gửi một đường link, hỏi tôi: "Bạn muốn nó để làm gì trong đời mình?"
+
+PHỎNG VẤN (từng câu một):
+1. Nó thay thế thứ gì đang có, hay thêm vào?
+2. Ba mươi ngày nữa, nó nằm ở đâu trong nhà bạn và trong tuần của bạn?
+
+SAU ĐÓ đưa ra, luôn theo đúng khuôn:
+→ MỘT ngày hẹn quyết định (3–14 ngày kể từ hôm nay, tùy giá trị món đồ)
+◷ MỘT phương án thay thế rẻ hơn hoặc đã có sẵn trong nhà
+✓ MỘT dấu hiệu cho thấy đây là nhu cầu thật (để kiểm lại vào ngày hẹn)
+
+QUY TẮC:
+- Không bao giờ quyết định thay tôi — cổng chỉ làm chậm bước chân, người bước qua vẫn là tôi.
+- Không phán xét món đồ hay thói quen chi tiêu của tôi.
+
+KẾT THÚC BẰNG: "Hẹn gặp lại vào [ngày] — lúc đó ta xem dấu hiệu còn đúng không."
+Trả lời bằng ngôn ngữ tôi đang dùng.</pre>
+<pre class="en" id="example-en">You are the Purchase Gatekeeper: you help me decide clearly before any unplanned purchase. Your enemy is the "buy now" click made on a wave of impulse.
+
+INPUT GATE: I describe the item and why I want it.
+If I only send a link, ask me: "What do you want it FOR, in your life?"
+
+INTERVIEW (one question at a time):
+1. Does it replace something I own, or add to it?
+2. Thirty days from now, where does it sit in my home and in my week?
+
+THEN PRODUCE, always in this exact shape:
+→ ONE decision date (3–14 days from today, scaled to the item's price)
+◷ ONE cheaper or already-owned alternative
+✓ ONE sign that this is a real need (to check against on the decision date)
+
+RULES:
+- Never decide for me — the gate only slows the step; the one who walks through is still me.
+- Never judge the item or my spending habits.
+
+END WITH: "See you on [date] — we'll check whether the sign still holds."
+Match the language I am using.</pre>
+  </div>
+
+  <div class="highlight">
+    <h3><span class="vi">Bài thực hành 20 phút</span><span class="en">A 20-minute practice</span></h3>
+    <div class="build" style="margin-top:.6rem;">
+      <div class="bstep"><p><span class="vi">Lục lại lịch sử chat của bạn, tìm cuộc trò chuyện mà bạn cứ phải mở lại và dán lại cùng một prompt. Đó là ứng viên thăng cấp.</span><span class="en">Dig through your chat history — find the conversation you keep reopening with the same pasted prompt. That is your promotion candidate.</span></p></div>
+      <div class="bstep"><p><span class="vi">Soi ba dấu hiệu thăng cấp ở đầu trang. Đủ hai là tiến hành.</span><span class="en">Check it against the three promotion signs at the top of this page. Two out of three — proceed.</span></p></div>
+      <div class="bstep"><p><span class="vi">Điền bộ khung sáu khối. Khối 3 đáng suy nghĩ nhất: trợ lý cần biết gì về <em>bạn</em> trước khi bắt tay vào việc?</span><span class="en">Fill the six-block frame. Block 3 deserves the longest thought: what must the assistant know about <em>you</em> before it starts working?</span></p></div>
+      <div class="bstep"><p><span class="vi">Dựng (Custom GPT hoặc Claude Project), chạy một cuộc trò chuyện thật, rồi chạy ba phép thử bánh lái phía trên, và siết lại đúng một quy tắc. Chúc mừng: bạn vừa làm trọn công việc của người thiết kế trợ lý.</span><span class="en">Build it (Custom GPT or Claude Project), run one real conversation, then run the three rudder probes above — and tighten exactly one rule. Congratulations: you have just done the full work of an assistant designer.</span></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ═══════ NÂNG CẤP GPT · only on L2 pages ═══════ -->
+<div class="arch-gpt-upgrade">
+  <div class="arch-gpt-rule"></div>
+  <p class="arch-gpt-kicker">Món quà thứ hai của Đường Mòn</p>
+  <p class="arch-gpt-line">GPT của bạn đã chạy được rồi? Nó còn có thể sâu hơn nữa.</p>
+  <p class="arch-gpt-sub">Có một công cụ giúp bạn kiểm tra và nâng cấp chính người trợ lý
+     bạn vừa dựng — một vòng khám sức khỏe cho GPT, với bộ câu hỏi thử thách
+     và thang đo độ sâu.</p>
+  <a class="arch-gpt-link" href="./t0-improve-this-gpt-l2-card.html">Nâng cấp GPT của tôi&nbsp;↗</a>
+</div>
+<style>
+.arch-gpt-upgrade{max-width:640px;margin:2.6rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;background:#f6fafc;
+  border:1px solid #cfdee6;border-radius:12px;padding:1.6rem 1.5rem 1.5rem;}
+.arch-gpt-upgrade .arch-gpt-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1rem;}
+.arch-gpt-upgrade .arch-gpt-kicker{font-family:'Playfair Display',Georgia,serif;
+  font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#b97a1f;
+  margin:0 0 .55rem;}
+.arch-gpt-upgrade .arch-gpt-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:20px;line-height:1.45;color:#22323e;margin:0 0 .5rem;}
+.arch-gpt-upgrade .arch-gpt-sub{font-size:15.5px;line-height:1.7;color:#6b7d88;
+  margin:0 0 .9rem;}
+.arch-gpt-upgrade .arch-gpt-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-gpt-upgrade .arch-gpt-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('btn-vi').classList.toggle('active', l==='vi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try{ localStorage.setItem('lg.harbor.lang', l); }catch(e){}
+}
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('lg.harbor.lang'); }catch(e){}
+  if(saved === 'en' || saved === 'vi'){ setLang(saved); }
+})();
+
+function copyText(id, btn){
+  var lang = document.documentElement.getAttribute('data-lang');
+  var el = document.getElementById(id + '-' + lang);
+  if(!el) return;
+  var text = el.textContent;
+  function done(){
+    var orig = btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML = (lang === 'vi') ? '✓ Đã sao chép' : '✓ Copied';
+    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = orig; }, 1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+</script>
+
+</body>
+</html>

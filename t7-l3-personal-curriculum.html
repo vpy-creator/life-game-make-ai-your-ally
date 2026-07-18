@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáo Trình Của Riêng Tôi · Personal Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:680px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.3rem;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+button:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover:not(:disabled){background:var(--amber-deep);}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem;}
+input[type=text],textarea,select{width:100%;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;
+line-height:1.8;color:var(--ink);background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:10px;padding:.8rem 1rem;}
+textarea{resize:vertical;min-height:80px;}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;}
+label.fl{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+color:var(--amber-deep);font-family:'Playfair Display',serif;margin:1.1rem 0 .3rem;}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+.muted-text{color:var(--muted);font-size:14px;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1.2rem 1.3rem;margin:1.2rem 0;}
+.highlight h3{color:var(--amber-deep);margin:0 0 .5rem;}
+/* module cards */
+.mod{background:var(--powder-pale);border:1px solid var(--hair);border-radius:12px;
+padding:1rem 1.1rem;margin:.8rem 0;}
+.mod .sttag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+font-family:'Playfair Display',serif;padding:.15rem .6rem;border-radius:999px;
+border:1px solid var(--hair);color:var(--muted);}
+.mod .sttag.active{border-color:var(--amber);color:var(--amber-deep);background:var(--amber-pale);}
+.mod .sttag.done{border-color:var(--amber-deep);color:var(--powder-pale);background:var(--amber);}
+.mod .toprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.mod .toprow input{flex:1;min-width:150px;}
+.res{display:flex;gap:8px;align-items:center;margin:.35rem 0;}
+.res select{max-width:130px;}
+.res input[type=checkbox]{width:22px;height:22px;accent-color:#d99a44;}
+.res .del,.mod .del{min-height:36px;min-width:36px;padding:0;border-radius:50%;}
+.makerow{background:var(--amber-pale);border:1px solid var(--hair);border-radius:8px;
+padding:.6rem .8rem;margin:.5rem 0;}
+.makerow .t{font-size:12px;letter-spacing:2px;text-transform:uppercase;
+color:var(--amber-deep);font-family:'Playfair Display',serif;}
+/* ratio bar */
+.ratio{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--hair);margin:.8rem 0 .2rem;}
+.ratio .made{background:var(--amber);}
+.ratio .cons{background:var(--mist);}
+.ratiolegend{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);}
+.mirror{font-style:italic;color:var(--muted);text-align:center;margin:.8rem 0;}
+/* drawer */
+.drawer{border:1px solid var(--hair);border-radius:12px;background:var(--powder-pale);margin:1rem 0;}
+.drawer summary{padding:.8rem 1.1rem;cursor:pointer;font-family:'Playfair Display',serif;
+font-weight:700;color:var(--amber-deep);min-height:48px;display:flex;align-items:center;}
+.drawer .inner{padding:0 1.1rem 1rem;}
+.drawer .exm{margin:.6rem 0;padding-left:.8rem;border-left:2px solid var(--hair);}
+.drawer .exm .mt{font-weight:600;color:var(--ink-deep);}
+/* quiz + nudge */
+.quizrow{margin:.4rem 0;}
+.nudgebox{border:2px solid var(--amber);border-radius:12px;background:var(--amber-pale);
+padding:1.1rem 1.2rem;margin:1rem 0;}
+.nudgebox .q{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ink-deep);}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{padding:2.4rem 2rem 4rem;}}
+@media print{body{background:#fff;}.mod{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<div id="nudgeHost"></div>
+
+<!-- S1 WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
+<p class="muted-text" data-s="privacy"></p>
+<div class="row">
+<button class="btn-primary" onclick="startFlow()" id="startBtn"></button>
+<button onclick="go('s4')" id="progBtn" style="display:none" data-s="toProgress"></button>
+</div>
+</section>
+
+<!-- S2 GOAL (Gate 1) -->
+<section class="screen" id="s2">
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<h2 data-s="s2title"></h2>
+<label class="fl" data-s="goalLabel"></label>
+<input type="text" id="goalBox" maxlength="160">
+<label class="fl" data-s="dmLabel"></label>
+<p class="muted-text" data-s="dmHint"></p>
+<input type="text" id="dm1" maxlength="160" style="margin:.3rem 0">
+<input type="text" id="dm2" maxlength="160" style="margin:.3rem 0">
+<input type="text" id="dm3" maxlength="160" style="margin:.3rem 0">
+<div class="callout"><strong data-s="dmExTitle"></strong><span data-s="dmExBody"></span></div>
+<div class="row">
+<button class="btn-primary" id="goalSave" onclick="saveGoal()" disabled data-s="goalSave"></button>
+<button onclick="go('s1')" data-s="home"></button>
+</div>
+</section>
+
+<!-- S3 MODULES -->
+<section class="screen" id="s3">
+<div class="eyebrow">→ <span data-s="s3eyebrow"></span></div>
+<h2 data-s="s3title"></h2>
+<p class="lead" id="goalEcho"></p>
+<details class="drawer"><summary id="drawerTitle"></summary><div class="inner" id="drawerBody"></div></details>
+<div id="modList"></div>
+<button class="btn-ghost" id="addModBtn" onclick="addModule()"></button>
+<p class="muted-text" id="capNote" style="display:none"></p>
+<div class="row">
+<button class="btn-primary" onclick="go('s4')" data-s="toProgress"></button>
+<button onclick="go('s2')" data-s="editGoal"></button>
+<button onclick="go('s1')" data-s="home"></button>
+</div>
+</section>
+
+<!-- S4 PROGRESS -->
+<section class="screen" id="s4">
+<div class="eyebrow">↗ <span data-s="s4eyebrow"></span></div>
+<h2 data-s="s4title"></h2>
+<div class="ratio" id="ratioBar"><div class="made" id="ratioMade"></div><div class="cons" id="ratioCons"></div></div>
+<div class="ratiolegend"><span id="madeL"></span><span id="consL"></span></div>
+<p class="mirror" id="mirrorLine" style="display:none"></p>
+<div id="progList"></div>
+<div class="row">
+<button class="btn-primary" onclick="go('s3')" data-s="toModules"></button>
+<button onclick="copyOutline()" id="copyBtn"></button>
+<button onclick="exportJSON()" data-s="exportBtn"></button>
+</div>
+<h3 data-s="importTitle" style="margin-top:1.4rem"></h3>
+<input type="file" id="importFile" accept=".json,application/json" onchange="importJSON(event)"
+style="margin:.6rem 0;font-size:16px;">
+<p class="notice" id="importMsg" style="display:none"></p>
+</section>
+
+<!-- S5 COMPLETION (Gate 4) -->
+<section class="screen" id="s5">
+<div class="eyebrow">⟳ <span data-s="s5eyebrow"></span></div>
+<h2 data-s="s5title"></h2>
+<p class="lead" id="doneModTitle"></p>
+<div class="makerow"><p class="t" data-s="makeLabel"></p><p id="doneMake"></p></div>
+<label style="display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer;">
+<input type="checkbox" id="existsCheck" style="width:24px;height:24px;accent-color:#d99a44;" onchange="doneCheck()">
+<span data-s="existsLabel"></span></label>
+<label class="fl" data-s="quizLabel"></label>
+<p class="muted-text" data-s="quizHint"></p>
+<div class="quizrow"><input type="text" id="q1" maxlength="160" oninput="doneCheck()"></div>
+<div class="quizrow"><input type="text" id="q2" maxlength="160" oninput="doneCheck()"></div>
+<div class="quizrow"><input type="text" id="q3" maxlength="160" oninput="doneCheck()"></div>
+<div class="row">
+<button class="btn-primary" id="doneSave" onclick="completeModule()" disabled data-s="doneSave"></button>
+<button onclick="go('s3')" data-s="cancel"></button>
+</div>
+</section>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 7 · Cấp 3",title:"Giáo Trình Của Riêng Tôi",
+promise:"Đọc thêm một cuốn nữa nghe rất giống đang tiến bộ. Tấm gương của công cụ này soi thẳng: bạn đang học, hay đang sưu tầm? Ở đây có ba kỷ luật gài sẵn: mục tiêu phải có 'xong nghĩa là', mỗi học phần phải TẠO RA một thứ, và tỷ lệ tiêu thụ với tạo tác luôn nằm giữa màn hình.",
+howTitle:"↗ Giáo trình vận hành như thế nào",
+howBody:"Bạn đặt một mục tiêu kèm 1 đến 3 tiêu chí 'xong nghĩa là' kiểm chứng được. Rồi dựng tối đa 7 học phần: mỗi học phần có tài liệu để học và một sản phẩm phải tạo ra. Học phần chỉ chạy khi sản phẩm được gọi tên, chỉ hoàn thành khi sản phẩm tồn tại thật và bạn viết 3 câu tự kiểm. Đúng hẹn 7, 21, 60 ngày, công cụ hỏi lại các câu ấy: trí nhớ được tưới đúng nhịp.",
+privacy:"Mọi thứ lưu ngay trong trình duyệt này, thuộc về bạn.",
+startNew:"Đặt mục tiêu ○",startCont:"Vào giáo trình ○",toProgress:"Bảng tiến độ ↗",
+s2eyebrow:"Mục tiêu",s2title:"Xong nghĩa là gì?",
+goalLabel:"Mục tiêu học (một câu)",
+dmLabel:"Xong nghĩa là... (1 đến 3 tiêu chí, mỗi tiêu chí từ 15 ký tự)",
+dmHint:"Tiêu chí tốt là tiêu chí kiểm chứng được: một người ngoài nhìn vào cũng xác nhận được có hay chưa.",
+dmExTitle:"↗ Ví dụ",
+dmExBody:"'Tôi tự chạy được một buổi workshop 90 phút' kiểm chứng được. 'Hiểu sâu về facilitation' thì ai kiểm? Kiểu 'hiểu sâu về...' hãy đổi thành một việc làm được, nhìn thấy được.",
+goalSave:"Chốt mục tiêu ✓",home:"Trang đầu",cancel:"Thôi",
+s3eyebrow:"Học phần",s3title:"Dựng các học phần",
+drawerTitle:"○ Xem giáo trình mẫu (mở ra để tham khảo)",
+exGoalT:"Mục tiêu mẫu",exDoneT:"Xong nghĩa là",exModsT:"5 học phần, học phần nào cũng tạo ra một thứ",
+addMod:"+ Thêm học phần",
+capNote:"Trần 7 học phần là chủ ý: kỷ luật khuôn khổ chính là giáo trình. Muốn thêm, gộp hoặc bỏ bớt trước đã.",
+modTitlePh:"Tên học phần...",
+resAdd:"+ Tài liệu",resPh:"Tên tài liệu...",
+kinds:{read:"Đọc",watch:"Xem",course:"Khóa học",person:"Người",practice:"Thực hành"},
+makeLabel:"Học phần này sẽ TẠO RA gì?",
+makePh:"Một sơ đồ 1 trang, một buổi chạy thử, một bản nháp...",
+makeGate:"Gọi tên sản phẩm trước, học phần mới chạy được.",
+stDraft:"nháp",stActive:"đang chạy",stDone:"xong",
+actBtn:"Chạy học phần →",doneBtn:"Hoàn thành ⟳",
+editGoal:"Sửa mục tiêu",
+s4eyebrow:"Tiến độ",s4title:"Đang học, hay đang sưu tầm?",
+madeL:"Đã tạo ra: ",consL:"Đã tiêu thụ: ",
+mirrorLine:"Bạn đang thu thập hay đang học?",
+toModules:"← Về học phần",
+copyBtn:"Sao chép giáo trình",copied:"Đã chép ✓",exportBtn:"Tải bản lưu JSON",
+importTitle:"Nhập bản lưu",importOk:"Đã nhập ✓",importBad:"Tệp chưa đúng định dạng.",
+proofLine:"tạo ra: ",
+s5eyebrow:"Hoàn thành",s5title:"Khép một học phần",
+existsLabel:"Sản phẩm của học phần này tồn tại thật.",
+quizLabel:"Ba câu tự kiểm",
+quizHint:"Ba câu mà bản-thân-3-tuần-sau phải trả lời được. Viết như đang ra đề cho học trò ruột.",
+doneSave:"Khép học phần ✓",
+nudgeTitle:"⟳ Đến hẹn tưới trí nhớ",
+nudgeSolid:"Vững ✓",nudgeShaky:"Lung lay",
+nudgeShakyNote:"Lung lay là tín hiệu quý: ghé lại sản phẩm của học phần ấy một vòng nhé.",
+nudgeLater:"Để sau",
+exportHeader:"GIÁO TRÌNH CỦA RIÊNG TÔI · ",
+expGoal:"MỤC TIÊU: ",expDone:"Xong nghĩa là:",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; giáo trình vẫn hoạt động trọn phiên này.",
+example:{
+goal:"Tự thiết kế và chạy được một workshop 2 giờ về tư duy hệ thống cho nhóm 10 người.",
+done:["Một bản thiết kế workshop hoàn chỉnh tồn tại.","Tôi đã chạy nó ít nhất 1 lần với người thật.","Tôi thu được phản hồi viết từ ít nhất 5 người tham dự."],
+mods:[
+{t:"Nền tảng tư duy hệ thống",r:"1 sách, 2 video",m:"Một sơ đồ 1 trang giải thích 5 khái niệm lõi bằng lời của tôi."},
+{t:"Nghề thiết kế workshop",r:"1 khóa ngắn, 1 người để phỏng vấn",m:"Khung 2 giờ bản nháp."},
+{t:"Chạy thử nhỏ",r:"thực hành",m:"Một buổi 30 phút với 3 bạn bè, kèm ghi chú điều gãy."},
+{t:"Bản hoàn chỉnh",r:"",m:"Thiết kế cuối và checklist vật dụng."},
+{t:"Buổi thật",r:"",m:"Workshop đã chạy, kèm 5 phản hồi."}]}},
+en:{
+eyebrow:"Life Game · Theme 7 · Level 3",title:"Personal Curriculum",
+promise:"Reading one more book feels a lot like progress. This tool's mirror looks straight at you: learning, or collecting? Three disciplines come built in: every goal defines 'done means', every module must MAKE something, and the consumed-vs-made ratio sits center-screen.",
+howTitle:"↗ How the curriculum works",
+howBody:"You set one goal with 1 to 3 checkable 'done means' criteria. Then build up to 7 modules: each holds resources to learn from and one output to make. A module only activates once its output is named, only completes once the output truly exists and you write 3 self-quiz questions. On schedule at 7, 21, 60 days, the tool asks them back: memory watered on rhythm.",
+privacy:"Everything is stored right in this browser and belongs to you.",
+startNew:"Set the goal ○",startCont:"Enter the curriculum ○",toProgress:"Progress view ↗",
+s2eyebrow:"The goal",s2title:"What does done mean?",
+goalLabel:"Learning goal (one sentence)",
+dmLabel:"Done means... (1 to 3 criteria, 15+ characters each)",
+dmHint:"A good criterion is checkable: an outsider could confirm it happened.",
+dmExTitle:"↗ Example",
+dmExBody:"'I can run a 90-minute workshop solo' is checkable. 'Deep understanding of facilitation' — checked by whom? Turn every 'deep understanding of...' into something doable and visible.",
+goalSave:"Lock the goal ✓",home:"Home",cancel:"Cancel",
+s3eyebrow:"Modules",s3title:"Build the modules",
+drawerTitle:"○ See a worked example (open for reference)",
+exGoalT:"Example goal",exDoneT:"Done means",exModsT:"5 modules, every one makes something",
+addMod:"+ Add module",
+capNote:"The 7-module cap is deliberate: scope discipline IS the curriculum. To add, first merge or drop.",
+modTitlePh:"Module title...",
+resAdd:"+ Resource",resPh:"Resource name...",
+kinds:{read:"Read",watch:"Watch",course:"Course",person:"Person",practice:"Practice"},
+makeLabel:"What will this module MAKE?",
+makePh:"A one-page diagram, a trial run, a draft...",
+makeGate:"Name the output first — then the module can run.",
+stDraft:"draft",stActive:"active",stDone:"done",
+actBtn:"Activate →",doneBtn:"Complete ⟳",
+editGoal:"Edit goal",
+s4eyebrow:"Progress",s4title:"Learning, or collecting?",
+madeL:"Made: ",consL:"Consumed: ",
+mirrorLine:"Collecting, or learning?",
+toModules:"← Back to modules",
+copyBtn:"Copy curriculum",copied:"Copied ✓",exportBtn:"Download JSON backup",
+importTitle:"Import a backup",importOk:"Imported ✓",importBad:"That file isn't in this format.",
+proofLine:"made: ",
+s5eyebrow:"Completion",s5title:"Close a module",
+existsLabel:"This module's output really exists.",
+quizLabel:"Three self-quiz questions",
+quizHint:"Three questions future-you-in-3-weeks must be able to answer. Write like you're setting an exam for a beloved student.",
+doneSave:"Close the module ✓",
+nudgeTitle:"⟳ Time to water memory",
+nudgeSolid:"Solid ✓",nudgeShaky:"Shaky",
+nudgeShakyNote:"Shaky is precious signal: swing by that module's output for a round.",
+nudgeLater:"Later",
+exportHeader:"PERSONAL CURRICULUM · ",
+expGoal:"GOAL: ",expDone:"Done means:",
+storageWarn:"Browser storage is refusing to save; the curriculum still works for this session.",
+example:{
+goal:"Design and run a 2-hour systems-thinking workshop for a group of 10.",
+done:["A complete workshop design exists.","I've run it at least once with real people.","I've collected written feedback from at least 5 participants."],
+mods:[
+{t:"Systems thinking foundations",r:"1 book, 2 videos",m:"A one-page diagram explaining 5 core concepts in my own words."},
+{t:"The craft of workshop design",r:"1 short course, 1 person to interview",m:"A draft 2-hour frame."},
+{t:"Small trial run",r:"practice",m:"A 30-minute session with 3 friends, plus notes on what broke."},
+{t:"The full version",r:"",m:"Final design and a materials checklist."},
+{t:"The real session",r:"",m:"The workshop, delivered, with 5 pieces of feedback."}]}}};
+/* ---------- state ---------- */
+const KEY="pcur.v1",MAX_MODS=7,DAY=86400000;
+const INTERVALS=[7,21,60];
+let state={version:1,lang:"vi",goal:{statement:"",doneMeans:[],createdAt:null},
+  modules:[],reviewLog:[]};
+let doneModId=null,nudgeShownThisOpen=false;
+function el(id){return document.getElementById(id);}
+function S(){return STRINGS[state.lang];}
+function uid(){return "m_"+Date.now()+"_"+Math.floor(Math.random()*1e4);}
+function loadState(){try{const r=localStorage.getItem(KEY);
+  if(r){const p=JSON.parse(r);if(p&&p.version===1)state=p;}}catch(e){}}
+function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){flashNotice(S().storageWarn);}}
+function flashNotice(msg){const n=document.createElement("p");n.className="notice";
+  n.textContent=msg;(document.querySelector(".screen.on")||document.body).prepend(n);
+  setTimeout(()=>n.remove(),4000);}
+function goalOk(){return state.goal.statement.trim().length>0&&state.goal.doneMeans.length>=1;}
+function madeCount(){return state.modules.filter(m=>m.status==="done").length;}
+function consumedCount(){return state.modules.reduce((n,m)=>n+m.resources.filter(r=>r.done).length,0);}
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(x=>{
+    const k=x.getAttribute("data-s");if(typeof s[k]==="string")x.textContent=s[k];});
+  el("langVi").classList.toggle("on",state.lang==="vi");
+  el("langEn").classList.toggle("on",state.lang==="en");
+  el("startBtn").textContent=goalOk()?s.startCont:s.startNew;
+  el("progBtn").style.display=goalOk()?"":"none";
+  el("copyBtn").textContent=s.copyBtn;
+  el("addModBtn").textContent=s.addMod;
+  el("drawerTitle").textContent=s.drawerTitle;
+  el("goalBox").placeholder="";
+  document.documentElement.lang=state.lang;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s2")renderGoal();
+  if(cur&&cur.id==="s3")renderModules();
+  if(cur&&cur.id==="s4")renderProgress();
+  if(cur&&cur.id==="s5")renderDone();
+}
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  el(id).classList.add("on");window.scrollTo({top:0});
+  if(id==="s1")applyStrings();
+  if(id==="s2")renderGoal();
+  if(id==="s3")renderModules();
+  if(id==="s4")renderProgress();
+}
+function startFlow(){goalOk()?go("s3"):go("s2");}
+/* ---------- Gate 1: goal ---------- */
+function renderGoal(){
+  el("goalBox").value=state.goal.statement;
+  const dms=state.goal.doneMeans;
+  ["dm1","dm2","dm3"].forEach((id,i)=>{el(id).value=dms[i]||"";});
+  goalCheck();applyStrings();
+}
+function goalCheck(){
+  const st=el("goalBox").value.trim();
+  const crits=["dm1","dm2","dm3"].map(id=>el(id).value.trim()).filter(v=>v.length>=15);
+  el("goalSave").disabled=!(st.length>=10&&crits.length>=1);
+}
+function saveGoal(){
+  const st=el("goalBox").value.trim();
+  const crits=["dm1","dm2","dm3"].map(id=>el(id).value.trim()).filter(v=>v.length>=15);
+  if(st.length<10||crits.length<1)return;
+  state.goal={statement:st,doneMeans:crits.slice(0,3),
+    createdAt:state.goal.createdAt||new Date().toISOString()};
+  saveState();go("s3");
+}
+/* ---------- Gates 2+3: modules ---------- */
+function addModule(){
+  if(state.modules.length>=MAX_MODS)return;
+  state.modules.push({id:uid(),title:"",resources:[],makeOutput:"",
+    status:"draft",completedAt:null,quiz:[],reviewStage:0,nextAskAt:null});
+  saveState();renderModules();
+}
+function renderModules(){
+  const s=S();
+  el("goalEcho").textContent="“"+state.goal.statement+"”";
+  const dw=el("drawerBody");dw.innerHTML="";
+  const ex=s.example;
+  const gt=document.createElement("p");gt.innerHTML="";
+  const g1=document.createElement("p");g1.className="exm";
+  g1.innerHTML="";
+  const mkP=(cls,txt,bold)=>{const p=document.createElement("p");if(cls)p.className=cls;
+    if(bold){const b=document.createElement("span");b.className="mt";b.textContent=bold+" ";p.appendChild(b);}
+    p.appendChild(document.createTextNode(txt));return p;};
+  dw.appendChild(mkP(null,ex.goal,s.exGoalT+":"));
+  const dl=document.createElement("p");dl.className="muted-text";
+  dl.textContent=s.exDoneT+": "+ex.done.join(" · ");dw.appendChild(dl);
+  const mh=document.createElement("p");mh.className="mt";mh.textContent=s.exModsT;dw.appendChild(mh);
+  ex.mods.forEach((m,i)=>{
+    const d=document.createElement("div");d.className="exm";
+    const t=document.createElement("p");t.className="mt";t.textContent=(i+1)+". "+m.t;d.appendChild(t);
+    if(m.r){const r=document.createElement("p");r.className="muted-text";r.textContent="○ "+m.r;d.appendChild(r);}
+    const mk=document.createElement("p");mk.textContent="→ "+m.m;d.appendChild(mk);
+    dw.appendChild(d);});
+  const list=el("modList");list.innerHTML="";
+  state.modules.forEach(m=>list.appendChild(modCard(m)));
+  el("addModBtn").style.display=state.modules.length>=MAX_MODS?"none":"";
+  el("capNote").style.display=state.modules.length>=MAX_MODS?"":"none";
+  el("capNote").textContent=s.capNote;
+  applyStrings();
+}
+function modCard(m){
+  const s=S();
+  const card=document.createElement("div");card.className="mod";
+  const top=document.createElement("div");top.className="toprow";
+  const tag=document.createElement("span");tag.className="sttag "+m.status;
+  tag.textContent=m.status==="draft"?s.stDraft:m.status==="active"?s.stActive:s.stDone;
+  const ti=document.createElement("input");ti.type="text";ti.maxLength=80;
+  ti.value=m.title;ti.placeholder=s.modTitlePh;
+  ti.oninput=()=>{m.title=ti.value;saveState();};
+  const del=document.createElement("button");del.className="del";del.textContent="×";
+  del.setAttribute("aria-label","remove module");
+  del.onclick=()=>{state.modules=state.modules.filter(x=>x.id!==m.id);saveState();renderModules();};
+  top.appendChild(tag);top.appendChild(ti);
+  if(m.status!=="done")top.appendChild(del);
+  card.appendChild(top);
+  m.resources.forEach(r=>{
+    const row=document.createElement("div");row.className="res";
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!r.done;
+    cb.setAttribute("aria-label","resource done");
+    cb.onchange=()=>{r.done=cb.checked;saveState();};
+    const sel=document.createElement("select");
+    ["read","watch","course","person","practice"].forEach(k=>{
+      const o=document.createElement("option");o.value=k;o.textContent=s.kinds[k];
+      if(r.kind===k)o.selected=true;sel.appendChild(o);});
+    sel.onchange=()=>{r.kind=sel.value;saveState();};
+    const ri=document.createElement("input");ri.type="text";ri.maxLength=80;
+    ri.value=r.title;ri.placeholder=s.resPh;
+    ri.oninput=()=>{r.title=ri.value;saveState();};
+    const rd=document.createElement("button");rd.className="del";rd.textContent="×";
+    rd.setAttribute("aria-label","remove resource");
+    rd.onclick=()=>{m.resources=m.resources.filter(x=>x!==r);saveState();renderModules();};
+    row.appendChild(cb);row.appendChild(sel);row.appendChild(ri);row.appendChild(rd);
+    card.appendChild(row);});
+  if(m.resources.length<4&&m.status!=="done"){
+    const ra=document.createElement("button");ra.className="btn-ghost";ra.textContent=s.resAdd;
+    ra.onclick=()=>{m.resources.push({title:"",kind:"read",done:false});saveState();renderModules();};
+    card.appendChild(ra);}
+  const mk=document.createElement("div");mk.className="makerow";
+  const mt=document.createElement("p");mt.className="t";mt.textContent=s.makeLabel;
+  mk.appendChild(mt);
+  if(m.status==="done"){
+    const p=document.createElement("p");p.textContent="→ "+m.makeOutput;mk.appendChild(p);}
+  else{
+    const mi=document.createElement("input");mi.type="text";mi.maxLength=140;
+    mi.value=m.makeOutput;mi.placeholder=s.makePh;
+    mi.oninput=()=>{m.makeOutput=mi.value;saveState();renderModules();};
+    mk.appendChild(mi);}
+  card.appendChild(mk);
+  if(m.status==="draft"){
+    const gateOk=m.makeOutput.trim().length>0;
+    if(!gateOk){const gn=document.createElement("p");gn.className="muted-text";
+      gn.textContent=s.makeGate;card.appendChild(gn);}
+    const ab=document.createElement("button");ab.className="btn-primary";
+    ab.textContent=s.actBtn;ab.disabled=!gateOk;
+    ab.onclick=()=>{if(m.makeOutput.trim()){m.status="active";saveState();renderModules();}};
+    card.appendChild(ab);}
+  if(m.status==="active"){
+    const db=document.createElement("button");db.className="btn-primary";
+    db.textContent=s.doneBtn;
+    db.onclick=()=>{doneModId=m.id;go("s5");renderDone();};
+    card.appendChild(db);}
+  return card;
+}
+/* ---------- Gate 4: completion ---------- */
+function renderDone(){
+  const s=S(),m=state.modules.find(x=>x.id===doneModId);if(!m)return;
+  el("doneModTitle").textContent="“"+(m.title||"…")+"”";
+  el("doneMake").textContent="→ "+m.makeOutput;
+  el("existsCheck").checked=false;
+  ["q1","q2","q3"].forEach(id=>{el(id).value="";
+    el(id).placeholder=s.quizHint.split(".")[0];});
+  doneCheck();applyStrings();
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  el("s5").classList.add("on");window.scrollTo({top:0});
+}
+function doneCheck(){
+  const qs=["q1","q2","q3"].map(id=>el(id).value.trim());
+  el("doneSave").disabled=!(el("existsCheck").checked&&qs.every(q=>q.length>=5));
+}
+function completeModule(){
+  const m=state.modules.find(x=>x.id===doneModId);if(!m)return;
+  const qs=["q1","q2","q3"].map(id=>el(id).value.trim());
+  if(!el("existsCheck").checked||qs.some(q=>q.length<5))return;
+  const now=Date.now();
+  m.quiz=qs.map(q=>({q,lastAskedAt:null,nextAskAt:new Date(now+INTERVALS[0]*DAY).toISOString()}));
+  m.status="done";m.completedAt=new Date(now).toISOString();
+  m.reviewStage=0;
+  m.nextAskAt=new Date(now+INTERVALS[0]*DAY).toISOString();
+  doneModId=null;saveState();go("s4");
+}
+/* ---------- progress ---------- */
+function renderProgress(){
+  const s=S(),made=madeCount(),cons=consumedCount(),tot=Math.max(1,made+cons);
+  el("ratioMade").style.width=(made/tot*100)+"%";
+  el("ratioCons").style.width=(cons/tot*100)+"%";
+  el("madeL").textContent=s.madeL+made;
+  el("consL").textContent=s.consL+cons;
+  const lead=cons-made>2;
+  el("mirrorLine").style.display=lead?"":"none";
+  el("mirrorLine").textContent=s.mirrorLine;
+  const list=el("progList");list.innerHTML="";
+  state.modules.forEach(m=>{
+    const d=document.createElement("div");d.className="mod";
+    const tag=document.createElement("span");tag.className="sttag "+m.status;
+    tag.textContent=m.status==="draft"?s.stDraft:m.status==="active"?s.stActive:s.stDone;
+    const t=document.createElement("p");t.style.fontWeight="600";t.textContent=m.title||"…";
+    d.appendChild(tag);d.appendChild(t);
+    if(m.status==="done"){
+      const p=document.createElement("p");p.className="muted-text";
+      p.textContent="↗ "+s.proofLine+m.makeOutput;d.appendChild(p);}
+    list.appendChild(d);});
+  applyStrings();
+}
+/* ---------- spaced review nudge (max 1 per open) ---------- */
+function maybeNudge(){
+  if(nudgeShownThisOpen)return;
+  const now=Date.now();
+  const due=state.modules.find(m=>m.status==="done"&&m.nextAskAt
+    &&new Date(m.nextAskAt).getTime()<=now&&m.quiz.length);
+  if(!due)return;
+  nudgeShownThisOpen=true;
+  const s=S();
+  const q=due.quiz.slice().sort((a,b)=>(a.lastAskedAt||"")<(b.lastAskedAt||"")?-1:1)[0];
+  const host=el("nudgeHost");host.innerHTML="";
+  const box=document.createElement("div");box.className="nudgebox";
+  const t=document.createElement("p");t.className="muted-text";
+  t.textContent=s.nudgeTitle+" · "+(due.title||"…");
+  const qq=document.createElement("p");qq.className="q";qq.textContent=q.q;
+  const row=document.createElement("div");row.className="row";
+  const bs=document.createElement("button");bs.className="btn-primary";bs.textContent=s.nudgeSolid;
+  const bk=document.createElement("button");bk.textContent=s.nudgeShaky;
+  const bl=document.createElement("button");bl.className="btn-ghost";bl.textContent=s.nudgeLater;
+  const note=document.createElement("p");note.className="muted-text";
+  function grade(result){
+    q.lastAskedAt=new Date().toISOString();
+    state.reviewLog.push({at:new Date().toISOString(),moduleId:due.id,result});
+    if(result==="solid"){
+      due.reviewStage=Math.min(INTERVALS.length-1,(due.reviewStage||0)+1);
+      due.nextAskAt=new Date(Date.now()+INTERVALS[due.reviewStage]*DAY).toISOString();
+      host.innerHTML="";
+    }else{
+      due.nextAskAt=new Date(Date.now()+INTERVALS[0]*DAY).toISOString();
+      note.textContent=s.nudgeShakyNote;
+      row.remove();
+      const ok=document.createElement("button");ok.textContent="✓";ok.className="btn-ghost";
+      ok.onclick=()=>{host.innerHTML="";};
+      box.appendChild(ok);
+    }
+    saveState();
+  }
+  bs.onclick=()=>grade("solid");
+  bk.onclick=()=>grade("shaky");
+  bl.onclick=()=>{host.innerHTML="";};
+  row.appendChild(bs);row.appendChild(bk);row.appendChild(bl);
+  box.appendChild(t);box.appendChild(qq);box.appendChild(row);box.appendChild(note);
+  host.appendChild(box);
+}
+/* ---------- export / import ---------- */
+function outlineText(){
+  const s=S();
+  let out=s.exportHeader+new Date().toISOString().slice(0,10)+"\n\n";
+  out+=s.expGoal+state.goal.statement+"\n"+s.expDone+"\n";
+  state.goal.doneMeans.forEach(d=>{out+="  ✓ "+d+"\n";});
+  out+="\n";
+  state.modules.forEach((m,i)=>{
+    out+=(i+1)+". ["+(m.status==="done"?s.stDone:m.status==="active"?s.stActive:s.stDraft)+"] "
+      +(m.title||"…")+"\n";
+    m.resources.forEach(r=>{out+="   "+(r.done?"☑":"☐")+" "+s.kinds[r.kind]+": "+r.title+"\n";});
+    out+="   → "+(m.makeOutput||"…")+"\n";
+    m.quiz.forEach(q=>{out+="   ? "+q.q+"\n";});});
+  return out;
+}
+async function copyOutline(){
+  try{await navigator.clipboard.writeText(outlineText());}
+  catch(e){const ta=document.createElement("textarea");ta.value=outlineText();
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+  el("copyBtn").textContent=S().copied;
+  setTimeout(()=>{el("copyBtn").textContent=S().copyBtn;},2000);
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="personal-curriculum-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+}
+function importJSON(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const msg=el("importMsg");
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const p=JSON.parse(reader.result);
+      if(!p||p.version!==1||!Array.isArray(p.modules))throw new Error("format");
+      if(!goalOk()&&p.goal)state.goal=p.goal;
+      const ids=new Set(state.modules.map(x=>x.id));
+      p.modules.forEach(m=>{if(m&&m.id&&!ids.has(m.id)&&state.modules.length<MAX_MODS){
+        state.modules.push(m);ids.add(m.id);}});
+      (p.reviewLog||[]).forEach(r=>state.reviewLog.push(r));
+      saveState();renderProgress();
+      msg.style.display="";msg.textContent=S().importOk;
+    }catch(e){msg.style.display="";msg.textContent=S().importBad;}
+    ev.target.value="";
+  };
+  reader.readAsText(f);
+}
+/* ---------- events / init ---------- */
+["goalBox","dm1","dm2","dm3"].forEach(id=>{
+  document.addEventListener("input",e=>{if(e.target&&e.target.id===id)goalCheck();});});
+loadState();applyStrings();go("s1");maybeNudge();
+</script>
+</body>
+</html>

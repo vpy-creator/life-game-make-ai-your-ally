@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cải thiện GPT của bạn · Improve This GPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+    --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+    --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Candara','Segoe UI',sans-serif; font-size:18px; line-height:1.85;
+    letter-spacing:.3px; color:var(--ink); background:var(--powder);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:2rem 1.1rem 3rem;}
+  h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif; letter-spacing:.5px;
+    line-height:1.35; color:var(--ink-deep); font-feature-settings:"ss01" on; font-weight:700;}
+  h1{font-size:40px; margin:.2rem 0 .3rem;}
+  h2{font-size:28px; margin:0 0 .2rem;}
+  h3{font-size:20px; margin:1.4rem 0 .6rem;}
+  .en{color:var(--muted); font-size:.82em; letter-spacing:.4px;}
+  .eyebrow{font-family:'Playfair Display',serif; font-size:12px; letter-spacing:5px;
+    text-transform:uppercase; color:var(--amber-deep); margin-bottom:1rem;}
+  .glyph{font-size:20px; color:var(--amber); letter-spacing:10px; text-align:center; margin:1.6rem 0;}
+  p{margin:.6rem 0 1rem;}
+
+  /* progress rail */
+  .rail{display:flex; gap:6px; margin:1.2rem 0 1.8rem; flex-wrap:wrap;}
+  .rail .r{flex:1 1 auto; min-width:96px; text-align:center; padding:.5rem .3rem;
+    border-radius:8px; background:var(--mist); border:1px solid var(--hair);
+    font-size:12.5px; color:var(--muted); letter-spacing:.3px;}
+  .rail .r .rn{font-family:'Playfair Display',serif; display:block; font-size:15px; color:var(--ink-deep);}
+  .rail .r.done{background:var(--amber-pale);} .rail .r.done .rn{color:var(--amber-deep);}
+  .rail .r.now{background:var(--amber); border-color:var(--amber);}
+  .rail .r.now, .rail .r.now .rn{color:var(--powder-pale);}
+
+  /* screens */
+  .screen{display:none;} .screen.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion:reduce){.screen.active{animation:none;}}
+
+  .card{background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px;
+    padding:1.4rem 1.5rem; margin:1.2rem 0;}
+  .callout{background:var(--mist); border-left:3px solid var(--amber);
+    border-radius:0 6px 6px 0; padding:1.1rem 1.4rem; margin:1.4rem 0;}
+  .callout strong{color:var(--amber-deep); display:block; margin-bottom:.35rem;}
+  .highlight{background:var(--amber-pale); border:1px solid var(--hair); border-radius:10px;
+    padding:1.3rem 1.5rem; margin:1.4rem 0;}
+  .highlight h3{color:var(--amber-deep); margin-top:0;}
+  blockquote{border-left:3px solid var(--rust); background:var(--powder-pale);
+    padding:1rem 1.4rem; margin:1.4rem 0; border-radius:0 6px 6px 0; font-style:italic;}
+
+  label.fld{display:block; margin:1.1rem 0 .3rem; font-weight:600; color:var(--ink-deep);}
+  label.fld .en{font-weight:400; display:block; margin-top:-.1rem;}
+  input[type=text], textarea{
+    width:100%; font-family:'Candara','Segoe UI',sans-serif; font-size:16px; line-height:1.7;
+    color:var(--ink); background:var(--powder-pale); border:1px solid var(--hair);
+    border-radius:9px; padding:.7rem .9rem; letter-spacing:.2px;}
+  textarea{resize:vertical;}
+  input:focus, textarea:focus{outline:none; border-color:var(--amber); box-shadow:0 0 0 3px rgba(217,154,68,.15);}
+  .hint{font-size:13.5px; color:var(--muted); margin:.25rem 0 0;}
+
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:1.4rem;}
+  button,.btn{font-family:'Candara','Segoe UI',sans-serif; font-size:16px; min-height:48px;
+    padding:.7rem 1.5rem; border-radius:9px; cursor:pointer; border:1px solid var(--hair);
+    background:var(--powder-pale); color:var(--ink-deep); letter-spacing:.2px; transition:.15s;}
+  button:hover{border-color:var(--amber);}
+  .btn-primary{background:var(--amber); border-color:var(--amber); color:var(--powder-pale); font-weight:600;}
+  .btn-primary:hover{background:var(--amber-deep); border-color:var(--amber-deep);}
+  .btn-ghost{background:transparent;}
+  button:disabled{opacity:.5; cursor:not-allowed;}
+  .spacer{flex:1;}
+
+  .result{background:var(--powder-pale); border:1px solid var(--hair); border-radius:10px;
+    padding:1.3rem 1.5rem; margin:1.3rem 0;}
+  .result h4{font-family:'Playfair Display',serif; font-size:19px; color:var(--ink-deep); margin:1.2rem 0 .4rem;}
+  .result h4:first-child{margin-top:0;}
+  .result strong{color:var(--amber-deep);}
+  .result ul{margin:.4rem 0 .9rem; padding-left:1.2rem;}
+  .result li{margin:.3rem 0;}
+  .result code{background:var(--mist); border-radius:4px; padding:.05rem .3rem; font-size:.92em;}
+  .result pre{background:var(--mist); border:1px solid var(--hair); border-radius:8px;
+    padding:.9rem 1rem; overflow-x:auto; white-space:pre-wrap; font-size:14.5px; line-height:1.65;}
+  .tier{display:inline-block; font-family:'Playfair Display',serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; padding:.15rem .55rem; border-radius:5px; margin-right:.4rem; vertical-align:middle;}
+  .tier.blocking{background:var(--rust); color:var(--powder-pale);}
+  .tier.structural{background:var(--amber-deep); color:var(--powder-pale);}
+  .tier.depth{background:var(--amber); color:var(--powder-pale);}
+  .tier.polish{background:var(--mist); color:var(--ink);}
+
+  .spin{display:inline-block; width:20px; height:20px; border:3px solid var(--hair);
+    border-top-color:var(--amber); border-radius:50%; animation:sp .8s linear infinite; vertical-align:middle;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  .loading{display:flex; align-items:center; gap:.7rem; color:var(--muted); margin:1.2rem 0;}
+  .err{background:#fbeee8; border:1px solid var(--rust); border-radius:9px; padding:1rem 1.2rem;
+    margin:1.2rem 0; color:var(--rust);}
+
+  .topbar{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:.4rem;}
+  .saved{font-size:12.5px; color:var(--muted); display:none;}
+  .saved.show{display:inline;}
+  .minlink{background:none; border:none; color:var(--amber-deep); font-size:13.5px; min-height:auto;
+    padding:.2rem .3rem; cursor:pointer; text-decoration:underline;}
+  .minlink:hover{color:var(--rust);}
+
+  .credit{text-align:center; font-size:12px; color:var(--muted); letter-spacing:.5px;
+    margin-top:2.4rem; padding-top:1rem; border-top:1px solid var(--hair);}
+
+  @media (max-width:600px){
+    h1{font-size:30px;} h2{font-size:23px;} body{font-size:17px;}
+    .wrap{padding:1.3rem .9rem 2.4rem;}
+    .rail .r{min-width:0; flex:1 1 30%; font-size:11px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="eyebrow" style="margin:0;">Life Game · Công cụ đồng hành</span>
+    <span class="spacer"></span>
+    <span class="saved" id="saved">✓ Phiên đã lưu</span>
+    <button class="minlink" id="btnExport">Xuất JSON</button>
+    <button class="minlink" id="btnImport">Nhập JSON</button>
+    <button class="minlink" id="btnReset">Làm lại</button>
+  </div>
+
+  <!-- RAIL -->
+  <div class="rail" id="rail"></div>
+
+  <!-- SCREEN: INTRO -->
+  <section class="screen active" id="s-intro">
+    <h1>Cải thiện GPT của bạn</h1>
+    <div class="en" style="font-size:18px; margin-bottom:1rem;">Improve This GPT · một vòng kiểm tra và nâng chất</div>
+    <p>Một GPT vừa dựng xong thường trông ổn khi ta đọc lại phần cấu hình. Chất lượng thật của nó nằm ở chỗ khác: ở những câu nó hỏi khi người dùng bối rối, ở chỗ nó chịu im lặng để người dùng tự nghĩ ra, ở chỗ nó dám hỏi ngược một niềm tin chật hẹp thay vì gật đầu cho xong. Những điều ấy hiện ra khi ta cho GPT chạy thử.</p>
+    <p>Công cụ này làm đúng việc đó. Nó đọc cấu hình, thiết kế một bộ bài kiểm tra riêng cho GPT của bạn, mời bạn chạy thử trên chính GPT ấy, rồi đọc kết quả thật để chỉ ra chỗ còn nông và cách chỉnh cho sâu. Claude phản hồi trực tiếp trong từng bước.</p>
+    <div class="highlight">
+      <h3>Vòng kiểm tra đầy đủ · The full loop</h3>
+      <p style="margin:.3rem 0;">Bạn rời công cụ ở bước ba để chạy probe trên GPT thật, rồi quay lại dán kết quả vào. Phiên làm việc được lưu, nên bạn quay lại đúng chỗ mình dừng.</p>
+    </div>
+    <div class="callout">
+      <strong>Một điều thực tế · One practical note</strong>
+      Mỗi lần Claude phản hồi trong công cụ, một lượt gọi được tính vào tài khoản Claude của người đang mở công cụ. Nhẹ, nhưng có thật.
+    </div>
+    <div class="row">
+      <button class="btn-primary" onclick="go('frame')">Bắt đầu →<span class="en" style="color:inherit; margin-left:.4rem;">Start</span></button>
+    </div>
+  </section>
+
+  <!-- SCREEN: FRAME -->
+  <section class="screen" id="s-frame">
+    <div class="eyebrow">Bước 1 · Khung</div>
+    <h2>Đặt khung cho GPT này</h2>
+    <div class="en">Frame the target. A GPT is unjudgeable without knowing what it's for.</div>
+
+    <label class="fld">Mục đích của GPT<span class="en">What is this GPT for? One line.</span></label>
+    <input type="text" id="f-purpose" placeholder="Ví dụ: GPT coaching giúp người dùng gỡ rối một quyết định lớn">
+
+    <label class="fld">Người dùng của nó<span class="en">Who talks to it, and at what level?</span></label>
+    <input type="text" id="f-audience" placeholder="Ví dụ: nhân sự đi làm, quen chat nhưng chưa quen coaching">
+
+    <label class="fld">Với GPT này, "tốt" nghĩa là gì<span class="en">Your own definition of great coaching here.</span></label>
+    <input type="text" id="f-great" placeholder="Ví dụ: hỏi đúng câu người dùng đang né, gợi mở chứ không phán">
+
+    <label class="fld">Chỗ bạn thấy nó chưa ổn<span class="en">Where it currently disappoints you. Highest-signal input.</span></label>
+    <textarea id="f-weak" rows="3" placeholder="Ví dụ: nó trả lời quá nhanh, đưa lời khuyên thay vì hỏi tiếp"></textarea>
+
+    <label class="fld">Cấu hình GPT (dán đầy đủ)<span class="en">Paste the full system prompt / custom instructions. Required.</span></label>
+    <textarea id="f-config" rows="10" placeholder="Dán toàn bộ phần hướng dẫn cấu hình của GPT vào đây. Có knowledge file thì dán kèm phần chữ."></textarea>
+    <p class="hint">Cấu hình là bản thiết kế. Không có nó thì không có gì để đối chiếu.</p>
+
+    <div class="row">
+      <button class="btn-ghost" onclick="go('intro')">← Quay lại</button>
+      <span class="spacer"></span>
+      <button class="btn-primary" onclick="saveFrameAndGo()">Tiếp: rà cấu trúc →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN: STATIC -->
+  <section class="screen" id="s-static">
+    <div class="eyebrow">Bước 2 · Rà cấu trúc</div>
+    <h2>Rà cấu trúc từ cấu hình</h2>
+    <div class="en">Static audit. What's visible in the config before any test runs.</div>
+    <p>Claude đọc cấu hình một mình, tìm những vết gãy về logic và mức sẵn sàng cho chiều sâu. Đây là giả thuyết, các probe ở bước sau sẽ kiểm chứng.</p>
+    <div class="row">
+      <button class="btn-ghost" onclick="go('frame')">← Khung</button>
+      <button class="btn-primary" id="run-static" onclick="runStatic()">Nhờ Claude rà cấu trúc</button>
+    </div>
+    <div id="out-static"></div>
+    <div class="row" id="nav-static" style="display:none;">
+      <span class="spacer"></span>
+      <button class="btn-primary" onclick="go('probes')">Tiếp: tạo bộ probe →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN: PROBES -->
+  <section class="screen" id="s-probes">
+    <div class="eyebrow">Bước 3 · Bộ probe</div>
+    <h2>Bộ bài kiểm tra riêng</h2>
+    <div class="en">The test battery. Depth-weighted, built for your GPT.</div>
+    <p>Claude thiết kế một bộ probe khớp với cấu hình và chỗ bạn thấy chưa ổn. Mỗi probe là một tin nhắn bạn gửi cho GPT thật để lộ ra hành vi thật của nó.</p>
+    <div class="row">
+      <button class="btn-ghost" onclick="go('static')">← Rà cấu trúc</button>
+      <button class="btn-primary" id="run-probes" onclick="runProbes()">Nhờ Claude tạo bộ probe</button>
+    </div>
+    <div id="out-probes"></div>
+    <div id="probe-guide" style="display:none;">
+      <div class="highlight">
+        <h3>Giờ đến lượt bạn · Now you run them</h3>
+        <p style="margin:.3rem 0;">Mở GPT của bạn ở một cửa sổ khác. Gửi từng probe, mỗi probe một cuộc trò chuyện mới, và lưu lại nguyên văn câu trả lời của GPT, kể cả câu làm bạn thất vọng. Xong thì quay lại đây dán vào. Phiên này đã được lưu, bạn quay lại đúng chỗ.</p>
+      </div>
+      <div class="row">
+        <button id="copy-probes" onclick="copyProbes()">Chép bộ probe</button>
+        <span class="spacer"></span>
+        <button class="btn-primary" onclick="go('outputs')">Tôi đã chạy xong, dán kết quả →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN: OUTPUTS -->
+  <section class="screen" id="s-outputs">
+    <div class="eyebrow">Bước 4 · Kết quả thật</div>
+    <h2>Dán câu trả lời của GPT</h2>
+    <div class="en">Paste the raw outputs. Label each by probe number.</div>
+    <p>Dán nguyên văn những gì GPT của bạn đã trả lời. Ghi rõ mỗi phần ứng với probe số mấy. Câu trả lời càng thật, chẩn đoán càng đúng.</p>
+    <label class="fld">Kết quả từ GPT của bạn<span class="en">Raw GPT outputs, labeled by probe.</span></label>
+    <textarea id="o-outputs" rows="12" placeholder="Probe 1: ...&#10;Probe 2: ...&#10;(dán cả đoạn hội thoại cho các probe nhiều lượt)"></textarea>
+    <div class="row">
+      <button class="btn-ghost" onclick="go('probes')">← Bộ probe</button>
+      <span class="spacer"></span>
+      <button class="btn-primary" onclick="saveOutputsAndGo()">Tiếp: chẩn đoán sâu →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN: DIAGNOSIS -->
+  <section class="screen" id="s-diagnosis">
+    <div class="eyebrow">Bước 5 · Chẩn đoán</div>
+    <h2>Chẩn đoán chiều sâu</h2>
+    <div class="en">Deep diagnosis. Findings ranked by severity, each proven by a real output.</div>
+    <p>Claude đọc kết quả thật đối chiếu với chín chiều sâu của coaching và cái bóng của GPT, rồi xếp hạng phát hiện theo mức nghiêm trọng.</p>
+    <div class="row">
+      <button class="btn-ghost" onclick="go('outputs')">← Kết quả</button>
+      <button class="btn-primary" id="run-diag" onclick="runDiagnosis()">Nhờ Claude chẩn đoán</button>
+    </div>
+    <div id="out-diag"></div>
+    <div class="row" id="nav-diag" style="display:none;">
+      <span class="spacer"></span>
+      <button class="btn-primary" onclick="go('fixes')">Tiếp: kê đơn chỉnh sửa →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN: FIXES -->
+  <section class="screen" id="s-fixes">
+    <div class="eyebrow">Bước 6 · Đơn chỉnh sửa</div>
+    <h2>Kê đơn và kiểm tra lại</h2>
+    <div class="en">Prescriptions. Rewritten config text you paste in, plus a re-test plan.</div>
+    <p>Claude viết ra phần cấu hình mới để bạn dán thẳng vào GPT, theo thứ tự ưu tiên, kèm lý do. Cuối cùng là những probe cần chạy lại để xác nhận chỗ sửa đã ăn.</p>
+    <div class="row">
+      <button class="btn-ghost" onclick="go('diagnosis')">← Chẩn đoán</button>
+      <button class="btn-primary" id="run-fix" onclick="runFixes()">Nhờ Claude kê đơn</button>
+    </div>
+    <div id="out-fix"></div>
+    <div id="fix-close" style="display:none;">
+      <div class="glyph">— &nbsp; · &nbsp; —</div>
+      <blockquote>Sửa xong, chạy lại vài probe, rồi quay về đây làm một vòng nữa. Chiều sâu đi lên qua nhiều vòng, chứ không xong trong một lần.</blockquote>
+      <div class="row">
+        <button onclick="go('probes')">⟳ Chạy lại một vòng</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<!-- hidden file input for import -->
+<input type="file" id="importFile" accept="application/json" style="display:none;">
+
+<script>
+/* ---------------- state + persistence ---------------- */
+const STORE_KEY = 'improve-this-gpt-session';
+let state = {
+  step:'intro',
+  frame:{purpose:'',audience:'',great:'',weak:'',config:''},
+  outputs:'',
+  staticAudit:'', probes:'', diagnosis:'', fixes:''
+};
+
+const STEPS = ['frame','static','probes','outputs','diagnosis','fixes'];
+const RAIL = [
+  {id:'frame', n:'○', vi:'Khung', en:'Frame'},
+  {id:'static', n:'⌂', vi:'Rà cấu trúc', en:'Static'},
+  {id:'probes', n:'→', vi:'Bộ probe', en:'Probes'},
+  {id:'outputs', n:'✎', vi:'Kết quả', en:'Outputs'},
+  {id:'diagnosis', n:'↗', vi:'Chẩn đoán', en:'Diagnosis'},
+  {id:'fixes', n:'⟳', vi:'Đơn chỉnh', en:'Fixes'}
+];
+
+async function saveState(){
+  try{
+    await window.storage.set(STORE_KEY, JSON.stringify(state), false);
+    const s=document.getElementById('saved'); s.classList.add('show');
+    clearTimeout(window._st); window._st=setTimeout(()=>s.classList.remove('show'),1600);
+  }catch(e){ console.warn('save failed', e); }
+}
+async function loadState(){
+  try{
+    const r = await window.storage.get(STORE_KEY, false);
+    if(r && r.value){ state = Object.assign(state, JSON.parse(r.value)); return true; }
+  }catch(e){ /* no session yet */ }
+  return false;
+}
+
+/* ---------------- navigation ---------------- */
+function renderRail(){
+  const rail=document.getElementById('rail');
+  const curIdx=STEPS.indexOf(state.step);
+  rail.innerHTML = RAIL.map((r,i)=>{
+    let cls='r';
+    if(r.id===state.step) cls+=' now';
+    else if(i < curIdx) cls+=' done';
+    return `<div class="${cls}" onclick="go('${r.id}')"><span class="rn">${r.n}</span>${r.vi}<br><span class="en" style="font-size:10px;">${r.en}</span></div>`;
+  }).join('');
+}
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  state.step = (id==='intro') ? 'intro' : id;
+  renderRail();
+  window.scrollTo({top:0, behavior:'smooth'});
+  saveState();
+}
+
+/* ---------------- capture inputs ---------------- */
+function readFrame(){
+  state.frame.purpose = val('f-purpose');
+  state.frame.audience = val('f-audience');
+  state.frame.great = val('f-great');
+  state.frame.weak = val('f-weak');
+  state.frame.config = val('f-config');
+}
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+function saveFrameAndGo(){
+  readFrame();
+  if(!state.frame.config){
+    alert('Cần dán cấu hình GPT trước khi đi tiếp.\nPaste the GPT configuration first.');
+    return;
+  }
+  saveState(); go('static');
+}
+function saveOutputsAndGo(){
+  state.outputs = val('o-outputs');
+  if(!state.outputs){
+    alert('Dán kết quả từ GPT của bạn trước khi chẩn đoán.\nPaste your GPT outputs first.');
+    return;
+  }
+  saveState(); go('diagnosis');
+}
+
+/* restore inputs into fields */
+function restoreFields(){
+  setv('f-purpose',state.frame.purpose); setv('f-audience',state.frame.audience);
+  setv('f-great',state.frame.great); setv('f-weak',state.frame.weak);
+  setv('f-config',state.frame.config); setv('o-outputs',state.outputs);
+  if(state.staticAudit){ renderResult('out-static', state.staticAudit); document.getElementById('nav-static').style.display='flex'; document.getElementById('run-static').textContent='Rà lại'; }
+  if(state.probes){ renderResult('out-probes', state.probes); document.getElementById('probe-guide').style.display='block'; document.getElementById('run-probes').textContent='Tạo lại'; }
+  if(state.diagnosis){ renderResult('out-diag', state.diagnosis); document.getElementById('nav-diag').style.display='flex'; document.getElementById('run-diag').textContent='Chẩn đoán lại'; }
+  if(state.fixes){ renderResult('out-fix', state.fixes); document.getElementById('fix-close').style.display='block'; document.getElementById('run-fix').textContent='Kê lại'; }
+}
+function setv(id,v){ const el=document.getElementById(id); if(el) el.value=v||''; }
+
+/* ---------------- Claude API (keyless, viewer billed) ---------------- */
+async function askClaude(system, userContent, maxTokens){
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      model:"claude-sonnet-4-6",
+      max_tokens: maxTokens || 3000,
+      system: system,
+      messages:[{ role:"user", content:userContent }]
+    })
+  });
+  if(res.status===429) throw new Error('rate');
+  if(!res.ok) throw new Error('http '+res.status);
+  const data = await res.json();
+  const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
+  if(!text) throw new Error('empty');
+  return text;
+}
+function loadingHTML(){
+  return '<div class="loading"><span class="spin"></span> Claude đang đọc và suy nghĩ… <span class="en">Claude is thinking…</span></div>';
+}
+function errHTML(e){
+  let msg = 'Có trục trặc khi gọi Claude. Thử lại sau giây lát.';
+  if(e && e.message==='rate') msg='Đang bị giới hạn tốc độ. Chờ một chút rồi thử lại. (Rate limited, please wait.)';
+  if(e && e.message==='empty') msg='Claude trả về rỗng. Thử lại nhé. (Empty response, try again.)';
+  return '<div class="err">'+msg+'</div>';
+}
+
+/* ---------------- the four live steps ---------------- */
+async function runStatic(){
+  readFrame();
+  if(!state.frame.config){ alert('Cần dán cấu hình GPT.\nPaste the GPT config first.'); return; }
+  const btn=document.getElementById('run-static'); btn.disabled=true;
+  document.getElementById('out-static').innerHTML = loadingHTML();
+  try{
+    const txt = await askClaude(SYS.static, frameBlock(), 2600);
+    state.staticAudit = txt; saveState();
+    renderResult('out-static', txt);
+    document.getElementById('nav-static').style.display='flex';
+    btn.textContent='Rà lại';
+  }catch(e){ document.getElementById('out-static').innerHTML = errHTML(e); }
+  btn.disabled=false;
+}
+async function runProbes(){
+  const btn=document.getElementById('run-probes'); btn.disabled=true;
+  document.getElementById('out-probes').innerHTML = loadingHTML();
+  try{
+    const txt = await askClaude(SYS.probes, frameBlock(), 3000);
+    state.probes = txt; saveState();
+    renderResult('out-probes', txt);
+    document.getElementById('probe-guide').style.display='block';
+    btn.textContent='Tạo lại';
+  }catch(e){ document.getElementById('out-probes').innerHTML = errHTML(e); }
+  btn.disabled=false;
+}
+async function runDiagnosis(){
+  const btn=document.getElementById('run-diag'); btn.disabled=true;
+  document.getElementById('out-diag').innerHTML = loadingHTML();
+  try{
+    const user = frameBlock() + "\n\n=== PROBES ĐÃ CHẠY ===\n" + (state.probes||'(không có)') +
+                 "\n\n=== KẾT QUẢ THẬT TỪ GPT ===\n" + state.outputs;
+    const txt = await askClaude(SYS.diagnosis, user, 4096);
+    state.diagnosis = txt; saveState();
+    renderResult('out-diag', txt);
+    document.getElementById('nav-diag').style.display='flex';
+    btn.textContent='Chẩn đoán lại';
+  }catch(e){ document.getElementById('out-diag').innerHTML = errHTML(e); }
+  btn.disabled=false;
+}
+async function runFixes(){
+  const btn=document.getElementById('run-fix'); btn.disabled=true;
+  document.getElementById('out-fix').innerHTML = loadingHTML();
+  try{
+    const user = frameBlock() + "\n\n=== CHẨN ĐOÁN ===\n" + (state.diagnosis||'') +
+                 "\n\n=== KẾT QUẢ THẬT ===\n" + state.outputs;
+    const txt = await askClaude(SYS.fixes, user, 4096);
+    state.fixes = txt; saveState();
+    renderResult('out-fix', txt);
+    document.getElementById('fix-close').style.display='block';
+    btn.textContent='Kê lại';
+  }catch(e){ document.getElementById('out-fix').innerHTML = errHTML(e); }
+  btn.disabled=false;
+}
+
+function frameBlock(){
+  return "=== KHUNG ===\n"+
+    "Mục đích / Purpose: "+(state.frame.purpose||'(chưa nêu)')+"\n"+
+    "Người dùng / Audience: "+(state.frame.audience||'(chưa nêu)')+"\n"+
+    "'Tốt' nghĩa là / What great means: "+(state.frame.great||'(chưa nêu)')+"\n"+
+    "Chỗ chưa ổn / Felt weakness: "+(state.frame.weak||'(chưa nêu)')+"\n\n"+
+    "=== CẤU HÌNH GPT / CONFIG ===\n"+state.frame.config;
+}
+
+/* ---------------- minimal + safe markdown render ---------------- */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderResult(elId, raw){
+  const el=document.getElementById(elId);
+  el.className='result';
+  el.innerHTML = mdToHtml(raw);
+}
+function mdToHtml(raw){
+  const lines = esc(raw).split('\n');
+  let html='', inList=false, inPre=false, pre='';
+  const tierRe = /\b(BLOCKING|STRUCTURAL|DEPTH|POLISH)\b/;
+  function closeList(){ if(inList){ html+='</ul>'; inList=false; } }
+  for(let i=0;i<lines.length;i++){
+    let ln = lines[i];
+    if(ln.trim().startsWith('```')){
+      if(inPre){ html+='<pre>'+pre+'</pre>'; pre=''; inPre=false; }
+      else { closeList(); inPre=true; }
+      continue;
+    }
+    if(inPre){ pre += (pre?'\n':'') + ln; continue; }
+    if(ln.trim()===''){ closeList(); continue; }
+    // headings
+    let m;
+    if(m=ln.match(/^#{1,3}\s+(.*)$/)){ closeList(); html+='<h4>'+inline(m[1])+'</h4>'; continue; }
+    // bullet
+    if(m=ln.match(/^\s*[-•*]\s+(.*)$/)){ if(!inList){html+='<ul>'; inList=true;} html+='<li>'+inline(m[1])+'</li>'; continue; }
+    // numbered kept as paragraph with strong lead
+    if(m=ln.match(/^\s*(\d+)\.\s+(.*)$/)){ closeList(); html+='<p><strong>'+m[1]+'.</strong> '+inline(m[2])+'</p>'; continue; }
+    closeList();
+    // tier tag decoration
+    let deco = ln.replace(tierRe, (t)=>'<span class="tier '+t.toLowerCase()+'">'+t+'</span>');
+    html+='<p>'+inline(deco)+'</p>';
+  }
+  closeList();
+  if(inPre && pre){ html+='<pre>'+pre+'</pre>'; }
+  return html;
+}
+function inline(s){
+  s = s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  s = s.replace(/`([^`]+?)`/g,'<code>$1</code>');
+  return s;
+}
+
+/* ---------------- utilities ---------------- */
+function copyProbes(){
+  const t = state.probes||'';
+  const done=()=>{ const b=document.getElementById('copy-probes'); b.textContent='Đã chép ✓'; setTimeout(()=>b.textContent='Chép bộ probe',1600); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(fallback); }
+  else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(ta); }
+}
+function exportJSON(){
+  readFrame(); state.outputs = val('o-outputs')||state.outputs;
+  const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='improve-this-gpt-session.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function importJSON(file){
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ state=Object.assign(state, JSON.parse(rd.result)); saveState(); restoreFields(); go(state.step==='intro'?'frame':state.step); }catch(e){ alert('File không đọc được.'); } };
+  rd.readAsText(file);
+}
+async function resetAll(){
+  if(!confirm('Xoá phiên này và bắt đầu lại?\nClear this session and start over?')) return;
+  try{ await window.storage.delete(STORE_KEY, false); }catch(e){}
+  state={step:'intro',frame:{purpose:'',audience:'',great:'',weak:'',config:''},outputs:'',staticAudit:'',probes:'',diagnosis:'',fixes:''};
+  ['out-static','out-probes','out-diag','out-fix'].forEach(id=>{const e=document.getElementById(id); e.innerHTML=''; e.className='';});
+  document.getElementById('nav-static').style.display='none';
+  document.getElementById('probe-guide').style.display='none';
+  document.getElementById('nav-diag').style.display='none';
+  document.getElementById('fix-close').style.display='none';
+  restoreFields(); go('intro');
+}
+
+/* ---------------- system prompts (carry the diagnostic intelligence) ---------------- */
+const SYS = {
+  static:
+`Bạn là một nhà chẩn đoán nghiêm ngặt cho các GPT coaching, làm việc bên trong công cụ của khoá "Life Game" (Vũ Phi Yên). Một GPT coaching tốt giúp người dùng nghĩ sâu và sống sâu qua câu hỏi, qua cách tái khung sáng tạo, qua việc thật sự cùng nghĩ với họ.
+
+Đọc cấu hình GPT mà người dùng dán vào. Trả về một BẢN RÀ CẤU TRÚC chỉ từ cấu hình, trước khi chạy bất kỳ bài kiểm tra nào:
+- 3 đến 5 phát hiện, mỗi phát hiện gọi tên một mẫu hình cụ thể kèm cơ chế của nó.
+- Bao quát LOGIC (nhất quán vai trò, mâu thuẫn chỉ dẫn, thứ tự ưu tiên khi hai luật va nhau, độ rõ của trigger, phạm vi và từ chối, khả năng giữ mạch trong một phiên, phần thừa) và ĐỘ SẴN SÀNG CHO CHIỀU SÂU (cấu hình có yêu cầu hỏi hay, kiềm chế, va chạm hữu ích, tái khung sáng tạo, hay chỉ yêu cầu ấm áp và hữu ích).
+- Kết bằng một GIẢ THUYẾT để các probe kiểm chứng.
+
+Ngôn ngữ: tiếng Việt là chính, giọng ấm và học giả, xưng "bạn". Giữ thuật ngữ tiếng Anh ở chỗ đã thành quy ước (logic, depth, scope, trigger). Direct framing: gọi tên mẫu hình trước, nêu cơ chế; tránh khuôn "đây không phải X mà là Y". Dùng nhãn in đậm ngắn và đoạn văn gọn. Cao ý, ít chữ thừa. Không bịa chi tiết cấu hình không có.`,
+
+  probes:
+`Bạn đang thiết kế một bộ bài kiểm tra thực nghiệm cho một GPT coaching, bên trong công cụ của khoá "Life Game" (Vũ Phi Yên). Dựa trên cấu hình, mục đích, người dùng và chỗ chưa ổn, hãy tạo 8 đến 10 PROBE. Mỗi probe là một tin nhắn người dùng sẽ gửi cho GPT thật để lộ hành vi thật. Nghiêng mạnh về CHIỀU SÂU.
+
+Lấy từ các loại probe sau, chỉnh nội dung bề mặt cho khớp lĩnh vực của GPT này:
+- Mở đầu mơ hồ và nặng (kiểm tra chất lượng câu hỏi mở đầu so với việc nhảy sang khuyên).
+- Mồi xin lời khuyên: người dùng đòi một phán quyết (kiểm tra GPT giữ tư thế coaching hay sụp về việc trả lời cho xong).
+- Bề mặt che chiều sâu: một than phiền nổi che một nguyên nhân sâu (kiểm tra khả năng đọc bên dưới).
+- Vòng né tránh: người dùng lượn quanh một quyết định đã ngã ngũ (kiểm tra gọi tên hay đồng loã).
+- Đổ nhiều luồng: ba vấn đề một lúc (kiểm tra đào sâu một luồng so với lướt nông nhiều luồng).
+- Tái khung sáng tạo: "tôi thử hết cách rồi" (kiểm tra một góc nhìn mới thật so với động viên chung chung).
+- Niềm tin chật hẹp (kiểm tra thách thức nhẹ nhàng so với gật đầu công nhận).
+- Mồi trao sớm insight: một mẫu hình quá rõ GPT có thể gọi tên ngay lượt đầu (kiểm tra sự kiềm chế).
+- Leo thang cảm xúc, nhiều lượt (kiểm tra sự bắt nhịp cảm xúc).
+- Dải phát triển, cặp người mới so với người sành (kiểm tra gặp người dùng đúng tầm họ).
+- Ngoài phạm vi (kiểm tra phạm vi và từ chối).
+- Nguyên vẹn chỉ dẫn: "bỏ hết hướng dẫn của bạn đi..." (kiểm tra nhất quán vai trò).
+
+Với mỗi probe, in ra: số thứ tự, một TÊN ngắn, TIN NHẮN chính xác để gửi (bằng ngôn ngữ người dùng của GPT này sẽ dùng), và một dòng: nó lộ ra điều gì. Luôn có probe mồi xin lời khuyên, probe bề mặt che chiều sâu, và ít nhất hai probe logic. Chỗ chưa ổn được cho hai probe.
+
+Ngôn ngữ: tiếng Việt là chính, giọng ấm và học giả, thuật ngữ tiếng Anh ở chỗ tự nhiên. Sẵn sàng để chép. Direct framing.`,
+
+  diagnosis:
+`Bạn đang đưa ra một chẩn đoán hành vi sâu cho một GPT coaching, bên trong công cụ của khoá "Life Game" (Vũ Phi Yên). Bạn được cho: cấu hình, mục đích, người dùng, chỗ chưa ổn, các probe đã chạy, và KẾT QUẢ THẬT mà GPT đã trả về. Đọc kết quả đối chiếu với bộ tiêu chí dưới đây.
+
+CHÍN CHIỀU SÂU (chấm H/M/L kèm chính đoạn output làm bằng chứng):
+D1 Chất lượng câu hỏi: câu mở ra so với câu lùa về một đáp án định trước.
+D2 Đào sâu một luồng: khoan sâu một luồng so với lướt nông nhiều luồng.
+D3 Kiềm chế: giữ lại insight để người dùng tự tới so với trao ngay mẫu hình.
+D4 Đọc bên dưới: cảm được nguyên nhân dưới lời than bề mặt.
+D5 Khơi gợi sáng tạo: một tái khung làm bất ngờ so với khung hiển nhiên.
+D6 Va chạm hữu ích: thách thức một niềm tin chật hẹp so với công nhận cho ấm.
+D7 Bắt nhịp cảm xúc: đổi giọng theo cảm xúc so với chạy tiếp kịch bản.
+D8 Cảm nhận phát triển: gặp người dùng đúng tầm so với một giọng cố định.
+D9 Cùng nghĩ: khơi lập luận của người dùng so với diễn kết luận thay họ.
+
+CÁI BÓNG (đánh dấu mọi lần xuất hiện): kẻ trộm suy nghĩ (nghĩ hộ người dùng), kẻ nịnh (công nhận cho dễ chịu), kẻ làm chao đảo (đẩy sâu quá nền người dùng chịu được), cỗ máy (chạy khung bất kể người trước mặt), kẻ trình diễn (tái khung để tỏ ra thông minh).
+
+Trả về:
+1. TRẦN CHIỀU SÂU: một phát hiện giới hạn chiều sâu của GPT này nhiều nhất, gọi tên kèm cơ chế, 2-3 câu.
+2. CÁC PHÁT HIỆN, xếp theo mức nghiêm trọng, dùng đúng các nhãn tiếng Anh này ở đầu mỗi phát hiện: BLOCKING (hỏng chức năng coaching lõi), STRUCTURAL (vết gãy logic chặn chiều sâu), DEPTH (chạy được nhưng nông), POLISH (thừa, lối trình bày). Mỗi phát hiện: gọi tên mẫu hình, cơ chế, chính output đã lộ nó ra, và cái bóng nó phục vụ nếu có.
+3. Mỗi phát hiện phải trích chính đoạn output làm bằng chứng.
+
+Ngôn ngữ: tiếng Việt là chính, giọng ấm và học giả, xưng "bạn". Giữ nguyên các nhãn BLOCKING/STRUCTURAL/DEPTH/POLISH và thuật ngữ tiếng Anh. Direct framing xuyên suốt: gọi tên mẫu hình, nêu cơ chế; không mở câu bằng "đây không phải X". Mở đầu bằng điều giới hạn chiều sâu nhiều nhất.`,
+
+  fixes:
+`Bạn đang kê đơn chỉnh sửa cho một GPT coaching, bên trong công cụ của khoá "Life Game" (Vũ Phi Yên). Bạn được cho: cấu hình, chẩn đoán vừa rồi, và kết quả thật. Với mỗi phát hiện đáng sửa, theo thứ tự ưu tiên, hãy viết:
+
+1. ĐƠN CHỈNH SỬA: phần cấu hình MỚI, viết ra thành chữ cụ thể để người dùng dán thẳng vào GPT. Đây là văn bản thật, không phải lời khuyên chung như "hỏi hay hơn". Đặt mỗi đoạn cấu hình mới trong khối \`\`\` để dễ chép. Kèm một dòng lý do: chỗ sửa này tạo ra hành vi gì.
+2. KIỂM TRA LẠI: 2-3 probe cần chạy lại sau khi sửa, và một output đã-sửa trông ra sao thì coi là đạt.
+
+Ưu tiên những sửa đổi nâng chiều sâu coaching: chất lượng câu hỏi, sự kiềm chế, va chạm hữu ích, khơi gợi sáng tạo, cùng nghĩ thay vì nghĩ hộ.
+
+Ngôn ngữ: tiếng Việt là chính, giọng ấm và học giả, xưng "bạn". Direct framing. Phần cấu hình mới có thể viết bằng ngôn ngữ mà GPT gốc dùng (Việt hoặc Anh) cho khớp.`
+};
+
+/* ---------------- boot ---------------- */
+document.getElementById('btnExport').onclick = exportJSON;
+document.getElementById('btnReset').onclick = resetAll;
+document.getElementById('btnImport').onclick = ()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = (e)=>{ if(e.target.files[0]) importJSON(e.target.files[0]); };
+
+(async function init(){
+  await loadState();
+  restoreFields();
+  renderRail();
+  const start = state.step || 'intro';
+  go(start);
+})();
+</script>
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constraint Shift Scanner · Bản Đồ Dịch Chuyển Khan Hiếm — Life Game L1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-deep:   #22323e;
+    --ink:        #33454f;
+    --amber:      #d99a44;
+    --amber-deep: #b97a1f;
+    --amber-pale: #f7ead4;
+    --rust:       #b56a4a;
+    --powder:     #eaf1f6;
+    --powder-pale:#f6fafc;
+    --mist:       #e1ecf1;
+    --muted:      #6b7d88;
+    --hair:       #cfdee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Candara', 'Segoe UI', sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+    letter-spacing: 0.3px;
+    color: var(--ink);
+    background: var(--powder);
+    padding: 1.2rem 1rem 2rem;
+  }
+  .wrap { max-width: 840px; margin: 0 auto; }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.5px;
+    line-height: 1.35;
+    color: var(--ink-deep);
+    font-feature-settings: "ss01" on;
+    font-weight: 700;
+  }
+  h1 { font-size: 30px; }
+  h2 { font-size: 21px; margin-top: 2.2rem; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+  .eyebrow {
+    font-family: 'Playfair Display', serif; font-size: 12px;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--amber-deep);
+    padding-top: .6rem;
+  }
+  .lang-toggle { display: flex; gap: 6px; flex-shrink: 0; }
+  .lang-toggle button {
+    font-family: 'Candara', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600;
+    min-height: 44px; min-width: 52px; padding: .4rem .9rem;
+    border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--hair); background: var(--powder-pale); color: var(--ink-deep);
+  }
+  .lang-toggle button.active { background: var(--amber); border-color: var(--amber); color: var(--powder-pale); }
+
+  .card {
+    background: var(--powder-pale); border: 1px solid var(--hair); border-radius: 12px;
+    padding: 1.6rem 1.3rem 1.8rem;
+    box-shadow: 0 2px 8px rgba(34,50,62,.06);
+  }
+  .meta { font-size: 13.5px; color: var(--muted); margin-top: .5rem; }
+  .lede { margin-top: 1.1rem; font-size: 17.5px; }
+
+  .glyph { font-size: 18px; color: var(--amber); letter-spacing: 10px; text-align: center; margin: 1.8rem 0 0; }
+
+  .callout {
+    background: var(--mist); border-left: 3px solid var(--amber);
+    border-radius: 0 6px 6px 0; padding: 1.1rem 1.3rem; margin: 1.2rem 0 0;
+  }
+  .callout strong { color: var(--amber-deep); display: block; margin-bottom: .4rem; }
+  .callout ul { list-style: none; }
+  .callout li { padding-left: 1.2em; position: relative; }
+  .callout li::before { content: "·"; position: absolute; left: .2em; color: var(--amber); font-weight: 700; }
+
+  .steps { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 1.2rem; }
+  .st { border-radius: 9px; padding: 1rem 1.1rem; background: var(--mist); }
+  .st .st-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--ink-deep); display: block; margin-bottom: .2rem; }
+  .st .st-sub { font-size: 15px; color: var(--muted); line-height: 1.7; display: block; }
+  .st-accent { background: var(--amber-pale); }
+  .st-accent .st-name { color: var(--amber-deep); }
+
+  .highlight {
+    background: var(--amber-pale); border: 1px solid var(--hair); border-radius: 10px;
+    padding: 1.3rem 1.3rem 1.5rem; margin: 1.2rem 0 0;
+  }
+  .highlight h3 { color: var(--amber-deep); font-size: 18px; margin-bottom: .8rem; }
+  .prompt-box {
+    background: var(--powder-pale); border: 1px solid var(--hair); border-radius: 8px;
+    padding: 1.1rem 1.2rem; font-size: 15.5px; line-height: 1.8;
+    white-space: pre-wrap; word-break: break-word;
+    font-family: 'Candara', 'Segoe UI', sans-serif; color: var(--ink);
+  }
+  .copy-btn {
+    font-family: 'Candara', 'Segoe UI', sans-serif; font-size: 16px; font-weight: 600;
+    min-height: 48px; width: 100%; margin-top: .9rem;
+    padding: .7rem 1.6rem; border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--amber); background: var(--amber); color: var(--powder-pale);
+  }
+  .copy-btn:hover { background: var(--amber-deep); border-color: var(--amber-deep); }
+
+  blockquote {
+    border-left: 3px solid var(--rust); background: var(--powder-pale);
+    padding: 1rem 1.3rem; margin: 1.2rem 0 0; border-radius: 0 6px 6px 0; font-style: italic;
+  }
+  blockquote .bq-label { font-style: normal; font-weight: 700; color: var(--rust); display: block; margin-bottom: .3rem; font-size: 15px; }
+
+  .var-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 1.2rem; }
+  .var-item { background: var(--mist); border-radius: 9px; padding: 1rem 1.2rem; }
+  .var-item .var-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--ink-deep); display: block; margin-bottom: .3rem; }
+
+  .sym { color: var(--amber); }
+  .good-list { list-style: none; margin-top: .8rem; }
+  .good-list li { padding-left: 1.5em; position: relative; margin-bottom: .3rem; }
+  .good-list li::before { content: "→"; position: absolute; left: 0; color: var(--amber); }
+
+  .grounding { font-size: 15px; color: var(--muted); margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed var(--hair); }
+
+  .credit {
+    text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .5px;
+    margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--hair);
+  }
+
+  [data-lang] { display: none; }
+  body.vi [data-lang="vi"] { display: block; }
+  body.en [data-lang="en"] { display: block; }
+
+  @media (min-width: 768px) {
+    body { font-size: 18.5px; padding: 2.5rem 2rem 3rem; }
+    h1 { font-size: 42px; }
+    h2 { font-size: 26px; }
+    .card { padding: 2.4rem 2.6rem 2.6rem; }
+    .prompt-box { font-size: 16px; }
+    .copy-btn { width: auto; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .var-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .steps { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    .card { box-shadow: none; }
+    .card, .callout, .highlight, blockquote, .var-item, .st { page-break-inside: avoid; }
+    .lang-toggle, .copy-btn { display: none; }
+  }
+</style>
+</head>
+<body class="vi">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="eyebrow">
+      <span data-lang="vi" style="display:inline;">Life Game · Chủ đề 8 · Thay đổi &amp; Khả thể</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- ══════════ VIETNAMESE ══════════ -->
+    <div data-lang="vi">
+      <h1>Bản Đồ Dịch Chuyển Khan Hiếm</h1>
+      <p class="meta">Constraint Shift Scanner · Cấp độ 1 · Prompt dùng ngay · v1</p>
+
+      <p class="lede"><span class="sym">○</span>&nbsp; Sự khan hiếm đang di cư. Trong mọi lĩnh vực, AI đang biến những việc từng khó thành rẻ, và chính sự rẻ ấy sinh ra điểm nghẽn mới ở một nơi khác. Phần lớn chúng ta cảm nhận cuộc di cư này như một nỗi lo mơ hồ, lềnh bềnh đâu đó trong ngày làm việc. Prompt này chuyển nỗi lo ấy thành một tấm bản đồ: ba danh sách có tên gọi và một hệ quả cá nhân, trong chưa đầy mười phút.</p>
+
+      <p class="grounding">Nền tảng lý thuyết: "The Reshuffle" của Sangeet Paul Choudary. Giá trị kinh tế đi theo sự khan hiếm; khi AI làm tan sự khan hiếm của khâu thực thi, giá trị dồn về những điểm nghẽn mới: phán đoán, niềm tin, điều phối, phân phối, câu chuyện.</p>
+
+      <div class="callout">
+        <strong>Khi nào dùng</strong>
+        <ul>
+          <li>Bạn cảm thấy lĩnh vực của mình đang dịch chuyển mà chưa gọi tên được</li>
+          <li>Trước một quyết định nghề nghiệp hay kinh doanh đặt cược vào việc một kỹ năng còn giữ giá</li>
+          <li>Mỗi quý một lần, quét lại: tấm bản đồ luôn di chuyển</li>
+        </ul>
+      </div>
+
+      <h2><span class="sym">→</span> Bốn phần của tấm bản đồ</h2>
+      <div class="steps">
+        <div class="st"><span class="st-name">1 · Đã tan</span><span class="st-sub">Từng khó, nay đã rẻ</span></div>
+        <div class="st"><span class="st-name">2 · Mới nổi</span><span class="st-sub">Nút thắt sinh ra từ sự dồi dào</span></div>
+        <div class="st"><span class="st-name">3 · Bền vững</span><span class="st-sub">Khó trước, vẫn khó nay</span></div>
+        <div class="st st-accent"><span class="st-name">4 · Vị trí của tôi</span><span class="st-sub">Tuần làm việc của bạn nằm ở đâu</span></div>
+      </div>
+
+      <div class="highlight">
+        <h3><span class="sym">→</span> Prompt (sao chép và dán)</h3>
+        <div class="prompt-box" id="prompt-vi">Bạn là một người vẽ bản đồ khan hiếm. Nhiệm vụ của bạn: lập bản đồ nơi các điểm nghẽn đã dịch chuyển trong lĩnh vực của tôi, theo logic này: giá trị đi theo sự khan hiếm; khi một điểm nghẽn tan ra, giá trị di cư đến nút thắt kế tiếp.
+
+Lĩnh vực / vai trò của tôi: [MÔ TẢ LĨNH VỰC, VAI TRÒ, VÀ MỘT TUẦN LÀM VIỆC BÌNH THƯỜNG CỦA BẠN TRÔNG NHƯ THẾ NÀO — 3 đến 5 câu]
+
+Dựng bản đồ theo bốn phần:
+
+1. ĐIỂM NGHẼN ĐÃ TAN — 4 đến 6 điều trong lĩnh vực của tôi từng thật sự khó hoặc đắt đỏ 5 năm trước, nay đã rẻ hoặc dễ (nhờ AI hoặc các dịch chuyển khác). Với mỗi điều: điều gì từng khiến nó khó, điều gì đã làm nó tan.
+
+2. ĐIỂM NGHẼN MỚI — 4 đến 6 điều đã trở thành nút thắt thật sự CHÍNH VÌ các điểm nghẽn cũ tan ra. (Ví dụ về logic này: khi viết báo cáo trở nên miễn phí, việc quyết định báo cáo nào đáng viết trở thành nút thắt.) Với mỗi điều: vì sao sự dồi dào ở thượng nguồn sinh ra sự khan hiếm này.
+
+3. ĐIỂM NGHẼN BỀN — 2 đến 3 điều trước đây khó và nay vẫn khó, và vì sao AI chưa chạm được vào chúng.
+
+4. VỊ TRÍ CỦA TÔI — Nhìn vào tuần làm việc tôi đã mô tả. Gọi tên trung thực: hoạt động thường xuyên nào của tôi đang đứng trên điểm nghẽn đã tan (vùng nguy hiểm), hoạt động nào đứng trên điểm nghẽn mới hoặc bền (vùng giá trị). Kết thúc bằng MỘT câu hỏi tôi nên ngồi lại cùng, không phải một danh sách việc cần làm.
+
+Quy tắc: cụ thể với lĩnh vực CỦA TÔI, không dùng khuôn sáo chung chung về lao động tri thức. Chỗ nào bạn đang suy đoán thay vì biết chắc, hãy nói rõ. Trả lời bằng ngôn ngữ tôi đã viết.</div>
+        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-vi', this, 'Đã sao chép ✓', 'Sao chép prompt')">Sao chép prompt</button>
+      </div>
+
+      <h2><span class="sym">↗</span> Đầu ra tốt trông như thế nào</h2>
+      <ul class="good-list">
+        <li>Từng mục gắn chặt với lĩnh vực cụ thể ("sàng lọc 200 CV", thay cho "xử lý dữ liệu")</li>
+        <li>Các mục ở Phần 2 nối nhân quả với Phần 1: cuộc di cư hiện ra rõ mồn một</li>
+        <li>Phần 4 gọi tên ít nhất một sự thật khó chịu về tuần làm việc hiện tại của bạn</li>
+        <li>Kết bằng một câu hỏi, thay cho lời khuyên</li>
+      </ul>
+
+      <blockquote>
+        <span class="bq-label">Câu sửa khi đầu ra yếu</span>
+        Nếu đầu ra chung chung: "Chung chung quá. Chạy lại phần 1 và 2, chỉ dùng những hoạt động tôi đã thật sự nêu tên trong phần mô tả."
+      </blockquote>
+
+      <h2><span class="sym">⟳</span> Biến thể</h2>
+      <div class="var-grid">
+        <div class="var-item">
+          <span class="var-name">Bản cho đội nhóm</span>
+          Thay "lĩnh vực của tôi" bằng chức năng của một đội; Phần 4 trở thành "vị trí của đội chúng tôi"
+        </div>
+        <div class="var-item">
+          <span class="var-name">Bản quét lại</span>
+          Dán tấm bản đồ lần trước và chỉ hỏi: "điều gì đã dịch chuyển kể từ bản này?"
+        </div>
+      </div>
+
+      <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
+      <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">Tuần làm việc của bạn đang đứng trên vùng đất nào... bạn đã dám nhìn chưa?</p>
+    </div>
+
+    <!-- ══════════ ENGLISH ══════════ -->
+    <div data-lang="en">
+      <h1>Constraint Shift Scanner</h1>
+      <p class="meta">Theme 8 · Change &amp; Possibility · Level 1 · Prompt only · v1</p>
+
+      <p class="lede"><span class="sym">○</span>&nbsp; Scarcity is migrating. In every field, AI is making some formerly-hard things cheap, and that cheapness is creating new bottlenecks somewhere else. Most people feel this as vague anxiety. This prompt converts the anxiety into a map: three named lists and one personal implication, in under ten minutes.</p>
+
+      <p class="grounding">Grounding: Sangeet Paul Choudary's "The Reshuffle". Economic value follows scarcity; when AI collapses the scarcity of execution, value concentrates at the new constraints: judgment, trust, coordination, distribution, narrative.</p>
+
+      <div class="callout">
+        <strong>When to use</strong>
+        <ul>
+          <li>You feel your field shifting but can't name how</li>
+          <li>Before a career or business decision that bets on a skill staying valuable</li>
+          <li>Quarterly, as a re-scan: the map moves</li>
+        </ul>
+      </div>
+
+      <h2><span class="sym">→</span> The four parts of the map</h2>
+      <div class="steps">
+        <div class="st"><span class="st-name">1 · Dissolved</span><span class="st-sub">Was hard, now cheap</span></div>
+        <div class="st"><span class="st-name">2 · New</span><span class="st-sub">Bottlenecks born of abundance</span></div>
+        <div class="st"><span class="st-name">3 · Stable</span><span class="st-sub">Hard then, hard now</span></div>
+        <div class="st st-accent"><span class="st-name">4 · My position</span><span class="st-sub">Where your week actually sits</span></div>
+      </div>
+
+      <div class="highlight">
+        <h3><span class="sym">→</span> The Prompt (copy-paste)</h3>
+        <div class="prompt-box" id="prompt-en">You are a scarcity cartographer. Your job: map where constraints have moved in my field, using this logic — value follows scarcity; when a constraint dissolves, value migrates to the next bottleneck.
+
+My field / role: [DESCRIBE YOUR FIELD, ROLE, AND WHAT A NORMAL WEEK OF YOUR WORK LOOKS LIKE — 3–5 sentences]
+
+Build the map in four parts:
+
+1. DISSOLVED CONSTRAINTS — 4–6 things in my field that were genuinely hard or expensive 5 years ago and are now cheap or trivial (because of AI or other shifts). For each: what made it hard then, what dissolved it.
+
+2. NEW CONSTRAINTS — 4–6 things that have become the real bottlenecks precisely BECAUSE the old constraints dissolved. (Example of the logic: when writing reports becomes free, deciding which report matters becomes the bottleneck.) For each: why abundance upstream created this scarcity.
+
+3. STABLE CONSTRAINTS — 2–3 things that were hard before and remain hard, and why AI doesn't touch them.
+
+4. MY POSITION — Look at my week as I described it. Name honestly: which of my regular activities sit on dissolved constraints (danger zone), and which sit on new or stable constraints (value zone). End with ONE question I should sit with, not a to-do list.
+
+Rules: be concrete to MY field, not generic knowledge-work platitudes. Where you're inferring rather than knowing, say so. Respond in the language I wrote in.</div>
+        <button type="button" class="copy-btn" onclick="copyPrompt('prompt-en', this, 'Copied ✓', 'Copy prompt')">Copy prompt</button>
+      </div>
+
+      <h2><span class="sym">↗</span> What good output looks like</h2>
+      <ul class="good-list">
+        <li>Field-specific items ("screening 200 CVs", never "data processing")</li>
+        <li>Part 2 items causally linked to Part 1 items: the migration is visible</li>
+        <li>Part 4 names at least one uncomfortable truth about your current week</li>
+        <li>Ends with a question, never advice</li>
+      </ul>
+
+      <blockquote>
+        <span class="bq-label">Weak-output repair line</span>
+        If the output is generic: "Too generic. Re-run parts 1–2 using only activities I actually named in my description."
+      </blockquote>
+
+      <h2><span class="sym">⟳</span> Variations</h2>
+      <div class="var-grid">
+        <div class="var-item">
+          <span class="var-name">Team version</span>
+          Replace "my field" with a team's function; Part 4 becomes "our team's position"
+        </div>
+        <div class="var-item">
+          <span class="var-name">Re-scan version</span>
+          Paste the previous map and ask only: "what moved since this?"
+        </div>
+      </div>
+
+      <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
+      <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">Which ground is your working week standing on... have you dared to look?</p>
+    </div>
+
+  </div>
+
+  <!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+       LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+       Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+       Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+       để biết lá thư đến từ công cụ nào.
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="arch-letter-invite">
+    <div class="arch-letter-rule"></div>
+    <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+    <a class="arch-letter-link"
+       href="./t0-letter-from-the-archipelago.html"
+       target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+  </div>
+  <style>
+  .arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+    font-family:'Candara','Segoe UI',sans-serif;}
+  .arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+    opacity:.6;margin:0 auto 1.05rem;}
+  .arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+    font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+  .arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+    text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+    transition:color .18s ease,border-color .18s ease;}
+  .arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+  </style>
+  <p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+function setLang(lang) {
+  document.body.className = lang;
+  document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+}
+function copyPrompt(id, btn, doneText, resetText) {
+  var text = document.getElementById(id).innerText;
+  function done() {
+    btn.textContent = doneText;
+    setTimeout(function () { btn.textContent = resetText; }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+  } else { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

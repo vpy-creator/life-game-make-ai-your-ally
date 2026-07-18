@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thẻ giới thiệu · Improve This GPT</title>
+
+<!--
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  THẺ GIỚI THIỆU CÔNG CỤ "CẢI THIỆN GPT"                          │
+  │  Dán vào cuối mỗi L2 artifact hướng dẫn dựng GPT.                │
+  │                                                                   │
+  │  PHẦN CẦN CHÉP để nhúng vào artifact khác:                       │
+  │  toàn bộ <style>…</style> bên dưới  +  toàn bộ <section …>…</section>. │
+  │                                                                   │
+  │  MỘT VIỆC DUY NHẤT: sau khi publish artifact L4, thay chuỗi      │
+  │  __LINK_ARTIFACT_L4__ ở thẻ <a> bên dưới bằng link thật.         │
+  └─────────────────────────────────────────────────────────────────┘
+-->
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  /* ===== nền trang xem thử, không cần khi nhúng ===== */
+  body{background:#eaf1f6; margin:0; padding:2rem 1rem;}
+
+  /* ===== BẮT ĐẦU PHẦN CHÉP (style) ===== */
+  .igpt-card{
+    --ig-ink-deep:#22323e; --ig-ink:#33454f; --ig-amber:#d99a44; --ig-amber-deep:#b97a1f;
+    --ig-amber-pale:#f7ead4; --ig-rust:#b56a4a; --ig-powder-pale:#f6fafc; --ig-mist:#e1ecf1;
+    --ig-muted:#6b7d88; --ig-hair:#cfdee6;
+    max-width:720px; margin:2rem auto; padding:2rem 2.1rem;
+    background:var(--ig-powder-pale); border:1px solid var(--ig-hair); border-radius:14px;
+    font-family:'Candara','Segoe UI',sans-serif; font-size:18px; line-height:1.85;
+    letter-spacing:.3px; color:var(--ig-ink);
+    box-shadow:0 2px 8px rgba(34,50,62,.06);
+  }
+  .igpt-card .ig-eyebrow{
+    font-family:'Playfair Display',serif; font-size:12px; letter-spacing:5px;
+    text-transform:uppercase; color:var(--ig-amber-deep); margin-bottom:1rem;}
+  .igpt-card h3.ig-h{
+    font-family:'Playfair Display',Georgia,serif; font-weight:700; letter-spacing:.5px;
+    line-height:1.35; color:var(--ig-ink-deep); font-feature-settings:"ss01" on;
+    font-size:27px; margin:0 0 .2rem;}
+  .igpt-card .ig-en{color:var(--ig-muted); font-size:14.5px; letter-spacing:.4px; margin-bottom:1rem;}
+  .igpt-card p{margin:.7rem 0 1rem;}
+  .igpt-card .ig-highlight{
+    background:var(--ig-amber-pale); border:1px solid var(--ig-hair); border-radius:10px;
+    padding:1.2rem 1.4rem; margin:1.4rem 0;}
+  .igpt-card .ig-highlight .ig-lead{
+    font-family:'Playfair Display',serif; font-size:17px; color:var(--ig-amber-deep);
+    font-weight:600; margin-bottom:.5rem;}
+  .igpt-card ul.ig-list{margin:.3rem 0 0; padding-left:1.1rem;}
+  .igpt-card ul.ig-list li{margin:.45rem 0;}
+  .igpt-card ul.ig-list b{color:var(--ig-amber-deep);}
+  .igpt-card .ig-cta{text-align:center; margin:1.8rem 0 .6rem;}
+  .igpt-card a.ig-btn{
+    display:inline-block; font-family:'Candara','Segoe UI',sans-serif; font-weight:600;
+    font-size:16.5px; text-decoration:none; letter-spacing:.3px;
+    background:var(--ig-amber); color:var(--ig-powder-pale);
+    padding:.85rem 1.9rem; border-radius:9px; min-height:48px; transition:background .15s;}
+  .igpt-card a.ig-btn:hover{background:var(--ig-amber-deep);}
+  .igpt-card .ig-close{
+    font-style:italic; color:var(--ig-ink); border-left:3px solid var(--ig-rust);
+    background:var(--ig-powder-pale); padding:.9rem 1.3rem; margin:1.4rem 0 .4rem;
+    border-radius:0 6px 6px 0;}
+  .igpt-card .ig-credit{
+    text-align:center; font-size:12px; color:var(--ig-muted); letter-spacing:.5px;
+    margin-top:1.6rem; padding-top:1rem; border-top:1px solid var(--ig-hair);}
+  @media (max-width:600px){
+    .igpt-card{padding:1.5rem 1.3rem; font-size:17px;}
+    .igpt-card h3.ig-h{font-size:22px;}
+  }
+  /* ===== HẾT PHẦN CHÉP (style) ===== */
+</style>
+</head>
+<body>
+
+<!-- ===== BẮT ĐẦU PHẦN CHÉP (section) ===== -->
+<section class="igpt-card">
+  <div class="ig-eyebrow">Sau khi dựng GPT · After you build</div>
+  <h3 class="ig-h">Dựng xong một GPT, hãy đo chiều sâu của nó</h3>
+  <div class="ig-en">You've built a GPT. Now test how deeply it thinks.</div>
+
+  <p>Một GPT vừa dựng xong thường trông ổn khi bạn đọc lại phần cấu hình. Chất lượng thật của nó nằm ở chỗ khác: ở những câu nó hỏi khi người dùng bối rối, ở chỗ nó chịu im lặng để người dùng tự nghĩ ra, ở chỗ nó dám hỏi ngược một niềm tin chật hẹp thay cho việc gật đầu cho xong. Những điều ấy hiện ra khi bạn cho GPT chạy thử.</p>
+
+  <p>Công cụ đồng hành này làm đúng việc đó. Nó đọc cấu hình, thiết kế một bộ bài kiểm tra riêng cho GPT của bạn, mời bạn chạy thử trên chính GPT ấy, rồi đọc kết quả thật để chỉ ra chỗ còn nông và cách chỉnh cho sâu. Claude phản hồi trực tiếp trong từng bước, và mỗi lần bạn dựng một GPT mới, bạn có một vòng để tin vào chất lượng của nó.</p>
+
+  <div class="ig-highlight">
+    <div class="ig-lead">Ba tầng công cụ soi</div>
+    <ul class="ig-list">
+      <li><b>Cấu trúc (logic):</b> mâu thuẫn trong chỉ dẫn, thứ tự ưu tiên, phạm vi, khả năng giữ mạch một cuộc trò chuyện.</li>
+      <li><b>Chiều sâu (depth):</b> chất lượng câu hỏi, sự kiềm chế, va chạm hữu ích, sức khơi gợi sáng tạo.</li>
+      <li><b>Cái bóng (shadow):</b> chỗ GPT nghĩ hộ người dùng, cái bóng nguy hiểm nhất của một GPT coaching.</li>
+    </ul>
+  </div>
+
+  <div class="ig-cta">
+    <!-- ▼▼ THAY __LINK_ARTIFACT_L4__ bằng link artifact L4 sau khi publish ▼▼ -->
+    <a class="ig-btn" href="./t0-improve-this-gpt-l4.html">Mở công cụ Cải thiện GPT →</a>
+    <!-- ▲▲ -->
+  </div>
+
+  <div class="ig-close">Để mỗi GPT bạn trao cho học viên đều dạy họ nghĩ sâu hơn, chứ không nghĩ thay họ.</div>
+
+  <div class="ig-credit">Vũ Phi Yên &amp; Claude AI</div>
+</section>
+<!-- ===== HẾT PHẦN CHÉP (section) ===== -->
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+</body>
+</html>

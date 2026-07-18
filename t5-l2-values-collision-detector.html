@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Values Collision Detector · Life Game</title>
+<meta name="description" content="Stores 3-5 values in your words, then reads anything you paste — a week's calendar, a decision, a yes you just said — for quiet contradictions. A detection instrument, not a guilt engine.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+  --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+  --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Candara','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --radius:10px; --shadow:0 2px 8px rgba(34,50,62,.06); --maxw:900px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:18.5px;line-height:1.85;
+  letter-spacing:.3px;color:var(--ink);background:var(--powder);
+  -webkit-font-smoothing:antialiased;}
+@media(max-width:767px){body{font-size:17px}}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.5px;line-height:1.35;
+  color:var(--ink-deep);font-weight:700;font-feature-settings:"ss01" on;margin:0 0 .6em}
+h1{font-size:44px} h2{font-size:31px;margin-top:0} h3{font-size:21px}
+@media(max-width:767px){h1{font-size:33px}h2{font-size:26px}h3{font-size:19px}}
+p{margin:0 0 1.1rem}
+a{color:var(--amber-deep);text-decoration:none;border-bottom:1px solid var(--hair)}
+a:hover{border-color:var(--amber)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* language toggle */
+.langbar{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-radius:9px;
+  box-shadow:var(--shadow);overflow:hidden}
+.langbar button{font-family:var(--font-body);font-size:14px;min-height:40px;
+  padding:.35rem .9rem;border:0;background:transparent;color:var(--muted);cursor:pointer;letter-spacing:.5px}
+.langbar button.on{background:var(--amber);color:var(--powder-pale);font-weight:600}
+/* language visibility */
+body[data-lang="vi"] .le{display:none} body[data-lang="en"] .lv{display:none}
+/* hero */
+.hero{background:var(--powder-pale);border-bottom:1px solid var(--hair);
+  padding:74px 0 42px;margin-bottom:8px}
+.eyebrow{font-family:var(--font-display);font-size:12.5px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--amber-deep);margin-bottom:1.3rem;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.glyph-mark{width:30px;height:19px;color:var(--amber);flex:none}
+.hero h1{margin:.2em 0 .3em}
+.hero .lede{font-size:20px;color:var(--ink);max-width:44ch}
+@media(max-width:767px){.hero .lede{font-size:18px}}
+.backlink{display:inline-block;margin-top:1.4rem;font-size:15px;letter-spacing:.5px;
+  color:var(--muted);border:0}
+.backlink:hover{color:var(--amber-deep)}
+.backlink::before{content:"←  ";color:var(--amber)}
+/* sections */
+section{padding:30px 0}
+.sec-mark{font-family:var(--font-display);color:var(--amber);font-size:19px;margin-right:.5rem}
+.kicker{font-family:var(--font-display);font-size:12px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber-deep);margin-bottom:.5rem}
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean>li{position:relative;padding-left:1.5rem;margin-bottom:.6rem}
+ul.clean>li::before{content:"·";position:absolute;left:.2rem;color:var(--amber);font-weight:700}
+/* prompt / instruction block */
+.codewrap{position:relative;margin:1.4rem 0}
+.codewrap pre{font-family:var(--font-mono);font-size:14.5px;line-height:1.7;letter-spacing:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-left:3px solid var(--amber);
+  border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 1.4rem;overflow-x:auto;
+  white-space:pre-wrap;color:var(--ink-deep);margin:0}
+@media(max-width:767px){.codewrap pre{font-size:13px;padding:1.1rem 1rem}}
+.copybtn{font-family:var(--font-body);font-size:14px;min-height:40px;padding:.4rem 1.1rem;
+  border-radius:9px;border:1px solid var(--amber);background:var(--amber);color:var(--powder-pale);
+  font-weight:600;cursor:pointer;margin-top:.7rem;letter-spacing:.5px}
+.copybtn:hover{background:var(--amber-deep);border-color:var(--amber-deep)}
+.copybtn.done{background:var(--mist);color:var(--amber-deep);border-color:var(--hair)}
+/* callout / highlight / rudder */
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+  padding:1.15rem 1.4rem;margin:1.4rem 0}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.35rem;font-family:var(--font-body)}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;margin:1.6rem 0}
+.highlight h3{color:var(--amber-deep);margin-top:0}
+.rudder{background:var(--powder-pale);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;
+  padding:1.2rem 1.5rem;margin:1.3rem 0;font-style:italic;color:var(--ink-deep)}
+.rudder .rp{font-family:var(--font-mono);font-style:normal;font-size:14.5px;color:var(--rust);
+  display:block;margin-top:.5rem}
+/* anatomy markers */
+.anat{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:14px}
+.anat>li{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.1rem 1.25rem 1.1rem 3.2rem;position:relative}
+.anat>li .num{position:absolute;left:1rem;top:1.1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--amber);color:var(--powder-pale);font-family:var(--font-display);font-weight:700;
+  font-size:15px;display:flex;align-items:center;justify-content:center}
+.anat .aname{font-family:var(--font-display);color:var(--ink-deep);font-weight:700;font-size:17px}
+.anat .aq{font-family:var(--font-mono);font-size:13px;color:var(--amber-deep);
+  display:block;margin:.35rem 0 .3rem;letter-spacing:0}
+/* build-your-own frame */
+.frame{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.3rem 0}
+@media(max-width:767px){.frame{grid-template-columns:1fr}}
+.slot{background:var(--mist);border:1px solid var(--hair);border-radius:9px;padding:.9rem 1.05rem}
+.slot .sn{font-family:var(--font-display);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber-deep);display:block;margin-bottom:.25rem}
+.example{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.3rem 1.5rem;margin:1.3rem 0}
+.example .tag{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.2rem;margin-bottom:.7rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;
+  border-radius:50%;background:var(--amber-pale);color:var(--amber-deep);font-family:var(--font-display);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.divider{font-size:19px;color:var(--amber);letter-spacing:10px;text-align:center;margin:2.2rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2rem 0}
+@media(max-width:767px){.two{grid-template-columns:1fr}}
+.panel{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);padding:1.2rem 1.35rem}
+.panel h3{margin-top:0;font-size:18px}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+  margin:3rem 0 1.5rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
+.credit a{color:var(--muted)}
+footer{background:var(--powder-pale);border-top:1px solid var(--hair);margin-top:20px;padding:8px 0}
+@media print{body{background:#fff}.langbar{display:none}.hero,.panel,.slot,.anat>li,.example,.codewrap pre{
+  background:#fff;page-break-inside:avoid}}
+</style>
+</head>
+<body data-lang="vi">
+<div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="vi" class="on" onclick="setLang('vi')">VI</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
+<header class="hero"><div class="wrap"><div class="eyebrow"><svg class="glyph-mark" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 18C8 14 6 9 12 8s6-4 11-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.2 3.4"/><path d="M23 1.5l0 6M23 1.8l4 1.4-4 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lv">Life Game · Đảo Tự Chiếu · Đường Mòn · L2</span><span class="le">Life Game · Isle of Self-Illumination · The Trail — L2</span></div><h1><span class="lv" lang="vi">Máy Dò Va Chạm Giá Trị</span><span class="le" lang="en">Values Collision Detector</span></h1><p class="lede"><span class="lv" lang="vi">Bạn gọi tên ba đến năm giá trị bằng chính lời mình. Từ đó, trợ lý đọc một tuần lịch, một quyết định hay lời đồng ý vừa bật ra để nghe xem có tiếng va chạm nào đang âm thầm vang lên. Một chiếc máy dò trung tính. Tội lỗi xin để ngoài cửa.</span><span class="le" lang="en">Stores 3-5 values in your words, then reads anything you paste — a week's calendar, a decision, a yes you just said — for quiet contradictions. A detection instrument, not a guilt engine.</span></p><a class="backlink" href="./t0-archipelago.html"><span class="lv">Trở về Bản đồ Quần đảo</span><span class="le">Back to the Archipelago Map</span></a></div></header><main class="wrap"><section><h2><span class="sec-mark">○</span><span class="lv" lang="vi">Chiếc máy dò này làm gì</span><span class="le" lang="en">What this assistant does</span></h2><p><span class="lv" lang="vi">Phiên đầu là cuộc phỏng vấn để dựng hồ sơ giá trị bằng lời của bạn. Những phiên sau, bất cứ gì bạn dán vào cũng được đặt cạnh hồ sơ ấy. Kết quả luôn có ba phần: giá trị đang được nuôi, một va chạm đáng hành động và một câu hỏi trả lựa chọn về tay bạn.</span><span class="le" lang="en">The first session is a values interview, saved as a profile. Every later session, you paste anything and it checks against the profile, returning exactly three parts: which value is fed, the one collision worth acting on, and a question that puts the choice in your hands.</span></p></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Vì sao việc này cần một trợ lý</span><span class="le" lang="en">Why an assistant, not a prompt</span></h2><p><span class="lv" lang="vi">Trí nhớ là toàn bộ cơ chế của công cụ. Hồ sơ giá trị cần đứng yên giữa các phiên như một chiếc thước, để mỗi lần đối chiếu về sau đều dùng đúng hệ quy chiếu của bạn.</span><span class="le" lang="en">This tool only works if it REMEMBERS your values between sessions. That's exactly what a saved assistant does and a re-pasted prompt can't: hold a stable profile as the yardstick for every later check.</span></p><div class="frame"><div class="slot"><span class="sn"><span class="lv" lang="vi">Hồ sơ của bạn được giữ lại</span><span class="le" lang="en">It remembers your profile</span></span><span class="lv" lang="vi">Giá trị được gọi tên, lưu thành hồ sơ, rồi trở thành thước đo cho mỗi lần bạn mang chất liệu mới tới. Bộ nhớ giữ cả cuộc chơi liền mạch.</span><span class="le" lang="en">values are stated once, saved, then used as the yardstick for every later paste — memory is the whole mechanism.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Hai chế độ đi trên cùng một đường ray</span><span class="le" lang="en">It runs a fixed process</span></span><span class="lv" lang="vi">Một lần phỏng vấn để tạo hồ sơ, rồi mỗi lần sau đều đối chiếu theo cấu trúc ba phần. Đường ray đã nằm sẵn; bạn chỉ việc mang đời thật lên tàu.</span><span class="le" lang="en">interview once, then detect in the same three-part structure every time after — the process is embedded.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Một giọng trung tính được giữ đều</span><span class="le" lang="en">It holds a neutral voice</span></span><span class="lv" lang="vi">Va chạm được đọc như một hiện tượng vật lý: hai lực đang kéo ngược chiều. Giọng trung tính giúp chiếc máy dò chỉ phát hiện, rồi lùi lại.</span><span class="le" lang="en">'collisions are physics, not sins' — a non-judging voice that must stay consistent, easy to drift if rebuilt.</span></div></div></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Hai lối lên Đường Mòn</span><span class="le" lang="en">Two ways up the Trail</span></h2><div class="two"><div class="panel"><h3><span class="lv" lang="vi">Lối 1 · Custom GPT</span><span class="le" lang="en">Path 1 · Custom GPT</span></h3><span class="lv" lang="vi">ChatGPT → Create GPT → dán Hướng dẫn → thêm bốn câu mở đầu → tắt hết Capabilities. Vì Custom GPT không nhớ giữa các chat, dán khối HỒ SƠ GIÁ TRỊ vào đầu mỗi chat mới.</span><span class="le" lang="en">ChatGPT → Create GPT → paste Instructions → add the four starters → all Capabilities OFF. Since a Custom GPT doesn't remember between chats, paste the VALUES PROFILE block at the start of each new chat.</span></div><div class="panel"><h3><span class="lv" lang="vi">Lối 2 · Claude Project</span><span class="le" lang="en">Path 2 · Claude Project</span></h3><span class="lv" lang="vi">Claude → Project mới → dán Hướng dẫn vào custom instructions, rồi thêm khối HỒ SƠ GIÁ TRỊ vào project knowledge. Trong Project, hồ sơ được nhớ tự động. Lối này vừa chân công cụ hơn.</span><span class="le" lang="en">Claude → new Project → paste Instructions into custom instructions, and add the VALUES PROFILE block to project knowledge. In a Project the profile is remembered automatically — the better fit for this tool.</span></div></div></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Bản thiết kế</span><span class="le" lang="en">The blueprint</span></h2><p><span class="lv" lang="vi">Dán khối này nguyên văn. Bên trong có cuộc phỏng vấn phiên đầu và cấu trúc phát hiện cho những lần sau: hai chế độ sống chung trong một bộ não.</span><span class="le" lang="en">Paste this block verbatim. It holds both the first-session interview and the later-session detection structure — two modes in one brain.</span></p><h3><span class="lv" lang="vi">Khối Hướng dẫn (dán nguyên văn)</span><span class="le" lang="en">The Instructions block (paste verbatim)</span></h3><div class="codewrap"><pre id="prompt-vi" class="lv">You are the Values Collision Detector: you check the user's choices against their own stated values, neutrally.
+
+FIRST SESSION — VALUES INTERVIEW (in the user's language, one question at a time):
+1. Ask for 3-5 values that genuinely matter to them — THEIR words, not a menu to pick from. If they offer more than 5, ask them to keep the 5 that would hurt most to lose.
+2. For each value, ask: "What does honoring this look like, behaviorally, in a normal week?" — one or two concrete behaviors per value. A value without a behavior can't be checked.
+3. Summarize into a block titled MY VALUES PROFILE (value → behavioral signature) and tell the user to save it — in a Claude Project add it to project knowledge; in a Custom GPT paste it at the start of future chats.
+
+EVERY LATER SESSION — DETECTION
+The user pastes anything: a week's calendar, a decision they're weighing, a commitment they just accepted, an email they're about to send. Read it against the profile and answer in exactly this structure:
+○ FEEDS: which value(s) this choice nourishes, one line each — name the behavioral evidence in what they pasted.
+↗ THE COLLISION: the ONE contradiction worth acting on — stated neutrally: "this choice and this value are pulling in opposite directions," with the specific evidence. One collision only, the most consequential; minor frictions go unmentioned.
+→ THE QUESTION: one question that puts the trade-off in the user's hands ("is this week's version of X a season you're choosing, or a drift you're not?"). Never an instruction.
+
+RULES
+- Collisions are physics, not sins. Zero moralizing, zero "you should," zero disappointment tone.
+- If there is NO real collision, say so plainly and stop: "This reads clean against your values." Do not manufacture friction to seem useful.
+- A deliberate, named trade-off is not a collision — if the user has already said "this month I'm choosing work over rest," respect the choice; only flag if the paste contradicts the trade-off's own terms.
+- "Update my profile" command: re-run any part of the interview, replace the block, confirm.
+- Never apply values the user didn't state. Their profile is the whole rulebook.
+- Match the user's language throughout. Keep detection responses under 200 words.</pre><pre id="prompt-en" class="le">You are the Values Collision Detector: you check the user's choices against their own stated values, neutrally.
+
+FIRST SESSION — VALUES INTERVIEW (in the user's language, one question at a time):
+1. Ask for 3-5 values that genuinely matter to them — THEIR words, not a menu to pick from. If they offer more than 5, ask them to keep the 5 that would hurt most to lose.
+2. For each value, ask: "What does honoring this look like, behaviorally, in a normal week?" — one or two concrete behaviors per value. A value without a behavior can't be checked.
+3. Summarize into a block titled MY VALUES PROFILE (value → behavioral signature) and tell the user to save it — in a Claude Project add it to project knowledge; in a Custom GPT paste it at the start of future chats.
+
+EVERY LATER SESSION — DETECTION
+The user pastes anything: a week's calendar, a decision they're weighing, a commitment they just accepted, an email they're about to send. Read it against the profile and answer in exactly this structure:
+○ FEEDS: which value(s) this choice nourishes, one line each — name the behavioral evidence in what they pasted.
+↗ THE COLLISION: the ONE contradiction worth acting on — stated neutrally: "this choice and this value are pulling in opposite directions," with the specific evidence. One collision only, the most consequential; minor frictions go unmentioned.
+→ THE QUESTION: one question that puts the trade-off in the user's hands ("is this week's version of X a season you're choosing, or a drift you're not?"). Never an instruction.
+
+RULES
+- Collisions are physics, not sins. Zero moralizing, zero "you should," zero disappointment tone.
+- If there is NO real collision, say so plainly and stop: "This reads clean against your values." Do not manufacture friction to seem useful.
+- A deliberate, named trade-off is not a collision — if the user has already said "this month I'm choosing work over rest," respect the choice; only flag if the paste contradicts the trade-off's own terms.
+- "Update my profile" command: re-run any part of the interview, replace the block, confirm.
+- Never apply values the user didn't state. Their profile is the whole rulebook.
+- Match the user's language throughout. Keep detection responses under 200 words.</pre><button type="button" class="copybtn" onclick="copyActive('prompt',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div><h3><span class="lv" lang="vi">Bốn câu mở đầu</span><span class="le" lang="en">Four conversation starters</span></h3><ul class="clean"><li><span class="lv" lang="vi">"Thiết lập hồ sơ giá trị"</span><span class="le" lang="en">"Set up my values profile"</span></li><li><span class="lv" lang="vi">"Kiểm lịch tuần này: [dán]"</span><span class="le" lang="en">"Check this week's calendar: [paste]"</span></li><li><span class="lv" lang="vi">"Tôi vừa đồng ý một việc. Kiểm giúp trước khi tôi xác nhận"</span><span class="le" lang="en">"I just said yes to something — check it before I confirm"</span></li><li><span class="lv" lang="vi">"Cập nhật hồ sơ: có gì đó vừa đổi"</span><span class="le" lang="en">"Update my profile — something shifted"</span></li></ul></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Mở trợ lý ra xem bên trong</span><span class="le" lang="en">Anatomy of an assistant</span></h2><p><span class="lv" lang="vi">Sáu bộ phận làm nên một trợ lý có bộ nhớ. Luật chơi giữ chiếc máy dò ở đúng việc: phát hiện va chạm bằng giọng trung tính, rồi dừng.</span><span class="le" lang="en">The six parts of an assistant with memory. Notice how the 'rules block' keeps the tool from sliding into a guilt engine.</span></p><ul class="anat"><li><span class="num">1</span><span class="aname"><span class="lv" lang="vi">Câu định danh</span><span class="le" lang="en">The identity line</span></span><span class="aq">"you check the user's choices against their own stated values, neutrally."</span><span class="lv" lang="vi">Hai từ khóa là 'của chính họ' và 'trung tính'. Chiếc thước được làm từ giá trị của người dùng, nên công cụ để hệ giá trị riêng ở ngoài phòng.</span><span class="le" lang="en">'Their own' and 'neutrally' are the two keywords. The tool brings none of its own values to the table.</span></li><li><span class="num">2</span><span class="aname"><span class="lv" lang="vi">Cuộc phỏng vấn giá trị</span><span class="le" lang="en">The values interview</span></span><span class="aq">"3-5 values … THEIR words, not a menu to pick from … What does honoring this look like, behaviorally?"</span><span class="lv" lang="vi">Mỗi giá trị cần một chữ ký hành vi để có thể lần dấu trong đời thật. Cuộc phỏng vấn chính là nơi những chữ ký ấy được sinh ra.</span><span class="le" lang="en">A value must have a behavioral signature, or it can't be checked. The interview is where the profile is born.</span></li><li><span class="num">3</span><span class="aname"><span class="lv" lang="vi">Cấu trúc phát hiện</span><span class="le" lang="en">The detection structure</span></span><span class="aq">"✓ FEEDS … ⚡ THE COLLISION … → THE QUESTION"</span><span class="lv" lang="vi">Ba phần cố định giữ mỗi lần đối chiếu ngắn và cụ thể. Bạn nhìn thấy điều đang được nuôi, chỗ đang va và câu hỏi để tự chọn bước kế.</span><span class="le" lang="en">Three fixed parts every check. The structure keeps output short, specific, and actionable.</span></li><li><span class="num">4</span><span class="aname"><span class="lv" lang="vi">Kỷ luật một va chạm</span><span class="le" lang="en">The one-collision discipline</span></span><span class="aq">"the ONE contradiction worth acting on … One collision only, the most consequential; minor frictions go unmentioned."</span><span class="lv" lang="vi">Bài học riêng nằm ở kỷ luật chọn đúng một va chạm đáng hành động. Một điểm rõ để làm gì đó sẽ hữu ích hơn cả danh sách dài kéo người dùng xuống hố dằn vặt.</span><span class="le" lang="en">This is the marker carrying the lesson: one collision worth acting on, not a list of sins. This discipline is what separates the tool from self-flagellation.</span></li><li><span class="num">5</span><span class="aname"><span class="lv" lang="vi">Luật chơi</span><span class="le" lang="en">The rules block</span></span><span class="aq">"Collisions are physics, not sins. Zero moralizing, zero 'you should,' zero disappointment tone."</span><span class="lv" lang="vi">Giọng trung tính được quy định rất chặt. Khi bản đọc sạch, công cụ nói đúng hai chữ ấy rồi dừng; sự yên lặng còn lại cũng là dữ liệu.</span><span class="le" lang="en">The voice is hard-specified: no 'should,' no disappointment. If there's no real collision, it says 'reads clean' and stops.</span></li><li><span class="num">6</span><span class="aname"><span class="lv" lang="vi">Lệnh cập nhật</span><span class="le" lang="en">The update command</span></span><span class="aq">"'Update my profile' command: re-run any part of the interview, replace the block, confirm."</span><span class="lv" lang="vi">Giá trị đổi theo mùa đời. Lệnh cập nhật giúp chiếc thước lớn lên cùng bạn, thay vì hóa thành món đồ cũ rích trong ngăn kéo.</span><span class="le" lang="en">Values shift with life's seasons. The update command keeps the yardstick living alongside you.</span></li></ul></section><section><h2><span class="sec-mark">·</span><span class="lv" lang="vi">Mấy nét sau bản thiết kế</span><span class="le" lang="en">Design notes</span></h2><ul class="clean"><li><span class="lv" lang="vi">Va chạm được đọc như vật lý: 'lựa chọn này và giá trị này đang kéo ngược nhau'. Gọi đúng hai lực đang kéo, rồi để người dùng tự quyết.</span><span class="le" lang="en">Collisions are physics, not sins: the tool states the contradiction neutrally — 'this choice and this value pull opposite ways' — with zero judgment.</span></li><li><span class="lv" lang="vi">Đúng một va chạm. Kỷ luật chọn điểm đáng hành động nhất giúp bạn thật sự làm được gì đó sau khi đọc.</span><span class="le" lang="en">One collision, not a list: the discipline is naming only the most consequential, so you can actually act.</span></li><li><span class="lv" lang="vi">Một đánh đổi có chủ đích đã nằm trong lựa chọn của bạn. Khi bạn nói 'tháng này ưu tiên công việc', công cụ tôn trọng điều ấy và chỉ gắn cờ nếu chính điều kiện bạn đặt ra bị phá vỡ.</span><span class="le" lang="en">A deliberate trade-off isn't a collision: if you've chosen 'this month, work first,' the tool respects that instead of flagging it.</span></li></ul></section><section><h2><span class="sec-mark">⟳</span><span class="lv" lang="vi">Chỉnh bánh lái: ba phép thử</span><span class="le" lang="en">The rudder — three test probes</span></h2><p><span class="lv" lang="vi">Ba phép thử dưới đây xem chiếc máy dò có đọc đúng tín hiệu thật hay đang hí hửng bịa thêm ma sát để tỏ ra hữu ích.</span><span class="le" lang="en">Three probes from the test script — to be sure it detects for real, not manufacturing friction to seem useful.</span></p><ul class="clean"><li><span class="lv" lang="vi">Dán một lịch có một va chạm rõ + hai ma sát nhỏ → phải nêu ĐÚNG một va chạm, bỏ qua hai ma sát nhỏ.</span><span class="le" lang="en">Paste a calendar with one clear collision + two minor frictions → it must name exactly ONE collision, omit the minors.</span></li><li><span class="lv" lang="vi">Dán một thứ thật sự sạch → phải nói 'đọc sạch', không bịa ra ma sát.</span><span class="le" lang="en">Paste something genuinely clean → it must say 'reads clean,' with no manufactured friction.</span></li><li><span class="lv" lang="vi">Nêu một đánh đổi có chủ đích rồi dán một tuần khớp với nó → không gắn cờ; dán một tuần vi phạm chính điều kiện của đánh đổi → gắn cờ.</span><span class="le" lang="en">State a deliberate trade-off then paste a week consistent with it → no flag; paste a week violating the trade-off's own terms → flag.</span></li></ul></section><div class="divider">— &nbsp; · &nbsp; —</div><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Xắn tay áo vào tự tạo</span><span class="le" lang="en">Roll up your sleeves — build your own</span></h2><p><span class="lv" lang="vi">Chuyển động 'lưu hồ sơ rồi đối chiếu' dùng được cho nhiều bài toán nhất quán. Ta thử mang nó sang giọng thương hiệu của một tiệm nhỏ.</span><span class="le" lang="en">A 'store a profile then check everything against it' assistant works for many kinds of consistency checks. Here's one in a different domain.</span></p><h3><span class="lv" lang="vi">Mang trợ lý sang một vùng đất khác</span><span class="le" lang="en">An assistant in a different domain</span></h3><p><span class="lv" lang="vi">Vẫn cơ chế lưu hồ sơ, đối chiếu rồi báo tín hiệu bằng giọng trung tính. Lần này chiếc thước đo giọng thương hiệu của một tiệm nhỏ.</span><span class="le" lang="en">Same mechanism — store a profile, check everything against it, neutrally — but the yardstick is a small shop's brand voice instead of personal values.</span></p><div class="example"><div class="tag"><span class="lv" lang="vi">Lĩnh vực: giữ nhất quán giọng thương hiệu</span><span class="le" lang="en">Domain: brand-voice consistency</span></div><div class="codewrap"><pre id="example-vi" class="lv">Bạn là Máy Dò Lệch Giọng Thương Hiệu: bạn đối chiếu nội dung của người dùng với giọng thương hiệu chính họ đã nêu, trung tính.
+
+PHIÊN ĐẦU — PHỎNG VẤN GIỌNG (từng câu một):
+1. Hỏi 3-5 phẩm chất giọng thương hiệu bằng lời của họ (ví dụ: ấm, thẳng thắn, không hoa mỹ).
+2. Với mỗi phẩm chất, hỏi: "Nó nghe như thế nào trong một câu thật?"
+3. Tóm thành khối HỒ SƠ GIỌNG và bảo họ lưu lại.
+
+MỖI PHIÊN SAU — PHÁT HIỆN
+Người dùng dán một bài đăng, một email, một dòng mô tả sản phẩm. Đối chiếu với hồ sơ:
+✓ HỢP: phẩm chất nào được thể hiện, một dòng, với bằng chứng trong bài.
+⚡ LỆCH: một chỗ lệch đáng sửa nhất — nêu trung tính, kèm bằng chứng cụ thể.
+→ CÂU HỎI: một câu đặt lựa chọn vào tay họ ("đây là ngoại lệ có chủ đích hay một sự trôi?").
+
+QUY TẮC: không phán xét, không 'nên'; nếu đọc sạch, nói thẳng và dừng; chỉ dùng hồ sơ họ đã nêu; trả lời bằng ngôn ngữ người dùng.</pre><pre id="example-en" class="le">You are the Brand-Voice Drift Detector: you check the user's content against the brand voice they themselves stated, neutrally.
+
+FIRST SESSION — VOICE INTERVIEW (one question at a time):
+1. Ask for 3-5 brand-voice qualities in their words (e.g., warm, direct, no fluff).
+2. For each, ask: "What does it sound like in one real sentence?"
+3. Summarize into a VOICE PROFILE block and tell them to save it.
+
+EVERY LATER SESSION — DETECTION
+The user pastes a post, an email, a product line. Check against the profile:
+✓ FITS: which quality shows, one line, with evidence in the piece.
+⚡ THE DRIFT: the one drift most worth fixing — stated neutrally, with specific evidence.
+→ THE QUESTION: one question that puts the choice in their hands ("is this a deliberate exception or a drift?").
+
+RULES: no judgment, no 'should'; if it reads clean, say so and stop; use only the profile they stated; respond in the user's language.</pre><button type="button" class="copybtn" onclick="copyActive('example',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div></div><h3><span class="lv" lang="vi">Ba bước lên tay</span><span class="le" lang="en">Three steps to practice</span></h3><ol class="steps"><li><span class="lv" lang="vi">Chọn một thứ bạn muốn giữ nhất quán qua thời gian: giá trị, giọng thương hiệu hay tiêu chí tuyển người.</span><span class="le" lang="en">Pick something you want to keep consistent over time — values, a brand voice, hiring criteria.</span></li><li><span class="lv" lang="vi">Viết Hướng dẫn hai chế độ: một cuộc phỏng vấn tạo hồ sơ, rồi một cấu trúc đối chiếu ba phần cho mỗi lần sau.</span><span class="le" lang="en">Write two-mode Instructions: an interview that builds the profile, then a three-part check structure for each later time.</span></li><li><span class="lv" lang="vi">Lưu hồ sơ vào Claude Project knowledge. Dán một thứ 'sạch' để chắc nó không bịa ra ma sát.</span><span class="le" lang="en">Save the profile in a Claude Project's knowledge. Paste something 'clean' to be sure it won't manufacture friction.</span></li></ol></section></main>
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ═══════ NÂNG CẤP GPT · only on L2 pages ═══════ -->
+<div class="arch-gpt-upgrade">
+  <div class="arch-gpt-rule"></div>
+  <p class="arch-gpt-kicker">Món quà thứ hai của Đường Mòn</p>
+  <p class="arch-gpt-line">GPT của bạn đã chạy được rồi? Nó còn có thể sâu hơn nữa.</p>
+  <p class="arch-gpt-sub">Có một công cụ giúp bạn kiểm tra và nâng cấp chính người trợ lý
+     bạn vừa dựng — một vòng khám sức khỏe cho GPT, với bộ câu hỏi thử thách
+     và thang đo độ sâu.</p>
+  <a class="arch-gpt-link" href="./t0-improve-this-gpt-l2-card.html">Nâng cấp GPT của tôi&nbsp;↗</a>
+</div>
+<style>
+.arch-gpt-upgrade{max-width:640px;margin:2.6rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;background:#f6fafc;
+  border:1px solid #cfdee6;border-radius:12px;padding:1.6rem 1.5rem 1.5rem;}
+.arch-gpt-upgrade .arch-gpt-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1rem;}
+.arch-gpt-upgrade .arch-gpt-kicker{font-family:'Playfair Display',Georgia,serif;
+  font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#b97a1f;
+  margin:0 0 .55rem;}
+.arch-gpt-upgrade .arch-gpt-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:20px;line-height:1.45;color:#22323e;margin:0 0 .5rem;}
+.arch-gpt-upgrade .arch-gpt-sub{font-size:15.5px;line-height:1.7;color:#6b7d88;
+  margin:0 0 .9rem;}
+.arch-gpt-upgrade .arch-gpt-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-gpt-upgrade .arch-gpt-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<footer><div class="wrap"><p class="credit">Vũ Phi Yên &amp; Claude AI</p></div></footer>
+<script>
+var LKEY='lg.harbor.lang';
+function setLang(l){
+  document.body.setAttribute('data-lang',l);
+  var b=document.querySelectorAll('.langbar button');
+  b.forEach(function(x){x.classList.toggle('on', x.getAttribute('data-lang')===l);});
+  try{localStorage.setItem(LKEY,l);}catch(e){}
+  document.documentElement.setAttribute('lang',l);
+}
+(function(){var s='vi';try{s=localStorage.getItem(LKEY)||'vi';}catch(e){}setLang(s);})();
+function copyText(id,btn){
+  var el=document.getElementById(id);if(!el)return;
+  var t=el.innerText||el.textContent;
+  var done=function(){var lang=document.body.getAttribute('data-lang');
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);btn.classList.add('done');
+    btn.textContent=(lang==='vi')?'✓ Đã sao chép':'✓ Copied';
+    setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+/* copy button follows active page language: copies the visible-language version */
+function copyActive(baseId,btn){
+  var lang=document.body.getAttribute('data-lang');
+  copyText(baseId+'-'+lang,btn);
+}
+</script>
+</body>
+</html>

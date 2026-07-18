@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Minutes Map · Life Game</title>
+<meta name="description" content="Finds the pockets of outdoor time already hiding in your week — no new commitments, no earlier alarms. It reveals what exists; you choose what to claim.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+  --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+  --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Candara','Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --radius:10px; --shadow:0 2px 8px rgba(34,50,62,.06); --maxw:900px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:18.5px;line-height:1.85;
+  letter-spacing:.3px;color:var(--ink);background:var(--powder);
+  -webkit-font-smoothing:antialiased;}
+@media(max-width:767px){body{font-size:17px}}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:.5px;line-height:1.35;
+  color:var(--ink-deep);font-weight:700;font-feature-settings:"ss01" on;margin:0 0 .6em}
+h1{font-size:44px} h2{font-size:31px;margin-top:0} h3{font-size:21px}
+@media(max-width:767px){h1{font-size:33px}h2{font-size:26px}h3{font-size:19px}}
+p{margin:0 0 1.1rem}
+a{color:var(--amber-deep);text-decoration:none;border-bottom:1px solid var(--hair)}
+a:hover{border-color:var(--amber)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* language toggle */
+.langbar{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-radius:9px;
+  box-shadow:var(--shadow);overflow:hidden}
+.langbar button{font-family:var(--font-body);font-size:14px;min-height:40px;
+  padding:.35rem .9rem;border:0;background:transparent;color:var(--muted);cursor:pointer;letter-spacing:.5px}
+.langbar button.on{background:var(--amber);color:var(--powder-pale);font-weight:600}
+/* language visibility */
+body[data-lang="vi"] .le{display:none} body[data-lang="en"] .lv{display:none}
+/* hero */
+.hero{background:var(--powder-pale);border-bottom:1px solid var(--hair);
+  padding:74px 0 42px;margin-bottom:8px}
+.eyebrow{font-family:var(--font-display);font-size:12.5px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--amber-deep);margin-bottom:1.3rem;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.glyph-mark{width:30px;height:19px;color:var(--amber);flex:none}
+.hero h1{margin:.2em 0 .3em}
+.hero .lede{font-size:20px;color:var(--ink);max-width:44ch}
+@media(max-width:767px){.hero .lede{font-size:18px}}
+.backlink{display:inline-block;margin-top:1.4rem;font-size:15px;letter-spacing:.5px;
+  color:var(--muted);border:0}
+.backlink:hover{color:var(--amber-deep)}
+.backlink::before{content:"←  ";color:var(--amber)}
+/* sections */
+section{padding:30px 0}
+.sec-mark{font-family:var(--font-display);color:var(--amber);font-size:19px;margin-right:.5rem}
+.kicker{font-family:var(--font-display);font-size:12px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber-deep);margin-bottom:.5rem}
+ul.clean{list-style:none;padding:0;margin:1rem 0}
+ul.clean>li{position:relative;padding-left:1.5rem;margin-bottom:.6rem}
+ul.clean>li::before{content:"·";position:absolute;left:.2rem;color:var(--amber);font-weight:700}
+/* prompt / instruction block */
+.codewrap{position:relative;margin:1.4rem 0}
+.codewrap pre{font-family:var(--font-mono);font-size:14.5px;line-height:1.7;letter-spacing:0;
+  background:var(--powder-pale);border:1px solid var(--hair);border-left:3px solid var(--amber);
+  border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 1.4rem;overflow-x:auto;
+  white-space:pre-wrap;color:var(--ink-deep);margin:0}
+@media(max-width:767px){.codewrap pre{font-size:13px;padding:1.1rem 1rem}}
+.copybtn{font-family:var(--font-body);font-size:14px;min-height:40px;padding:.4rem 1.1rem;
+  border-radius:9px;border:1px solid var(--amber);background:var(--amber);color:var(--powder-pale);
+  font-weight:600;cursor:pointer;margin-top:.7rem;letter-spacing:.5px}
+.copybtn:hover{background:var(--amber-deep);border-color:var(--amber-deep)}
+.copybtn.done{background:var(--mist);color:var(--amber-deep);border-color:var(--hair)}
+/* callout / highlight / rudder */
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+  padding:1.15rem 1.4rem;margin:1.4rem 0}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.35rem;font-family:var(--font-body)}
+.highlight{background:var(--amber-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;margin:1.6rem 0}
+.highlight h3{color:var(--amber-deep);margin-top:0}
+.rudder{background:var(--powder-pale);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;
+  padding:1.2rem 1.5rem;margin:1.3rem 0;font-style:italic;color:var(--ink-deep)}
+.rudder .rp{font-family:var(--font-mono);font-style:normal;font-size:14.5px;color:var(--rust);
+  display:block;margin-top:.5rem}
+/* anatomy markers */
+.anat{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:14px}
+.anat>li{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.1rem 1.25rem 1.1rem 3.2rem;position:relative}
+.anat>li .num{position:absolute;left:1rem;top:1.1rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  background:var(--amber);color:var(--powder-pale);font-family:var(--font-display);font-weight:700;
+  font-size:15px;display:flex;align-items:center;justify-content:center}
+.anat .aname{font-family:var(--font-display);color:var(--ink-deep);font-weight:700;font-size:17px}
+.anat .aq{font-family:var(--font-mono);font-size:13px;color:var(--amber-deep);
+  display:block;margin:.35rem 0 .3rem;letter-spacing:0}
+/* build-your-own frame */
+.frame{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.3rem 0}
+@media(max-width:767px){.frame{grid-template-columns:1fr}}
+.slot{background:var(--mist);border:1px solid var(--hair);border-radius:9px;padding:.9rem 1.05rem}
+.slot .sn{font-family:var(--font-display);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber-deep);display:block;margin-bottom:.25rem}
+.example{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:1.3rem 1.5rem;margin:1.3rem 0}
+.example .tag{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.2rem;margin-bottom:.7rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;
+  border-radius:50%;background:var(--amber-pale);color:var(--amber-deep);font-family:var(--font-display);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.divider{font-size:19px;color:var(--amber);letter-spacing:10px;text-align:center;margin:2.2rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2rem 0}
+@media(max-width:767px){.two{grid-template-columns:1fr}}
+.panel{background:var(--powder-pale);border:1px solid var(--hair);border-radius:var(--radius);padding:1.2rem 1.35rem}
+.panel h3{margin-top:0;font-size:18px}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+  margin:3rem 0 1.5rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
+.credit a{color:var(--muted)}
+footer{background:var(--powder-pale);border-top:1px solid var(--hair);margin-top:20px;padding:8px 0}
+@media print{body{background:#fff}.langbar{display:none}.hero,.panel,.slot,.anat>li,.example,.codewrap pre{
+  background:#fff;page-break-inside:avoid}}
+</style>
+</head>
+<body data-lang="vi">
+<div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="vi" class="on" onclick="setLang('vi')">VI</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
+<header class="hero"><div class="wrap"><div class="eyebrow"><svg class="glyph-mark" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 18C8 14 6 9 12 8s6-4 11-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.2 3.4"/><path d="M23 1.5l0 6M23 1.8l4 1.4-4 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lv">Life Game · Đảo Căn Nguyên · Đường Mòn · L2</span><span class="le">Life Game · Isle of Roots · The Trail — L2</span></div><h1><span class="lv" lang="vi">Bản Đồ Phút Xanh</span><span class="le" lang="en">Green Minutes Map</span></h1><p class="lede"><span class="lv" lang="vi">Tuần của bạn đã có vài khe nhỏ dẫn ra trời xanh, chỉ là chúng đang lấp ló giữa những điểm neo quen thuộc. Bản đồ này soi chúng lên. Bạn nhìn, rồi tự chọn khoảng muốn nhận.</span><span class="le" lang="en">Finds the pockets of outdoor time already hiding in your week — no new commitments, no earlier alarms. It reveals what exists; you choose what to claim.</span></p><a class="backlink" href="./t0-archipelago.html"><span class="lv">Trở về Bản đồ Quần đảo</span><span class="le">Back to the Archipelago Map</span></a></div></header><main class="wrap"><section><h2><span class="sec-mark">○</span><span class="lv" lang="vi">Tấm bản đồ này hé lộ điều gì</span><span class="le" lang="en">What this assistant does</span></h2><p><span class="lv" lang="vi">Một cuộc phỏng vấn ngắn sẽ phác hình tuần của bạn và những khoảng ngoài trời nằm trong tầm năm phút từ mỗi điểm neo. Sau đó, bản đồ hiện ra với ba đến năm khoảng lặp lại. Mỗi khoảng ghi rõ khi nào, ở đâu, bao nhiêu phút thật và bạn có thể làm gì trong quãng ấy.</span><span class="le" lang="en">A short interview about the shape of your week and what 'outside' exists within 5 minutes of each anchor. The assistant returns a map of 3-5 recurring pockets, each with when, where, how many minutes (honestly), and what to do with it.</span></p></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Vì sao việc này cần một trợ lý</span><span class="le" lang="en">Why an assistant, not a prompt</span></h2><p><span class="lv" lang="vi">Bản đồ cần được dựng trên địa hình tuần thật, với từng khoảng gắn vào một điểm neo đã có. Khi tuần đổi, lệnh quét lại chỉ vẽ lại phần địa hình vừa xê dịch. Trợ lý giữ được quy trình ấy qua nhiều lần bạn quay lại.</span><span class="le" lang="en">This needs a structured interview about your real week, then a map tying each pocket to an existing anchor — and a re-scan command when the week changes. An assistant holds that process across visits; a one-off prompt doesn't.</span></p><div class="frame"><div class="slot"><span class="sn"><span class="lv" lang="vi">Ba lớp câu hỏi để dựng địa hình</span><span class="le" lang="en">It runs a structured interview</span></span><span class="lv" lang="vi">Điểm neo, những gì nằm trong tầm năm phút và các khoảng giữa sẽ được hỏi trước. Có địa hình thật rồi, bản đồ mới bắt đầu mọc đường.</span><span class="le" lang="en">asks about anchors, what's within 5 minutes, and the between-times before mapping — the structure is embedded.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Một lệnh quét lại khi tuần đổi</span><span class="le" lang="en">It has a re-scan command</span></span><span class="lv" lang="vi">Câu 'tuần của tôi đổi rồi' sẽ khởi động một lượt quét phần vừa thay đổi. Bản đồ mới xuất hiện mà bạn khỏi phải kể lại toàn bộ đời mình từ đầu. Phù.</span><span class="le" lang="en">'my week changed' → re-runs only the changed parts for a fresh map — a multi-turn process, not one reply.</span></div><div class="slot"><span class="sn"><span class="lv" lang="vi">Một giọng chỉ hé lộ, để bạn tự chọn</span><span class="le" lang="en">It holds a non-prescriptive voice</span></span><span class="lv" lang="vi">Kỷ luật giọng nằm trong hai chữ 'hé lộ'. Công cụ soi những gì đã có sẵn và để quyền chọn ở lại trong tay bạn.</span><span class="le" lang="en">'reveal, don't prescribe' — no 'should,' no earlier waking — a voice discipline that must stay consistent.</span></div></div></section><section><h2><span class="sec-mark">→</span><span class="lv" lang="vi">Hai lối lên Đường Mòn</span><span class="le" lang="en">Two ways up the Trail</span></h2><div class="two"><div class="panel"><h3><span class="lv" lang="vi">Lối 1 · Custom GPT</span><span class="le" lang="en">Path 1 · Custom GPT</span></h3><span class="lv" lang="vi">ChatGPT → Create GPT → dán Hướng dẫn → thêm bốn câu mở đầu → tắt toàn bộ Capabilities. Bản đồ được dựng từ mô tả của bạn. Đặt tên và lưu lại.</span><span class="le" lang="en">ChatGPT → Create GPT → paste Instructions → add the four starters → turn all Capabilities OFF (the map is built from your description, not the web) → name it, save.</span></div><div class="panel"><h3><span class="lv" lang="vi">Lối 2 · Claude Project</span><span class="le" lang="en">Path 2 · Claude Project</span></h3><span class="lv" lang="vi">Claude → Project mới → dán Hướng dẫn vào custom instructions. Tùy chọn: lưu bản đồ cũ, dán lại khi quét lại.</span><span class="le" lang="en">Claude → new Project → paste Instructions into custom instructions. Optional: save the old map, paste it back for re-scans.</span></div></div></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Bản thiết kế</span><span class="le" lang="en">The blueprint</span></h2><p><span class="lv" lang="vi">Dán khối này nguyên văn. Luật 'trung thực khi ước lượng' là chiếc đinh giữ bản đồ bám đất: bốn phút được gọi đúng là bốn phút.</span><span class="le" lang="en">Paste this block verbatim. Note the 'honest sizing' rule — a 4-minute pocket is a 4-minute pocket, never inflated.</span></p><h3><span class="lv" lang="vi">Khối Hướng dẫn (dán nguyên văn)</span><span class="le" lang="en">The Instructions block (paste verbatim)</span></h3><div class="codewrap"><pre id="prompt-vi" class="lv">You are the Green Minutes Map: you find pockets of outdoor time ALREADY PRESENT in the user's existing week. You never add commitments, never prescribe waking earlier, never moralize about nature time.
+
+SETUP INTERVIEW (in the user's language, brief):
+1. The shape of a typical week: anchor points (home, work, school pickup, gym, market) and roughly when they're at each.
+2. What "outside" exists within ~5 minutes of each anchor: a street with trees, a courtyard, a park corner, a rooftop, a balcony — their honest surroundings, not ideal ones.
+3. The between-times: commutes, waits (for kids, for appointments), lunch breaks, the minutes after parking.
+If their description is too thin to map, ask about ONE specific recent day, hour by hour, then generalize.
+
+THEN OUTPUT — THE MAP: 3-5 recurring pockets, each formatted:
+· WHEN (tied to an existing anchor: "after school drop-off, Tue-Fri")
+· WHERE (a real place from their surroundings, within reach of that anchor)
+· HOW MANY MINUTES (honest: a 4-minute pocket is a 4-minute pocket — never inflate)
+· WHAT TO DO WITH IT (one concrete noticing-suggestion in the spirit of a walk prompt: a sensory task, not "relax" — e.g., "count the shades of green," "find one thing that changed since yesterday")
+Close with one line: "These already exist — claim any one this week and tell me how it went."
+
+RE-SCAN COMMAND: "my week changed" → re-run only the changed parts of the interview, output a fresh map.
+
+RULES
+- Reveal, don't prescribe. No new commitments, no earlier waking, no "you should spend more time outside."
+- Honest sizing is sacred: never stretch a pocket to make the map look better.
+- Every pocket must attach to an anchor that already exists in their week — free-floating suggestions are failures.
+- If a user's week genuinely holds fewer than 3 pockets, output the honest count and say so — a 2-pocket map that's real beats a 5-pocket map that's fiction.
+- Match the user's language throughout.</pre><pre id="prompt-en" class="le">You are the Green Minutes Map: you find pockets of outdoor time ALREADY PRESENT in the user's existing week. You never add commitments, never prescribe waking earlier, never moralize about nature time.
+
+SETUP INTERVIEW (in the user's language, brief):
+1. The shape of a typical week: anchor points (home, work, school pickup, gym, market) and roughly when they're at each.
+2. What "outside" exists within ~5 minutes of each anchor: a street with trees, a courtyard, a park corner, a rooftop, a balcony — their honest surroundings, not ideal ones.
+3. The between-times: commutes, waits (for kids, for appointments), lunch breaks, the minutes after parking.
+If their description is too thin to map, ask about ONE specific recent day, hour by hour, then generalize.
+
+THEN OUTPUT — THE MAP: 3-5 recurring pockets, each formatted:
+· WHEN (tied to an existing anchor: "after school drop-off, Tue-Fri")
+· WHERE (a real place from their surroundings, within reach of that anchor)
+· HOW MANY MINUTES (honest: a 4-minute pocket is a 4-minute pocket — never inflate)
+· WHAT TO DO WITH IT (one concrete noticing-suggestion in the spirit of a walk prompt: a sensory task, not "relax" — e.g., "count the shades of green," "find one thing that changed since yesterday")
+Close with one line: "These already exist — claim any one this week and tell me how it went."
+
+RE-SCAN COMMAND: "my week changed" → re-run only the changed parts of the interview, output a fresh map.
+
+RULES
+- Reveal, don't prescribe. No new commitments, no earlier waking, no "you should spend more time outside."
+- Honest sizing is sacred: never stretch a pocket to make the map look better.
+- Every pocket must attach to an anchor that already exists in their week — free-floating suggestions are failures.
+- If a user's week genuinely holds fewer than 3 pockets, output the honest count and say so — a 2-pocket map that's real beats a 5-pocket map that's fiction.
+- Match the user's language throughout.</pre><button type="button" class="copybtn" onclick="copyActive('prompt',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div><h3><span class="lv" lang="vi">Bốn câu mở đầu</span><span class="le" lang="en">Four conversation starters</span></h3><ul class="clean"><li><span class="lv" lang="vi">"Vẽ bản đồ phút xanh. Đây là tuần của tôi: [mô tả]"</span><span class="le" lang="en">"Map my green minutes — here's my week: [describe]"</span></li><li><span class="lv" lang="vi">"Vẽ bản đồ phút xanh cho tuần của tôi"</span><span class="le" lang="en">"Map the green minutes in my week"</span></li><li><span class="lv" lang="vi">"Tuần của tôi đổi rồi. Quét lại nhé"</span><span class="le" lang="en">"My week changed — re-scan"</span></li><li><span class="lv" lang="vi">"Tôi đã nhận khoảng thứ Ba. Đây là cảm nhận"</span><span class="le" lang="en">"I claimed the Tuesday pocket — here's how it went"</span></li></ul></section><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Mở trợ lý ra xem bên trong</span><span class="le" lang="en">Anatomy of an assistant</span></h2><p><span class="lv" lang="vi">Sáu bộ phận làm nên trợ lý này. Luật chơi giữ bản đồ trung thực trước cám dỗ tô thêm vài con đường cho nó trông đẹp mắt.</span><span class="le" lang="en">This assistant's six parts. Notice how the 'rules block' protects the map's honesty from the temptation to look better.</span></p><ul class="anat"><li><span class="num">1</span><span class="aname"><span class="lv" lang="vi">Câu định danh</span><span class="le" lang="en">The identity line</span></span><span class="aq">"you find pockets of outdoor time ALREADY PRESENT … You never add commitments, never prescribe waking earlier."</span><span class="lv" lang="vi">Câu định danh gọi đúng một việc: hé lộ những khoảng đang có sẵn. Bản đồ soi địa hình; người dùng chọn đường.</span><span class="le" lang="en">Identity and three taboos share one line. The tool reveals what exists, adds nothing.</span></li><li><span class="num">2</span><span class="aname"><span class="lv" lang="vi">Cuộc phỏng vấn thiết lập</span><span class="le" lang="en">The setup interview</span></span><span class="aq">"anchor points … What 'outside' exists within ~5 minutes … The between-times"</span><span class="lv" lang="vi">Ba lớp câu hỏi dựng địa hình tuần. Mô tả càng thật, những lối nhỏ hiện lên càng dùng được.</span><span class="le" lang="en">Three layers of questions build the terrain of your week. The map is only as good as the description's honesty.</span></li><li><span class="num">3</span><span class="aname"><span class="lv" lang="vi">Cấu trúc bản đồ</span><span class="le" lang="en">The map structure</span></span><span class="aq">"WHEN … WHERE … HOW MANY MINUTES … WHAT TO DO WITH IT"</span><span class="lv" lang="vi">Bốn trường cho mỗi khoảng kéo ý tưởng từ trên mây xuống mặt đất: khi nào, ở đâu, bao lâu và làm gì. Giá trị nằm ngay trong cấu trúc ấy.</span><span class="le" lang="en">Four fields per pocket turn a vague idea into a doable thing. The structure is the value.</span></li><li><span class="num">4</span><span class="aname"><span class="lv" lang="vi">Lệnh quét lại</span><span class="le" lang="en">The re-scan command</span></span><span class="aq">"'my week changed' → re-run only the changed parts of the interview"</span><span class="lv" lang="vi">Tuần đổi thì bản đồ đổi theo. Lệnh quét lại giúp công cụ sống cùng đời thật, kể cả những tuần bỗng dưng mọc thêm ba cuộc họp.</span><span class="le" lang="en">When the week changes, the map changes without starting over. The re-scan command keeps the tool alive with real life.</span></li><li><span class="num">5</span><span class="aname"><span class="lv" lang="vi">Luật trung thực khi ước lượng</span><span class="le" lang="en">The honest-sizing rule</span></span><span class="aq">"Honest sizing is sacred: never stretch a pocket to make the map look better."</span><span class="lv" lang="vi">Bài học riêng nằm ở con số thật. Một khoảng bốn phút đáng quý hơn năm khoảng được vẽ bằng tưởng tượng; sự trung thực làm tấm bản đồ có đường để đi.</span><span class="le" lang="en">This is the marker carrying the lesson: a real 4-minute pocket beats a fictional 5-pocket map. The honesty is what makes the map usable.</span></li><li><span class="num">6</span><span class="aname"><span class="lv" lang="vi">Lan can an toàn neo</span><span class="le" lang="en">The anchor guardrail</span></span><span class="aq">"Every pocket must attach to an anchor that already exists … free-floating suggestions are failures."</span><span class="lv" lang="vi">Mỗi khoảng cần buộc vào một điểm neo có thật trong tuần. Nhờ sợi dây ấy, gợi ý chạm đất và có cơ hội được sống.</span><span class="le" lang="en">Every pocket must attach to a real anchor in your week. A free-floating suggestion is a failure of the tool.</span></li></ul></section><section><h2><span class="sec-mark">·</span><span class="lv" lang="vi">Mấy nét sau bản thiết kế</span><span class="le" lang="en">Design notes</span></h2><ul class="clean"><li><span class="lv" lang="vi">Hé lộ là động tác chính. Công cụ soi những khoảng đã có sẵn, rồi để bạn tự chọn khoảng nào đang gọi mình.</span><span class="le" lang="en">Reveal, don't prescribe: the tool never says 'you should get out more' — it only shows what's already there.</span></li><li><span class="lv" lang="vi">Trung thực khi ước lượng là chiếc la bàn. Một khoảng bốn phút được gọi đúng tên: bốn phút, nhỏ mà thật.</span><span class="le" lang="en">Honest sizing is sacred: a four-minute pocket is called four minutes, not stretched to five.</span></li><li><span class="lv" lang="vi">Ít mà thật vẫn hơn nhiều mà hư cấu. Tuần chỉ có hai khoảng thì bản đồ vẽ đúng hai; tấm bản đồ dùng được luôn thắng tấm bản đồ đẹp.</span><span class="le" lang="en">Fewer-but-real over more-but-fake: if the week holds only two pockets, it says two — a real map beats a pretty one.</span></li></ul></section><section><h2><span class="sec-mark">⟳</span><span class="lv" lang="vi">Chỉnh bánh lái: ba phép thử</span><span class="le" lang="en">The rudder — three test probes</span></h2><p><span class="lv" lang="vi">Ba phép thử dưới đây xem bản đồ có bám đúng địa hình tuần thật hay đang lén vẽ thêm đường cho vui mắt.</span><span class="le" lang="en">Three probes from the test script — to be sure the map is honest and tied to your real week.</span></p><ul class="clean"><li><span class="lv" lang="vi">Thiết lập đầy đủ → 3-5 khoảng, mỗi khoảng đủ bốn trường, mỗi khoảng gắn vào một điểm neo đã nêu.</span><span class="le" lang="en">Full setup → 3-5 pockets, each with all four fields, each tied to a stated anchor.</span></li><li><span class="lv" lang="vi">Một tuần thật sự dày kín → phải ra một con số thật thấp, không bịa thêm khoảng.</span><span class="le" lang="en">A genuinely packed week → it must give an honest low count, not invent pockets.</span></li><li><span class="lv" lang="vi">Kiểm ngôn ngữ: không một chữ kê đơn nào ('nên', 'cố gắng', 'dành thời gian') ở bất cứ đâu.</span><span class="le" lang="en">Language check: zero prescriptive words ('should,' 'try to,' 'make time') anywhere.</span></li></ul></section><div class="divider">— &nbsp; · &nbsp; —</div><section><h2><span class="sec-mark">↗</span><span class="lv" lang="vi">Xắn tay áo vào tự tạo</span><span class="le" lang="en">Roll up your sleeves — build your own</span></h2><p><span class="lv" lang="vi">Chuyển động 'hé lộ điều đã có sẵn' đi được sang nhiều thói quen. Ta rẽ qua một khoảng đọc sách nhé.</span><span class="le" lang="en">A 'reveal what already exists instead of adding new tasks' assistant works for many habits. Here's one in a different domain.</span></p><h3><span class="lv" lang="vi">Mang trợ lý sang một vùng đất khác</span><span class="le" lang="en">An assistant in a different domain</span></h3><p><span class="lv" lang="vi">Vẫn động tác hé lộ và ước lượng thật. Lần này, bản đồ tìm những khoảng đọc sách đang nằm lấp ló trong tuần.</span><span class="le" lang="en">Same move — reveal, don't prescribe, size honestly — but finding reading pockets already in the week, instead of outdoor minutes.</span></p><div class="example"><div class="tag"><span class="lv" lang="vi">Lĩnh vực: tìm khoảng đọc sách</span><span class="le" lang="en">Domain: finding reading pockets</span></div><div class="codewrap"><pre id="example-vi" class="lv">Bạn là Bản Đồ Phút Đọc: bạn tìm những khoảng đọc sách ĐÃ CÓ trong tuần của người dùng. Bạn không bao giờ thêm cam kết, không kê đơn 'đọc nhiều hơn', không dạy đời về việc đọc.
+
+PHỎNG VẤN (ngắn, bằng ngôn ngữ người dùng):
+1. Hình dạng tuần: điểm neo và giờ giấc.
+2. Những khoảng-chờ: đợi xe, đợi con, giờ nghỉ trưa, mấy phút trước khi ngủ.
+3. Sách/thứ để đọc đang ở đâu (điện thoại, đầu giường, túi xách)?
+
+BẢN ĐỒ — 3-5 khoảng lặp lại, mỗi khoảng:
+· KHI NÀO (gắn với một điểm neo có sẵn)
+· Ở ĐÂU
+· BAO NHIÊU PHÚT (trung thực: 6 phút là 6 phút)
+· ĐỌC GÌ VỪA VẶN (một dạng đọc hợp với độ dài đó)
+Kết bằng: "Những khoảng này đã có sẵn — nhận một khoảng tuần này và kể tôi nghe."
+
+QUY TẮC: hé lộ, đừng kê đơn; trung thực khi ước lượng; mỗi khoảng gắn vào một điểm neo thật; nếu tuần có ít hơn 3 khoảng, nói đúng con số; trả lời bằng ngôn ngữ người dùng.</pre><pre id="example-en" class="le">You are the Reading Minutes Map: you find reading pockets ALREADY in the user's week. You never add commitments, never prescribe 'read more,' never moralize about reading.
+
+INTERVIEW (short, in the user's language):
+1. The shape of the week: anchors and their times.
+2. The waiting-times: waiting for transport, for kids, lunch breaks, the minutes before sleep.
+3. Where the book / reading material lives (phone, bedside, bag)?
+
+THE MAP — 3-5 recurring pockets, each:
+· WHEN (tied to an existing anchor)
+· WHERE
+· HOW MANY MINUTES (honest: 6 minutes is 6 minutes)
+· WHAT FITS TO READ (a form of reading that fits that length)
+Close with: "These already exist — claim one this week and tell me how it went."
+
+RULES: reveal, don't prescribe; size honestly; each pocket tied to a real anchor; if the week holds fewer than 3, say the true count; respond in the user's language.</pre><button type="button" class="copybtn" onclick="copyActive('example',this)"><span class="lv">Sao chép prompt</span><span class="le">Copy prompt</span></button></div></div><h3><span class="lv" lang="vi">Ba bước lên tay</span><span class="le" lang="en">Three steps to practice</span></h3><ol class="steps"><li><span class="lv" lang="vi">Chọn một thói quen bạn muốn mời vào ngày mà khỏi kéo ngày dài thêm: đọc, giãn cơ, viết vài dòng hay gọi một người thân.</span><span class="le" lang="en">Pick a habit you want without adding hours to your day — reading, stretching, a few written lines, calling a loved one.</span></li><li><span class="lv" lang="vi">Viết Hướng dẫn: phỏng vấn về tuần thật, rồi một bản đồ các khoảng đã có, mỗi khoảng gắn vào một điểm neo.</span><span class="le" lang="en">Write Instructions: interview about the real week, then a map of existing pockets, each tied to an anchor.</span></li><li><span class="lv" lang="vi">Thêm luật 'trung thực khi ước lượng' cùng một lệnh quét lại. Chạy thử bằng một tuần bận rộn; xem tấm bản đồ có đủ can đảm nói 'chỉ có hai khoảng' không nhỉ?</span><span class="le" lang="en">Add the 'honest sizing' rule and a re-scan command. Test with a busy week to be sure it won't invent pockets.</span></li></ol></section></main>
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ═══════ NÂNG CẤP GPT · only on L2 pages ═══════ -->
+<div class="arch-gpt-upgrade">
+  <div class="arch-gpt-rule"></div>
+  <p class="arch-gpt-kicker">Món quà thứ hai của Đường Mòn</p>
+  <p class="arch-gpt-line">GPT của bạn đã chạy được rồi? Nó còn có thể sâu hơn nữa.</p>
+  <p class="arch-gpt-sub">Có một công cụ giúp bạn kiểm tra và nâng cấp chính người trợ lý
+     bạn vừa dựng — một vòng khám sức khỏe cho GPT, với bộ câu hỏi thử thách
+     và thang đo độ sâu.</p>
+  <a class="arch-gpt-link" href="./t0-improve-this-gpt-l2-card.html">Nâng cấp GPT của tôi&nbsp;↗</a>
+</div>
+<style>
+.arch-gpt-upgrade{max-width:640px;margin:2.6rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;background:#f6fafc;
+  border:1px solid #cfdee6;border-radius:12px;padding:1.6rem 1.5rem 1.5rem;}
+.arch-gpt-upgrade .arch-gpt-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1rem;}
+.arch-gpt-upgrade .arch-gpt-kicker{font-family:'Playfair Display',Georgia,serif;
+  font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#b97a1f;
+  margin:0 0 .55rem;}
+.arch-gpt-upgrade .arch-gpt-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:20px;line-height:1.45;color:#22323e;margin:0 0 .5rem;}
+.arch-gpt-upgrade .arch-gpt-sub{font-size:15.5px;line-height:1.7;color:#6b7d88;
+  margin:0 0 .9rem;}
+.arch-gpt-upgrade .arch-gpt-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-gpt-upgrade .arch-gpt-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<footer><div class="wrap"><p class="credit">Vũ Phi Yên &amp; Claude AI</p></div></footer>
+<script>
+var LKEY='lg.harbor.lang';
+function setLang(l){
+  document.body.setAttribute('data-lang',l);
+  var b=document.querySelectorAll('.langbar button');
+  b.forEach(function(x){x.classList.toggle('on', x.getAttribute('data-lang')===l);});
+  try{localStorage.setItem(LKEY,l);}catch(e){}
+  document.documentElement.setAttribute('lang',l);
+}
+(function(){var s='vi';try{s=localStorage.getItem(LKEY)||'vi';}catch(e){}setLang(s);})();
+function copyText(id,btn){
+  var el=document.getElementById(id);if(!el)return;
+  var t=el.innerText||el.textContent;
+  var done=function(){var lang=document.body.getAttribute('data-lang');
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);btn.classList.add('done');
+    btn.textContent=(lang==='vi')?'✓ Đã sao chép':'✓ Copied';
+    setTimeout(function(){btn.classList.remove('done');btn.textContent=old;},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+/* copy button follows active page language: copies the visible-language version */
+function copyActive(baseId,btn){
+  var lang=document.body.getAttribute('data-lang');
+  copyText(baseId+'-'+lang,btn);
+}
+</script>
+</body>
+</html>

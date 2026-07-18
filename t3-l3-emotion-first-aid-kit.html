@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hộp Sơ Cứu Cảm Xúc · Emotion First-Aid Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;
+--mist:#e1ecf1;--muted:#6b7d88;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:30px;}h2{font-size:23px;}h3{font-size:18px;}
+.wrap{max-width:600px;margin:0 auto;padding:1.6rem 1.2rem 3rem;}
+.screen{display:none;}.screen.on{display:block;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.4rem 0;}
+.lead{font-size:19px;font-style:italic;margin:1rem 0 1.4rem;}
+button,.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.4rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover{background:var(--amber-deep);}
+.btn-ghost{background:transparent;border:none;color:var(--muted);text-decoration:underline;min-height:44px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem;}
+.muted-text{color:var(--muted);font-size:14px;}
+.langrow{display:flex;gap:8px;justify-content:flex-end;margin-bottom:.5rem;}
+.langbtn{min-height:40px;padding:.3rem .9rem;font-size:14px;}
+.langbtn.on{background:var(--amber);color:var(--powder-pale);border-color:var(--amber);}
+hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+.bigbtn{width:100%;min-height:84px;font-size:21px;font-weight:600;border-radius:14px;margin-top:1.2rem;}
+/* two-tap buttons */
+.tapbtn{width:100%;min-height:76px;border-radius:14px;text-align:left;padding:.8rem 1.3rem;margin:.5rem 0;
+background:var(--powder-pale);border:1px solid var(--hair);}
+.tapbtn .nm{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink-deep);display:block;}
+.tapbtn .ds{font-size:14px;color:var(--muted);}
+.tapbtn:active{background:var(--amber-pale);}
+/* technique card */
+.tcard{background:var(--powder-pale);border:1px solid var(--hair);border-radius:14px;
+padding:1.4rem 1.4rem 1.2rem;margin:1rem 0;}
+.tcard .what{font-style:italic;color:var(--amber-deep);font-size:16px;margin:.3rem 0 .9rem;}
+.tcard ol{margin:0 0 .8rem 1.3rem;}
+.tcard li{font-size:20px;line-height:1.7;margin:.45rem 0;}
+.tcard .dur{font-size:14px;color:var(--muted);}
+.fbrow{display:flex;gap:10px;margin-top:1rem;}
+.fbrow button{flex:1;min-height:56px;font-size:17px;}
+.cardstep{font-size:13px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+font-family:'Playfair Display',serif;}
+/* history */
+.use{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:.6rem .9rem;margin:.5rem 0;font-size:15px;}
+.use .tm{font-size:12px;color:var(--amber-deep);font-family:'Playfair Display',serif;
+letter-spacing:1.5px;text-transform:uppercase;display:block;}
+.topbox{background:var(--amber-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1rem 1.2rem;margin:1rem 0;}
+.topbox h3{color:var(--amber-deep);margin:0 0 .4rem;}
+.supportline{font-size:14px;color:var(--muted);font-style:italic;text-align:center;
+margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--hair);}
+.notice{font-size:14px;color:var(--muted);background:var(--mist);border-radius:8px;
+padding:.6rem .9rem;margin:.8rem 0;}
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
+.wrap{padding:2.4rem 2rem 4rem;}}
+@media print{body{background:#fff;}.use,.tcard{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langrow">
+<button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
+<button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- S1 WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow" data-s="eyebrow"></div>
+<div class="glyph">— &nbsp; · &nbsp; —</div>
+<h1 data-s="title"></h1>
+<p class="lead" data-s="promise"></p>
+<button class="btn-primary bigbtn" onclick="startAid()" data-s="needBtn"></button>
+<div class="row" style="justify-content:center">
+<button class="btn-ghost" onclick="go('s4')" data-s="historyBtn"></button>
+</div>
+</section>
+
+<!-- S2 TWO TAPS -->
+<section class="screen" id="s2">
+<div class="eyebrow">○ <span data-s="s2eyebrow"></span></div>
+<h2 id="tapQ"></h2>
+<div id="tapChoices"></div>
+<div class="row"><button class="btn-ghost" onclick="go('s1')" data-s="back"></button></div>
+</section>
+
+<!-- S3 CARDS -->
+<section class="screen" id="s3">
+<div class="eyebrow">→ <span data-s="s3eyebrow"></span></div>
+<p class="cardstep" id="cardStep"></p>
+<div id="cardBox"></div>
+<div id="closeBox" style="display:none">
+<div class="topbox"><h3 data-s="closeTitle"></h3><p data-s="closeBody"></p></div>
+<div class="row">
+<button class="btn-primary" onclick="go('s1')" data-s="doneBtn"></button>
+<button onclick="oneMore()" id="oneMoreBtn" data-s="oneMore"></button>
+</div>
+</div>
+<p class="supportline" data-s="supportLine"></p>
+</section>
+
+<!-- S4 HISTORY -->
+<section class="screen" id="s4">
+<div class="eyebrow">⟳ <span data-s="s4eyebrow"></span></div>
+<h2 data-s="s4title"></h2>
+<div id="topThree"></div>
+<div id="useList"></div>
+<div class="row"><button class="btn-primary" onclick="go('s1')" data-s="back"></button></div>
+<p class="supportline" data-s="supportLine"></p>
+</section>
+
+<!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<div class="arch-mapback">
+  <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
+</div>
+<style>
+.arch-mapback{max-width:720px;margin:2.8rem auto 0;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;
+  color:#b97a1f;text-decoration:none;border:1px solid #e2c48f;border-radius:9px;
+  padding:.55rem 1.5rem;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.arch-mapback a:hover{color:#22323e;border-color:#d99a44;background:#f7ead4;}
+</style>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LỜI MỜI GỬI THƯ · dán khối này ngay TRÊN dòng credit của mỗi bước
+     Powder-amber, tự chứa, không phụ thuộc CSS của trang chủ.
+     Tuỳ chọn: đổi ?from=... trong href thành mã bước (vd from=t2-l3)
+     để biết lá thư đến từ công cụ nào.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="arch-letter-invite">
+  <div class="arch-letter-rule"></div>
+  <p class="arch-letter-line">Có một điều muốn gửi về Vùng Nước Nhà?</p>
+  <a class="arch-letter-link"
+     href="./t0-letter-from-the-archipelago.html"
+     target="_blank" rel="noopener">Thả một lá thư vào chai&nbsp;↗</a>
+</div>
+<style>
+.arch-letter-invite{max-width:720px;margin:2.6rem auto 1.2rem;text-align:center;
+  font-family:'Candara','Segoe UI',sans-serif;}
+.arch-letter-invite .arch-letter-rule{width:52px;height:1px;background:#d99a44;
+  opacity:.6;margin:0 auto 1.05rem;}
+.arch-letter-invite .arch-letter-line{font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.4;color:#22323e;margin:0 0 .5rem;}
+.arch-letter-invite .arch-letter-link{display:inline-block;font-size:16px;color:#b97a1f;
+  text-decoration:none;border-bottom:1px solid #e2c48f;padding-bottom:1px;
+  transition:color .18s ease,border-color .18s ease;}
+.arch-letter-invite .arch-letter-link:hover{color:#22323e;border-color:#d99a44;}
+</style>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+/* Technique meta: id, intensity bands, flavors. Library order = tie-break order. */
+const TECH=[
+{id:"paced-breath",bands:["flooded","activated","unsettled"],flavors:["anxious","angry","numb","grief"]},
+{id:"cold-water",bands:["flooded","activated"],flavors:["anxious","angry","numb","grief"]},
+{id:"feet-ground",bands:["flooded","activated","unsettled"],flavors:["anxious","angry","numb","grief"]},
+{id:"54321",bands:["activated","unsettled"],flavors:["anxious","numb"]},
+{id:"shake-out",bands:["activated"],flavors:["angry","anxious"]},
+{id:"wall-push",bands:["activated"],flavors:["angry"]},
+{id:"slow-walk",bands:["unsettled"],flavors:["anxious","angry","numb","grief"]},
+{id:"name-it",bands:["unsettled"],flavors:["anxious","angry","numb","grief"]},
+{id:"leaves-stream",bands:["unsettled"],flavors:["anxious"]},
+{id:"count-back",bands:["activated"],flavors:["anxious"]},
+{id:"hand-heart",bands:["flooded","activated","unsettled"],flavors:["grief","numb"]},
+{id:"self-kind-line",bands:["unsettled"],flavors:["grief"]},
+{id:"weight-wrap",bands:["flooded","unsettled"],flavors:["grief","numb"]},
+{id:"warm-drink",bands:["unsettled"],flavors:["numb","grief"]},
+{id:"text-one",bands:["unsettled"],flavors:["grief","anxious"]},
+{id:"open-window",bands:["unsettled"],flavors:["numb"]},
+{id:"tidy-one",bands:["unsettled"],flavors:["numb","anxious"]},
+{id:"hum-low",bands:["activated","unsettled"],flavors:["anxious","grief"]}];
+const STRINGS={
+vi:{
+eyebrow:"Life Game · Chủ đề 3 · Cấp 3",title:"Hộp Sơ Cứu Cảm Xúc",
+promise:"Cơn sóng nào rồi cũng có kỹ thuật hợp với nó. Hai lần chạm: mạnh đến đâu, vị gì... và hộp đưa ra đúng vài tấm thẻ vừa tay. Khỏi phải chọn lựa gì nhiều, vì giữa cơn, chọn lựa cũng là gánh nặng.",
+needBtn:"Tôi cần sơ cứu",
+historyBtn:"Lịch sử",back:"← Quay lại",
+s2eyebrow:"Hai lần chạm",
+q1:"Mạnh đến đâu?",q2:"Vị gì?",
+intens:[
+{id:"flooded",nm:"Ngập lụt",ds:"khó thở, khó nghĩ, choáng chỗ"},
+{id:"activated",nm:"Kích hoạt",ds:"tim nhanh, bồn chồn, muốn bung"},
+{id:"unsettled",nm:"Bất ổn",ds:"lợn cợn, khó ở, không yên"}],
+flavors:[
+{id:"anxious",nm:"Lo âu",ds:"phấp phỏng, nghĩ vòng quanh"},
+{id:"angry",nm:"Giận",ds:"nóng, căng, muốn va vào gì đó"},
+{id:"numb",nm:"Tê trống",ds:"phẳng, xa, khó cảm thấy gì"},
+{id:"grief",nm:"Nặng buồn",ds:"trĩu xuống, muốn co lại"}],
+s3eyebrow:"Thẻ kỹ thuật",
+cardOf1:"Thẻ ",cardOf2:" / ",
+helped:"Đã đỡ ✓",nope:"Chưa đỡ →",
+closeTitle:"⟳ Đủ cho lúc này",
+closeBody:"Cơ thể vừa được nhắc rằng nó biết đường về. Chậm thêm một nhịp nữa rồi hãy đứng dậy nhé.",
+doneBtn:"Về trang đầu",oneMore:"Một kỹ thuật nữa",
+s4eyebrow:"Lịch sử",s4title:"Hộp của bạn",
+topTitle:"↗ Ba kỹ thuật hợp với bạn nhất",
+topEmpty:"Chưa đủ dữ liệu. Hộp sẽ học dần từ mỗi lần 'Đã đỡ'.",
+noUses:"Chưa có lần sơ cứu nào được ghi.",
+fbHelped:"đã đỡ",fbNope:"chưa đỡ",
+supportLine:"Nếu cơn này vượt quá sức tự sơ cứu, tìm một người có nghề để ngồi cùng chính là bước sơ cứu đúng tiếp theo.",
+storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; hộp vẫn hoạt động trọn phiên này.",
+tech:{
+"paced-breath":{n:"Thở dài hơi ra",what:"Hơi thở ra dài hơn hơi vào là công tắc dịu tự nhiên của cơ thể.",dur:"~2 phút",
+steps:["Hít vào bằng mũi, đếm 4.","Thở ra chậm bằng miệng, đếm 6 đến 8.","Lặp lại 10 vòng, vai thả lỏng dần."]},
+"cold-water":{n:"Nước lạnh lên mặt",what:"Nhiệt độ lạnh đánh thức phản xạ giảm tốc có sẵn trong cơ thể.",dur:"~1 phút",
+steps:["Vốc nước lạnh lên mặt, hoặc áp vật lạnh lên má, lên cổ tay.","Giữ 30 giây, thở bình thường.","Lặp lại nếu cần."]},
+"feet-ground":{n:"Chân chạm đất",what:"Sức nặng chạm xuống báo cho hệ thần kinh: ở đây, bây giờ, được đỡ.",dur:"~1 phút",
+steps:["Đặt cả hai bàn chân xuống sàn.","Ấn nhẹ xuống, để ý 3 điểm chạm rõ nhất.","Giữ sự chú ý ở đó 60 giây."]},
+"54321":{n:"Năm giác quan 5-4-3-2-1",what:"Choán chỗ các giác quan để vòng lặp báo động hết sân khấu.",dur:"~3 phút",
+steps:["Kể tên 5 thứ đang nhìn thấy.","4 âm thanh đang nghe. 3 thứ da đang chạm.","2 mùi. 1 vị. Chậm rãi, gọi tên từng thứ."]},
+"shake-out":{n:"Rũ người",what:"Cho luồng điện tích trong người chạy trọn cung, khỏi quẩn lại.",dur:"~1,5 phút",
+steps:["Đứng dậy, rũ mạnh hai bàn tay.","Rũ lên cánh tay, vai, cả người.","Thở ra thành tiếng. 60 đến 90 giây."]},
+"wall-push":{n:"Đẩy tường",what:"Cho sức mạnh mà cơn giận huy động một việc an toàn, có kết thúc.",dur:"~1 phút",
+steps:["Đứng cách tường một sải tay, hai bàn tay áp tường.","Đẩy hết sức 10 giây.","Nghỉ một nhịp, lặp lại 3 lần."]},
+"slow-walk":{n:"Đi chậm có đích",what:"Nhịp bước chậm kéo cả hệ thống chậm xuống theo.",dur:"~3 phút",
+steps:["Chọn một điểm đến cố định: gốc cây, cuối hành lang.","Đi tới đó chậm hơn bình thường.","Chú ý lòng bàn chân chạm đất từng bước."]},
+"name-it":{n:"Gọi đúng tên",what:"Điều được gọi đúng tên nhẹ đi một phần sức nặng.",dur:"~2 phút",
+steps:["Nói hết câu: 'Đang có mặt ở đây là...'","Chọn chữ chính xác nhất có thể.","Chỉnh lại chữ ấy thêm hai lần, mỗi lần sát hơn."]},
+"leaves-stream":{n:"Lá trôi trên suối",what:"Tập có ý nghĩ, thay cho việc bị ý nghĩ có mình.",dur:"~3 phút",
+steps:["Nhắm mắt, hình dung một dòng suối có lá trôi qua.","Mỗi ý nghĩ hiện lên, đặt nó lên một chiếc lá.","Nhìn lá trôi xa. Ý nghĩ mới đến thì lá mới."]},
+"count-back":{n:"Đếm ngược lạ nhịp",what:"Trí nhớ làm việc đầy chỗ thì vòng nghiền ngẫm hết đường chạy.",dur:"~2 phút",
+steps:["Bắt đầu từ 100.","Trừ 7 mỗi bước: 100, 93, 86...","Nói thành tiếng nếu được. Sai thì cười một cái, đếm lại."]},
+"hand-heart":{n:"Tay lên ngực",what:"Hơi ấm và sức chạm báo an toàn từ cơ thể vào trong.",dur:"~1,5 phút",
+steps:["Một tay đặt lên ngực, một tay lên bụng.","Cảm hơi ấm của tay và nhịp thở lên xuống dưới tay.","Ở lại đó 90 giây."]},
+"self-kind-line":{n:"Một câu tử tế",what:"Lòng tử tế với mình hạ được lớp đau thứ hai: nỗi đau về nỗi đau.",dur:"~1 phút",
+steps:["Nói chậm: 'Lúc này đang khó. Khó là được phép.'","Lặp lại 3 lần, mỗi lần chậm hơn.","Để câu ấy ngấm thêm một nhịp thở."]},
+"weight-wrap":{n:"Quấn ấm có trọng lượng",what:"Sức ép sâu là kiểu ôm chứa mà cơ thể hiểu được, khỏi cần lời.",dur:"~3 phút",
+steps:["Quấn chăn quanh vai, vừa đủ chặt.","Ngồi xuống một chỗ vững.","Ở trong đó 3 phút, thở tự nhiên."]},
+"warm-drink":{n:"Nắm ly ấm",what:"Một nghi thức nhỏ trọn vẹn cùng hơi ấm mở lại cảm giác, nhẹ nhàng.",dur:"~5 phút",
+steps:["Pha một ly ấm: trà, nước ấm, gì cũng được. Việc pha chính là kỹ thuật.","Nắm ly bằng cả hai bàn tay trước khi uống.","Uống chậm từng ngụm."]},
+"text-one":{n:"Nhắn một người",what:"Nỗi cô độc là bộ khuếch đại; một sợi dây nối ra ngoài vặn nhỏ nó lại.",dur:"~1 phút",
+steps:["Chọn một người an toàn.","Nhắn một dòng thật: 'Hôm nay mình hơi chao. Nhắn cho có kết nối thôi.'","Bấm gửi. Gửi được là xong kỹ thuật, hồi âm tính sau."]},
+"open-window":{n:"Mở cửa đổi khí",what:"Không khí mới và ánh sáng cho trạng thái một căn phòng khác để ở.",dur:"~2 phút",
+steps:["Mở cửa sổ, hoặc bước hẳn ra ngoài.","Hít 5 hơi thở bằng thứ không khí khác ấy.","Để ý một thứ đang chuyển động: lá, mây, người qua."]},
+"tidy-one":{n:"Dọn một thứ",what:"Một góc nhỏ trong tầm tay nhắc lại: mình vẫn hành động được.",dur:"~2 phút",
+steps:["Chọn đúng MỘT mặt phẳng nhỏ: góc bàn, một ngăn kéo.","Dọn trong 2 phút.","Xong là dừng. Ngắm góc ấy một nhịp."]},
+"hum-low":{n:"Ngân trầm",what:"Rung ngân kèm hơi thở ra dài là bộ giảm tốc gắn sẵn trong người.",dur:"~2 phút",
+steps:["Ngậm miệng, ngân 'mmm' trầm và dài.","Cảm độ rung lan trong lồng ngực.","Lặp lại theo 5 hơi thở."]}}},
+en:{
+eyebrow:"Life Game · Theme 3 · Level 3",title:"Emotion First-Aid Kit",
+promise:"Every wave has a technique that fits it. Two taps — how strong, what flavor — and the kit hands you the few cards that match. Minimal choosing, because mid-wave, choosing is itself a burden.",
+needBtn:"I need first aid",
+historyBtn:"History",back:"← Back",
+s2eyebrow:"Two taps",
+q1:"How strong?",q2:"What flavor?",
+intens:[
+{id:"flooded",nm:"Flooded",ds:"hard to breathe, hard to think"},
+{id:"activated",nm:"Activated",ds:"racing heart, restless, charged"},
+{id:"unsettled",nm:"Unsettled",ds:"gritty, off, can't settle"}],
+flavors:[
+{id:"anxious",nm:"Anxious",ds:"jittery, thoughts circling"},
+{id:"angry",nm:"Angry",ds:"hot, tight, wanting impact"},
+{id:"numb",nm:"Numb-flat",ds:"flat, far away, hard to feel"},
+{id:"grief",nm:"Grief-heavy",ds:"weighed down, curling inward"}],
+s3eyebrow:"Technique cards",
+cardOf1:"Card ",cardOf2:" of ",
+helped:"Helped ✓",nope:"Not yet →",
+closeTitle:"⟳ Enough for now",
+closeBody:"Your body just got reminded it knows the way back. One more slow beat before you stand up.",
+doneBtn:"Back to start",oneMore:"One more technique",
+s4eyebrow:"History",s4title:"Your kit",
+topTitle:"↗ Your three best-fitting techniques",
+topEmpty:"Not enough data yet. The kit learns from every 'Helped'.",
+noUses:"No first-aid uses recorded yet.",
+fbHelped:"helped",fbNope:"not yet",
+supportLine:"If this wave is beyond self-aid, finding a professional to sit with you is exactly the right next first-aid step.",
+storageWarn:"Browser storage is refusing to save; the kit still works for this session.",
+tech:{
+"paced-breath":{n:"Long-exhale breathing",what:"An exhale longer than the inhale is the body's built-in calm switch.",dur:"~2 min",
+steps:["Inhale through the nose, count 4.","Exhale slowly through the mouth, count 6 to 8.","Repeat 10 rounds, shoulders softening."]},
+"cold-water":{n:"Cold water on face",what:"Cold temperature wakes the body's natural slow-down reflex.",dur:"~1 min",
+steps:["Splash cold water on your face, or press something cold to cheek or wrists.","Hold 30 seconds, breathing normally.","Repeat if needed."]},
+"feet-ground":{n:"Feet on the ground",what:"Weight-bearing contact tells the nervous system: here, now, held.",dur:"~1 min",
+steps:["Place both feet flat on the floor.","Press down gently, notice the 3 clearest contact points.","Keep attention there for 60 seconds."]},
+"54321":{n:"5-4-3-2-1 senses",what:"Occupies the senses so the alarm loop loses its stage.",dur:"~3 min",
+steps:["Name 5 things you can see.","4 sounds you hear. 3 things touching your skin.","2 smells. 1 taste. Slowly, naming each."]},
+"shake-out":{n:"Shake it out",what:"Lets the charge complete its arc instead of recirculating.",dur:"~1.5 min",
+steps:["Stand up, shake both hands hard.","Shake up through arms, shoulders, whole body.","Exhale audibly. 60 to 90 seconds."]},
+"wall-push":{n:"Push the wall",what:"Gives anger's mobilized strength a safe job with an ending.",dur:"~1 min",
+steps:["Stand an arm's length from a wall, palms flat on it.","Push as hard as you can for 10 seconds.","Rest a beat, repeat 3 times."]},
+"slow-walk":{n:"Slow walk with a target",what:"A slowed gait entrains the whole system downward.",dur:"~3 min",
+steps:["Pick a fixed destination: a tree, the end of the hall.","Walk there slower than natural.","Attention on each sole meeting the ground."]},
+"name-it":{n:"Name it precisely",what:"What gets precisely named sheds part of its weight.",dur:"~2 min",
+steps:["Finish the sentence: 'What's here is...'","Choose the most precise word you can.","Refine that word twice, closer each time."]},
+"leaves-stream":{n:"Leaves on a stream",what:"Practices having thoughts without being had by them.",dur:"~3 min",
+steps:["Close your eyes, picture a stream carrying leaves.","Each thought that arises, place it on a leaf.","Watch it drift off. New thought, new leaf."]},
+"count-back":{n:"Odd-step countdown",what:"Working memory fills up; rumination loses its lane.",dur:"~2 min",
+steps:["Start at 100.","Subtract 7 each step: 100, 93, 86...","Aloud if possible. Slip up, smile, start again."]},
+"hand-heart":{n:"Hand on heart",what:"Touch and warmth signal safety from the body inward.",dur:"~1.5 min",
+steps:["One hand on your chest, one on your belly.","Feel the warmth of your hands and the breath moving under them.","Stay 90 seconds."]},
+"self-kind-line":{n:"One kind line",what:"Self-kindness lowers the second layer of pain: the pain about the pain.",dur:"~1 min",
+steps:["Say slowly: 'This is hard right now. Hard is allowed.'","Repeat 3 times, slower each time.","Let it settle for one more breath."]},
+"weight-wrap":{n:"Weighted wrap",what:"Deep pressure is containment the body understands without words.",dur:"~3 min",
+steps:["Wrap a blanket snug around your shoulders.","Sit somewhere solid.","Stay inside it 3 minutes, breathing naturally."]},
+"warm-drink":{n:"Hold something warm",what:"A complete small ritual with heat re-opens sensation gently.",dur:"~5 min",
+steps:["Make a warm drink — tea, warm water, anything. The making IS the technique.","Hold the cup with both hands before sipping.","Sip slowly."]},
+"text-one":{n:"Text one person",what:"Aloneness is the amplifier; one thread out turns it down.",dur:"~1 min",
+steps:["Choose one safe person.","Send one honest line: 'Wobbly day over here. Just texting to feel connected.'","Press send. Sending completes the technique — replies are extra."]},
+"open-window":{n:"Open a window",what:"New air and light give the state a new room to be in.",dur:"~2 min",
+steps:["Open a window, or step outside.","Take 5 breaths of that different air.","Notice one moving thing: leaves, clouds, passersby."]},
+"tidy-one":{n:"Tidy one thing",what:"One controllable corner restores the sense that acting is possible.",dur:"~2 min",
+steps:["Choose exactly ONE small surface: a desk corner, one drawer.","Tidy for 2 minutes.","Done means stop. Admire the corner for a beat."]},
+"hum-low":{n:"Low humming",what:"Extended-exhale vibration is a built-in body downshifter.",dur:"~2 min",
+steps:["Mouth closed, hum low and long: 'mmm'.","Feel the vibration spread through your chest.","Repeat for 5 breaths."]}}}};
+/* ---------- state ---------- */
+const KEY="efa.v1";
+let state={version:1,lang:"vi",prefs:{},uses:[]};
+let curIntensity=null,curFlavor=null,queue=[],qi=0,shownIds=[];
+function el(id){return document.getElementById(id);}
+function S(){return STRINGS[state.lang];}
+function loadState(){try{const r=localStorage.getItem(KEY);
+  if(r){const p=JSON.parse(r);if(p&&p.version===1)state=p;}}catch(e){}}
+function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){flashNotice(S().storageWarn);}}
+function flashNotice(msg){const n=document.createElement("p");n.className="notice";
+  n.textContent=msg;(document.querySelector(".screen.on")||document.body).prepend(n);
+  setTimeout(()=>n.remove(),4000);}
+function pref(id){return state.prefs[id]||{shown:0,helped:0,nope:0};}
+function bumpPref(id,k){const p=state.prefs[id]||(state.prefs[id]={shown:0,helped:0,nope:0});p[k]++;}
+function applyStrings(){
+  const s=S();
+  document.querySelectorAll("[data-s]").forEach(x=>{
+    const k=x.getAttribute("data-s");
+    if(typeof s[k]==="string")x.textContent=s[k];});
+  el("langVi").classList.toggle("on",state.lang==="vi");
+  el("langEn").classList.toggle("on",state.lang==="en");
+  document.documentElement.lang=state.lang;
+}
+function setLang(l){state.lang=l;saveState();applyStrings();
+  const cur=document.querySelector(".screen.on");
+  if(cur&&cur.id==="s2")renderTaps();
+  if(cur&&cur.id==="s3"&&queue.length)renderCard();
+  if(cur&&cur.id==="s4")renderHistory();
+}
+function go(id){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  el(id).classList.add("on");window.scrollTo({top:0});
+  if(id==="s1")applyStrings();
+  if(id==="s4")renderHistory();
+}
+/* ---------- aid path ---------- */
+function startAid(){curIntensity=null;curFlavor=null;go("s2");renderTaps();}
+function renderTaps(){
+  const s=S(),box=el("tapChoices");box.innerHTML="";
+  const asking=curIntensity===null?"intens":"flavors";
+  el("tapQ").textContent=curIntensity===null?s.q1:s.q2;
+  s[asking].forEach(o=>{
+    const b=document.createElement("button");b.className="tapbtn";
+    const nm=document.createElement("span");nm.className="nm";nm.textContent=o.nm;
+    const ds=document.createElement("span");ds.className="ds";ds.textContent=o.ds;
+    b.appendChild(nm);b.appendChild(ds);
+    b.onclick=()=>{
+      if(curIntensity===null){
+        curIntensity=o.id;
+        if(o.id==="flooded"){curFlavor=null;buildQueue();showCards();}
+        else renderTaps();
+      }else{curFlavor=o.id;buildQueue();showCards();}
+    };
+    box.appendChild(b);});
+  applyStrings();
+}
+/* Matching: filter band(+flavor) → sort helped−nope desc, then library order → top 3.
+   Flooded hard override: paced-breath + cold-water always first. */
+function rankPool(pool){
+  return pool.map((t,i)=>({t,i,score:pref(t.id).helped-pref(t.id).nope}))
+    .sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.t);
+}
+function buildQueue(){
+  let list;
+  if(curIntensity==="flooded"){
+    const first=TECH.filter(t=>t.id==="paced-breath"||t.id==="cold-water");
+    const rest=rankPool(TECH.filter(t=>t.bands.includes("flooded")
+      &&t.id!=="paced-breath"&&t.id!=="cold-water"));
+    list=[TECH.find(t=>t.id==="paced-breath"),TECH.find(t=>t.id==="cold-water")]
+      .concat(rest.slice(0,1));
+  }else{
+    const pool=TECH.filter(t=>t.bands.includes(curIntensity)&&t.flavors.includes(curFlavor));
+    list=rankPool(pool).slice(0,3);
+    if(list.length<2){
+      const wider=rankPool(TECH.filter(t=>t.bands.includes(curIntensity)&&!list.includes(t)));
+      list=list.concat(wider.slice(0,2-list.length+1)).slice(0,3);}
+  }
+  queue=list;qi=0;shownIds=list.map(t=>t.id);
+}
+function showCards(){go("s3");el("closeBox").style.display="none";renderCard();}
+function renderCard(){
+  const s=S(),t=queue[qi];if(!t){softClose();return;}
+  el("cardStep").textContent=s.cardOf1+(qi+1)+s.cardOf2+queue.length;
+  const box=el("cardBox");box.innerHTML="";box.style.display="";
+  const d=s.tech[t.id];
+  const card=document.createElement("div");card.className="tcard";
+  const h=document.createElement("h2");h.textContent=d.n;
+  const w=document.createElement("p");w.className="what";w.textContent="↗ "+d.what;
+  const ol=document.createElement("ol");
+  d.steps.forEach(st=>{const li=document.createElement("li");li.textContent=st;ol.appendChild(li);});
+  const dur=document.createElement("p");dur.className="dur";dur.textContent="⟳ "+d.dur;
+  card.appendChild(h);card.appendChild(w);card.appendChild(ol);card.appendChild(dur);
+  const fb=document.createElement("div");fb.className="fbrow";
+  const bh=document.createElement("button");bh.className="btn-primary";bh.textContent=s.helped;
+  const bn=document.createElement("button");bn.textContent=s.nope;
+  bh.onclick=()=>feedback(t.id,"helped");
+  bn.onclick=()=>feedback(t.id,"nope");
+  fb.appendChild(bh);fb.appendChild(bn);card.appendChild(fb);
+  box.appendChild(card);
+  bumpPref(t.id,"shown");saveState();
+}
+function feedback(id,fb){
+  state.uses.push({at:new Date().toISOString(),intensity:curIntensity,
+    flavor:curFlavor,techId:id,feedback:fb});
+  bumpPref(id,fb);saveState();
+  if(fb==="helped"){softClose();}
+  else{qi++;if(qi<queue.length)renderCard();else softClose();}
+}
+function softClose(){
+  el("cardBox").style.display="none";
+  el("cardStep").textContent="";
+  el("closeBox").style.display="";
+  applyStrings();
+}
+function oneMore(){
+  const pool=rankPool(TECH.filter(t=>t.bands.includes(curIntensity)&&!shownIds.includes(t.id)));
+  if(!pool.length)return;
+  queue=[pool[0]];qi=0;shownIds.push(pool[0].id);
+  el("closeBox").style.display="none";renderCard();
+}
+/* ---------- history ---------- */
+function renderHistory(){
+  const s=S();
+  const top=el("topThree");top.innerHTML="";
+  const ranked=Object.keys(state.prefs)
+    .map(id=>({id,h:state.prefs[id].helped}))
+    .filter(x=>x.h>0).sort((a,b)=>b.h-a.h).slice(0,3);
+  const box=document.createElement("div");box.className="topbox";
+  const h=document.createElement("h3");h.textContent=s.topTitle;box.appendChild(h);
+  if(!ranked.length){const p=document.createElement("p");p.className="muted-text";
+    p.textContent=s.topEmpty;box.appendChild(p);}
+  ranked.forEach(r=>{const p=document.createElement("p");
+    p.textContent="→ "+s.tech[r.id].n+" · "+r.h+"×";box.appendChild(p);});
+  top.appendChild(box);
+  const list=el("useList");list.innerHTML="";
+  if(!state.uses.length){const p=document.createElement("p");p.className="muted-text";
+    p.textContent=s.noUses;list.appendChild(p);}
+  state.uses.slice().reverse().forEach(u=>{
+    const d=document.createElement("div");d.className="use";
+    const tm=document.createElement("span");tm.className="tm";
+    tm.textContent=u.at.slice(0,16).replace("T"," ");
+    const iName=(s.intens.find(x=>x.id===u.intensity)||{}).nm||"";
+    const fName=u.flavor?(" · "+((s.flavors.find(x=>x.id===u.flavor)||{}).nm||"")):"";
+    const tx=document.createElement("span");
+    tx.textContent=iName+fName+" · "+s.tech[u.techId].n
+      +(u.feedback?" · "+(u.feedback==="helped"?s.fbHelped:s.fbNope):"");
+    d.appendChild(tm);d.appendChild(tx);
+    list.appendChild(d);});
+}
+/* ---------- init ---------- */
+loadState();applyStrings();go("s1");
+</script>
+</body>
+</html>

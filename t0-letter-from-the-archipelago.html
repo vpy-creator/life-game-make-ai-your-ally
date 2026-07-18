@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thư Trong Chai · Quần Đảo Của Người Thám Hiểm</title>
+  <style>
+/* ============================================================
+   VISUAL SYSTEM: powder-amber v1 — Archipelago build
+   Companion piece: "Thư Trong Chai" (message-in-a-bottle form)
+   Writes each submission into a Google Sheet via Apps Script.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap');
+
+:root {
+  --ink-deep:    #22323e;
+  --ink:         #33454f;
+  --amber:       #d99a44;
+  --amber-deep:  #b97a1f;
+  --amber-pale:  #f7ead4;
+  --rust:        #b56a4a;
+  --lamp-gold:   #f3b23c;
+  --powder:      #eaf1f6;
+  --powder-pale: #f6fafc;
+  --mist:        #e1ecf1;
+  --muted:       #6b7d88;
+  --hair:        #cfdee6;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Candara', 'Segoe UI', sans-serif;
+
+  --fs-body-desktop: 18.5px;
+  --fs-body-mobile:  17px;
+  --lh-body:         1.85;
+  --ls-body:         0.3px;
+
+  --fs-h1: 44px;
+  --fs-h2: 30px;
+  --fs-h3: 22px;
+  --lh-heading: 1.35;
+  --ls-heading: 0.5px;
+
+  --radius-card:   10px;
+  --radius-pill:   9px;
+  --shadow-soft:   0 2px 8px rgba(34,50,62,.06);
+  --content-max: 720px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-desktop);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  color: var(--ink);
+  background: var(--powder);
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+}
+@media (max-width: 767px) { body { font-size: var(--fs-body-mobile); padding-top: 1.75rem; } }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
+  color: var(--ink-deep);
+  font-weight: 700;
+}
+h1 { font-size: var(--fs-h1); margin: 0 0 1rem; }
+h2 { font-size: var(--fs-h2); margin: 0 0 .75rem; }
+
+p { margin: 0 0 1.1rem; }
+
+.wrap { max-width: var(--content-max); margin: 0 auto; }
+
+/* --- hardening against host-theme (e.g. Wix) style collisions ---
+   Wix ships its own .wrap / .card classes; an ID outranks them so
+   the box keeps its width and the text keeps a comfortable measure. */
+#ttc-root { max-width: var(--content-max); margin: 0 auto; box-sizing: border-box; }
+#ttc-root .card { max-width: var(--content-max); margin-left: auto; margin-right: auto; padding: 2.4rem 2.2rem; box-sizing: border-box; }
+#ttc-root .card * { box-sizing: border-box; max-width: 100%; }
+#ttc-root h1, #ttc-root h2, #ttc-root p { overflow-wrap: break-word; }
+#ttc-root .success h2,
+#ttc-root .success .lede { max-width: 30rem; margin-left: auto; margin-right: auto; }
+@media (max-width: 767px) { #ttc-root .card { padding: 1.8rem 1.4rem; } }
+
+.card {
+  background: var(--powder-pale);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 2.4rem 2.2rem;
+}
+@media (max-width: 767px) { .card { padding: 1.8rem 1.4rem; } }
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.lede { color: var(--ink); }
+
+.divider {
+  font-size: 20px;
+  color: var(--amber);
+  letter-spacing: 10px;
+  text-align: center;
+  margin: 1.6rem 0;
+}
+.divider::before { content: "— · —"; }
+
+.vignette { text-align: center; margin: .4rem 0 1.6rem; }
+.vignette svg { width: 132px; height: auto; }
+.bottle-line { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bottle-glass { fill: var(--amber-pale); opacity: .55; }
+.scroll-line { fill: none; stroke: var(--amber-deep); stroke-width: 1.6; stroke-linecap: round; }
+.wave-line { fill: none; stroke: var(--hair); stroke-width: 1.6; stroke-linecap: round; }
+.cork { fill: var(--rust); }
+
+.field { margin: 1.5rem 0; }
+.field label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink-deep);
+  margin-bottom: .3rem;
+}
+.field .hint { font-size: 15px; color: var(--muted); margin: 0 0 .55rem; line-height: 1.55; }
+.field input,
+.field textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--powder);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-pill);
+  padding: .8rem 1rem;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.field textarea { min-height: 118px; resize: vertical; }
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(217,154,68,.16);
+}
+
+.optional-tag { font-family: var(--font-body); font-size: 13px; letter-spacing: .5px; color: var(--muted); font-style: italic; }
+
+button {
+  font-family: var(--font-body);
+  font-size: 17px;
+  min-height: 52px;
+  padding: .7rem 1.8rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: var(--powder-pale);
+  font-weight: 600;
+  width: 100%;
+  transition: background .18s ease;
+}
+button:hover { background: var(--amber-deep); border-color: var(--amber-deep); }
+button:disabled { opacity: .55; cursor: default; }
+
+.form-note { font-size: 15px; color: var(--muted); text-align: center; margin-top: .9rem; }
+
+.error-msg { color: var(--rust); font-size: 15.5px; margin: .6rem 0 0; min-height: 1.2em; text-align: center; }
+
+.setup-notice {
+  background: var(--amber-pale);
+  border: 1px solid var(--amber);
+  border-radius: var(--radius-card);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.8rem;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-deep);
+}
+.setup-notice strong { color: var(--amber-deep); }
+.setup-notice code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  background: var(--powder-pale);
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.hidden { display: none !important; }
+
+.success { text-align: center; padding: 1rem 0 .4rem; }
+.success .vignette svg { width: 150px; }
+.drift .bottle-group { animation: drift-away 3.4s ease-in forwards; }
+@keyframes drift-away {
+  0%   { transform: translate(0,0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(120px,-14px) rotate(-8deg); opacity: 0; }
+}
+
+.credit { text-align: center; font-size: 14px; color: var(--muted); letter-spacing: .5px; margin-top: 2.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift .bottle-group { animation: none; opacity: .35; }
+  * { transition: none !important; }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="ttc-root">
+
+    <!-- Owner setup notice: disappears automatically once CONFIG.endpointURL is filled in -->
+    <div class="setup-notice hidden" id="setupNotice">
+      <strong>Ghi chú cho người vẽ bản đồ (chỉ hiện khi form chưa nối):</strong>
+      Form này chưa nối với Google Sheet. Mở phần <code>&lt;script&gt;</code> ở cuối tệp và dán
+      đường dẫn Web App của Apps Script vào <code>endpointURL</code> theo hướng dẫn 7 bước.
+      Khi dán xong, dòng này biến mất và nút "Thả chai xuống nước" bắt đầu ghi thư vào bảng tính.
+    </div>
+
+    <!-- ============ THE FORM ============ -->
+    <div class="card" id="formCard">
+      <div class="eyebrow">Thư Trong Chai</div>
+
+      <div class="vignette" aria-hidden="true">
+        <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+          <g class="bottle-group" transform="translate(0,4)">
+            <path class="bottle-glass" d="M78 46 h64 a6 6 0 0 1 6 6 v40 a20 20 0 0 1-20 20 H92 a20 20 0 0 1-20-20 V52 a6 6 0 0 1 6-6 Z"/>
+            <path class="bottle-line" d="M78 46 h64 a6 6 0 0 1 6 6 v40 a20 20 0 0 1-20 20 H92 a20 20 0 0 1-20-20 V52 a6 6 0 0 1 6-6 Z"/>
+            <path class="bottle-line" d="M98 46 v-12 a4 4 0 0 1 4-4 h16 a4 4 0 0 1 4 4 v12"/>
+            <rect class="cork" x="100" y="20" width="20" height="12" rx="3"/>
+            <path class="scroll-line" d="M88 72 h44 M88 82 h44 M88 92 h30"/>
+          </g>
+          <path class="wave-line" d="M14 122 q14-10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+          <path class="wave-line" d="M22 134 q14-9 28 0 t28 0 t28 0 t28 0 t28 0" opacity=".7"/>
+        </svg>
+      </div>
+
+      <h1 style="text-align:center;">Gửi một điều về Vùng Nước Nhà</h1>
+
+      <p class="lede">Bạn đã đi qua quần đảo, ghé vài hòn đảo, thắp vài ngọn hải đăng. Trước khi nhổ neo đi tiếp, bạn có thể viết một điều rồi thả xuống nước. Chai sẽ trôi về Vùng Nước Nhà, nơi người vẽ bản đồ đang thả neo.</p>
+
+      <p class="lede">Một điều bạn nhận ra trên hải trình, một câu hỏi còn vướng lại, hay một lời tiếp sức để ngọn đèn ở đây cháy lâu hơn. Viết điều nào đang gọi bạn, để trống những gì chưa cần nói.</p>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label for="f-name">Tên bạn muốn ký <span class="optional-tag">không bắt buộc</span></label>
+        <p class="hint">Để trống nếu bạn muốn gửi ẩn danh.</p>
+        <input type="text" id="f-name" maxlength="120" placeholder="Bạn muốn ký tên gì dưới lá thư?">
+      </div>
+
+      <div class="field">
+        <label for="f-share">Một điều từ hải trình</label>
+        <p class="hint">Một khoảnh khắc, một thay đổi, một điều bạn vừa nhìn ra rõ ràng hơn.</p>
+        <textarea id="f-share" maxlength="2500" placeholder="Điều bạn muốn kể lại..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-question">Một câu hỏi gửi người vẽ bản đồ</label>
+        <p class="hint">Điều gì còn vướng lại, còn muốn hỏi thêm?</p>
+        <textarea id="f-question" maxlength="2500" placeholder="Câu hỏi của bạn..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-cheer">Một lời tiếp sức</label>
+        <p class="hint">Vài chữ để giữ cho ngọn hải đăng ở Vùng Nước Nhà cháy lâu hơn.</p>
+        <textarea id="f-cheer" maxlength="2500" placeholder="Lời nhắn của bạn..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-email">Thư điện tử <span class="optional-tag">không bắt buộc</span></label>
+        <p class="hint">Để lại nếu bạn muốn nhận hồi âm cho câu hỏi của mình.</p>
+        <input type="email" id="f-email" maxlength="180" placeholder="ban@email.com">
+      </div>
+
+      <button type="button" id="submitBtn">Thả chai xuống nước</button>
+      <p class="error-msg" id="errorMsg" role="alert"></p>
+      <p class="form-note">Thư của bạn về thẳng Vùng Nước Nhà, nơi người vẽ bản đồ đọc từng lá.</p>
+    </div>
+
+    <!-- ============ SUCCESS STATE ============ -->
+    <div class="card success hidden" id="successCard">
+      <div class="eyebrow">Đã thả xuống nước</div>
+      <div class="vignette drift" aria-hidden="true">
+        <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+          <g class="bottle-group" transform="translate(0,4)">
+            <path class="bottle-glass" d="M78 46 h64 a6 6 0 0 1 6 6 v40 a20 20 0 0 1-20 20 H92 a20 20 0 0 1-20-20 V52 a6 6 0 0 1 6-6 Z"/>
+            <path class="bottle-line" d="M78 46 h64 a6 6 0 0 1 6 6 v40 a20 20 0 0 1-20 20 H92 a20 20 0 0 1-20-20 V52 a6 6 0 0 1 6-6 Z"/>
+            <path class="bottle-line" d="M98 46 v-12 a4 4 0 0 1 4-4 h16 a4 4 0 0 1 4 4 v12"/>
+            <rect class="cork" x="100" y="20" width="20" height="12" rx="3"/>
+            <path class="scroll-line" d="M88 72 h44 M88 82 h44 M88 92 h30"/>
+          </g>
+          <path class="wave-line" d="M14 122 q14-10 28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/>
+          <path class="wave-line" d="M22 134 q14-9 28 0 t28 0 t28 0 t28 0 t28 0" opacity=".7"/>
+        </svg>
+      </div>
+      <h2>Chai của bạn đang trôi về Vùng Nước Nhà</h2>
+      <p class="lede">Cảm ơn bạn đã ghé qua và để lại một điều. Người vẽ bản đồ sẽ đọc từng lá thư dạt về bờ.</p>
+      <button type="button" id="againBtn" style="max-width:280px;margin:1rem auto 0;">Thả thêm một chai nữa</button>
+    </div>
+
+    <footer class="credit">Vũ Phi Yên &amp; Claude AI</footer>
+  </div>
+
+  <script>
+  /* ============================================================
+     CONFIG — nối form với Google Sheet của bạn.
+     Dán đường dẫn Web App (Apps Script) vào endpointURL bên dưới.
+     Đường dẫn có dạng: https://script.google.com/macros/s/AKfy.../exec
+     Xem hướng dẫn 7 bước Claude gửi kèm.
+     ============================================================ */
+  const CONFIG = {
+    endpointURL: "https://script.google.com/macros/s/AKfycbwUB_vFZ-mN8Vea70aF2RGXuPmYj59K5Yp02NiSo2kHx84-cxC9Veqsff_K6AAtrRRHTw/exec"
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const isPlaceholder = (v) => !v || v.indexOf("PASTE_YOUR") === 0 || v.indexOf("script.google.com") === -1;
+
+  const configured = !isPlaceholder(CONFIG.endpointURL);
+
+  if (!configured) {
+    $("setupNotice").classList.remove("hidden");
+    $("submitBtn").textContent = "Chưa nhận thư (cần nối Google Sheet)";
+    $("submitBtn").disabled = true;
+  }
+
+  // provenance: if the invite link carried ?from=..., record which step sent them
+  const sourceTag = new URLSearchParams(location.search).get("from") || "";
+
+  async function castBottle() {
+    const errEl = $("errorMsg");
+    errEl.textContent = "";
+
+    const payload = {
+      name:     $("f-name").value.trim(),
+      share:    $("f-share").value.trim(),
+      question: $("f-question").value.trim(),
+      cheer:    $("f-cheer").value.trim(),
+      email:    $("f-email").value.trim(),
+      source:   sourceTag
+    };
+
+    if (!payload.share && !payload.question && !payload.cheer) {
+      errEl.textContent = "Hãy viết ít nhất một điều vào chai trước khi thả nhé.";
+      $("f-share").focus();
+      return;
+    }
+
+    const btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Đang thả xuống nước...";
+
+    try {
+      await fetch(CONFIG.endpointURL, {
+        method: "POST",
+        mode: "no-cors",  // Apps Script accepts the post; response is opaque
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // text/plain avoids a CORS preflight
+        body: JSON.stringify(payload)
+      });
+      showSuccess();
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = "Thả chai xuống nước";
+      errEl.textContent = "Sóng hơi mạnh, chai chưa trôi đi được. Kiểm tra mạng rồi thử lại nhé.";
+    }
+  }
+
+  function showSuccess() {
+    $("formCard").classList.add("hidden");
+    $("setupNotice").classList.add("hidden");
+    const s = $("successCard");
+    s.classList.remove("hidden");
+    const drift = s.querySelector(".vignette");
+    drift.classList.remove("drift"); void drift.offsetWidth; drift.classList.add("drift");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetForm() {
+    ["f-name","f-share","f-question","f-cheer","f-email"].forEach(id => $(id).value = "");
+    $("errorMsg").textContent = "";
+    const btn = $("submitBtn");
+    btn.disabled = false;
+    btn.textContent = "Thả chai xuống nước";
+    $("successCard").classList.add("hidden");
+    $("formCard").classList.remove("hidden");
+    if (!configured) {
+      $("setupNotice").classList.remove("hidden");
+      btn.textContent = "Chưa nhận thư (cần nối Google Sheet)";
+      btn.disabled = true;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("submitBtn").addEventListener("click", castBottle);
+  $("againBtn").addEventListener("click", resetForm);
+  </script>
+</body>
+</html>
