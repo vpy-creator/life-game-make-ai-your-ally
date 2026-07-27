@@ -158,6 +158,22 @@ blockquote p{margin-bottom:0;}
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 @media print{ body{background:#fff;} .lang-switch,.copybtn,.mapback{display:none;}
   .promptbox,.anatomy,.highlight,.callout{page-break-inside:avoid;} }
+
+/* Phase-2 additions */
+details.deep { border:1px solid var(--hair); border-radius:10px; background:var(--powder-pale);
+  padding:0; margin:1.2rem 0; }
+details.deep summary { cursor:pointer; padding:1rem 1.4rem; font-family:'Playfair Display',Georgia,serif;
+  font-size:19px; color:var(--ink-deep); list-style:none; }
+details.deep summary::-webkit-details-marker{ display:none; }
+details.deep summary::before { content:"→ "; color:var(--amber); }
+details.deep[open] summary::before { content:"↗ "; }
+details.deep .deep-body { padding:0 1.4rem 1.2rem; }
+.friction-line { font-size:15px; letter-spacing:.3px; color:var(--amber-deep); margin-bottom:1rem; }
+.try-steps { font-size:15px; letter-spacing:.3px; color:var(--muted); margin:.2rem 0 1rem; }
+.used-note { text-align:center; color:var(--muted); margin:2.6rem auto 0; }
+.used-note p { margin-bottom:.5rem; }
+.used-note a { color:var(--muted); text-decoration:none; border-bottom:1px solid var(--hair); }
+.used-note a:hover { color:var(--amber-deep); border-color:var(--amber); }
 </style>
 </head>
 <body>
@@ -180,6 +196,7 @@ blockquote p{margin-bottom:0;}
       <span class="vi">Life Game · Đảo Học Uyên · Bãi Cát · L1</span>
       <span class="en">Life Game · Isle of the Deep Wellspring · The Beach — L1</span>
     </div>
+    <p class="friction-line"><span class="vi">Bài tập này giúp xử lý hay giảm nhẹ điều gì: cảm giác "chắc mình hiểu rồi" chưa từng được kiểm chứng thật.</span><span class="en">The friction here: an "I think I get it" that's never been tested.</span></p><!-- TODO-YEN: review VI -->
     <h1><span class="vi">Tấm Gương Feynman</span><span class="en">Feynman Mirror</span></h1>
     <p class="sub vi">Phản chiếu lại đúng chỗ lời giải thích của chính bạn về điều vừa học còn mơ hồ. Tấm gương chỉ ra vết nứt; chính bạn là người vá nó, từng bước một.</p>
     <p class="sub en">Reflects back exactly where your own explanation of something just learned goes vague — the mirror shows the crack; you are the one who patches it, step by step.</p>
@@ -189,18 +206,12 @@ blockquote p{margin-bottom:0;}
 
 <main class="wrap">
 
-<!-- ═══════════ 1 · WHEN TO USE ═══════════ -->
-<section>
-  <h2><span class="sec-mark">○</span><span class="vi">Khi nào dùng</span><span class="en">When to use</span></h2>
-  <ul class="uses">
-    <li><span class="vi">Ngay sau khi học điều gì đó, để kiểm tra xem nó có thật sự thấm vào chưa.</span><span class="en">Right after learning something, to test whether it actually landed.</span></li>
-    <li><span class="vi">Ôn tập bất cứ điều gì mà cảm giác "chắc mình hiểu rồi" cần một phép kiểm tra thật sự.</span><span class="en">Studying anything where "I think I get it" needs a real check.</span></li>
-  </ul>
-</section>
-
+<!-- Block 2 · Try it now -->
 <!-- ═══════════ 2 · THE PROMPT ═══════════ -->
 <section>
   <h2><span class="sec-mark">→</span><span class="vi">Prompt · sao chép và dùng ngay</span><span class="en">The Prompt — copy and use at once</span></h2>
+
+  <p class="try-steps"><span class="vi">chép → dán vào AI của bạn → trả lời câu hỏi đầu tiên</span><span class="en">copy → paste into your AI → answer its first question</span></p><!-- TODO-YEN: review VI -->
 
   <div class="promptbox">
     <div class="pb-head">
@@ -241,6 +252,23 @@ Rules:
 </section>
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<!-- Block 3 · One tiny example of the output -->
+<!-- TODO-YEN: example needed -->
+
+<!-- Block 4 · When to use (moved here from top) -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Khi nào dùng</span><span class="en">When to use</span></h2>
+  <ul class="uses">
+    <li><span class="vi">Ngay sau khi học điều gì đó, để kiểm tra xem nó có thật sự thấm vào chưa.</span><span class="en">Right after learning something, to test whether it actually landed.</span></li>
+    <li><span class="vi">Ôn tập bất cứ điều gì mà cảm giác "chắc mình hiểu rồi" cần một phép kiểm tra thật sự.</span><span class="en">Studying anything where "I think I get it" needs a real check.</span></li>
+  </ul>
+</section>
+
+<!-- Block 5 · Understand it (collapsed) -->
+<details class="deep">
+  <summary><span class="vi">Hiểu sâu hơn</span><span class="en">Understand it</span></summary>
+  <div class="deep-body">
 
 <!-- ═══════════ 3 · ANATOMY ═══════════ -->
 <section>
@@ -328,21 +356,13 @@ Rules:
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
 
-<!-- ═══════════ 5 · REPAIR LINE ═══════════ -->
-<section>
-  <h2><span class="sec-mark">⟳</span><span class="vi">Bánh lái · khi đầu ra bị trôi</span><span class="en">The rudder — when output drifts</span></h2>
-  <p class="vi">Prompt nào cũng có lúc trôi. Với công cụ này, kiểu trôi thường gặp nhất: AI bắt đầu giải thích chủ đề thay bạn. Khi đó, gửi đúng một câu:</p>
-  <p class="en">Every prompt drifts sometimes. With this tool, the most common drift: the AI starts explaining the topic for you. When it does, send exactly one line:</p>
-
-  <div class="promptbox">
-    <div class="pb-head">
-      <span class="pb-label"><span class="vi">Câu sửa</span><span class="en">Repair line</span></span>
-      <button class="copybtn" onclick="copyText('repair', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
-    </div>
-<pre class="vi" id="repair-vi">Bạn giải thích thay tôi rồi — đừng làm vậy. Chỉ cho tôi thấy chỗ lời giải thích CỦA TÔI bị hỏng.</pre>
-<pre class="en" id="repair-en">You explained it for me — don't. Only show me where MY explanation broke.</pre>
   </div>
-</section>
+</details>
+
+<!-- Block 6 · Make it yours (collapsed) -->
+<details class="deep">
+  <summary><span class="vi">Biến nó thành của bạn</span><span class="en">Make it yours</span></summary>
+  <div class="deep-body">
 
 <!-- ═══════════ 6 · VARIATIONS ═══════════ -->
 <section>
@@ -442,9 +462,41 @@ Rules:
   </div>
 </section>
 
+  </div>
+</details>
+
+<!-- Block 7 · The rudder (collapsed) -->
+<details class="deep">
+  <summary><span class="vi">Bánh lái</span><span class="en">The rudder</span></summary>
+  <div class="deep-body">
+
+<!-- ═══════════ REPAIR LINE (moved from section 5) ═══════════ -->
+<section>
+  <h2><span class="sec-mark">⟳</span><span class="vi">Bánh lái · khi đầu ra bị trôi</span><span class="en">The rudder — when output drifts</span></h2>
+  <p class="vi">Prompt nào cũng có lúc trôi. Với công cụ này, kiểu trôi thường gặp nhất: AI bắt đầu giải thích chủ đề thay bạn. Khi đó, gửi đúng một câu:</p>
+  <p class="en">Every prompt drifts sometimes. With this tool, the most common drift: the AI starts explaining the topic for you. When it does, send exactly one line:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Câu sửa</span><span class="en">Repair line</span></span>
+      <button class="copybtn" onclick="copyText('repair', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="repair-vi">Bạn giải thích thay tôi rồi — đừng làm vậy. Chỉ cho tôi thấy chỗ lời giải thích CỦA TÔI bị hỏng.</pre>
+<pre class="en" id="repair-en">You explained it for me — don't. Only show me where MY explanation broke.</pre>
+  </div>
+</section>
+
+  </div>
+</details>
+
 </main>
 
 <!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<!-- Block · Used-it footer two-liner (SPEC-02) -->
+<div class="wrap used-note">
+  <p><span class="vi">Đã dùng thật rồi? → Quay lại <a href="./t0-archipelago.html">bản đồ</a> và <a href="./t0-archipelago.html#island-hoc-uyen">đánh dấu cột mốc này</a>.</span><span class="en">Used it for real? → Return to the <a href="./t0-archipelago.html">map</a> and <a href="./t0-archipelago.html#island-hoc-uyen">mark this landmark</a>.</span></p>
+  <p><span class="vi"><a href="./t0-letter-from-the-archipelago.html">Một câu cảm nhận, nếu bạn muốn gửi →</a></span><span class="en"><a href="./t0-letter-from-the-archipelago.html">One sentence, if you'd like to send one →</a></span></p>
+</div>
 <div class="arch-mapback">
   <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
 </div>

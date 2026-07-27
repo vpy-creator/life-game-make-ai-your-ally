@@ -139,6 +139,22 @@
     .card, .callout, .highlight, blockquote, .var-item { page-break-inside: avoid; }
     .lang-toggle, .copy-btn { display: none; }
   }
+
+  /* Phase-2 additions */
+  details.deep { border: 1px solid var(--hair); border-radius: 10px; background: var(--powder-pale);
+    padding: 0; margin: 1.2rem 0; }
+  details.deep summary { cursor: pointer; padding: 1rem 1.2rem; font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px; color: var(--ink-deep); list-style: none; }
+  details.deep summary::-webkit-details-marker { display: none; }
+  details.deep summary::before { content: "→ "; color: var(--amber); }
+  details.deep[open] summary::before { content: "↗ "; }
+  details.deep .deep-body { padding: 0 1.2rem 1.2rem; }
+  .friction-line { font-size: 14px; letter-spacing: .3px; color: var(--amber-deep); margin-bottom: .8rem; }
+  .try-steps { font-size: 14px; letter-spacing: .3px; color: var(--muted); margin: .2rem 0 .8rem; }
+  .used-note { text-align: center; color: var(--muted); margin-top: 1.8rem; }
+  .used-note p { margin-bottom: .5rem; }
+  .used-note a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--hair); }
+  .used-note a:hover { color: var(--amber-deep); border-color: var(--amber); }
 </style>
 </head>
 <body class="vi">
@@ -146,7 +162,8 @@
 
   <div class="topbar">
     <div class="eyebrow">
-      <span data-lang="vi" style="display:inline;">Life Game · Chủ đề 6 · Thiên nhiên &amp; Cơ thể</span>
+      <span data-lang="vi">Life Game · Chủ đề 6 · Thiên nhiên &amp; Cơ thể</span>
+      <span data-lang="en">Life Game · Theme 6 · Connection to Nature &amp; Body</span>
     </div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
@@ -158,21 +175,15 @@
 
     <!-- ══════════ VIETNAMESE ══════════ -->
     <div data-lang="vi">
+      <p class="friction-line">Bài tập này giúp xử lý hay giảm nhẹ điều gì: một lần đi bộ trôi qua mà đầu óc chẳng hề ở đó.</p><!-- TODO-YEN: review VI -->
       <h1>Gợi Ý Cho Lần Đi Bộ</h1>
       <p class="meta">Walk Prompter · Cấp độ 1 · Prompt dùng ngay · v1</p>
 
       <p class="lede"><span class="sym">○</span>&nbsp; Một gợi ý quan sát ngắn, cụ thể để mang theo trong lần đi bộ tiếp theo. Đây là một nhiệm vụ chú ý giác quan duy nhất, đủ nhỏ để nắm trong tay, đủ sắc để biến một lần đi bộ thường ngày thành năm phút hiện diện thật sự. Cơ chế rất dung dị: tâm trí được trao đúng một việc để làm, và thân thể được trả về đúng nơi nó đang đứng.</p>
 
-      <div class="callout">
-        <strong>Khi nào dùng</strong>
-        <ul>
-          <li>Trước bất kỳ lần đi bộ nào bạn đã định làm: đi làm, đi việc vặt, giải lao</li>
-          <li>Khi muốn bước ra ngoài nhưng đầu óc vẫn còn ở trong nhà</li>
-        </ul>
-      </div>
-
       <div class="highlight">
         <h3><span class="sym">→</span> Prompt (sao chép và dán)</h3>
+        <p class="try-steps">chép → dán vào AI của bạn → làm theo gợi ý</p><!-- TODO-YEN: review VI -->
         <div class="prompt-box" id="prompt-vi">Bạn là một người gợi ý cho lần đi bộ. Cho tôi đúng MỘT gợi ý quan sát cho lần đi bộ sắp tới — một điều cụ thể để chú ý, không phải lời khuyên chung chung "hãy hiện diện."
 
 Nơi tôi đi bộ: [MÔ TẢ — con phố, công viên, khu dân cư, trung tâm thương mại, bất cứ đâu]
@@ -187,29 +198,54 @@ Quy tắc:
         <button type="button" class="copy-btn" onclick="copyPrompt('prompt-vi', this, 'Đã sao chép ✓', 'Sao chép prompt')">Sao chép prompt</button>
       </div>
 
-      <h2><span class="sym">↗</span> Đầu ra tốt trông như thế nào</h2>
-      <ul class="good-list">
-        <li>Đúng một gợi ý cụ thể, thuộc giác quan... một gợi ý thôi, thay cho cả danh sách</li>
-        <li>Khớp riêng với môi trường bạn đã mô tả</li>
-        <li>Dòng ba-từ-hoặc-ít-hơn gọi tên điều nó luyện</li>
-      </ul>
+      <!-- TODO-YEN: example needed -->
 
-      <blockquote>
-        <span class="bq-label">Câu sửa khi đầu ra yếu</span>
-        Nếu quá trừu tượng: "Mơ hồ quá — cho tôi thứ tôi có thể đếm được hoặc chỉ tay vào được."
-      </blockquote>
-
-      <h2><span class="sym">⟳</span> Biến thể</h2>
-      <div class="var-grid">
-        <div class="var-item">
-          <span class="var-name">Bản cùng tuyến đường</span>
-          "Tôi hay đi tuyến này, cho tôi một gợi ý tôi chưa dùng" (dán các gợi ý trước đó)
-        </div>
-        <div class="var-item">
-          <span class="var-name">Bản trẻ em</span>
-          Đổi "gợi ý quan sát" thành "một món trong trò săn tìm kho báu nhỏ"
-        </div>
+      <div class="callout">
+        <strong>Khi nào dùng</strong>
+        <ul>
+          <li>Trước bất kỳ lần đi bộ nào bạn đã định làm: đi làm, đi việc vặt, giải lao</li>
+          <li>Khi muốn bước ra ngoài nhưng đầu óc vẫn còn ở trong nhà</li>
+        </ul>
       </div>
+
+      <details class="deep">
+        <summary>Hiểu sâu hơn</summary>
+        <div class="deep-body">
+          <h2><span class="sym">↗</span> Đầu ra tốt trông như thế nào</h2>
+          <ul class="good-list">
+            <li>Đúng một gợi ý cụ thể, thuộc giác quan... một gợi ý thôi, thay cho cả danh sách</li>
+            <li>Khớp riêng với môi trường bạn đã mô tả</li>
+            <li>Dòng ba-từ-hoặc-ít-hơn gọi tên điều nó luyện</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>Biến nó thành của bạn</summary>
+        <div class="deep-body">
+          <h2><span class="sym">⟳</span> Biến thể</h2>
+          <div class="var-grid">
+            <div class="var-item">
+              <span class="var-name">Bản cùng tuyến đường</span>
+              "Tôi hay đi tuyến này, cho tôi một gợi ý tôi chưa dùng" (dán các gợi ý trước đó)
+            </div>
+            <div class="var-item">
+              <span class="var-name">Bản trẻ em</span>
+              Đổi "gợi ý quan sát" thành "một món trong trò săn tìm kho báu nhỏ"
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>Bánh lái</summary>
+        <div class="deep-body">
+          <blockquote>
+            <span class="bq-label">Câu sửa khi đầu ra yếu</span>
+            Nếu quá trừu tượng: "Mơ hồ quá — cho tôi thứ tôi có thể đếm được hoặc chỉ tay vào được."
+          </blockquote>
+        </div>
+      </details>
 
       <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
       <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">Lần đi bộ tiếp theo của bạn là khi nào? Prompt này vừa khít túi áo.</p>
@@ -217,21 +253,15 @@ Quy tắc:
 
     <!-- ══════════ ENGLISH ══════════ -->
     <div data-lang="en">
+      <p class="friction-line">The friction here: a walk that happens while the mind stays somewhere else.</p>
       <h1>Walk Prompter</h1>
       <p class="meta">Theme 6 · Connection to Nature &amp; Body · Level 1 · Prompt only · v1</p>
 
       <p class="lede"><span class="sym">○</span>&nbsp; One short, specific noticing-prompt to carry on your next walk outside. A single sensory, attentional task, small enough to hold in one hand, sharp enough to turn a routine walk into five minutes of real presence. The mechanism is simple: the mind is given exactly one job, and the body is returned to the exact place where it stands.</p>
 
-      <div class="callout">
-        <strong>When to use</strong>
-        <ul>
-          <li>Before any walk you're about to take anyway: commute, errand, break</li>
-          <li>When you want to step outside but your mind is still indoors</li>
-        </ul>
-      </div>
-
       <div class="highlight">
         <h3><span class="sym">→</span> The Prompt (copy-paste)</h3>
+        <p class="try-steps">copy → paste into your AI → follow the prompt</p>
         <div class="prompt-box" id="prompt-en">You are a walk prompter. Give me exactly ONE noticing-prompt for the walk I'm about to take — a specific thing to pay attention to, not general advice to "be present."
 
 Where I'm walking: [DESCRIBE — street, park, neighborhood, indoor mall, anywhere]
@@ -246,29 +276,54 @@ Rules:
         <button type="button" class="copy-btn" onclick="copyPrompt('prompt-en', this, 'Copied ✓', 'Copy prompt')">Copy prompt</button>
       </div>
 
-      <h2><span class="sym">↗</span> What good output looks like</h2>
-      <ul class="good-list">
-        <li>Exactly one concrete, sensory prompt, never a list</li>
-        <li>Fits the stated environment specifically</li>
-        <li>A three-word-or-fewer line naming what it trains</li>
-      </ul>
+      <!-- TODO-YEN: example needed -->
 
-      <blockquote>
-        <span class="bq-label">Weak-output repair line</span>
-        If too abstract: "Too vague — give me something I can literally count or point to."
-      </blockquote>
-
-      <h2><span class="sym">⟳</span> Variations</h2>
-      <div class="var-grid">
-        <div class="var-item">
-          <span class="var-name">Same-route version</span>
-          "I walk this route often — give me a prompt I haven't used before" (paste prior prompts)
-        </div>
-        <div class="var-item">
-          <span class="var-name">Kid version</span>
-          Swap "noticing-prompt" for "a tiny scavenger-hunt item"
-        </div>
+      <div class="callout">
+        <strong>When to use</strong>
+        <ul>
+          <li>Before any walk you're about to take anyway: commute, errand, break</li>
+          <li>When you want to step outside but your mind is still indoors</li>
+        </ul>
       </div>
+
+      <details class="deep">
+        <summary>Understand it</summary>
+        <div class="deep-body">
+          <h2><span class="sym">↗</span> What good output looks like</h2>
+          <ul class="good-list">
+            <li>Exactly one concrete, sensory prompt, never a list</li>
+            <li>Fits the stated environment specifically</li>
+            <li>A three-word-or-fewer line naming what it trains</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>Make it yours</summary>
+        <div class="deep-body">
+          <h2><span class="sym">⟳</span> Variations</h2>
+          <div class="var-grid">
+            <div class="var-item">
+              <span class="var-name">Same-route version</span>
+              "I walk this route often — give me a prompt I haven't used before" (paste prior prompts)
+            </div>
+            <div class="var-item">
+              <span class="var-name">Kid version</span>
+              Swap "noticing-prompt" for "a tiny scavenger-hunt item"
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>The rudder</summary>
+        <div class="deep-body">
+          <blockquote>
+            <span class="bq-label">Weak-output repair line</span>
+            If too abstract: "Too vague — give me something I can literally count or point to."
+          </blockquote>
+        </div>
+      </details>
 
       <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
       <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">When is your next walk? This prompt fits in a pocket.</p>
@@ -277,6 +332,15 @@ Rules:
   </div>
 
   <!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+  <!-- Block · Used-it footer two-liner (SPEC-02) -->
+  <div data-lang="vi" class="used-note">
+    <p>Đã dùng thật rồi? → Quay lại <a href="./t0-archipelago.html">bản đồ</a> và <a href="./t0-archipelago.html#island-can-nguyen">đánh dấu cột mốc này</a>.</p>
+    <p><a href="./t0-letter-from-the-archipelago.html">Một câu cảm nhận, nếu bạn muốn gửi →</a></p>
+  </div>
+  <div data-lang="en" class="used-note">
+    <p>Used it for real? → Return to the <a href="./t0-archipelago.html">map</a> and <a href="./t0-archipelago.html#island-can-nguyen">mark this landmark</a>.</p>
+    <p><a href="./t0-letter-from-the-archipelago.html">One sentence, if you'd like to send one →</a></p>
+  </div>
 <div class="arch-mapback">
   <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
 </div>

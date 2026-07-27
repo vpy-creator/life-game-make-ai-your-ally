@@ -147,6 +147,19 @@ blockquote p{margin-bottom:0;}
 
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 @media print{ body{background:#fff;} .lang-switch{display:none;} .isle,.rung,.st,.highlight{page-break-inside:avoid;} }
+
+/* Phase-2 additions (First Landing) */
+.landing-kicker{ font-family:'Playfair Display',serif; font-size:12px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--amber-deep); font-weight:700; margin:0 0 .8rem; }
+.landing-lead{ margin-bottom:1.1rem; }
+.prompt-box{ background:var(--powder-pale); border:1px solid var(--hair); border-left:3px solid var(--amber);
+  border-radius:0 10px 10px 0; padding:1.3rem 1.5rem; margin:1.4rem 0;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:17px; line-height:1.8; white-space:pre-wrap; }
+.prompt-copy{ min-height:48px; border-radius:9px; background:var(--amber); color:var(--powder-pale);
+  border:1px solid var(--amber); font-weight:600; padding:.7rem 1.6rem; cursor:pointer;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:16px; }
+.prompt-copy:hover{ background:var(--amber-deep); border-color:var(--amber-deep); }
+.landing-close{ margin-top:1.1rem; margin-bottom:0; }
 </style>
 </head>
 <body>
@@ -166,6 +179,20 @@ blockquote p{margin-bottom:0;}
 </header>
 
 <main class="wrap">
+
+<!-- ═══════════ FIRST LANDING · action moment (SPEC-03) ═══════════ -->
+<div class="highlight">
+  <p class="landing-kicker"><span class="vi">○ LẦN CẬP BỜ ĐẦU TIÊN · 60 GIÂY</span><span class="en">○ YOUR FIRST LANDING · 60 SECONDS</span></p>
+  <p class="landing-lead vi">Khoan đọc tiếp. Chép đoạn dưới đây, dán vào một AI chat bất kỳ, bấm Enter.<br>Sáu mươi giây nữa bạn sẽ có một thứ mang về được — rồi hẵng quay lại đọc phần còn lại.</p>
+  <p class="landing-lead en">Hold off on reading. Copy the block below, paste it into any AI chat, press Enter.<br>Sixty seconds from now you will have something to take home — then come back for the rest.</p>
+  <div class="prompt-box vi" id="landing-vi">Tôi sẽ kể ra mọi việc đang chiếm chỗ trong đầu tôi lúc này. Hãy hỏi tôi từng câu một cho đến khi tôi kể hết, rồi xếp chúng thành ba nhóm: Làm ngay · Để sau · Bỏ luôn. Chỉ hỏi thôi, đừng khuyên.</div>
+  <div class="prompt-box en" id="landing-en">I'm going to list everything taking up space in my head right now. Ask me one question at a time until I've emptied it out, then sort the list into three groups: Now · Later · Drop. Just ask — no advice.</div>
+  <button class="prompt-copy" data-copytarget="landing" data-done-vi="Đã chép ✓" data-done-en="Copied ✓"><span class="vi">Chép</span><span class="en">Copy</span></button>
+  <p class="landing-close vi">Câu này lấy từ Bãi Cát của một hòn đảo trong quần đảo. Còn ba mươi mốt công cụ nữa đang đợi.</p>
+  <p class="landing-close en">This one comes from the Beach of one island in the archipelago. Thirty-one more tools are waiting.</p>
+</div>
+
+<div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
 
 <!-- ═══════════ 1 · WHY ═══════════ -->
 <section>
@@ -408,6 +435,31 @@ function setLang(l){
   try{ saved = localStorage.getItem('lg.harbor.lang'); }catch(e){}
   if(saved === 'en' || saved === 'vi'){ setLang(saved); }
 })();
+
+/* First Landing · prompt-copy handler, wired to the page's data-lang mechanism */
+document.querySelectorAll('.prompt-copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var lang = document.documentElement.getAttribute('data-lang');
+    var t = document.getElementById(btn.dataset.copytarget + '-' + lang);
+    if(!t) return;
+    var text = t.textContent.trim();
+    function done(){
+      var old = btn.innerHTML;
+      btn.innerHTML = (lang === 'en') ? (btn.dataset.doneEn || 'Copied ✓') : (btn.dataset.doneVi || 'Đã chép ✓');
+      setTimeout(function(){ btn.innerHTML = old; }, 2000);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+});
 </script>
 
 </body>

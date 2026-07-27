@@ -152,6 +152,22 @@
     .card, .callout, .highlight, blockquote, .var-item, .st { page-break-inside: avoid; }
     .lang-toggle, .copy-btn { display: none; }
   }
+
+  /* Phase-2 additions */
+  details.deep { border: 1px solid var(--hair); border-radius: 10px; background: var(--powder-pale);
+    padding: 0; margin: 1.2rem 0; }
+  details.deep summary { cursor: pointer; padding: 1rem 1.2rem; font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px; color: var(--ink-deep); list-style: none; }
+  details.deep summary::-webkit-details-marker { display: none; }
+  details.deep summary::before { content: "→ "; color: var(--amber); }
+  details.deep[open] summary::before { content: "↗ "; }
+  details.deep .deep-body { padding: 0 1.2rem 1.2rem; }
+  .friction-line { font-size: 14px; letter-spacing: .3px; color: var(--amber-deep); margin-bottom: .8rem; }
+  .try-steps { font-size: 14px; letter-spacing: .3px; color: var(--muted); margin: .2rem 0 .8rem; }
+  .used-note { text-align: center; color: var(--muted); margin-top: 1.8rem; }
+  .used-note p { margin-bottom: .5rem; }
+  .used-note a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--hair); }
+  .used-note a:hover { color: var(--amber-deep); border-color: var(--amber); }
 </style>
 </head>
 <body class="vi">
@@ -159,7 +175,8 @@
 
   <div class="topbar">
     <div class="eyebrow">
-      <span data-lang="vi" style="display:inline;">Life Game · Chủ đề 8 · Thay đổi &amp; Khả thể</span>
+      <span data-lang="vi">Life Game · Chủ đề 8 · Thay đổi &amp; Khả thể</span>
+      <span data-lang="en">Life Game · Theme 8 · Change &amp; Possibility</span>
     </div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
@@ -171,6 +188,7 @@
 
     <!-- ══════════ VIETNAMESE ══════════ -->
     <div data-lang="vi">
+      <p class="friction-line">Bài tập này giúp xử lý hay giảm nhẹ điều gì: cảm giác lo mơ hồ rằng lĩnh vực của mình đang dịch chuyển, mà chưa gọi tên được ở đâu.</p><!-- TODO-YEN: review VI -->
       <h1>Bản Đồ Dịch Chuyển Khan Hiếm</h1>
       <p class="meta">Constraint Shift Scanner · Cấp độ 1 · Prompt dùng ngay · v1</p>
 
@@ -178,25 +196,9 @@
 
       <p class="grounding">Nền tảng lý thuyết: "The Reshuffle" của Sangeet Paul Choudary. Giá trị kinh tế đi theo sự khan hiếm; khi AI làm tan sự khan hiếm của khâu thực thi, giá trị dồn về những điểm nghẽn mới: phán đoán, niềm tin, điều phối, phân phối, câu chuyện.</p>
 
-      <div class="callout">
-        <strong>Khi nào dùng</strong>
-        <ul>
-          <li>Bạn cảm thấy lĩnh vực của mình đang dịch chuyển mà chưa gọi tên được</li>
-          <li>Trước một quyết định nghề nghiệp hay kinh doanh đặt cược vào việc một kỹ năng còn giữ giá</li>
-          <li>Mỗi quý một lần, quét lại: tấm bản đồ luôn di chuyển</li>
-        </ul>
-      </div>
-
-      <h2><span class="sym">→</span> Bốn phần của tấm bản đồ</h2>
-      <div class="steps">
-        <div class="st"><span class="st-name">1 · Đã tan</span><span class="st-sub">Từng khó, nay đã rẻ</span></div>
-        <div class="st"><span class="st-name">2 · Mới nổi</span><span class="st-sub">Nút thắt sinh ra từ sự dồi dào</span></div>
-        <div class="st"><span class="st-name">3 · Bền vững</span><span class="st-sub">Khó trước, vẫn khó nay</span></div>
-        <div class="st st-accent"><span class="st-name">4 · Vị trí của tôi</span><span class="st-sub">Tuần làm việc của bạn nằm ở đâu</span></div>
-      </div>
-
       <div class="highlight">
         <h3><span class="sym">→</span> Prompt (sao chép và dán)</h3>
+        <p class="try-steps">chép → dán vào AI của bạn → mô tả lĩnh vực rồi gửi</p><!-- TODO-YEN: review VI -->
         <div class="prompt-box" id="prompt-vi">Bạn là một người vẽ bản đồ khan hiếm. Nhiệm vụ của bạn: lập bản đồ nơi các điểm nghẽn đã dịch chuyển trong lĩnh vực của tôi, theo logic này: giá trị đi theo sự khan hiếm; khi một điểm nghẽn tan ra, giá trị di cư đến nút thắt kế tiếp.
 
 Lĩnh vực / vai trò của tôi: [MÔ TẢ LĨNH VỰC, VAI TRÒ, VÀ MỘT TUẦN LÀM VIỆC BÌNH THƯỜNG CỦA BẠN TRÔNG NHƯ THẾ NÀO — 3 đến 5 câu]
@@ -215,30 +217,63 @@ Quy tắc: cụ thể với lĩnh vực CỦA TÔI, không dùng khuôn sáo chu
         <button type="button" class="copy-btn" onclick="copyPrompt('prompt-vi', this, 'Đã sao chép ✓', 'Sao chép prompt')">Sao chép prompt</button>
       </div>
 
-      <h2><span class="sym">↗</span> Đầu ra tốt trông như thế nào</h2>
-      <ul class="good-list">
-        <li>Từng mục gắn chặt với lĩnh vực cụ thể ("sàng lọc 200 CV", thay cho "xử lý dữ liệu")</li>
-        <li>Các mục ở Phần 2 nối nhân quả với Phần 1: cuộc di cư hiện ra rõ mồn một</li>
-        <li>Phần 4 gọi tên ít nhất một sự thật khó chịu về tuần làm việc hiện tại của bạn</li>
-        <li>Kết bằng một câu hỏi, thay cho lời khuyên</li>
-      </ul>
+      <!-- TODO-YEN: example needed -->
 
-      <blockquote>
-        <span class="bq-label">Câu sửa khi đầu ra yếu</span>
-        Nếu đầu ra chung chung: "Chung chung quá. Chạy lại phần 1 và 2, chỉ dùng những hoạt động tôi đã thật sự nêu tên trong phần mô tả."
-      </blockquote>
-
-      <h2><span class="sym">⟳</span> Biến thể</h2>
-      <div class="var-grid">
-        <div class="var-item">
-          <span class="var-name">Bản cho đội nhóm</span>
-          Thay "lĩnh vực của tôi" bằng chức năng của một đội; Phần 4 trở thành "vị trí của đội chúng tôi"
-        </div>
-        <div class="var-item">
-          <span class="var-name">Bản quét lại</span>
-          Dán tấm bản đồ lần trước và chỉ hỏi: "điều gì đã dịch chuyển kể từ bản này?"
-        </div>
+      <div class="callout">
+        <strong>Khi nào dùng</strong>
+        <ul>
+          <li>Bạn cảm thấy lĩnh vực của mình đang dịch chuyển mà chưa gọi tên được</li>
+          <li>Trước một quyết định nghề nghiệp hay kinh doanh đặt cược vào việc một kỹ năng còn giữ giá</li>
+          <li>Mỗi quý một lần, quét lại: tấm bản đồ luôn di chuyển</li>
+        </ul>
       </div>
+
+      <details class="deep">
+        <summary>Hiểu sâu hơn</summary>
+        <div class="deep-body">
+          <h2><span class="sym">→</span> Bốn phần của tấm bản đồ</h2>
+          <div class="steps">
+            <div class="st"><span class="st-name">1 · Đã tan</span><span class="st-sub">Từng khó, nay đã rẻ</span></div>
+            <div class="st"><span class="st-name">2 · Mới nổi</span><span class="st-sub">Nút thắt sinh ra từ sự dồi dào</span></div>
+            <div class="st"><span class="st-name">3 · Bền vững</span><span class="st-sub">Khó trước, vẫn khó nay</span></div>
+            <div class="st st-accent"><span class="st-name">4 · Vị trí của tôi</span><span class="st-sub">Tuần làm việc của bạn nằm ở đâu</span></div>
+          </div>
+          <h2><span class="sym">↗</span> Đầu ra tốt trông như thế nào</h2>
+          <ul class="good-list">
+            <li>Từng mục gắn chặt với lĩnh vực cụ thể ("sàng lọc 200 CV", thay cho "xử lý dữ liệu")</li>
+            <li>Các mục ở Phần 2 nối nhân quả với Phần 1: cuộc di cư hiện ra rõ mồn một</li>
+            <li>Phần 4 gọi tên ít nhất một sự thật khó chịu về tuần làm việc hiện tại của bạn</li>
+            <li>Kết bằng một câu hỏi, thay cho lời khuyên</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>Biến nó thành của bạn</summary>
+        <div class="deep-body">
+          <h2><span class="sym">⟳</span> Biến thể</h2>
+          <div class="var-grid">
+            <div class="var-item">
+              <span class="var-name">Bản cho đội nhóm</span>
+              Thay "lĩnh vực của tôi" bằng chức năng của một đội; Phần 4 trở thành "vị trí của đội chúng tôi"
+            </div>
+            <div class="var-item">
+              <span class="var-name">Bản quét lại</span>
+              Dán tấm bản đồ lần trước và chỉ hỏi: "điều gì đã dịch chuyển kể từ bản này?"
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>Bánh lái</summary>
+        <div class="deep-body">
+          <blockquote>
+            <span class="bq-label">Câu sửa khi đầu ra yếu</span>
+            Nếu đầu ra chung chung: "Chung chung quá. Chạy lại phần 1 và 2, chỉ dùng những hoạt động tôi đã thật sự nêu tên trong phần mô tả."
+          </blockquote>
+        </div>
+      </details>
 
       <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
       <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">Tuần làm việc của bạn đang đứng trên vùng đất nào... bạn đã dám nhìn chưa?</p>
@@ -246,6 +281,7 @@ Quy tắc: cụ thể với lĩnh vực CỦA TÔI, không dùng khuôn sáo chu
 
     <!-- ══════════ ENGLISH ══════════ -->
     <div data-lang="en">
+      <p class="friction-line">The friction here: a vague worry that your field is shifting, with no way yet to name where.</p>
       <h1>Constraint Shift Scanner</h1>
       <p class="meta">Theme 8 · Change &amp; Possibility · Level 1 · Prompt only · v1</p>
 
@@ -253,25 +289,9 @@ Quy tắc: cụ thể với lĩnh vực CỦA TÔI, không dùng khuôn sáo chu
 
       <p class="grounding">Grounding: Sangeet Paul Choudary's "The Reshuffle". Economic value follows scarcity; when AI collapses the scarcity of execution, value concentrates at the new constraints: judgment, trust, coordination, distribution, narrative.</p>
 
-      <div class="callout">
-        <strong>When to use</strong>
-        <ul>
-          <li>You feel your field shifting but can't name how</li>
-          <li>Before a career or business decision that bets on a skill staying valuable</li>
-          <li>Quarterly, as a re-scan: the map moves</li>
-        </ul>
-      </div>
-
-      <h2><span class="sym">→</span> The four parts of the map</h2>
-      <div class="steps">
-        <div class="st"><span class="st-name">1 · Dissolved</span><span class="st-sub">Was hard, now cheap</span></div>
-        <div class="st"><span class="st-name">2 · New</span><span class="st-sub">Bottlenecks born of abundance</span></div>
-        <div class="st"><span class="st-name">3 · Stable</span><span class="st-sub">Hard then, hard now</span></div>
-        <div class="st st-accent"><span class="st-name">4 · My position</span><span class="st-sub">Where your week actually sits</span></div>
-      </div>
-
       <div class="highlight">
         <h3><span class="sym">→</span> The Prompt (copy-paste)</h3>
+        <p class="try-steps">copy → paste into your AI → describe your field and send</p>
         <div class="prompt-box" id="prompt-en">You are a scarcity cartographer. Your job: map where constraints have moved in my field, using this logic — value follows scarcity; when a constraint dissolves, value migrates to the next bottleneck.
 
 My field / role: [DESCRIBE YOUR FIELD, ROLE, AND WHAT A NORMAL WEEK OF YOUR WORK LOOKS LIKE — 3–5 sentences]
@@ -290,30 +310,63 @@ Rules: be concrete to MY field, not generic knowledge-work platitudes. Where you
         <button type="button" class="copy-btn" onclick="copyPrompt('prompt-en', this, 'Copied ✓', 'Copy prompt')">Copy prompt</button>
       </div>
 
-      <h2><span class="sym">↗</span> What good output looks like</h2>
-      <ul class="good-list">
-        <li>Field-specific items ("screening 200 CVs", never "data processing")</li>
-        <li>Part 2 items causally linked to Part 1 items: the migration is visible</li>
-        <li>Part 4 names at least one uncomfortable truth about your current week</li>
-        <li>Ends with a question, never advice</li>
-      </ul>
+      <!-- TODO-YEN: example needed -->
 
-      <blockquote>
-        <span class="bq-label">Weak-output repair line</span>
-        If the output is generic: "Too generic. Re-run parts 1–2 using only activities I actually named in my description."
-      </blockquote>
-
-      <h2><span class="sym">⟳</span> Variations</h2>
-      <div class="var-grid">
-        <div class="var-item">
-          <span class="var-name">Team version</span>
-          Replace "my field" with a team's function; Part 4 becomes "our team's position"
-        </div>
-        <div class="var-item">
-          <span class="var-name">Re-scan version</span>
-          Paste the previous map and ask only: "what moved since this?"
-        </div>
+      <div class="callout">
+        <strong>When to use</strong>
+        <ul>
+          <li>You feel your field shifting but can't name how</li>
+          <li>Before a career or business decision that bets on a skill staying valuable</li>
+          <li>Quarterly, as a re-scan: the map moves</li>
+        </ul>
       </div>
+
+      <details class="deep">
+        <summary>Understand it</summary>
+        <div class="deep-body">
+          <h2><span class="sym">→</span> The four parts of the map</h2>
+          <div class="steps">
+            <div class="st"><span class="st-name">1 · Dissolved</span><span class="st-sub">Was hard, now cheap</span></div>
+            <div class="st"><span class="st-name">2 · New</span><span class="st-sub">Bottlenecks born of abundance</span></div>
+            <div class="st"><span class="st-name">3 · Stable</span><span class="st-sub">Hard then, hard now</span></div>
+            <div class="st st-accent"><span class="st-name">4 · My position</span><span class="st-sub">Where your week actually sits</span></div>
+          </div>
+          <h2><span class="sym">↗</span> What good output looks like</h2>
+          <ul class="good-list">
+            <li>Field-specific items ("screening 200 CVs", never "data processing")</li>
+            <li>Part 2 items causally linked to Part 1 items: the migration is visible</li>
+            <li>Part 4 names at least one uncomfortable truth about your current week</li>
+            <li>Ends with a question, never advice</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>Make it yours</summary>
+        <div class="deep-body">
+          <h2><span class="sym">⟳</span> Variations</h2>
+          <div class="var-grid">
+            <div class="var-item">
+              <span class="var-name">Team version</span>
+              Replace "my field" with a team's function; Part 4 becomes "our team's position"
+            </div>
+            <div class="var-item">
+              <span class="var-name">Re-scan version</span>
+              Paste the previous map and ask only: "what moved since this?"
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>The rudder</summary>
+        <div class="deep-body">
+          <blockquote>
+            <span class="bq-label">Weak-output repair line</span>
+            If the output is generic: "Too generic. Re-run parts 1–2 using only activities I actually named in my description."
+          </blockquote>
+        </div>
+      </details>
 
       <p class="glyph">—&nbsp;&nbsp;·&nbsp;&nbsp;—</p>
       <p style="text-align:center; margin-top:1rem; font-style:italic; color:var(--muted);">Which ground is your working week standing on... have you dared to look?</p>
@@ -322,6 +375,15 @@ Rules: be concrete to MY field, not generic knowledge-work platitudes. Where you
   </div>
 
   <!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+  <!-- Block · Used-it footer two-liner (SPEC-02) -->
+  <div data-lang="vi" class="used-note">
+    <p>Đã dùng thật rồi? → Quay lại <a href="./t0-archipelago.html">bản đồ</a> và <a href="./t0-archipelago.html#island-bien-thong">đánh dấu cột mốc này</a>.</p>
+    <p><a href="./t0-letter-from-the-archipelago.html">Một câu cảm nhận, nếu bạn muốn gửi →</a></p>
+  </div>
+  <div data-lang="en" class="used-note">
+    <p>Used it for real? → Return to the <a href="./t0-archipelago.html">map</a> and <a href="./t0-archipelago.html#island-bien-thong">mark this landmark</a>.</p>
+    <p><a href="./t0-letter-from-the-archipelago.html">One sentence, if you'd like to send one →</a></p>
+  </div>
 <div class="arch-mapback">
   <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
 </div>

@@ -158,6 +158,30 @@ blockquote p{margin-bottom:0;}
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 @media print{ body{background:#fff;} .lang-switch,.copybtn,.mapback{display:none;}
   .promptbox,.anatomy,.highlight,.callout{page-break-inside:avoid;} }
+
+/* Phase-2 additions */
+.prompt-box { background:#f6fafc; border:1px solid #cfdee6; border-left:3px solid #d99a44;
+  border-radius:0 10px 10px 0; padding:1.3rem 1.5rem; margin:1.4rem 0;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:17px; line-height:1.8; white-space:pre-wrap; }
+.prompt-copy { min-height:48px; border-radius:9px; background:#d99a44; color:#f6fafc;
+  border:1px solid #d99a44; font-weight:600; padding:.7rem 1.6rem; cursor:pointer;
+  font-family:'Candara','Segoe UI',sans-serif; font-size:16px; }
+.prompt-copy:hover { background:#b97a1f; }
+.friction-line { font-size:15px; letter-spacing:.3px; color:#b97a1f; margin-bottom:1rem; }
+details.deep { border:1px solid #cfdee6; border-radius:10px; background:#f6fafc;
+  padding:0; margin:1.2rem 0; }
+details.deep summary { cursor:pointer; padding:1rem 1.4rem; font-family:'Playfair Display',Georgia,serif;
+  font-size:19px; color:#22323e; list-style:none; }
+details.deep summary::before { content:"→ "; color:#d99a44; }
+details.deep[open] summary::before { content:"↗ "; }
+details.deep .deep-body { padding:0 1.4rem 1.2rem; }
+
+/* SPEC-01 page-local additions */
+.try-steps { font-size:15px; letter-spacing:.3px; color:var(--muted); margin:.2rem 0 1rem; }
+.used-note { text-align:center; color:#6b7d88; margin:2.6rem auto 0; }
+.used-note p { margin-bottom:.5rem; }
+.used-note a { color:#6b7d88; text-decoration:none; border-bottom:1px solid var(--hair); }
+.used-note a:hover { color:var(--amber-deep); border-color:var(--amber); }
 </style>
 </head>
 <body>
@@ -180,8 +204,9 @@ blockquote p{margin-bottom:0;}
       <span class="vi">Life Game · Đảo Tụ Quang · Bãi Cát · L1</span>
       <span class="en">Life Game · Isle of Gathered Light · The Beach — L1</span>
     </div>
+    <p class="friction-line"><span class="vi">Bài tập này giúp xử lý hay giảm nhẹ điều gì: đầu quá đầy để bắt đầu bất cứ việc gì.</span><span class="en">The friction here: a head too full to start anything.</span></p>
     <h1><span class="vi">Phân Loại Hai Phút</span><span class="en">Two-Minute Triage</span></h1>
-    <p class="sub vi">Mọi thứ đang chất trong đầu bạn được xếp vào đúng ba giỏ (<em>ngay · sau · bỏ</em>) chỉ trong khoảng hai phút. Ở đây chẳng cần lý thuyết ưu tiên hay ma trận, chỉ một đống lộn xộn hóa thành ba danh sách ngắn, nhìn thấy được.</p>
+    <p class="sub vi">Mọi thứ đang chất trong đầu bạn được xếp vào đúng ba giỏ (<em>làm ngay · để sau · bỏ luôn</em>) chỉ trong khoảng hai phút. Ở đây chẳng cần lý thuyết ưu tiên hay ma trận, chỉ một prompt để biến đống lộn xộn trong đầu bạn thành ba danh sách ngắn, giúp bạn nhìn tổng thể và bình tĩnh lại.</p>
     <p class="sub en">Everything piling up in your head gets sorted into exactly three bins — <em>now · later · drop</em> — in about two minutes. No prioritization theory, no matrix: just one undifferentiated pile turned into three short, visible lists.</p>
     <p class="backlink"><a href="./t0-archipelago.html"><span class="vi">⟳ Trở về hải đồ</span><span class="en">⟳ Back to the chart</span></a></p>
   </div>
@@ -189,39 +214,32 @@ blockquote p{margin-bottom:0;}
 
 <main class="wrap">
 
-<!-- ═══════════ 1 · WHEN TO USE ═══════════ -->
-<section>
-  <h2><span class="sec-mark">○</span><span class="vi">Khi nào dùng</span><span class="en">When to use</span></h2>
-  <ul class="uses">
-    <li><span class="vi">Đầu ngày, khi danh sách việc cần làm nghe như một mớ tiếng ồn.</span><span class="en">Start of day, when the to-do list feels like noise.</span></li>
-    <li><span class="vi">Ngay sau một cuộc họp hoặc một loạt tin nhắn vừa dồn thêm sáu việc cùng lúc.</span><span class="en">Right after a meeting or inbox dump that added six things at once.</span></li>
-    <li><span class="vi">Bất cứ lúc nào thấy "không biết bắt đầu từ đâu".</span><span class="en">Any moment of "I don't know where to start."</span></li>
-  </ul>
-</section>
-
+<!-- Block 2 · Try it now -->
 <!-- ═══════════ 2 · THE PROMPT ═══════════ -->
 <section>
   <h2><span class="sec-mark">→</span><span class="vi">Prompt: sao chép và dùng ngay</span><span class="en">The Prompt — copy and use at once</span></h2>
+
+  <p class="try-steps"><span class="vi">chép → dán vào AI của bạn → trả lời câu hỏi đầu tiên</span><span class="en">copy → paste into your AI → answer its first question</span></p>
 
   <div class="promptbox">
     <div class="pb-head">
       <span class="pb-label"><span class="vi">Prompt · Phân Loại Hai Phút</span><span class="en">Prompt · Two-Minute Triage</span></span>
       <button class="copybtn" onclick="copyText('prompt', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
     </div>
-<pre class="vi" id="prompt-vi">Bạn là một người bạn đồng hành phân loại hai phút. Việc của bạn: sắp xếp mọi thứ tôi sắp liệt kê vào đúng ba giỏ: NGAY, SAU, BỎ. Nhanh, không tranh luận.
+<pre class="vi" id="prompt-vi">Bạn là một "người bạn đồng hành phân loại hai phút". Việc của bạn: sắp xếp mọi thứ tôi sắp liệt kê vào đúng ba giỏ: LÀM NGAY, ĐỂ SAU, BỎ LUÔN. Nhanh, không cần giải thích hay tranh luận.
 
-Mọi thứ trên bàn tôi lúc này: [LIỆT KÊ HẾT: công việc, ý nghĩ dở dang, nghĩa vụ, tin nhắn chưa trả lời. Đừng sắp xếp trước, chỉ liệt kê ra.]
+Mọi thứ trong đầu tôi lúc này: [LIỆT KÊ HẾT: công việc, ý nghĩ dở dang, nghĩa vụ, tin nhắn chưa trả lời. Đừng sắp xếp trước, chỉ liệt kê ra.]
 
-Sắp xếp theo logic này:
-- NGAY: thật sự cần làm hôm nay hoặc ngày mai, và có tính thời hạn hoặc đang chặn một việc khác
-- SAU: có thật, nhưng không có hạn chót thành thật trong tuần này. Hãy cho mỗi việc một mốc "khi nào" tương đối (tuần này / tháng này / một ngày nào đó)
-- BỎ: không thật sự là việc của tôi, không còn quan trọng, hoặc chưa bao giờ có khả năng xảy ra. Nói thẳng, đừng giảm nhẹ
+Sắp xếp chúng theo logic này:
+- LÀM NGAY: thật sự cần làm hôm nay hoặc ngày mai, và có deadline hoặc nó đang chặn một việc khác
+- ĐỂ SAU: cũng cần làm thật, nhưng không ai ép tôi phải làm xong trong tuần này. Hãy cho mỗi việc một mốc "khi nào" tương đối (tuần này / tháng này / một ngày nào đó)
+- BỎ LUÔN: không thật sự là việc của tôi, không còn quan trọng, hoặc chưa bao giờ có khả năng xảy ra. Bạn nói thẳng đi, đừng giảm nhẹ
 
 Quy tắc:
 - Mỗi việc trong danh sách của tôi chỉ nằm trong đúng một giỏ. Đừng bịa việc mới, đừng gộp hai việc làm một
-- Giỏ NGAY tối đa 3 việc. Nếu có nhiều hơn đủ điều kiện, cho tôi biết những việc nào đang cạnh tranh nhau và hỏi tôi chọn
-- Với mỗi việc BỎ, cho một lý do thật vì sao an toàn để buông
-- Nếu việc nào tôi liệt kê không rõ ràng hoặc khó hiểu, hỏi lại tôi một câu cụ thể về việc đó trước khi sắp xếp. Đừng đoán và đừng bỏ qua trong im lặng
+- Giỏ LÀM NGAY chỉ nên có tối đa 3 việc. Nếu có nhiều hơn số này, cho tôi biết những việc nào đang cạnh tranh nhau và hỏi tôi chọn.
+- Với mỗi việc BỎ LUÔN, cho một lý do giúp tôi cảm thấy an toàn để buông.
+- Nếu việc nào tôi liệt kê không rõ ràng hoặc khó hiểu, hỏi lại tôi một câu cụ thể về việc đó trước khi sắp xếp. Đừng đoán mò, cũng đừng bỏ qua trong im lặng
 - Trả lời bằng ngôn ngữ tôi đã viết</pre>
 <pre class="en" id="prompt-en">You are a two-minute triage partner. Your job: sort everything I'm about to list into exactly three bins — NOW, LATER, DROP — fast, no debate.
 
@@ -240,24 +258,42 @@ Rules:
 - Respond in the language I wrote in</pre>
   </div>
 
-  <p style="color:var(--muted); font-size:.9em;"><span class="vi">Dán vào bất kỳ AI chat nào (ChatGPT, Claude, hay Gemini) rồi trút hết mọi thứ vào phần trong ngoặc vuông. Càng lộn xộn càng tốt.</span><span class="en">Paste into any AI chat — ChatGPT, Claude, or Gemini — then dump everything into the bracketed part. The messier the better.</span></p>
+  <p style="color:var(--muted); font-size:.9em;"><span class="vi">Dán vào bất kỳ AI chat nào (ChatGPT, Claude, hay Gemini) rồi trút hết mọi thứ đang làm rối bạn vào phần trong ngoặc vuông. Lộn xộn cũng không sao.</span><span class="en">Paste into any AI chat — ChatGPT, Claude, or Gemini — then dump everything into the bracketed part. The messier the better.</span></p>
 </section>
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
 
+<!-- Block 3 · One tiny example of the output -->
+<!-- TODO-YEN: example needed -->
+
+<!-- Block 4 · When to use (moved here from top) -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Khi nào dùng prompt này</span><span class="en">When to use</span></h2>
+  <ul class="uses">
+    <li><span class="vi">Đầu ngày, khi danh sách việc cần làm trông như một mớ hỗn độn.</span><span class="en">Start of day, when the to-do list feels like noise.</span></li>
+    <li><span class="vi">Ngay sau một cuộc họp hoặc một loạt tin nhắn, tự nhiên bạn thấy mình vừa bị dồn thêm năm sáu việc cùng lúc, bạn phát hoảng.</span><span class="en">Right after a meeting or inbox dump that added six things at once.</span></li>
+    <li><span class="vi">Bất cứ lúc nào thấy "không biết bắt đầu từ đâu".</span><span class="en">Any moment of "I don't know where to start."</span></li>
+  </ul>
+</section>
+
+<!-- Block 5 · Understand it (collapsed) -->
+<details class="deep">
+  <summary><span class="vi">Hiểu sâu hơn</span><span class="en">Understand it</span></summary>
+  <div class="deep-body">
+
 <!-- ═══════════ 3 · ANATOMY ═══════════ -->
 <section>
-  <h2><span class="sec-mark">↗</span><span class="vi">Giải phẫu: vì sao prompt này được thiết kế như vậy</span><span class="en">Anatomy — why this prompt is designed the way it is</span></h2>
+  <h2><span class="sec-mark">↗</span><span class="vi">"Giải phẫu": vì sao prompt này được thiết kế như vậy</span><span class="en">Anatomy — why this prompt is designed the way it is</span></h2>
 
-  <p class="vi">Cùng một prompt, giờ được mở ra như một bản vẽ. Sáu bộ phận dưới đây xuất hiện trong hầu hết mọi prompt tốt, và mỗi bộ phận mang một quyết định thiết kế.</p>
+  <p class="vi">Prompt vừa được sử dụng giờ được mở ra như một bản vẽ. Sáu bộ phận dưới đây xuất hiện trong hầu hết mọi prompt tốt, và mỗi bộ phận được quyết định thiết kế như thế là có lý do.</p>
   <p class="en">The same prompt, now opened up like a blueprint. The six parts below appear in almost every good prompt — and each carries a design decision.</p>
 
-  <div class="anatomy vi"><span class="mk">1</span>Bạn là một người bạn đồng hành phân loại hai phút. <span class="mk">2</span>Việc của bạn: sắp xếp mọi thứ tôi sắp liệt kê vào đúng ba giỏ: NGAY, SAU, BỎ. Nhanh, không tranh luận.
+  <div class="anatomy vi"><span class="mk">1</span>Bạn là một người bạn đồng hành phân loại hai phút. <span class="mk">2</span>Việc của bạn: sắp xếp mọi thứ tôi sắp liệt kê vào đúng ba giỏ: LÀM NGAY, ĐỂ SAU, BỎ LUÔN. Nhanh, không tranh luận.
 
-<span class="mk">3</span>Mọi thứ trên bàn tôi lúc này: [LIỆT KÊ HẾT… Đừng sắp xếp trước, chỉ liệt kê ra.]
+<span class="mk">3</span>Mọi thứ trong đầu tôi lúc này: [LIỆT KÊ HẾT… Đừng sắp xếp trước, chỉ liệt kê ra.]
 
 <span class="mk">4</span>Sắp xếp theo logic này:
-- NGAY: … có tính thời hạn hoặc đang chặn một việc khác
+- NGAY: … có deadline hoặc đang chặn một việc khác
 - SAU: … cho mỗi việc một mốc "khi nào" tương đối
 - BỎ: … nói thẳng, đừng giảm nhẹ
 
@@ -287,32 +323,32 @@ Rules:
   <div class="anotes">
     <div class="anote"><span class="mk">1</span><div>
       <h3><span class="vi">Dòng vai</span><span class="en">The role line</span></h3>
-      <p class="vi">"Người bạn đồng hành phân loại <em>hai phút</em>": con số cài luôn tốc độ vào danh tính. Vai không chỉ nói AI <em>là ai</em>, mà còn nói nó làm việc <em>nhanh cỡ nào</em>. Một cái tên khéo mang theo nhịp độ.</p>
+      <p class="vi">"Người bạn đồng hành phân loại <em>hai phút</em>": con số "hai phút" cài luôn tốc độ vào. Vai trò này không chỉ nói AI <em>là ai</em>, mà còn nói nó làm việc <em>nhanh cỡ nào</em>. Một cái tên được đặt khéo cho chúng ta cảm nhận ngay nhịp độ / tốc độ. Khi bạn đang vội, bạn sẽ nhớ đến công cụ nào cho cảm giác là nó rất nhanh.</p>
       <p class="en">"A <em>two-minute</em> triage partner" — the number builds speed right into the identity. The role says not only <em>who</em> the AI is, but <em>how fast</em> it works. A well-chosen name carries a tempo.</p>
     </div></div>
     <div class="anote"><span class="mk">2</span><div>
       <h3><span class="vi">Việc-trong-một-câu</span><span class="en">The job-in-one-sentence</span></h3>
-      <p class="vi">"Đúng ba giỏ. Nhanh, không tranh luận." Câu này khóa cả cấu trúc đầu ra (ba giỏ) lẫn thái độ (không tranh luận) ngay từ đầu. Điều quan trọng nhất được đặt ở nơi AI đọc kỹ nhất.</p>
+      <p class="vi">"Đúng ba giỏ. Nhanh, không tranh luận." Câu này khóa cả cấu trúc đầu ra (ba giỏ) lẫn thái độ (không tranh luận) ngay từ đầu. Điều quan trọng nhất được đặt ngay những dòng đầu, là nơi AI đọc kỹ nhất.</p>
       <p class="en">"Exactly three bins — fast, no debate." This sentence locks both the output structure (three bins) and the stance (no debate) at the very start. What matters most sits where the AI reads most closely.</p>
     </div></div>
     <div class="anote"><span class="mk">3</span><div>
       <h3><span class="vi">Ô nhập liệu</span><span class="en">The input slot</span></h3>
-      <p class="vi">Ngoặc vuông ở đây làm một việc khác thường: nó bảo bạn <em>đừng</em> sắp xếp trước. Ô nhập tốt định hình cả hành vi của người dùng. Ở đây, nó cho phép bạn lộn xộn, vì phân loại là việc của AI, không phải của bạn.</p>
+      <p class="vi">Ngoặc vuông ở đây làm một việc khác thường: nó trông như một ngăn kéo nay một cái rổ vuông, bảo bạn <em>đừng</em> sắp xếp trước. Ô nhập tốt định hình cả hành vi của người dùng. Ở đây, nó cho phép bạn lộn xộn, vì phân loại là việc của AI, không phải của bạn.</p>
       <p class="en">The brackets here do something unusual: they tell you <em>not</em> to organize first. A good input slot shapes the user's behavior too — here, it gives you permission to be messy, because sorting is the AI's job, not yours.</p>
     </div></div>
     <div class="anote"><span class="mk">4</span><div>
       <h3><span class="vi">Logic phân loại</span><span class="en">The sorting logic</span></h3>
-      <p class="vi">Đây là "bộ não" của prompt: ba định nghĩa sắc, mỗi giỏ một tiêu chí kiểm được. Chỗ tinh tế nằm ở giỏ BỎ: nó không chỉ phân loại, nó đòi một lý do thật. Prompt tốt biến một thao tác máy móc thành một khoảnh khắc thành thật.</p>
+      <p class="vi">Đây là "bộ não" của prompt: ba định nghĩa sắc, mỗi giỏ một tiêu chí kiểm tra được. Chỗ tinh tế nằm ở giỏ BỎ LUÔN: nó không chỉ phân loại, nó còn giúp bạn có một lý do. Prompt tốt biến một thao tác máy móc thành một khoảnh khắc bạn thành thật.</p>
       <p class="en">This is the prompt's "brain": three sharp definitions, each bin a testable criterion. The subtlety is in the DROP bin — it doesn't just sort, it demands an honest reason. A good prompt turns a mechanical operation into a moment of honesty.</p>
     </div></div>
     <div class="anote"><span class="mk">5</span><div>
       <h3><span class="vi">Khối quy tắc</span><span class="en">The rules block</span></h3>
-      <p class="vi">Nơi phán đoán của người thiết kế sống. Trần "tối đa 3 việc ở NGAY" là quy tắc quan trọng nhất: nó chặn đúng thất bại kinh điển của mọi danh sách ưu tiên: khi mọi thứ đều khẩn cấp thì chẳng gì khẩn cấp cả. Giới hạn cứng buộc sự lựa chọn thật diễn ra.</p>
+      <p class="vi">Người thiết kế của prompt này, một life coach, cho rằng trần "tối đa 3 việc ở LÀM NGAY" là quy tắc quan trọng nhất: nó chặn đúng thất bại kinh điển của mọi danh sách ưu tiên: khi mọi thứ đều khẩn cấp thì chẳng gì khẩn cấp cả. Giới hạn buộc chúng ta lựa chọn, và điều gì quan trọng thì sẽ trồi lên.</p>
       <p class="en">Where the designer's judgment lives. The "NOW gets no more than 3" ceiling is the most important rule: it blocks the classic failure of every priority list — when everything is urgent, nothing is. A hard limit forces a real choice to happen.</p>
     </div></div>
     <div class="anote"><span class="mk">6</span><div>
       <h3><span class="vi">Lan can an toàn</span><span class="en">The guardrails</span></h3>
-      <p class="vi">Quy tắc cuối xử lý những chỗ dễ trượt: việc mơ hồ (hỏi lại, đừng đoán) và ngôn ngữ. "Đừng bỏ qua trong im lặng" là lan can tinh tế: nó chặn kiểu thất bại thầm lặng khi AI lặng lẽ đánh rơi một việc khó xếp.</p>
+      <p class="vi">Quy tắc cuối xử lý những chỗ dễ khiến công cụ này thiếu hiệu quả: bạn mô tả việc quá mơ hồ (dặn AI hỏi lại, đừng đoán). "Đừng bỏ qua trong im lặng" là giới hạn tinh tế: nó chặn kiểu thất bại thầm lặng khi AI lặng lẽ lờ đi một việc nó cảm thấy khó xếp vào đâu.</p>
       <p class="en">The last rule handles the slippery spots: ambiguous items (ask, don't guess) and language. "Don't skip it silently" is a subtle guardrail — it blocks the quiet failure where an AI just drops a hard-to-sort item without telling you.</p>
     </div></div>
   </div>
@@ -325,36 +361,28 @@ Rules:
   <h2><span class="sec-mark">↗</span><span class="vi">Ghi chú thiết kế: ba lựa chọn tinh tế của riêng công cụ này</span><span class="en">Design notes — three fine-grained choices unique to this tool</span></h2>
 
   <ul class="dnotes">
-    <li><span class="vi"><strong>Vì sao đúng ba giỏ, không phải bốn hay năm.</strong> Ba là con số một hơi thở nắm trọn. Ma trận Eisenhower có bốn ô và cần dừng lại suy nghĩ; bộ ba ngay-sau-bỏ chạy nhanh hơn cả sự do dự. Ở một công cụ hai phút, tốc độ chính là tính năng, và tốc độ ấy đến từ sự tối giản.</span><span class="en"><strong>Why exactly three bins, not four or five.</strong> Three is the number one breath can hold. The Eisenhower matrix has four quadrants and demands a pause to think; the now-later-drop triad runs faster than hesitation. In a two-minute tool, speed is the feature — and speed comes from fewness.</span></li>
-    <li><span class="vi"><strong>Vì sao giỏ BỎ đòi một lý do thật.</strong> Buông một việc mà không nói thành lời thì nó cứ lởn vởn quay lại. Một câu trung thực, "việc này chưa bao giờ là của bạn", khép lại vòng lặp trong đầu. Giỏ BỎ không phải chỗ vứt rác; nó là nghi thức cho phép mình thôi gánh.</span><span class="en"><strong>Why the DROP bin demands a real reason.</strong> Letting something go without naming why leaves it circling back. One honest line — "this was never yours to carry" — closes the loop in your head. The DROP bin isn't a trash chute; it's a small ritual of permission to stop carrying.</span></li>
-    <li><span class="vi"><strong>Vì sao trần 3 việc lại hỏi thay vì tự cắt.</strong> Khi có quá nhiều việc đòi vào NGAY, prompt không tự chọn hộ, nó trả câu hỏi phân định lại cho bạn. Quyền quyết điều gì thật sự quan trọng ở lại với bạn; AI chỉ ép khoảnh khắc lựa chọn phải xảy ra, thay vì để bạn né nó.</span><span class="en"><strong>Why the 3-item ceiling asks rather than cuts.</strong> When too many things demand NOW, the prompt doesn't choose for you — it hands the tie-break question back. The authority over what truly matters stays with you; the AI only forces the moment of choice to happen, rather than letting you dodge it.</span></li>
+    <li><span class="vi"><strong>Vì sao đúng ba giỏ, không phải bốn hay năm.</strong> Ba là con số sẽ khiến bạn lướt được nhanh, ít thấy mệt. Ma trận Eisenhower có bốn ô và cần bạn dừng lại suy nghĩ; bộ ba làm ngay-để sau-bỏ luôn sẽ chạy nhanh hơn, không khiến bạn do dự. Ở một công cụ hai phút, tốc độ chính là tính năng, và tốc độ ấy đến từ sự tối giản.</span><span class="en"><strong>Why exactly three bins, not four or five.</strong> Three is the number one breath can hold. The Eisenhower matrix has four quadrants and demands a pause to think; the now-later-drop triad runs faster than hesitation. In a two-minute tool, speed is the feature — and speed comes from fewness.</span></li>
+    <li><span class="vi"><strong>Vì sao giỏ BỎ LUÔN đòi một lý do thật.</strong> Buông một việc mà không nói rõ vì sao thì nó cứ lởn vởn quay lại trong đầu bạn, bạn sẽ nặng đầu tiếp. Một câu trung thực, "việc này chưa bao giờ là của bạn, sao lại gánh việc của người ta làm gì", khép lại vòng lặp trong đầu bạn. Giỏ BỎ LUÔN không phải chỗ vứt rác; nó là nghi thức cho phép bạn thôi làm "con lừa ưa nặng".</span><span class="en"><strong>Why the DROP bin demands a real reason.</strong> Letting something go without naming why leaves it circling back. One honest line — "this was never yours to carry" — closes the loop in your head. The DROP bin isn't a trash chute; it's a small ritual of permission to stop carrying.</span></li>
+    <li><span class="vi"><strong>Vì sao trần 3 việc lại hỏi lại bạn, thay vì AI tự cắt bỏ.</strong> Khi có quá nhiều việc đòi vào NGAY, prompt không tự chọn giùm bạn, nó đưa câu hỏi lại để bạn tự quyết. Quyền tự quyết điều gì thật sự quan trọng sẽ luôn của bạn; AI chỉ ép khoảnh khắc lựa chọn phải xảy ra, thay vì để bạn né tránh nó.</span><span class="en"><strong>Why the 3-item ceiling asks rather than cuts.</strong> When too many things demand NOW, the prompt doesn't choose for you — it hands the tie-break question back. The authority over what truly matters stays with you; the AI only forces the moment of choice to happen, rather than letting you dodge it.</span></li>
   </ul>
 </section>
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
 
-<!-- ═══════════ 5 · REPAIR LINE ═══════════ -->
-<section>
-  <h2><span class="sec-mark">⟳</span><span class="vi">Bánh lái: khi đầu ra bị trôi</span><span class="en">The rudder — when output drifts</span></h2>
-  <p class="vi">Prompt nào cũng có lúc trôi. Với công cụ này, kiểu trôi thường gặp nhất: giỏ NGAY phình ra quá ba việc. Khi đó, gửi đúng một câu:</p>
-  <p class="en">Every prompt drifts sometimes. With this tool, the most common drift: the NOW bin swells past three items. When it does, send exactly one line:</p>
-
-  <div class="promptbox">
-    <div class="pb-head">
-      <span class="pb-label"><span class="vi">Câu sửa</span><span class="en">Repair line</span></span>
-      <button class="copybtn" onclick="copyText('repair', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
-    </div>
-<pre class="vi" id="repair-vi">Nhiều quá ở NGAY: hãy hỏi tôi câu phân định thay vì tự quyết.</pre>
-<pre class="en" id="repair-en">Too many in NOW — ask me the tie-break question instead of deciding for me.</pre>
   </div>
-</section>
+</details>
+
+<!-- Block 6 · Make it yours (collapsed) -->
+<details class="deep">
+  <summary><span class="vi">Biến nó thành của bạn</span><span class="en">Make it yours</span></summary>
+  <div class="deep-body">
 
 <!-- ═══════════ 6 · VARIATIONS ═══════════ -->
 <section>
   <h2><span class="sec-mark">→</span><span class="vi">Biến thể</span><span class="en">Variations</span></h2>
   <ul class="vars">
-    <li><span class="vi"><strong>Bản buổi tối:</strong> đổi "lúc này" thành "trước ngày mai", vẫn cùng logic, thêm khung cuối ngày để dọn đầu trước khi ngủ.</span><span class="en"><strong>Evening version:</strong> swap "right now" for "before tomorrow" — same logic, an end-of-day frame to clear the head before sleep.</span></li>
-    <li><span class="vi"><strong>Bản nhóm:</strong> "bàn của tôi" thành "bàn của cả nhóm tuần này", NGAY tối đa một việc mỗi người.</span><span class="en"><strong>Team version:</strong> "my plate" becomes "our team's plate this week," NOW capped at one item per person.</span></li>
+    <li><span class="vi"><strong>Bản buổi tối:</strong> đổi "lúc này" thành "trước ngày mai", vẫn cùng logic, thêm khung "cuối ngày" để bạn dọn dẹp đầu óc trước khi ngủ.</span><span class="en"><strong>Evening version:</strong> swap "right now" for "before tomorrow" — same logic, an end-of-day frame to clear the head before sleep.</span></li>
+    <li><span class="vi"><strong>Phiên bản nhóm:</strong> "trong đầu của tôi" thành "trong đầu của cả nhóm tuần này", LÀM NGAY tối đa một việc mỗi người.</span><span class="en"><strong>Team version:</strong> "my plate" becomes "our team's plate this week," NOW capped at one item per person.</span></li>
   </ul>
 </section>
 
@@ -364,7 +392,7 @@ Rules:
 <section>
   <h2><span class="sec-mark">↗</span><span class="vi">Xắn tay áo vào tự tạo</span><span class="en">Roll up your sleeves — build your own</span></h2>
 
-  <p class="vi">Bạn vừa đọc bản vẽ, giờ đến lượt bạn cầm bút. Sáu bộ phận trong phần giải phẫu ghép lại thành một bộ khung dùng được cho <em>bất kỳ</em> việc phân loại nhanh nào bạn cần:</p>
+  <p class="vi">Bạn vừa đọc bản vẽ thiết kế, biết vì sao prompt nên được viết như vậy. Giờ đến lượt bạn múa bàn phím và thiết kế. Sáu bộ phận trong phần giải phẫu ghép lại thành một bộ khung dùng được cho <em>bất kỳ</em> việc phân loại nhanh nào bạn cần:</p>
   <p class="en">You have read the blueprint — now the pen is yours. The six parts from the anatomy assemble into a frame that works for <em>any</em> fast-sorting job you need:</p>
 
   <div class="promptbox">
@@ -413,14 +441,14 @@ Rules:
 Các email của tôi: [DÁN TIÊU ĐỀ VÀ DÒNG ĐẦU, đừng sắp xếp trước]
 
 Xếp theo logic này:
-- TRẢ LỜI: chỉ mình tôi trả lời được, và có hệ quả nếu chậm
-- GIAO ĐI: người khác làm tốt hơn hoặc đúng vai hơn, ghi rõ giao cho ai
-- LƯU TRỮ: không cần hành động, nói thẳng vì sao an toàn để cất đi
+- TRẢ LỜI: chỉ mình tôi trả lời được, và có hệ quả nếu trả lời chậm
+- GIAO ĐI: người khác làm tốt hơn hoặc đúng vai hơn, gợi ý rõ giao cho ai
+- LƯU TRỮ: không cần hành động, nói thẳng vì sao an toàn để tôi nhấn Lưu trữ
 
 Quy tắc:
 - Mỗi email chỉ vào một giỏ; đừng bịa email không có.
 - Giỏ TRẢ LỜI tối đa 5 email. Nếu nhiều hơn, hỏi tôi cái nào gấp nhất.
-- Email nào mơ hồ về mức khẩn, hỏi lại tôi, đừng đoán.
+- Email nào mơ hồ về mức khẩn cấp, hỏi lại tôi, đừng đoán mò.
 - Trả lời bằng ngôn ngữ tôi đã viết.</pre>
 <pre class="en" id="example-en">You are a three-minute inbox sorter. Your job: sort the emails I paste into exactly three bins — REPLY · HAND OFF · ARCHIVE — fast, no debate.
 
@@ -449,9 +477,42 @@ Rules:
   </div>
 </section>
 
+  </div>
+</details>
+
+<!-- Block 7 · The rudder (collapsed) -->
+<details class="deep">
+  <summary><span class="vi">Bánh lái</span><span class="en">The rudder</span></summary>
+  <div class="deep-body">
+
+<!-- ═══════════ REPAIR LINE (moved from section 5) ═══════════ -->
+<section>
+  <h2><span class="sec-mark">⟳</span><span class="vi">Bánh lái: khi đầu ra bị trôi</span><span class="en">The rudder — when output drifts</span></h2>
+  <p class="vi">Prompt nào cũng có lúc trôi. Với công cụ này, kiểu trôi thường gặp nhất: giỏ NGAY phình ra quá ba việc. Khi đó, gửi đúng một câu:</p>
+  <p class="en">Every prompt drifts sometimes. With this tool, the most common drift: the NOW bin swells past three items. When it does, send exactly one line:</p>
+
+  <div class="promptbox">
+    <div class="pb-head">
+      <span class="pb-label"><span class="vi">Câu sửa</span><span class="en">Repair line</span></span>
+      <button class="copybtn" onclick="copyText('repair', this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+<pre class="vi" id="repair-vi">Nhiều quá ở NGAY: hãy hỏi tôi câu phân định thay vì tự quyết.</pre>
+<pre class="en" id="repair-en">Too many in NOW — ask me the tie-break question instead of deciding for me.</pre>
+  </div>
+</section>
+
+  </div>
+</details>
+
 </main>
 
 <!-- ═══════ TRỞ VỀ HẢI ĐỒ · standard block ═══════ -->
+<!-- Block · Used-it footer two-liner (SPEC-01 Step 2) -->
+<div class="wrap used-note">
+  <p><span class="vi">Đã dùng thật rồi? → Quay lại <a href="./t0-archipelago.html">bản đồ</a> và <a href="./t0-archipelago.html#island-tu-quang">đánh dấu cột mốc này</a>.</span><span class="en">Used it for real? → Return to the <a href="./t0-archipelago.html">map</a> and <a href="./t0-archipelago.html#island-tu-quang">mark this landmark</a>.</span></p>
+  <p><span class="vi"><a href="./t0-letter-from-the-archipelago.html">Một câu cảm nhận, nếu bạn muốn chia sẻ bây giờ →</a></span><span class="en"><a href="./t0-letter-from-the-archipelago.html">One sentence, if you'd like to send one →</a></span></p>
+</div>
+
 <div class="arch-mapback">
   <a href="./t0-archipelago.html">⟳&nbsp;&nbsp;Trở về hải đồ&nbsp;·&nbsp;Back to the chart</a>
 </div>
@@ -529,6 +590,22 @@ function copyText(id, btn){
     document.body.removeChild(ta);
   }
 }
+
+/* Phase-2 · shared .prompt-copy handler (CLAUDE.md), wired to this page's data-lang mechanism.
+   Dormant on this page: the main prompt keeps the existing bilingual .promptbox/copyText().
+   Live the moment any .prompt-box with paired #{target}-vi / #{target}-en elements is added. */
+document.querySelectorAll('.prompt-copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var lang = document.documentElement.getAttribute('data-lang');
+    var t = document.getElementById(btn.dataset.copytarget + '-' + lang);
+    if(!t) return;
+    navigator.clipboard.writeText(t.textContent.trim()).then(function(){
+      var old = btn.innerHTML;
+      btn.innerHTML = (lang === 'en') ? (btn.dataset.doneEn || 'Copied ✓') : (btn.dataset.doneVi || 'Đã chép ✓');
+      setTimeout(function(){ btn.innerHTML = old; }, 2000);
+    });
+  });
+});
 </script>
 
 </body>
