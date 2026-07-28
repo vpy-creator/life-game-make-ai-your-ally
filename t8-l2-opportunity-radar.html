@@ -179,6 +179,18 @@ html[data-lang="en"] .vi{display:none!important;}
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 @media print{ body{background:#fff;} .lang-switch,.copybtn,.mapback{display:none;}
   .promptbox,.anatomy,.highlight,.callout{page-break-inside:avoid;} }
+
+/* Phase-2 additions */
+.friction-line { font-size:15px; letter-spacing:.3px; color:#b97a1f; margin:0 0 1.1rem; }
+details.deep { border:1px solid #cfdee6; border-radius:10px; background:#f6fafc;
+  padding:0; margin:1.2rem 0; }
+details.deep summary { cursor:pointer; padding:1rem 1.4rem; font-family:'Playfair Display',Georgia,serif;
+  font-size:19px; color:#22323e; list-style:none; }
+details.deep summary::-webkit-details-marker { display:none; }
+details.deep summary::before { content:"→ "; color:#d99a44; }
+details.deep[open] summary::before { content:"↗ "; }
+details.deep .deep-body { padding:0 1.4rem 1.2rem; }
+details.deep .deep-body > section:first-child { padding-top:6px; }
 </style>
 </head>
 <body>
@@ -198,6 +210,7 @@ html[data-lang="en"] .vi{display:none!important;}
       <span class="vi">Life Game · Đảo Biến Thông · Đường Mòn · L2</span>
       <span class="en">Life Game · Isle of the Turning Wind · The Trail — L2</span>
     </div>
+    <p class="friction-line"><span class="vi"><!-- TODO-YEN: review VI -->Mỗi ngày cơ hội lướt ngang bạn dưới lớp áo bình thường, và bạn không chắc cái nào thật cho riêng mình → dán vào, nhận một phán quyết trung thực đúng vị thế của bạn, kèm nước đi một bước nếu có.</span><span class="en">Every day opportunities scroll past disguised as ordinary things, and you can't tell which one is real for you specifically → paste it in, get an honest verdict fitted to your actual position, with a one-step move if there is one.</span></p>
     <h1><span class="vi">Ra-đa Cơ Hội</span><span class="en">Opportunity Radar</span></h1>
     <p class="sub vi">Một trợ lý biết rõ vị thế thật của bạn, và đọc bất cứ thứ gì bạn dán vào chỉ để trả lời một câu: <em>ở đây có khe hở thật nào cho tôi không, và nước đi một-bước là gì?</em> Nó biến lướt-thụ-động thành quét-chủ-động.</p>
     <p class="sub en">An assistant that knows your real position — and reads anything you paste to answer one question: <em>is there a real opening here for me, and what is the one-step move?</em> It converts passive scrolling into active scanning.</p>
@@ -355,6 +368,26 @@ RULES
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
 
+<!-- ═══════════ WHAT IT GIVES BACK ═══════════ -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Nó trả về gì cho bạn</span><span class="en">What it gives back</span></h2>
+  <div class="highlight">
+    <h3><span class="vi">Ví dụ · một lần đọc ra-đa</span><span class="en">Example · one radar reading</span></h3>
+    <p class="vi" style="font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px;line-height:1.9;white-space:pre-wrap;margin-bottom:0;"><!-- TODO-YEN: review VI -->📡 PHÁN QUYẾT — TÍN HIỆU YẾU
+VÌ SAO — Vị trí này cần đúng kỹ năng bạn có, nhưng công ty ở xa và bạn đã nói muốn giảm đi lại.
+YÊU CẦU ẨN — Sẵn sàng làm việc bán thời gian tại chỗ trong 3 tháng đầu, dù tin không ghi rõ.
+NƯỚC ĐI MỘT BƯỚC — Nhắn hỏi người đăng tin: "Vị trí này có thể làm từ xa hoàn toàn không?"
+HẠN — Tin đăng còn 5 ngày.</p>
+    <p class="en" style="font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px;line-height:1.9;white-space:pre-wrap;margin-bottom:0;">📡 VERDICT — WEAK SIGNAL
+WHY — This role matches your actual skills, but the company is remote-unfriendly and you said you're moving away from travel.
+THE HIDDEN ASK — Being available for part-time on-site work in the first 3 months, though the posting doesn't say so.
+ONE-STEP MOVE — Message the poster: "Is this role fully remote-eligible?"
+EXPIRY — Posting closes in 5 days.</p>
+  </div>
+</section>
+
+<details class="deep"><summary><span class="vi">Hiểu sâu hơn</span><span class="en">Understand it</span></summary><div class="deep-body">
+
 <!-- ═══════════ 5 · ANATOMY ═══════════ -->
 <section>
   <h2><span class="sec-mark">↗</span><span class="vi">Giải phẫu một trợ lý · vì sao từng khối tồn tại</span><span class="en">Anatomy of an assistant — why each block exists</span></h2>
@@ -445,7 +478,11 @@ WHY · THE HIDDEN ASK · ONE-STEP MOVE · EXPIRY
   </ul>
 </section>
 
+</div></details>
+
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<details class="deep"><summary><span class="vi">Bánh lái</span><span class="en">The rudder</span></summary><div class="deep-body">
 
 <!-- ═══════════ 7 · TEST YOUR ASSISTANT ═══════════ -->
 <section>
@@ -461,7 +498,11 @@ WHY · THE HIDDEN ASK · ONE-STEP MOVE · EXPIRY
   </ul>
 </section>
 
+</div></details>
+
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<details class="deep"><summary><span class="vi">Biến nó thành của bạn</span><span class="en">Make it yours</span></summary><div class="deep-body">
 
 <!-- ═══════════ 8 · BUILD YOUR OWN ═══════════ -->
 <section>
@@ -577,6 +618,8 @@ Match my language. Keep output under 150 words.</pre>
     </div>
   </div>
 </section>
+
+</div></details>
 
 </main>
 
