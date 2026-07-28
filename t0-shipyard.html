@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xưởng Đóng Tàu · The Shipyard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink-deep:#22323e;--ink:#33454f;--muted:#6b7d88;--amber:#d99a44;--amber-deep:#b97a1f;
+--amber-pale:#f7ead4;--rust:#b56a4a;--powder:#eaf1f6;--powder-pale:#f6fafc;--mist:#e1ecf1;--hair:#cfdee6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html[data-lang="vi"] .en{display:none!important;}
+html[data-lang="en"] .vi{display:none!important;}
+body{font-family:'Candara','Segoe UI',sans-serif;background:var(--powder);color:var(--ink);
+font-size:17px;line-height:1.85;letter-spacing:.3px;}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px;line-height:1.35;
+color:var(--ink-deep);font-feature-settings:"ss01" on;font-weight:700;}
+h1{font-size:31px;}h2{font-size:22px;}h3{font-size:18px;}
+p{margin:.7rem 0;}
+strong{color:var(--ink-deep);}
+.wrap{max-width:900px;margin:0 auto;padding:1.4rem 1.2rem 3rem;}
+/* language row */
+.langrow{display:flex;gap:6px;justify-content:flex-end;align-items:center;font-size:14px;
+color:var(--muted);margin-bottom:1.2rem;}
+.langrow button{font-family:'Candara','Segoe UI',sans-serif;min-height:40px;min-width:40px;
+padding:.3rem .7rem;border:1px solid var(--hair);border-radius:8px;background:var(--powder-pale);
+color:var(--muted);cursor:pointer;font-size:14px;text-transform:uppercase;letter-spacing:1px;}
+.langrow button.active{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+/* cover */
+.cover{text-align:center;padding:1rem 0 1.4rem;}
+.eyebrow{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;
+color:var(--amber-deep);margin-bottom:1rem;}
+.glyph{font-size:18px;color:var(--amber);letter-spacing:10px;text-align:center;margin:1.2rem 0;}
+.subtitle{font-size:18px;font-style:italic;color:var(--ink);max-width:34rem;margin:.6rem auto 0;}
+/* captain reframe */
+.reframe{background:var(--amber-pale);border:1px solid var(--hair);border-radius:12px;
+padding:1.3rem 1.5rem;margin:1.6rem 0 2.2rem;font-size:17.5px;line-height:1.9;}
+/* timeline */
+.timeline{margin:1.4rem 0;}
+.step{position:relative;padding:0 0 1.6rem 3.4rem;}
+.badge{position:absolute;left:0;top:0;width:2.4rem;height:2.4rem;border-radius:50%;
+border:1.5px solid var(--amber);background:var(--powder-pale);color:var(--amber-deep);
+font-family:'Playfair Display',serif;font-weight:700;font-size:18px;
+display:flex;align-items:center;justify-content:center;z-index:1;}
+.step:not(:last-child)::before{content:"";position:absolute;left:1.2rem;top:2.4rem;bottom:0;
+width:1px;background:var(--hair);}
+.step h2{margin-bottom:.2rem;padding-top:.15rem;}
+.beat{font-size:16.5px;color:var(--ink);margin:.4rem 0 .7rem;}
+.caption{font-size:14.5px;color:var(--rust);font-style:italic;margin:.2rem 0 .6rem;}
+.reassure{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;
+padding:.85rem 1.1rem;margin:.6rem 0;font-size:15.5px;}
+/* details */
+details.deep{border:1px solid var(--hair);border-radius:10px;background:var(--powder-pale);
+padding:0;margin:.7rem 0 .2rem;}
+details.deep summary{cursor:pointer;min-height:44px;display:flex;align-items:center;
+padding:.7rem 1.1rem;font-family:'Playfair Display',Georgia,serif;font-size:16px;
+color:var(--ink-deep);list-style:none;}
+details.deep summary::-webkit-details-marker{display:none;}
+details.deep summary::before{content:"→ ";color:var(--amber);margin-right:.4rem;}
+details.deep[open] summary::before{content:"↗ ";}
+details.deep .deep-body{padding:.2rem 1.1rem 1.1rem;font-size:15.5px;line-height:1.85;}
+details.deep .deep-body ul{margin:.5rem 0 .5rem 0;padding-left:1.1rem;}
+details.deep .deep-body li{margin:.35rem 0;}
+details.deep .deep-body ol{margin:.5rem 0 .6rem 1.1rem;}
+.gloss{color:var(--muted);font-size:14.5px;}
+/* mock chat */
+.chat{background:var(--powder-pale);border:1px solid var(--hair);border-radius:12px;
+padding:1rem;margin:.9rem 0;}
+.bubble{border-radius:12px;padding:.7rem .95rem;margin:.5rem 0;max-width:88%;font-size:15px;line-height:1.75;}
+.bubble .who{display:block;font-family:'Playfair Display',serif;font-size:11px;letter-spacing:1.5px;
+text-transform:uppercase;margin-bottom:.25rem;}
+.bubble.claude{background:var(--powder-pale);border:1px solid var(--hair);}
+.bubble.claude .who{color:var(--muted);}
+.bubble.you{background:var(--amber-pale);margin-left:auto;text-align:left;}
+.bubble.you .who{color:var(--amber-deep);}
+/* mock screen frame */
+.screenframe{border:1px solid var(--hair);border-radius:10px;overflow:hidden;margin:.9rem 0;
+max-width:320px;background:var(--powder-pale);}
+.sf-bar{display:flex;gap:6px;align-items:center;background:var(--mist);padding:.5rem .7rem;}
+.sf-dot{width:9px;height:9px;border-radius:50%;background:var(--hair);}
+.sf-body{padding:1rem;display:flex;flex-direction:column;gap:.5rem;}
+.sf-block{height:14px;border-radius:5px;background:var(--mist);}
+.sf-block.a{width:60%;background:var(--amber-pale);}
+.sf-block.b{width:88%;}
+.sf-block.c{width:74%;}
+.sf-block.btn{width:38%;height:26px;background:var(--amber);}
+/* slipway form */
+.slipway{background:var(--mist);border:1px solid var(--hair);border-radius:12px;
+padding:1.4rem 1.3rem;margin:2rem 0;}
+.slipway h2{margin-bottom:.3rem;}
+.intro{font-size:16px;color:var(--ink);margin-bottom:.6rem;}
+label.q{display:block;font-family:'Playfair Display',serif;font-size:14.5px;color:var(--ink-deep);
+margin:1.1rem 0 .35rem;line-height:1.5;}
+.q .n{color:var(--amber-deep);margin-right:.35rem;}
+input[type=text],textarea{width:100%;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;
+line-height:1.7;color:var(--ink);background:var(--powder-pale);border:1px solid var(--hair);
+border-radius:9px;padding:.7rem .85rem;}
+input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;}
+textarea{resize:vertical;min-height:74px;}
+.helper{font-size:13.5px;color:var(--muted);margin-top:.3rem;}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:1.3rem;}
+.btn{font-family:'Candara','Segoe UI',sans-serif;font-size:16px;min-height:48px;
+padding:.6rem 1.5rem;border-radius:9px;cursor:pointer;border:1px solid var(--hair);
+background:var(--powder-pale);color:var(--ink-deep);}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600;}
+.btn-primary:hover{background:var(--amber-deep);}
+.clearlink{background:none;border:none;color:var(--muted);text-decoration:underline;
+cursor:pointer;font-size:14px;min-height:44px;font-family:'Candara','Segoe UI',sans-serif;}
+.brief-panel{display:none;margin-top:1.3rem;}
+.brief-panel.on{display:block;}
+.brief-panel .plabel{font-family:'Playfair Display',serif;font-size:12px;letter-spacing:1.5px;
+text-transform:uppercase;color:var(--amber-deep);margin-bottom:.5rem;}
+.brief-text{background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+padding:1rem 1.1rem;font-size:14.5px;line-height:1.7;white-space:pre-wrap;
+font-family:'Candara','Segoe UI',sans-serif;color:var(--ink);max-height:340px;overflow:auto;}
+/* closing */
+blockquote.closing{border-left:3px solid var(--rust);background:var(--powder-pale);
+border-radius:0 8px 8px 0;padding:1.1rem 1.3rem;margin:2rem 0 1rem;
+font-family:'Playfair Display',Georgia,serif;font-size:19px;font-style:italic;color:var(--ink-deep);line-height:1.5;}
+.invite{font-size:16.5px;margin:1rem 0 1.6rem;}
+/* footer */
+.mapback{max-width:720px;margin:2.4rem auto 0;text-align:center;}
+.mapback a{display:inline-block;font-size:16.5px;letter-spacing:.3px;color:var(--amber-deep);
+text-decoration:none;border:1px solid #e2c48f;border-radius:9px;padding:.55rem 1.5rem;
+transition:color .18s ease,border-color .18s ease,background .18s ease;}
+.mapback a:hover{color:var(--ink-deep);border-color:var(--amber);background:var(--amber-pale);}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
+/* responsive */
+@media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:26px;}
+.wrap{padding:2.4rem 2rem 4rem;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+/* print */
+@media print{
+body{background:#fff;}
+.langrow,.btnrow,.clearlink,.mapback{display:none!important;}
+details.deep{border-color:#ccc;}
+details.deep .deep-body{display:block!important;}
+.step,.chat,.slipway,blockquote.closing,.screenframe{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="langrow">
+  <button id="btn-vi" class="active" onclick="setLang('vi')">vi</button>
+  <span aria-hidden="true">·</span>
+  <button id="btn-en" onclick="setLang('en')">en</button>
+</div>
+
+<!-- ══════ BLOCK A · COVER (frozen title + subtitle) ══════ -->
+<header class="cover">
+  <!-- TODO-YEN: review VI (eyebrow drafted) -->
+  <p class="eyebrow"><span class="vi">○ Một chuyến đóng tàu có thật</span><span class="en">○ One real build</span></p>
+  <h1><span class="vi">Xưởng Đóng Tàu</span><span class="en">The Shipyard</span></h1>
+  <div class="glyph" aria-hidden="true">· — ·</div>
+  <p class="subtitle"><span class="vi">Cách một công cụ L3 ra đời, từ ý định đầu tiên đến ngày hạ thủy</span><span class="en">How an L3 tool comes to life, from first intention to launch day</span></p>
+</header>
+
+<!-- ══════ BLOCK B · CAPTAIN REFRAME (frozen verbatim) ══════ -->
+<div class="reframe">
+  <p class="vi">Bạn là người đặt đóng con tàu. Claude là xưởng. Bạn không cần biết đóng ván. Bạn cần biết con tàu này chở gì, cho ai, và đi đâu. Trang này kể lại một chuyến đóng tàu thật, đủ chín bước. Rồi đến lượt bạn.</p>
+  <p class="en">You are the one commissioning the boat. Claude is the shipyard. You never need to cut a plank. You need to know what this boat carries, for whom, and where it sails. This page retells one real build, all nine steps. Then it is your turn.</p>
+</div>
+
+<!-- ══════ BLOCK C · THE NINE STEPS ══════ -->
+<div class="timeline">
+
+  <!-- STEP 1 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">1</div>
+    <h2><span class="vi">Trò chuyện để nhìn rõ ý định</span><span class="en">Talk until the intention is clear</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Trước khi có dòng mã nào, tôi ngồi với Claude trong khung chat thường. Chúng tôi bàn tới lui cái ý định đầu tiên, tra cứu chủ đề, rồi chốt dạng công cụ và độ sâu. Cuối buổi, tôi đã có một bản đặt tàu trong tay.</p>
+    <p class="beat en">Before a single line of code, I sat with Claude in an ordinary chat. We turned the first intention over, looked the topic up, and settled its kind and its depth. By the end, I held a finished brief.</p>
+    <details class="deep">
+      <summary><span class="vi">Năm câu hỏi vàng</span><span class="en">The five golden questions</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted; frozen questions carried in full per SPEC §4) -->
+        <p class="vi">Năm câu này là sống lưng của cả buổi trò chuyện. Trả lời thật, bản đặt tàu gần như tự viết ra.</p>
+        <p class="en">These five are the backbone of the whole conversation. Answer them honestly, and the brief nearly writes itself.</p>
+        <ol>
+          <li><span class="vi">Khi hình dung công cụ này đang giúp bạn, nó đang âm thầm làm gì cho bạn? <span class="gloss">ích lợi thầm lặng, chứ không phải tính năng.</span></span><span class="en">When you picture this tool helping you, what is it quietly doing for you? <span class="gloss">the quiet benefit, not a feature.</span></span></li>
+          <li><span class="vi">Công cụ này cần nhớ gì về bạn giữa những lần dùng? <span class="gloss">phần trí nhớ của công cụ.</span></span><span class="en">What should this tool remember about you between visits? <span class="gloss">the tool's memory.</span></span></li>
+          <li><span class="vi">Ở ô trống nào bạn sẽ đứng hình? Hãy đặt một thực đơn ở đó. <span class="gloss">một thực đơn cho chỗ bạn hay khựng lại.</span></span><span class="en">At which blank box would you freeze? Put a menu there. <span class="gloss">a menu where you tend to stall.</span></span></li>
+          <li><span class="vi">Quy tắc nào công cụ này tuyệt đối phải giữ giúp bạn? <span class="gloss">lằn ranh nó giữ hộ bạn.</span></span><span class="en">What is the one rule this tool must never let you break? <span class="gloss">the line it holds for you.</span></span></li>
+          <li><span class="vi">Sau mười lần dùng, bạn muốn nó cho bạn thấy mẫu hình nào về chính mình? <span class="gloss">tấm gương sau nhiều lần dùng.</span></span><span class="en">After ten uses, what pattern about yourself should it show you? <span class="gloss">the mirror after many uses.</span></span></li>
+        </ol>
+        <p class="vi">Về thực đơn, cứ nhớ một câu: đủ rộng để bạn tìm thấy mình trong đó, đủ hẹp để bạn không chết đuối. Câu trả lời của bạn chính là bản đặt tàu. Ụ tàu bên dưới sẽ ghép chúng lại giúp bạn.</p>
+        <p class="en">About menus, keep one line in mind: wide enough to find yourself in, narrow enough not to drown in. Your answers become the brief. The slipway below assembles it for you.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">2</div>
+    <h2><span class="vi">Dọn bến cho Claude Code</span><span class="en">Prepare the dock</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Tôi mở một thư mục mới, đặt đúng tên con tàu. Bỏ vào đó bản đặt tàu, tệp tra cứu, mấy tấm hình. Cho Claude Code quyền làm việc trong thư mục ấy, rồi dán bản đặt tàu vào ô chat đầu tiên. Thế là xong bến.</p>
+    <p class="beat en">I made one new folder, named after the boat. Into it went the brief, the research file, a few images. I gave Claude Code permission to work inside that folder, then pasted the brief as the very first message. The dock was ready.</p>
+    <details class="deep">
+      <summary><span class="vi">Vì sao chỉ một thư mục</span><span class="en">Why a single folder</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <p class="vi">Vì sao một thư mục lại quan trọng đến thế? Mọi thứ nằm chung một chỗ, không rơi rớt, và nếu muốn bắt đầu lại thì cũng gọn gàng. Con tàu, bản vẽ, vật liệu, tất cả trong một khay.</p>
+        <p class="en">Why does one folder matter so much? Everything sits in one place, nothing slips away, and if you ever want to start again, it stays tidy. The boat, the drawings, the materials, all on one tray.</p>
+        <p class="vi">Lần đầu cho quyền, Claude Code sẽ hỏi: nó được phép đọc và sửa các tệp trong thư mục này chứ? Bạn đồng ý một lần. Từ đó nó làm việc ngay trong khay ấy, không đụng tới nơi nào khác trên máy bạn.</p>
+        <p class="en">The first time, Claude Code asks: may it read and change the files in this folder? You say yes once. From then it works right there on that tray, and touches nowhere else on your machine.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">3</div>
+    <h2><span class="vi">Xưởng bắt đầu đóng</span><span class="en">The yard starts building</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Claude Code bắt tay vào, làm theo từng bước nhỏ. Mỗi bước, nó kể cho tôi nghe nó vừa làm gì, bằng lời thường. Tôi đọc lời kể ấy, không đọc mã.</p>
+    <p class="beat en">Claude Code got to work, moving in small steps. At each one, it told me in plain words what it had just done. I read the telling, not the code.</p>
+    <div class="chat">
+      <div class="bubble claude">
+        <span class="who">Claude Code</span>
+        <!-- TODO-YEN: review VI (mock chat drafted) -->
+        <span class="vi">Tôi vừa thêm màn hình chọn độ dài khối giờ: ba lựa chọn 25, 50, 90 phút. Bạn muốn giữ cả ba, hay đổi con số nào không?</span>
+        <span class="en">I have added the screen for choosing block length: three options, 25, 50, and 90 minutes. Keep all three, or change any number?</span>
+      </div>
+      <div class="bubble you">
+        <span class="who"><span class="vi">Bạn</span><span class="en">You</span></span>
+        <span class="vi">Giữ cả ba nhé. Nhưng cho 25 phút nằm trước, đó là mức người mới hay chọn.</span>
+        <span class="en">Keep all three. But put 25 first; that is the one beginners usually pick.</span>
+      </div>
+    </div>
+    <details class="deep">
+      <summary><span class="vi">Một bước làm việc trông ra sao</span><span class="en">What a work-step looks like</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <p class="vi">Claude Code viết một mẩu, rồi dừng lại kể: “Tôi vừa dựng khung màn hình đầu tiên, có ô nhập tên và nút bắt đầu.” Bên dưới có thể là một khối chữ lạ hoắc. Bạn được phép chẳng hiểu gì ở khối chữ ấy, và hiểu trọn vẹn ở lời kể.</p>
+        <p class="en">Claude Code writes a small piece, then pauses to tell you: “I have built the first screen, with a box for the name and a start button.” Below it may sit a block of strange text. You are allowed to understand none of that block, and all of the telling.</p>
+        <p class="vi">Việc của bạn là chấm lời kể: nó có khớp với điều bạn muốn không? Khớp thì gật. Chưa khớp thì nói.</p>
+        <p class="en">Your job is to grade the telling: does it match what you wanted? If it matches, nod. If it does not yet, say so.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">4</div>
+    <h2><span class="vi">Duyệt từng bước</span><span class="en">Approve step by step</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Đây là chỗ tôi cầm lái. Claude đóng từng mảnh ván và kể; tôi gật hoặc lắc. Chưa yên tâm thì nói thẳng, bằng lời thường của mình. Con tàu là của tôi mà.</p>
+    <p class="beat en">This is where I hold the wheel. Claude fits each plank and tells me; I nod or I shake my head. Not sure yet? I say so plainly, in my own words. The boat is mine, after all.</p>
+    <p class="caption"><span class="vi">Thận trọng: duyệt mỗi lần.</span><span class="en">Careful: review every step before you approve.</span></p>
+    <details class="deep">
+      <summary><span class="vi">Nhìn gì trước khi gật đầu</span><span class="en">What to look at before you nod</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <ul class="vi">
+          <li>Lời kể có khớp điều tôi nhờ không?</li>
+          <li>Nó có đang chỉ đụng vào thư mục của tôi không?</li>
+          <li>Nó có tự bịa ra phần đáng lẽ là của tôi không, chữ của tôi, danh sách của tôi?</li>
+          <li>Lúc phân vân, nó có hỏi tôi không?</li>
+        </ul>
+        <ul class="en">
+          <li>Does the telling match what I asked for?</li>
+          <li>Is it touching only my folder?</li>
+          <li>Is it inventing what should be mine, my words, my lists?</li>
+          <li>When unsure, did it ask me?</li>
+        </ul>
+        <p class="vi">Câu trả lời nào làm bạn gợn lòng, cứ nói ra bằng lời thường. Claude chỉnh lại ngay.</p>
+        <p class="en">Any answer that unsettles you, just say it in plain words. Claude adjusts at once.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">5</div>
+    <h2><span class="vi">Quyết định lại giữa chừng</span><span class="en">Decide again mid-build</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Giữa chừng, câu hỏi mới trồi lên. Tôi quay lại khung chat thường để nghĩ cho thoáng, rồi mang quyết định trở về Code: màu sắc, phông chữ hợp tiếng Việt, cách công cụ lưu lại dữ liệu.</p>
+    <p class="beat en">Midway, new questions surfaced. I went back to the ordinary chat to think in the open, then carried the decisions back to Code: the colors, fonts that suit Vietnamese, the way the tool should save.</p>
+    <details class="deep">
+      <summary><span class="vi">Đi lại giữa chat và Code</span><span class="en">Commuting between chat and Code</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <p class="vi">Khung chat là nơi để nghĩ. Code là nơi để dựng. Đi lại giữa hai bên là nhịp bình thường, không phải một lần vấp.</p>
+        <p class="en">The chat is where you think. Code is where you build. Commuting between the two is the normal rhythm, never a stumble.</p>
+        <p class="vi">Ở chat, tôi hỏi những câu lớn: nên chọn tông màu nào, phông nào đọc dễ, dữ liệu nên nằm ở đâu. Nghĩ xong, tôi bước sang Code và nói gọn điều đã chốt. Cứ thế qua lại, như đi đò giữa hai bờ. Con tàu lớn dần lên trong những chuyến đò ấy.</p>
+        <p class="en">In the chat, I asked the big questions: which palette, which font reads easily, where the data should live. Once I had thought it through, I stepped over to Code and said the decision plainly. Back and forth, like a ferry between two shores. The boat grew in those crossings.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">6</div>
+    <h2><span class="vi">Chạy thử nhiều vòng</span><span class="en">Sea trials</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Thử, tìm ra chỗ chưa ổn, nhờ sửa, rồi thử lại. Vài vòng như vậy. Mỗi vòng, con tàu chắc thêm một chút.</p>
+    <p class="beat en">Test, find what is not right yet, ask for a fix, test again. Several rounds like that. Each round, the boat held a little better.</p>
+    <details class="deep">
+      <summary><span class="vi">Danh sách chạy thử</span><span class="en">The trial checklist</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <ul class="vi">
+          <li>Mở trên điện thoại của bạn.</li>
+          <li>Bấm thử mọi nút.</li>
+          <li>Gõ tiếng Việt có đủ dấu, xem dấu có bị cắt không.</li>
+          <li>Đóng tệp, mở lại, xem những gì bạn nhập còn nguyên không.</li>
+          <li>Đưa cho một người chẳng biết gì về nó, rồi lặng lẽ nhìn năm phút đầu của họ.</li>
+        </ul>
+        <ul class="en">
+          <li>Open it on your own phone.</li>
+          <li>Press every button.</li>
+          <li>Type Vietnamese with full diacritics, and see none get cut.</li>
+          <li>Close the file, reopen it, and check your entries are still there.</li>
+          <li>Hand it to someone who knows nothing about it, and watch their first five minutes in silence.</li>
+        </ul>
+        <p class="vi">Năm phút im lặng ấy nói cho bạn nhiều hơn mọi lời khen.</p>
+        <p class="en">Those five silent minutes tell you more than any praise.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">7</div>
+    <h2><span class="vi">Tự tay sửa câu chữ</span><span class="en">Fix the wording yourself</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Có những câu chữ tôi muốn tự tay chỉnh, cho đúng giọng mình. Thế là tôi mở tệp ra, tìm đúng dòng, sửa, rồi lưu lại.</p>
+    <p class="beat en">Some words I wanted to shape myself, to fit my own voice. So I opened the file, found the right line, changed it, and saved.</p>
+    <p class="reassure"><span class="vi">Mở file ra thấy toàn mã lệnh? Bình tĩnh. Bạn chỉ cần tìm đúng dòng chữ muốn sửa, sửa, rồi Ctrl + S.</span><span class="en">You open the file and see a wall of code? Stay calm. Find the exact line of text you want to change, change it, press Ctrl + S.</span></p>
+    <details class="deep">
+      <summary><span class="vi">Chạm tay vào con tàu</span><span class="en">Your first touch of the boat</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <p class="vi">Mở tệp bằng bất kỳ trình soạn thảo nào cũng được. Bên trong là những dòng dài, nhưng bạn chỉ cần để mắt tới phần chữ nằm giữa dấu &gt; và dấu &lt;. Đó là phần người đọc nhìn thấy. Đổi đúng khúc chữ ấy, đừng động tới mấy ký hiệu quanh nó.</p>
+        <p class="en">Open the file in any text editor at all. Inside are long lines, but you only need to look at the text sitting between a &gt; and a &lt;. That is the part a reader sees. Change just that stretch of words, and leave the marks around it alone.</p>
+        <p class="vi">Lưu bằng Ctrl + S. Quay ra trình duyệt, bấm tải lại trang, và bạn thấy chữ mới hiện lên. Lần đầu tự tay chạm vào con tàu... cũng là lúc nó bắt đầu thành của bạn.</p>
+        <p class="en">Save with Ctrl + S. Go back to the browser, reload the page, and there is your new wording. Your first touch of the boat by hand... and the moment it starts to become yours.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">8</div>
+    <h2><span class="vi">Hạ thủy</span><span class="en">Launch day</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Hai lối hạ thủy. Một, gửi thẳng tệp cho người ta, họ lưu vào một thư mục dễ tìm rồi mở bằng trình duyệt. Hai, biến nó thành một trang web nhỏ với Netlify, rồi làm một mã QR để ai cũng quét là tới.</p>
+    <p class="beat en">Two ways to launch. One, send the file itself; the person saves it in an easy folder and opens it in a browser. Two, turn it into a small website with Netlify, then make a QR code so anyone can reach it with a camera.</p>
+    <div class="screenframe" aria-hidden="true">
+      <div class="sf-bar"><span class="sf-dot"></span><span class="sf-dot"></span><span class="sf-dot"></span></div>
+      <div class="sf-body"><span class="sf-block a"></span><span class="sf-block b"></span><span class="sf-block c"></span><span class="sf-block btn"></span></div>
+    </div>
+    <details class="deep">
+      <summary><span class="vi">Chọn lối hạ thủy</span><span class="en">Choosing your launch route</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <p class="vi">Chọn lối nào? Công cụ riêng tư cho một mình bạn thì gửi tệp là gọn nhất. Công cụ cho một nhóm, cho một buổi tập huấn thì Netlify với mã QR sẽ hợp hơn, ai có điện thoại là mở được.</p>
+        <p class="en">Which way? A private tool for you alone, sending the file is simplest. A tool for a group or a workshop, Netlify with a QR code suits better; anyone with a phone can open it.</p>
+        <p class="vi">Một lời dặn nhỏ, nói nhẹ thôi: đi theo lối gửi tệp, dữ liệu bạn nhập nằm lại trong đúng trình duyệt trên đúng máy đó. Muốn giữ mạch, hãy quay lại cùng một máy, cùng một trình duyệt.</p>
+        <p class="en">One small word, said gently: with the file route, the data you enter stays inside that one browser on that one device. To keep the thread, come back to the same machine and the same browser.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 9 -->
+  <section class="step">
+    <div class="badge" aria-hidden="true">9</div>
+    <h2><span class="vi">Kể lại chuyến đi</span><span class="en">Tell the story</span></h2>
+    <!-- TODO-YEN: review VI (beat drafted) -->
+    <p class="beat vi">Xong con tàu, tôi kể lại cả chặng đường, cho người khác xem. Và chính buổi kể ấy đã lớn lên thành trang bạn đang đọc.</p>
+    <p class="beat en">Once the boat was done, I told the whole road of it, showed it to others. And that telling grew into the page you are reading now.</p>
+    <details class="deep">
+      <summary><span class="vi">Kể được là hiểu được</span><span class="en">Telling it is understanding it</span></summary>
+      <div class="deep-body">
+        <!-- TODO-YEN: review VI (depth drafted) -->
+        <p class="vi">Kể lại điều mình vừa làm, bằng lời của chính mình, là bài kiểm tra cuối cùng của sự hiểu. Kể được trôi chảy nghĩa là bạn đã nắm nó trong lòng bàn tay, và cũng là lúc công cụ của bạn có thể trao lại cho người khác.</p>
+        <p class="en">Telling what you made, in your own words, is the final test of understanding. Telling it smoothly means you hold it in the palm of your hand, and it is also the moment your tool can be handed to someone else.</p>
+        <p class="vi">Bạn thấy quen không? Khi con tàu của bạn nổi được trên mặt nước, hãy kể chuyện ấy về Vùng Nước Nhà, bằng lá thư trên bản đồ.</p>
+        <p class="en">Does that feel familiar? When your boat floats, tell its story back to Home Waters, through the letter on the map.</p>
+      </div>
+    </details>
+  </section>
+
+</div><!-- /timeline -->
+
+<!-- ══════ BLOCK D · THE SLIPWAY (spec-builder) ══════ -->
+<section class="slipway" aria-labelledby="slipTitle">
+  <h2 id="slipTitle"><span class="vi">Ụ tàu của bạn</span><span class="en">Your slipway</span></h2>
+  <!-- TODO-YEN: review VI (microcopy drafted) -->
+  <p class="intro"><span class="vi">Đến lượt bạn. Trả lời năm câu, rồi ghép lại thành bản đặt tàu, sẵn sàng để dán cho Claude Code.</span><span class="en">Your turn. Answer the five, then assemble them into a brief, ready to paste to Claude Code.</span></p>
+
+  <label class="q" for="toolName"><span class="n">·</span><span class="vi">Tên công cụ của bạn</span><span class="en">Your tool's name</span></label>
+  <input type="text" id="toolName" maxlength="120" autocomplete="off">
+
+  <label class="q" for="q1_promise"><span class="n">1</span><span class="vi">Khi hình dung công cụ này đang giúp bạn, nó đang âm thầm làm gì cho bạn?</span><span class="en">When you picture this tool helping you, what is it quietly doing for you?</span></label>
+  <textarea id="q1_promise"></textarea>
+
+  <label class="q" for="q2_memory"><span class="n">2</span><span class="vi">Công cụ này cần nhớ gì về bạn giữa những lần dùng?</span><span class="en">What should this tool remember about you between visits?</span></label>
+  <textarea id="q2_memory"></textarea>
+
+  <label class="q" for="q3_menus"><span class="n">3</span><span class="vi">Ở ô trống nào bạn sẽ đứng hình? Hãy đặt một thực đơn ở đó.</span><span class="en">At which blank box would you freeze? Put a menu there.</span></label>
+  <textarea id="q3_menus"></textarea>
+  <p class="helper"><span class="vi">liệt kê những lựa chọn bạn muốn có, hoặc viết “Claude đề xuất, tôi duyệt”.</span><span class="en">list the choices you want offered, or write “Claude proposes, I approve”.</span></p>
+
+  <label class="q" for="q4_rule"><span class="n">4</span><span class="vi">Quy tắc nào công cụ này tuyệt đối phải giữ giúp bạn?</span><span class="en">What is the one rule this tool must never let you break?</span></label>
+  <textarea id="q4_rule"></textarea>
+
+  <label class="q" for="q5_pattern"><span class="n">5</span><span class="vi">Sau mười lần dùng, bạn muốn nó cho bạn thấy mẫu hình nào về chính mình?</span><span class="en">After ten uses, what pattern about yourself should it show you?</span></label>
+  <textarea id="q5_pattern"></textarea>
+
+  <div class="btnrow">
+    <button type="button" class="btn btn-primary" onclick="assembleBrief()"><span class="vi">Ghép bản đặt tàu</span><span class="en">Assemble my brief</span></button>
+    <button type="button" class="clearlink" onclick="clearSlipway()"><span class="vi">Xoá và làm lại</span><span class="en">Clear and restart</span></button>
+  </div>
+
+  <div class="brief-panel" id="briefPanel">
+    <p class="plabel"><span class="vi">Bản đặt tàu của bạn</span><span class="en">Your brief</span></p>
+    <div class="brief-text" id="briefText"></div>
+    <div class="btnrow">
+      <button type="button" class="btn btn-primary" id="copyBtn" onclick="copyBrief(this)"><span class="vi">Sao chép</span><span class="en">Copy</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ BLOCK E · CLOSING ══════ -->
+<blockquote class="closing">
+  <span class="vi">Công cụ L3 tốt nhất là công cụ mà sau một năm, bạn không cần nữa: bạn đã trở thành công cụ.</span>
+  <span class="en">The best L3 tool is the one you no longer need after a year: you have become the tool.</span>
+</blockquote>
+<!-- TODO-YEN: review VI (invitation drafted) -->
+<p class="invite"><span class="vi">Công cụ tốt dạy bạn ngay trong lúc bạn dùng. Dùng đủ lâu, cái nghề ngấm vào tay, tới một ngày bạn làm được mà chẳng cần mở nó ra nữa. Con tàu đầu tiên của bạn chở gì?</span><span class="en">A good tool teaches you while you use it. Use it long enough and the craft soaks into your hands, until one day you do the thing without opening it at all. What will your first boat carry?</span></p>
+
+<!-- ══════ BLOCK F · FOOTER ══════ -->
+<div class="mapback">
+  <a href="./t0-archipelago.html"><span class="vi">⟳&nbsp;&nbsp;Trở về hải đồ</span><span class="en">⟳&nbsp;&nbsp;Back to the chart</span></a>
+</div>
+<p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+
+</div><!-- /wrap -->
+
+<script>
+/* ---- language toggle (mirrors index.html: html[data-lang] + lg.harbor.lang) ---- */
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('btn-vi').classList.toggle('active', l==='vi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try{ localStorage.setItem('lg.harbor.lang', l); }catch(e){}
+}
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem('lg.harbor.lang'); }catch(e){}
+  if(saved === 'en' || saved === 'vi'){ setLang(saved); }
+})();
+
+/* ---- slipway spec-builder ---- */
+var FIELDS = ['toolName','q1_promise','q2_memory','q3_menus','q4_rule','q5_pattern'];
+var SKEY = 'shipyard-specbuilder-v1';
+
+function saveSlipway(){
+  var obj = {};
+  FIELDS.forEach(function(id){ var el = document.getElementById(id); if(el) obj[id] = el.value; });
+  try{ localStorage.setItem(SKEY, JSON.stringify(obj)); }catch(e){}
+}
+function restoreSlipway(){
+  var raw = null;
+  try{ raw = localStorage.getItem(SKEY); }catch(e){}
+  if(!raw) return;
+  try{
+    var obj = JSON.parse(raw);
+    FIELDS.forEach(function(id){ var el = document.getElementById(id); if(el && typeof obj[id]==='string') el.value = obj[id]; });
+  }catch(e){}
+}
+FIELDS.forEach(function(id){
+  var el = document.getElementById(id);
+  if(el) el.addEventListener('input', saveSlipway);
+});
+restoreSlipway();
+
+function clearSlipway(){
+  var lang = document.documentElement.getAttribute('data-lang');
+  var msg = (lang === 'en') ? 'Clear everything you have written here?' : 'Xoá hết những gì bạn đã viết ở đây?';
+  if(!window.confirm(msg)) return;
+  FIELDS.forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
+  try{ localStorage.removeItem(SKEY); }catch(e){}
+  document.getElementById('briefPanel').classList.remove('on');
+}
+
+var TECH_VI =
+'\nYÊU CẦU KỸ THUẬT CỐ ĐỊNH:\n' +
+'- Một file HTML duy nhất, mở được bằng trình duyệt, dùng được trên điện thoại.\n' +
+'- Mọi dữ liệu lưu ngay trong trình duyệt của tôi; hoạt động không cần mạng; tuyệt đối riêng tư.\n' +
+'- Chữ tiếng Việt hiển thị đẹp, dấu không bị cắt.\n' +
+'- Có nút xuất dữ liệu ra file để tôi tự sao lưu.\n' +
+'- Làm từng bước và giải thích bằng lời thường; khi phân vân, hỏi tôi trước khi quyết.\n' +
+'- Sau khi dựng xong, cho tôi biết những chỗ bạn tự quyết khác với bản đặt tàu này, và vì sao.';
+
+var TECH_EN =
+'\nFIXED TECHNICAL REQUIREMENTS:\n' +
+'- A single HTML file, opens in a browser, works on a phone.\n' +
+'- All data saved right in my browser; works with no internet; completely private.\n' +
+'- Vietnamese text displays beautifully, with no clipped diacritics.\n' +
+'- A button to export my data to a file so I can back it up myself.\n' +
+'- Work step by step and explain in plain words; when unsure, ask me before deciding.\n' +
+'- After building, tell me where you decided differently from this brief, and why.';
+
+function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+function buildBrief(lang){
+  if(lang === 'en'){
+    return 'Please build me a tool as a single HTML file, named: ' + val('toolName') + '.\n\n' +
+      'WHAT THE TOOL QUIETLY DOES FOR ME:\n' + val('q1_promise') + '\n\n' +
+      'WHAT THE TOOL SHOULD REMEMBER BETWEEN VISITS:\n' + val('q2_memory') + '\n\n' +
+      'WHERE IT NEEDS A MENU TO CHOOSE FROM (instead of a blank box):\n' + val('q3_menus') + '\n\n' +
+      'THE RULE THE TOOL MUST KEEP FOR ME:\n' + val('q4_rule') + '\n\n' +
+      'AFTER MANY USES, THE TOOL SHOWS ME:\n' + val('q5_pattern') + '\n' + TECH_EN;
+  }
+  return 'Hãy dựng cho tôi một công cụ dạng một file HTML duy nhất, tên là: ' + val('toolName') + '.\n\n' +
+    'ĐIỀU CÔNG CỤ ÂM THẦM LÀM CHO TÔI:\n' + val('q1_promise') + '\n\n' +
+    'CÔNG CỤ CẦN NHỚ GIỮA NHỮNG LẦN DÙNG:\n' + val('q2_memory') + '\n\n' +
+    'NHỮNG CHỖ CẦN CÓ THỰC ĐƠN ĐỂ CHỌN (thay cho ô trống):\n' + val('q3_menus') + '\n\n' +
+    'QUY TẮC CÔNG CỤ PHẢI GIỮ GIÚP TÔI:\n' + val('q4_rule') + '\n\n' +
+    'SAU NHIỀU LẦN DÙNG, CÔNG CỤ CHO TÔI THẤY:\n' + val('q5_pattern') + '\n' + TECH_VI;
+}
+
+function assembleBrief(){
+  var lang = document.documentElement.getAttribute('data-lang');
+  document.getElementById('briefText').textContent = buildBrief(lang);
+  var panel = document.getElementById('briefPanel');
+  panel.classList.add('on');
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copyBrief(btn){
+  var text = document.getElementById('briefText').textContent;
+  var lang = document.documentElement.getAttribute('data-lang');
+  function done(){
+    var old = btn.innerHTML;
+    btn.innerHTML = (lang === 'en') ? 'Copied ✓' : 'Đã chép ✓';
+    setTimeout(function(){ btn.innerHTML = old; }, 2000);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else { fallback(); }
+}
+</script>
+</body>
+</html>
