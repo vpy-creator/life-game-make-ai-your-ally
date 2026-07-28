@@ -1,0 +1,12 @@
+# APPEND TO DECISIONS.md — 28.07.2026 evening (the all-night sprint)
+
+- `2026-07-28` — **Scope extended: Phase 2 completes tonight.** All 34 in-scope pages (L1 done + 8 L2 + 8 L3 + 8 L4 + t0 intro) plus showcase, talking points, sweep, push, deploy — sequenced by RUN-ORDER-TONIGHT.md. Cut lines defined there; any stopping point ships coherent.
+- `2026-07-28` — **Precedence: the 28.07 change requests amend SPEC-04–08.** Where a pre-test spec conflicts with light-cut-supersedes-deep-cut, the budget-exempt benefit hook, or the coupled accordion+reorder rule, the change request wins. Amendments applied are noted in PROGRESS.md per session.
+- `2026-07-28` — **L3/L4 accordion mapping decided** (closes the Session-6 open question): teaching/theory/design → *Hiểu sâu hơn*; variations/customization/build-your-own → *Biến nó thành của bạn*; repair/troubleshooting/limits → *Bánh lái*. Absent content type = no accordion; one or two accordions is a correct outcome. Operational setup sections stay visible — they belong to the action path. Full rules in SPEC-09 §1.
+- `2026-07-28` — **L3/L4 pilots are t1-l3 + t1-l4, Opus, one combined gate.** On approval the pair freezes as the tier templates; SPEC-10 propagates in four level-pure sessions. This keeps the t1 island the canonical full ladder: Harbor First Landing → t1 beach → t1-l4.
+- `2026-07-28` — **L2/L3/L4 inherit the beginner-test standard from birth:** benefit hook + light cut + coupled anatomy applied in one pass per page — no page ever exists in a half-state.
+- `2026-07-28` — **Three-steps block gets a level variant.** L1/L2: copy → paste into your AI → answer its first question. L3/L4: written from each page's own setup text (create assistant / paste as instructions / open with the first line). Drafted natively in VI, TODO-YEN until cleared.
+- `2026-07-28` — **Ship policy tonight: TODO-YEN flags deploy.** They are HTML comments, invisible live. Yên clears them the morning of 29.07 from the consolidated tables in PROGRESS.md.
+- `2026-07-28` — **The deferred git push happens tonight** as the batched push (Session-8 intent): `git push origin main --tags` at RUN-ORDER session 10, carrying `phase2-structural` + all sprint commits.
+- `2026-07-28` — **Showcase (SPEC-07 amended):** one L1 before/after pair PLUS a one-screen "the path for the rest" panel — reframed tonight from roadmap to *shipped*: the full ladder is live.
+- `2026-07-28` — **The L2 "improve this GPT" footers survive unchanged** (open question closed by working rule; see SPEC-10 §L2 fallback).

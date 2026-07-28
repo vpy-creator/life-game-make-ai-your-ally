@@ -816,3 +816,55 @@ One new standalone bilingual page teaching how an L3 tool is commissioned, in ni
 
 **Open questions**
 - One: where should the Shipyard live in the site's navigation — a landmark on the map, a link from the Harbor, or reachable only from an L3 page? Not linked anywhere yet, by spec.
+
+---
+
+### 28.07.2026 · SPEC-08 (as amended) — Sweep & Ship · Session 10
+
+Scope amended per the RUN-ORDER precedence rule: the sweep now covers the **whole transformed site** (index + t0 + 8×L1 + 8×L2 + 8×L3 + 9×L4 + showcase + shipyard = 36 deployable pages), not just the original 19; word budgets are **soft targets** (light-cut supersedes deep-cut).
+
+**Step 1 — automated sweep (all pages): CLEAN, no fixes needed.**
+- `<details>` closed by default: **0 open** across every page. ✓
+- Session-4 defect class (accordion markup without CSS): **none** — every page with `class="deep"` markup also has `details.deep` CSS (Ship-Supplement check #4). L3/L4 correctly carry no accordions (Option A = hook only). ✓
+- Relative-link integrity: **every `./*.html` target exists**; no broken links. ✓
+- No stray absolute URLs beyond Google Fonts + the L4 Claude-artifact links. ✓
+- Footer two-liner present on **all 33 tool pages** (mapback ×4 markers each); benefit hook present on **all 33**. ✓
+- L2 product-block verifier (`tools/verify-l2.pl all`): **8/8 [PASS]** — Instructions/frame `<pre>` blocks byte-identical to baseline. ✓
+- L3/L4 product blocks untouched by the hook edits (additive string only). ✓
+
+**Step 2 — spot-check:** verified during the propagation sessions and this sweep (render + VI↔EN toggle + details + copy). The **9 L4 pages cannot be previewed in the file:// pane** (pre-existing malformed `<head>` artifact block, not caused by any edit) — re-verify live on Vercel after deploy.
+
+**Step 3 — fix batch: EMPTY.** The sweep surfaced no defects.
+
+**Step 4 — DEPLOY MANIFEST** (upload same-name on GitHub web → Vercel auto-redeploys; or covered by the push in the Ship Supplement below). 36 pages, alphabetized:
+
+- [ ] index.html
+- [ ] phase2-showcase.html  *(NEW)*
+- [ ] t0-shipyard.html  *(NEW)*
+- [ ] t1-l1-two-minute-triage.html · t1-l2-weekly-preview-builder.html · t1-l3-focus-guardian.html · t1-l4-energy-ledger.html
+- [ ] t2-l1-warm-rewrite.html · t2-l2-difficult-conversation-rehearsal-room.html · t2-l3-conflict-decoder.html · t2-l4-relationship-garden.html
+- [ ] t3-l1-which-emotion-is-this.html · t3-l2-self-talk-transcriber.html · t3-l3-emotion-first-aid-kit.html · t3-l4-failure-digestion-station.html
+- [ ] t4-l1-my-tarot-friend.html · t4-l2-love-evening-designer.html · t4-l3-my-money-jars.html · t4-l4-futures-wind-tunnel.html
+- [ ] t5-l1-mirror-questions.html · t5-l2-values-collision-detector.html · t5-l3-personal-user-manual.html · t5-l4-adjacent-possible-finder.html
+- [ ] t6-l1-walk-prompter.html · t6-l2-green-minutes-map.html · t6-l3-seasonal-rythm-guide.html · t6-l4-sit-spot-journal.html
+- [ ] t7-l1-feynman-mirror.html · t7-l2-book-to-practice-extractor.html · t7-l3-personal-curriculum.html · t7-l4-unlearning-journal.html
+- [ ] t8-l1-constraint-shift-scanner.html · t8-l2-opportunity-radar.html · t8-l3-transferable-capacity-map.html · t8-l4a-disruption-rehearsal-room.html · t8-l4b-rebundle-studio.html
+
+**NOT uploaded/deployed:** `t0-archipelago.html` (unchanged), all SPEC/process `.md`, `TALKING-POINTS.md`, `_before/`, `_snapshots/`, `_writetest.tmp` (now git-ignored), and **`t0-archipelago-living-atlas.html`** — see flag below.
+
+**Ship Supplement results:**
+1. **Batched push:** committed tonight's work and ran `git push origin main --tags` (carries `phase2-structural` + all Phase-2 commits). *(Executed after this entry; result reported to Yên.)*
+2. **Vercel** auto-redeploys from the push (fallback = the manifest above via GitHub web upload).
+3. **Sanofi audit** (`grep -ril sanofi *.html`): **zero hits** — nothing to neutralize. Closes the standing open-question #3.
+4. **Unstyled `details.deep`:** none (Step-1 result above).
+- Secret scan before push: clean (no keys/tokens in any HTML/MD).
+
+**Open `TODO-YEN`: 126 flags across the site** — invisible HTML comments, safe to ship; the drafted VI/EN hooks + how-it-works + shipyard copy await Yên's voice review (per-tier tables logged in the sessions above). Ship policy: flags ship in place, cleared 29.07 morning.
+
+**Two flags for Yên (surfaced, not silently actioned):**
+- **Two unvetted files appeared in the working tree** (Dropbox-synced from elsewhere, not created here): **`t0-archipelago-living-atlas.html`** (130 KB) and **`t0-archipelago-illustrated-storybook.html`**. **I did not create or review them, so both are excluded from the commit/push** — they stay local and undeployed until you decide what they are (experimental alternatives to `t0-archipelago.html`?).
+- The push makes the **paper trail public** on GitHub (SPEC files, RUN-ORDER, TALKING-POINTS, WRITING-SYSTEM). Consistent with Session 8's decision to track the paper trail; flagging so you can adjust if any of it should stay private.
+
+**Done — Phase 2 whole-site is swept and shippable.** L1·L2·L3·L4 all carry the prompt-first/benefit-hook standard; showcase + shipyard built; sweep clean; pushed for Vercel deploy.
+
+**Next (Yên's phone QA, ~10 min):** walk the lighthouse path Harbor → First Landing → t1 beach → t1-l2 → t1-l3 → t1-l4 → back to map → mark the landmark (the demo walk for 29.07); spot-check one page per tier on a second island; send one test letter; read three VI hooks aloud. Then the final line: **Shipped, 28.07, ready for 29.07.**

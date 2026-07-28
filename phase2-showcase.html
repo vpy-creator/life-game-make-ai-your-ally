@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trước · Sau — Hành trình Quần đảo, Giai đoạn 2</title>
+<meta name="description" content="Before · After — what changed in the Archipelago Journey entry layer for beginners.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-deep:#22323e; --ink:#33454f; --amber:#d99a44; --amber-deep:#b97a1f;
+    --amber-pale:#f7ead4; --rust:#b56a4a; --powder:#eaf1f6; --powder-pale:#f6fafc;
+    --mist:#e1ecf1; --muted:#6b7d88; --hair:#cfdee6;
+  }
+  *{box-sizing:border-box;}
+  html[data-lang="vi"] .en{display:none;}
+  html[data-lang="en"] .vi{display:none;}
+  body{font-family:'Candara','Segoe UI',sans-serif; font-size:18px; line-height:1.85;
+    letter-spacing:.3px; color:var(--ink); background:var(--powder); margin:0; padding:0 1.1rem 3rem;}
+  .wrap{max-width:960px; margin:0 auto;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif; color:var(--ink-deep);
+    letter-spacing:.5px; line-height:1.35; font-feature-settings:"ss01" on;}
+  .langbar{max-width:960px; margin:0 auto; display:flex; justify-content:flex-end; gap:.4rem; padding:1rem 0 .4rem;}
+  .langbar button{font-family:'Candara','Segoe UI',sans-serif; font-size:14px; min-height:40px;
+    padding:.35rem 1rem; border-radius:8px; border:1px solid var(--hair); background:var(--powder-pale);
+    color:var(--muted); cursor:pointer;}
+  html[data-lang="vi"] .langbar button.vi-b,
+  html[data-lang="en"] .langbar button.en-b{background:var(--amber); border-color:var(--amber); color:var(--powder-pale); font-weight:600;}
+  .eyebrow{font-family:'Playfair Display',serif; font-size:12px; letter-spacing:5px;
+    text-transform:uppercase; color:var(--amber-deep); margin:.5rem 0 1rem;}
+  h1.title{font-size:40px; margin:.2rem 0 1.3rem;}
+  .story{font-size:21px; color:var(--ink-deep); max-width:40ch; margin:0 0 2.2rem; font-style:italic;}
+  .glyph{font-size:20px; color:var(--amber); letter-spacing:10px; text-align:center; margin:2.4rem 0;}
+  /* panels */
+  .panels{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start;}
+  @media(max-width:720px){ .panels{grid-template-columns:1fr;} }
+  .panel-label{font-family:'Playfair Display',serif; font-size:13px; letter-spacing:3px;
+    text-transform:uppercase; margin:0 0 .7rem; text-align:center;}
+  .panel-label.before{color:var(--muted);}
+  .panel-label.after{color:var(--amber-deep);}
+  .phone{border:1px solid var(--hair); border-radius:22px; background:var(--powder-pale);
+    padding:16px 15px 20px; box-shadow:0 6px 22px rgba(34,50,62,.06); max-width:360px; margin:0 auto; min-height:430px;}
+  .phone .nub{width:44px; height:5px; border-radius:3px; background:var(--hair); margin:2px auto 14px;}
+  .p-eyebrow{font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem;}
+  .p-h1{font-family:'Playfair Display',serif; font-size:24px; color:var(--ink-deep); margin:.1rem 0 .7rem; line-height:1.25;}
+  .p-hook{font-size:13.5px; color:var(--amber-deep); line-height:1.7; margin:0 0 .8rem;
+    padding-left:.6rem; border-left:2px solid var(--amber);}
+  .p-body{font-size:13.5px; line-height:1.7; color:var(--ink);}
+  .p-sechead{font-family:'Playfair Display',serif; font-size:15px; color:var(--ink-deep); margin:.9rem 0 .35rem;}
+  .p-secmark{color:var(--amber); font-weight:700;}
+  .p-faded{color:var(--muted); font-size:12px; font-style:italic; margin-top:.6rem;}
+  .p-promptbox{background:var(--powder); border:1px solid var(--hair); border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0; padding:.7rem .8rem; font-size:12px; line-height:1.6; color:var(--ink); margin:.2rem 0 .6rem; white-space:pre-wrap;}
+  .p-copy{display:inline-block; background:var(--amber); color:var(--powder-pale); border-radius:7px;
+    font-size:12.5px; font-weight:600; padding:.45rem 1.1rem; margin-bottom:.5rem;}
+  .p-steps{font-size:12px; letter-spacing:.3px; color:var(--muted); margin:.1rem 0 .7rem;}
+  .p-toggle{border:1px solid var(--hair); border-radius:8px; background:var(--powder); padding:.5rem .7rem;
+    font-size:12.5px; color:var(--ink-deep); margin:.35rem 0; }
+  .p-toggle .tm{color:var(--amber); }
+  .caption{text-align:center; color:var(--muted); font-size:14px; margin:1.1rem 0 0; font-style:italic;}
+  /* numbers */
+  .nums{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:1rem 0 1rem;}
+  @media(max-width:720px){ .nums{grid-template-columns:1fr;} }
+  .num{background:var(--powder-pale); border:1px solid var(--hair); border-radius:12px; padding:1.3rem 1rem; text-align:center;}
+  .num .big{font-family:'Playfair Display',serif; font-size:23px; color:var(--amber-deep); line-height:1.25; margin-bottom:.4rem;}
+  .num .lab{font-size:13.5px; color:var(--muted); line-height:1.55;}
+  .after-strong{color:var(--amber-deep); font-weight:700;}
+  .pathline{background:var(--amber-pale); border:1px solid var(--hair); border-radius:12px;
+    padding:1.2rem 1.4rem; margin:1.6rem 0 0; font-size:16px;}
+  .seelive{text-align:center; margin:1.8rem 0 0;}
+  .seelive a{color:var(--amber-deep); text-decoration:none; border-bottom:1px solid var(--amber); font-size:15px;}
+  .credit{text-align:center; font-size:12px; color:var(--muted); letter-spacing:.5px; margin-top:2.6rem; padding-top:1rem; border-top:1px solid var(--hair);}
+</style>
+</head>
+<body>
+
+<div class="langbar" role="group" aria-label="Language">
+  <button type="button" class="vi-b" onclick="setLang('vi')">Tiếng Việt</button>
+  <button type="button" class="en-b" onclick="setLang('en')">English</button>
+</div>
+
+<div class="wrap">
+
+  <p class="eyebrow">○ <span class="vi">Trước · Sau</span><span class="en">Before · After</span></p>
+  <h1 class="title"><span class="vi">Hành trình Quần đảo · Giai đoạn 2</span><span class="en">The Archipelago Journey · Phase 2</span></h1>
+
+  <p class="story">
+    <span class="vi">Các bạn nói trang khó cho người mới — chúng tôi đã lắng nghe. Đây là điều đã thay đổi.</span>
+    <span class="en">You told us it was hard for beginners — we listened. Here is what changed.</span>
+  </p>
+
+  <!-- ═══ THE TWO PANELS ═══ -->
+  <div class="panels">
+
+    <!-- BEFORE -->
+    <div>
+      <p class="panel-label before"><span class="vi">Trước</span><span class="en">Before</span></p>
+      <div class="phone">
+        <div class="nub"></div>
+        <p class="p-eyebrow">Life Game · Bãi Cát · L1</p>
+        <p class="p-h1">Phân Loại Hai Phút</p>
+        <p class="p-body">
+          <span class="vi">Mọi thứ đang chất trong đầu bạn được xếp vào đúng ba giỏ (ngay · sau · bỏ) chỉ trong khoảng hai phút. Ở đây chẳng cần lý thuyết ưu tiên hay ma trận…</span>
+          <span class="en">Everything piling up in your head gets sorted into exactly three bins (now · later · drop) in about two minutes. No prioritization theory, no matrix…</span>
+        </p>
+        <p class="p-sechead"><span class="p-secmark">○</span> <span class="vi">Khi nào dùng</span><span class="en">When to use</span></p>
+        <p class="p-body">
+          <span class="vi">Đầu ngày, khi danh sách việc trông như một mớ hỗn độn. Ngay sau một cuộc họp…</span>
+          <span class="en">Start of day, when the to-do list feels like noise. Right after a meeting…</span>
+        </p>
+        <p class="p-faded">
+          <span class="vi">↓ Prompt nằm ở phần sau. Toàn bộ phần giảng giải mở sẵn — ~1.591 từ, cuộn mãi.</span>
+          <span class="en">↓ The prompt sits further down. All the teaching is expanded — ~1,591 words, endless scroll.</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- AFTER -->
+    <div>
+      <p class="panel-label after"><span class="vi">Sau</span><span class="en">After</span></p>
+      <div class="phone">
+        <div class="nub"></div>
+        <p class="p-eyebrow">Life Game · Bãi Cát · L1</p>
+        <p class="p-hook">
+          <span class="vi">Khi đầu quá đầy để bắt đầu bất cứ việc gì, hai phút ở đây biến mớ hỗn độn thành ba danh sách ngắn — để bạn nhìn toàn cảnh và bình tĩnh lại.</span>
+          <span class="en">When your head is too full to start anything, two minutes here turn the pile into three short lists — so you see the whole picture and steady yourself.</span>
+        </p>
+        <p class="p-h1">Phân Loại Hai Phút</p>
+        <p class="p-sechead"><span class="p-secmark">→</span> <span class="vi">Prompt — chép và dùng ngay</span><span class="en">The prompt — copy and use now</span></p>
+        <div class="p-promptbox"><span class="vi">Bạn là một "người bạn đồng hành phân loại hai phút". Việc của bạn: sắp xếp mọi thứ tôi liệt kê vào đúng ba giỏ: LÀM NGAY, ĐỂ SAU, BỎ LUÔN…</span><span class="en">You are a two-minute triage partner. Your job: sort everything I list into exactly three bins — NOW, LATER, DROP…</span></div>
+        <span class="p-copy"><span class="vi">Sao chép ✓</span><span class="en">Copy ✓</span></span>
+        <p class="p-steps"><span class="vi">chép → dán vào AI → trả lời câu hỏi đầu tiên</span><span class="en">copy → paste into your AI → answer its first question</span></p>
+        <div class="p-toggle"><span class="tm">→</span> <span class="vi">Hiểu sâu hơn</span><span class="en">Understand it</span></div>
+        <div class="p-toggle"><span class="tm">→</span> <span class="vi">Biến nó thành của bạn</span><span class="en">Make it yours</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="caption"><span class="vi">Điều người mới thấy trong 5 giây đầu.</span><span class="en">What a beginner sees in the first 5 seconds.</span></p>
+
+  <div class="glyph">— &nbsp; · &nbsp; —</div>
+
+  <!-- ═══ THREE HONEST NUMBERS ═══ -->
+  <div class="nums">
+    <div class="num">
+      <div class="big"><span class="vi">Khối thứ 2 → <span class="after-strong">khối đầu tiên</span></span><span class="en">2nd block → <span class="after-strong">the first</span></span></div>
+      <div class="lab"><span class="vi">Vị trí của prompt trên trang — giờ là thứ đầu tiên người mới thấy.</span><span class="en">Where the prompt sits on the page — now the first thing a beginner meets.</span></div>
+    </div>
+    <div class="num">
+      <div class="big">0 → <span class="after-strong">3</span></div>
+      <div class="lab"><span class="vi">Số phần giảng giải được gấp gọn sau toggle — trang mở ra nhẹ nhõm, chiều sâu chỉ cách một cú chạm.</span><span class="en">Teaching sections folded behind toggles — the page opens calm, depth one tap away.</span></div>
+    </div>
+    <div class="num">
+      <div class="big"><span class="after-strong">3</span></div>
+      <div class="lab"><span class="vi">Số bước tới một kết quả thật: chép → dán → trả lời.</span><span class="en">Steps to a real result: copy → paste → answer.</span></div>
+    </div>
+  </div>
+
+  <p class="p-body" style="text-align:center; color:var(--muted); font-size:14px;">
+    <span class="vi">Và ở Bến Cảng: một "Lần Cập Bờ Đầu Tiên" 60 giây chào người mới ngay khi họ đến.</span>
+    <span class="en">And at the Harbor: a 60-second "First Landing" greets newcomers the moment they arrive.</span>
+  </p>
+
+  <!-- ═══ THE PATH ═══ -->
+  <div class="pathline">
+    <span class="vi"><strong>Con đường phía trước:</strong> tám cột mốc Bãi Cát (L1) đã được nắn lại theo cách này. Những đường mòn sâu hơn — L2 đến L4 — sẽ theo cùng một khuôn mẫu đã được đóng băng.</span>
+    <span class="en"><strong>The path ahead:</strong> the eight Beach landmarks (L1) are reshaped this way. The deeper trails — L2 through L4 — follow on the same frozen template.</span>
+  </div>
+
+  <p class="seelive"><a href="./index.html"><span class="vi">Xem trực tiếp — mở Bến Cảng →</span><span class="en">See it live — open the Harbor →</span></a></p>
+
+  <p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+
+</div>
+
+<script>
+  function setLang(l){
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+    try{ localStorage.setItem('lg.harbor.lang', l); }catch(e){}
+  }
+  (function(){
+    var saved='vi';
+    try{ saved = localStorage.getItem('lg.harbor.lang') || 'vi'; }catch(e){}
+    setLang(saved);
+  })();
+</script>
+</body>
+</html>
