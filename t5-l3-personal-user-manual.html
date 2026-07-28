@@ -97,6 +97,8 @@ body *{visibility:hidden;}
 #printPage{position:absolute;left:0;top:0;width:100%;background:#fff;border:none;}
 #printPage .sec{page-break-inside:avoid;}
 }
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -110,6 +112,8 @@ body *{visibility:hidden;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -214,6 +218,8 @@ const SEC_KEYS=["hours","comms","urgent","triggers","feedback","improving"];
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 5 · Cấp 3",title:"Hướng Dẫn Sử Dụng Tôi",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi đồng nghiệp cứ phải mò mẫm bằng thử và sai để biết cách làm việc với bạn, cuốn hướng dẫn này giúp bạn viết sẵn điều họ cần biết — nhịp làm việc, kênh liên lạc, những nút nhạy của bạn — thành một tài liệu mang tên bạn để chia sẻ; và trong lúc viết cho người khác đọc, chính bạn cũng hiểu mình rõ hơn.",
 promise:"Cái máy pha cà phê còn có tờ hướng dẫn, vậy mà đồng nghiệp phải tự mò cách làm việc với ta bằng phép thử và sai. Trang này viết sẵn điều họ cần biết: nhịp của bạn, kênh của bạn, nút nhạy của bạn. Viết cho người khác đọc... và trong lúc viết, chính mình cũng rõ mình hơn.",
 howTitle:"↗ Cuốn hướng dẫn vận hành như thế nào",
 howBody:"Sáu mục cố định, mỗi mục có vài câu hỏi gợi và hai dòng ví dụ thật: chạm vào ví dụ để chèn, rồi sửa theo mình. Viết mục nào trước cũng được, mọi thứ tự lưu. Đủ hai mục là xuất được: bản in một trang, bản markdown, bản chữ thường. Trang xuất ra là tài liệu CỦA BẠN, mang tên bạn, chia sẻ nó là một bước tin nhau.",
@@ -255,6 +261,8 @@ n:["Điều gì bạn biết mình còn yếu và đang thật sự tập?","Ng�
 ex:["Tôi đang tập nói 'chưa biết' sớm hơn thay cho việc im lặng nghiên cứu; cứ hỏi thẳng tiến độ.","Tôi đang tập giao việc thay cho ôm việc; thấy tôi ôm nhiều quá thì nhắc giùm."]}}},
 en:{
 eyebrow:"Life Game · Theme 5 · Level 3",title:"Personal User Manual",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when colleagues have to figure out how to work with you by trial and error, this manual helps you write down what they need to know up front — your rhythm, your channels, your sensitive buttons — as a document in your own name that you can share; and in writing it for others to read, you come to understand yourself more clearly too.",
 promise:"The coffee machine ships with a manual, yet colleagues have to reverse-engineer how to work with us by trial and error. This page writes down what they need: your rhythms, your channels, your sensitive buttons. Written for others to read... and in the writing, you get clearer to yourself.",
 howTitle:"↗ How the manual works",
 howBody:"Six fixed sections, each with a few nudge questions and two real example lines: tap an example to insert it, then edit it into your own. Write in any order, everything autosaves. Two sections done unlocks export: a one-page print, markdown, plain text. The exported page is YOUR document, carrying your name — sharing it is a trust move.",

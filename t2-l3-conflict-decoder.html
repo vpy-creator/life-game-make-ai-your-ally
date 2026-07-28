@@ -164,6 +164,8 @@ letter-spacing:1.5px;text-transform:uppercase;}
 .wrap{padding:2.4rem 2rem 4rem;}.dash{grid-template-columns:1fr 1fr;}}
 @media print{body{background:#fff;}.langrow,.row,.btn,button{display:none;}
 .dsec,.collbox,.gate,.hyp{page-break-inside:avoid;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -177,6 +179,8 @@ letter-spacing:1.5px;text-transform:uppercase;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span class="intro" style="margin:0;display:block;" data-s="howBody"></span></div>
@@ -535,6 +539,8 @@ const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 2 · Cấp 3",
 title:"Giải Mã Xung Đột",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi một va chạm với người bạn quan tâm cứ âm ỉ mà bạn chưa biết mở lời sao cho không làm mọi thứ tệ hơn, công cụ này dẫn bạn qua bảy bước tháo va chạm ra thành từng phần, nhìn rõ nhu cầu của cả hai phía, rồi giúp bạn soạn một câu mở lời đủ vững để nói ra thành tiếng — mỗi lần giải mã được giữ lại, và qua vài lần bạn dần thấy hình dạng thói quen của chính mình trong xung đột.",
 promise:"Mỗi va chạm giữa hai con người đều có một cấu trúc nằm bên dưới: một nhu cầu của bạn và một nhu cầu của họ đang cùng đòi được nuôi, trong một hoàn cảnh chỉ nuôi nổi một bên. Công cụ này dẫn bạn qua bảy bước để tự tay tháo một va chạm ra thành từng bộ phận, nhìn rõ cấu trúc ấy, rồi soạn một câu mở lời mà bạn có thể nói ra thành tiếng.",
 howTitle:"○ Công cụ này vận hành như thế nào",
 howBody:"Bạn làm toàn bộ việc suy nghĩ; công cụ giữ khung, giữ nhịp, và giữ những thư viện đã được nghiên cứu tâm lý học kiểm chứng. Hành trình đi qua bảy bước, khoảng mười lăm đến hai mươi phút cho lần đầu: đặt tên va chạm và đo nhiệt độ cảm xúc, viết lại sự việc bằng con mắt máy quay, dịch cảm xúc thành nhu cầu, đặt ba giả thuyết về những gì đang diễn ra bên trong người kia, gọi tên điểm va chạm bằng một câu duy nhất, chọn nhiệt độ cho lời mở, và cuối cùng đưa câu ấy qua Bốn Cửa kiểm tra trước khi nói ra. Mỗi lần giải mã được lưu lại thành một hồ sơ, và sau vài hồ sơ, sổ tổng kết sẽ cho bạn thấy hình dạng thói quen của chính mình trong xung đột.",
@@ -705,6 +711,8 @@ refsTitle:"Nền tảng lý thuyết"
 en:{
 eyebrow:"Life Game · Theme 2 · Level 3",
 title:"Conflict Decoder",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when a clash with someone you care about keeps smouldering and you don't know how to open it up without making things worse, this tool walks you through seven steps to take the clash apart, see the needs on both sides clearly, and craft one opening line steady enough to say out loud — each decoding is kept, and over a few of them you start to see the shape of your own habits in conflict.",
 promise:"Every friction between two people has a structure beneath it: one need of yours and one need of theirs both asking to be fed, inside a situation that currently feeds only one. This tool walks you through seven steps to take a friction apart with your own hands, see that structure clearly, and draft an opening line you could actually say out loud.",
 howTitle:"○ How this tool works",
 howBody:"You do all of the thinking; the tool holds the frame, the pace, and the libraries that psychological research has tested. The journey runs through seven steps, about fifteen to twenty minutes the first time: name the friction and measure its emotional heat, rewrite the event through a camera's eye, translate feelings into needs, form three hypotheses about what may be happening inside the other person, name the collision in a single sentence, choose a temperature for your opening, and finally pass that line through the Four Gates before it leaves your mouth. Every decode is saved as a record, and after a few records the log begins to show you the shape of your own habits in conflict.",

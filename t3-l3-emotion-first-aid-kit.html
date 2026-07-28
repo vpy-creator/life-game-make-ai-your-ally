@@ -70,6 +70,8 @@ padding:.6rem .9rem;margin:.8rem 0;}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
 @media print{body{background:#fff;}.use,.tcard{page-break-inside:avoid;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -83,6 +85,8 @@ padding:.6rem .9rem;margin:.8rem 0;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <button class="btn-primary bigbtn" onclick="startAid()" data-s="needBtn"></button>
@@ -190,6 +194,8 @@ const TECH=[
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 3 · Cấp 3",title:"Hộp Sơ Cứu Cảm Xúc",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi một cảm xúc mạnh ập đến và bạn chẳng còn đầu óc đâu để nghĩ nên làm gì, hộp sơ cứu này chỉ hỏi bạn hai điều thật nhanh — cơn đang mạnh đến đâu và mang vị gì — rồi đưa ra đúng vài tấm thẻ kỹ thuật vừa tay để thử ngay, khỏi phải tự chọn lựa giữa lúc đang chới với.",
 promise:"Cơn sóng nào rồi cũng có kỹ thuật hợp với nó. Hai lần chạm: mạnh đến đâu, vị gì... và hộp đưa ra đúng vài tấm thẻ vừa tay. Khỏi phải chọn lựa gì nhiều, vì giữa cơn, chọn lựa cũng là gánh nặng.",
 needBtn:"Tôi cần sơ cứu",
 historyBtn:"Lịch sử",back:"← Quay lại",
@@ -256,6 +262,8 @@ steps:["Chọn đúng MỘT mặt phẳng nhỏ: góc bàn, một ngăn kéo.","
 steps:["Ngậm miệng, ngân 'mmm' trầm và dài.","Cảm độ rung lan trong lồng ngực.","Lặp lại theo 5 hơi thở."]}}},
 en:{
 eyebrow:"Life Game · Theme 3 · Level 3",title:"Emotion First-Aid Kit",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when a strong emotion hits and you have no room left to think about what to do, this first-aid kit asks just two quick things — how strong the wave is, and what flavour it has — then hands you a few technique cards that fit, to try right away, so you don't have to choose while you're overwhelmed.",
 promise:"Every wave has a technique that fits it. Two taps — how strong, what flavor — and the kit hands you the few cards that match. Minimal choosing, because mid-wave, choosing is itself a burden.",
 needBtn:"I need first aid",
 historyBtn:"History",back:"← Back",

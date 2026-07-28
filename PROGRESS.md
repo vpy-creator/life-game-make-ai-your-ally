@@ -654,3 +654,38 @@ Both hooks lead with the frozen VI opener `Bài tập này giúp xử lý hay gi
 
 **Open question (one):**
 - Two of the L3/L4 pages might not share this exact `STRINGS`+`data-s` mechanism (Session-6 noted only that L3/L4 "use data-s"; I've now confirmed it for t1-l3 and t1-l4 specifically). Should SPEC-10 propagation **re-run Step-0 recon per file** before adding the hook (safe, slower), or assume the t1 mechanism holds tier-wide and only fall back to recon on a mismatch (faster)?
+
+---
+
+### 28.07.2026 · Pilot clarity revision + SPEC-10 Session A (t2–t5-l3)
+
+Yên read the two pilots at the gate and gave one adjustment: **the explanatory "how-it-works" text was too terse for a first-time reader to grasp the concept** — "a newbie must understand on the first read." She supplied the exact expanded VI for t1-l4's how-it-works. Standing directive for the rest of the tier: *light cut, but prioritise ease of understanding and smoothness.* This is the propagation signal (gate passed with an adjustment, not a hold).
+
+**Pilot revisions (t1-l3, t1-l4):**
+- **t1-l4** — replaced `howTitle`/`howBody` with Yên's exact expanded VI (names the tool, spells out "log a line → after ≥8 entries the AI reads and analyses → chargers, drainers, a hidden pattern, a 7-day experiment to live with more energy"). EN rewritten to match, expanded and concrete. Yên's VI is her own copy → **no TODO-YEN**. *(Note for Yên: your text has "sổ liệu thu thập" — preserved verbatim; flag if that should be "số liệu".)*
+- **t1-l3** — expanded `howTitle`/`howBody` in the same spirit (my VI draft → `TODO-YEN`): the terse "write a sentence, choose minutes, tap to log, tag, reflect" is now a flowing first-read explanation of the whole watch → reflect → tactics-shelf loop. EN matched.
+- Both are string-value edits inside `STRINGS`; structure untouched. Verified in-browser: render + VI↔EN toggle clean, zero leakage.
+
+**SPEC-10 Session A — the four t2–t5 L3 pages, Option A applied (hook + footer; footer already present):**
+- **Step-0 recon per file (never skipped):** all four confirmed the pilot mechanism — `STRINGS` object + `[data-s]`, `applyStrings()` re-render, screen state-machine, `<h1 data-s="title">` in S1, `.arch-mapback` footer present. **No divergence** → the t1 primitive set applied verbatim. (This answers the open question above for Session A: recon *was* run per file and confirmed uniformity; keep doing so.)
+- Each page got the identical additive set (+8 lines): one `<p class="friction-line" data-s="hook">` node above the S1 title, a `hook` key in both `vi`/`en` of `STRINGS`, and the canonical `.friction-line` CSS as `/* Phase-2 additions (SPEC-09 Option A) */`. No reorder, no accordions, no product block (none of these apply — same as the pilots).
+- **Clarity directive applied judiciously:** t2/t4/t5 already carry clear, complete "how-it-works" callouts → left as-is (expanding them would bloat, against the light-cut rule). **t3-l3 has *no* how-it-works callout** (its concept lived only in a short poetic promise) → the clear, concrete concept was written into the **hook** itself, so a first-time reader gets it above the title. Rule for the tier: expand terse explanatory copy; where a page has none, the hook carries the concept; never inflate copy that already reads clearly.
+- Verified in-browser: t2-l3 and t3-l3 render + toggle VI↔EN cleanly (eyebrow → THEME 2/3 · LEVEL 3, hook switches, zero leakage); t4-l3, t5-l3 confirmed structurally identical (same mechanism, +8 lines, 2 hook keys / 1 node / 1 CSS each). `git diff --stat`: only the 6 files (2 pilots + 4 Session-A) changed.
+
+**Session A hook table (VI drafts → all `TODO-YEN`; EN paired):**
+
+| Page | Island/theme | Hook (EN, condensed) |
+|---|---|---|
+| t2-l3 Conflict Decoder | Chủ đề 2 · Cấp 3 | a clash with someone you care about keeps smouldering → seven steps to take it apart, see both sides' needs, craft one opening line steady enough to say; kept as a record that reveals your conflict habits |
+| t3-l3 Emotion First-Aid Kit | Chủ đề 3 · Cấp 3 | a strong emotion hits, no room left to think → two quick taps (how strong, what flavour) hand you a few technique cards that fit, no choosing while overwhelmed |
+| t4-l3 My Money Jars | Chủ đề 4 · Cấp 3 | money comes and goes, can't see the trade-offs → each amount splits into jars you name; spending empties one in front of you; a dry jar must borrow openly, so every trade-off is visible |
+| t5-l3 Personal User Manual | Chủ đề 5 · Cấp 3 | colleagues learn to work with you by trial and error → write the manual of your rhythm, channels, sensitive buttons as a shareable doc in your name; writing it clarifies yourself too |
+
+**TODO-YEN this session:** t1-l3 how-it-works VI + t1-l3 hook (already flagged from the pilot); the 4 Session-A hooks (VI + EN each). t1-l4 how-it-works is Yên's own copy (no flag) — plus the "sổ liệu" spelling check noted above.
+
+**Next**
+1. Yên spot-checks t2–t5-l3 (hook register in VI; concept clear on first read). Verdict → then **SPEC-10 Session B: t6, t7, t8 — L3** (recon per file first; t6-l3, t7-l3, t8-l3 not yet read — expect the same mechanism but confirm, and check each for a terse vs. clear "how-it-works").
+2. Then Sessions C (t2–t5-l4) and D (t6–t8-l4 + sweep).
+
+**Open questions**
+- One: for L3/L4 pages that have **no** how-it-works callout (like t3-l3), is "concept goes into the hook, no new callout added" the right standing rule — or would you rather I add a short visible how-it-works line to those pages so the hook and the intro stay distinct? (I chose hook-carries-concept to stay within Option A's additive, no-new-structure boundary.)
