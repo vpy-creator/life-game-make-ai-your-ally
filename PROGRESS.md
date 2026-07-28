@@ -688,4 +688,7 @@ Yên read the two pilots at the gate and gave one adjustment: **the explanatory 
 2. Then Sessions C (t2–t5-l4) and D (t6–t8-l4 + sweep).
 
 **Open questions**
-- One: for L3/L4 pages that have **no** how-it-works callout (like t3-l3), is "concept goes into the hook, no new callout added" the right standing rule — or would you rather I add a short visible how-it-works line to those pages so the hook and the intro stay distinct? (I chose hook-carries-concept to stay within Option A's additive, no-new-structure boundary.)
+- ~~For callout-less L3/L4 pages (like t3-l3), hook-carries-concept vs. add a short visible how-it-works line?~~ → **Resolved: add the line.** Yên: keep the hook and the intro distinct. Now a standing rule (DECISIONS 28.07) for Sessions B–D.
+
+**Follow-up (same day) — t3-l3 how-it-works callout added:**
+- t3-l3 was the one Session-A page with no how-it-works callout. Added one: the tier's `.callout` markup (`howTitle` + `howBody`) inserted between the promise and the "I need first aid" button, plus the `.callout` / `.callout strong` CSS (t3-l3 lacked it) appended to its Phase-2 block, plus `howTitle`/`howBody` in `STRINGS` vi+en. The hook now stays pure felt-situation/relief; the callout carries the mechanics (two taps → cards → try → mark helped/not → the kit remembers → History). Both `TODO-YEN`. Verified in-browser: renders below the promise, VI↔EN toggle clean, zero leakage. +9 lines, additive only.

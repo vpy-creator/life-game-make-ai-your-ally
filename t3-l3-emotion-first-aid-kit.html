@@ -72,6 +72,8 @@ padding:.6rem .9rem;margin:.8rem 0;}
 @media print{body{background:#fff;}.use,.tcard{page-break-inside:avoid;}}
 /* Phase-2 additions (SPEC-09 Option A) */
 .friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
+.callout{background:var(--mist);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:1rem 1.2rem;margin:1.2rem 0;}
+.callout strong{color:var(--amber-deep);display:block;margin-bottom:.4rem;}
 </style>
 </head>
 <body>
@@ -89,6 +91,7 @@ padding:.6rem .9rem;margin:.8rem 0;}
 <p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody" style="display:block;font-size:15.5px;"></span></div>
 <button class="btn-primary bigbtn" onclick="startAid()" data-s="needBtn"></button>
 <div class="row" style="justify-content:center">
 <button class="btn-ghost" onclick="go('s4')" data-s="historyBtn"></button>
@@ -197,6 +200,9 @@ eyebrow:"Life Game · Chủ đề 3 · Cấp 3",title:"Hộp Sơ Cứu Cảm Xú
 /* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
 hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi một cảm xúc mạnh ập đến và bạn chẳng còn đầu óc đâu để nghĩ nên làm gì, hộp sơ cứu này chỉ hỏi bạn hai điều thật nhanh — cơn đang mạnh đến đâu và mang vị gì — rồi đưa ra đúng vài tấm thẻ kỹ thuật vừa tay để thử ngay, khỏi phải tự chọn lựa giữa lúc đang chới với.",
 promise:"Cơn sóng nào rồi cũng có kỹ thuật hợp với nó. Hai lần chạm: mạnh đến đâu, vị gì... và hộp đưa ra đúng vài tấm thẻ vừa tay. Khỏi phải chọn lựa gì nhiều, vì giữa cơn, chọn lựa cũng là gánh nặng.",
+/* TODO-YEN: review VI — how-it-works line (SPEC-10, distinct from the hook) */
+howTitle:"↗ Hộp sơ cứu này vận hành như thế nào",
+howBody:"Sau hai lần chạm, hộp đưa ra vài tấm thẻ, mỗi thẻ là một việc nhỏ làm được ngay. Bạn thử một thẻ rồi đánh dấu đã đỡ hay chưa — hộp ghi lại để lần sau gợi ý hợp hơn, và mọi lần sơ cứu đều nằm trong Lịch sử để bạn xem lại.",
 needBtn:"Tôi cần sơ cứu",
 historyBtn:"Lịch sử",back:"← Quay lại",
 s2eyebrow:"Hai lần chạm",
@@ -265,6 +271,9 @@ eyebrow:"Life Game · Theme 3 · Level 3",title:"Emotion First-Aid Kit",
 /* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
 hook:"What this exercise eases: when a strong emotion hits and you have no room left to think about what to do, this first-aid kit asks just two quick things — how strong the wave is, and what flavour it has — then hands you a few technique cards that fit, to try right away, so you don't have to choose while you're overwhelmed.",
 promise:"Every wave has a technique that fits it. Two taps — how strong, what flavor — and the kit hands you the few cards that match. Minimal choosing, because mid-wave, choosing is itself a burden.",
+/* TODO-YEN: review EN — how-it-works line (SPEC-10, distinct from the hook) */
+howTitle:"↗ How this first-aid kit works",
+howBody:"After the two taps, the kit offers a few cards, each a small thing you can do right now. You try one and mark whether it helped — the kit remembers, so its suggestions fit you better over time, and every session stays in your History to revisit.",
 needBtn:"I need first aid",
 historyBtn:"History",back:"← Back",
 s2eyebrow:"Two taps",
