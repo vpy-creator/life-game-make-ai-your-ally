@@ -101,6 +101,8 @@ hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -114,6 +116,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -248,6 +252,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 1 · Cấp 4",title:"Sổ Cái Năng Lượng",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi hết một ngày bạn thấy kiệt sức mà chẳng gọi tên được điều gì đã rút cạn mình, cuốn sổ này ghi lại từng khoản năng lượng thu vào hay chi ra, rồi trợ lý AI đọc toàn bộ và chỉ ra nguồn nạp thật, khoản rút thầm lặng, cùng một thí nghiệm bảy ngày — một cuốn sổ cái bạn giữ lại và quay về được.",
 promise:"Tiền có sổ cái. Năng lượng của bạn, thứ tài sản quý hơn, thì chưa. Sổ này ghi từng khoản thu chi, rồi đọc ra quy luật.",
 howTitle:"↗ Sổ cái vận hành như thế nào",
 howBody:"Mỗi lần để ý thấy năng lượng đổi (sau một cuộc họp, một cuộc gọi, một giấc trưa) bạn ghi một dòng: việc gì, nạp hay rút, mức nào. Vài giây thôi. Khi sổ đủ dày, trợ lý AI đọc toàn bộ và trả về: điều gì thật sự nạp cho bạn, điều gì âm thầm rút, một quy luật khó thấy, và một thí nghiệm 7 ngày.",
@@ -285,6 +291,8 @@ textHeader:"SỔ CÁI NĂNG LƯỢNG · ",
 storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 1 · Level 4",title:"Energy Ledger",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when you reach the end of a day drained and can't name what emptied you, this ledger records each deposit and withdrawal of your energy, then the AI reads all of it and names your true chargers, the silent withdrawals, and one seven-day experiment — a ledger you keep and can return to.",
 promise:"Money gets a ledger. Your energy — the scarcer asset — doesn't. This one records every deposit and withdrawal, then reads the pattern.",
 howTitle:"↗ How the ledger works",
 howBody:"Each time you notice your energy shift — after a meeting, a call, a nap — you log one line: what happened, deposit or withdrawal, how much. Seconds each. When the ledger is thick enough, the AI assistant reads all of it and returns: what genuinely recharges you, what quietly drains you, one hard-to-see pattern, and a 7-day experiment.",

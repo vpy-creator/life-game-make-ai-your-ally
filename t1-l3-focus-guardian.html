@@ -107,6 +107,8 @@ padding:.9rem 1.1rem;margin:.6rem 0;}
 .wrap{padding:2.4rem 2rem 4rem;}
 .gpriority{font-size:40px;}.gclock{font-size:88px;}}
 @media print{body{background:#fff;}.sess,.tactic{page-break-inside:avoid;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -120,6 +122,8 @@ padding:.9rem 1.1rem;margin:.6rem 0;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -264,6 +268,8 @@ padding:.9rem 1.1rem;margin:.6rem 0;}
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 1 · Cấp 3",title:"Người Gác Chú Tâm",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi khối giờ làm việc cứ bị xao nhãng kéo vụn mà bạn chẳng rõ vì sao, người gác này canh giúp bạn một khối giờ và ghi lại từng xao nhãng thành dữ liệu đọc được — qua vài ca gác, bạn dần thấy điều gì hay kéo mình đi và học được cách bảo vệ sự chú tâm của chính mình.",
 promise:"Một ưu tiên, một khối giờ, một lời hứa canh gác. Mỗi xao nhãng trồi lên được ghi lại trong ba giây, thành dữ liệu đọc được. Cuối ca, bạn nhìn lại và học ra thứ gì hay kéo mình đi.",
 howTitle:"↗ Ca gác vận hành như thế nào",
 howBody:"Bạn viết một câu gọi tên ưu tiên, chọn 25, 50 hay 90 phút, rồi bắt đầu canh. Trên màn hình gác chỉ có ưu tiên của bạn, đồng hồ đếm ngược, và một nút ghi xao nhãng: chạm, gõ vài chữ, Enter, quay lại việc. Hết giờ, bạn gắn nhãn cho từng xao nhãng (từ ngoài kéo vào hay từ trong trồi lên) và trả lời một câu hỏi. Phiên chỉ được tính khi đã soi lại. Cứ mỗi 3 phiên hoàn thành, kho chiến thuật bảo vệ mở thêm một món.",
@@ -320,6 +326,8 @@ tactics:[
 {n:"Nói với một người",how:"Nhắn cho một người bạn tin: 'Trong 90 phút tới mình canh gác việc X.' Hết ca, nhắn lại kết quả.",why:"Lời hứa nói ra thành tiếng có trọng lượng riêng của nó."}]},
 en:{
 eyebrow:"Life Game · Theme 1 · Level 3",title:"Focus Guardian",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when your focused blocks keep getting splintered by distractions and you can't quite see why, this guardian holds one block for you and logs each distraction as readable data — over a few watches, you start to see what tends to pull you away, and learn how to protect your own attention.",
 promise:"One priority, one time block, one promise to stand guard. Every distraction that surfaces gets logged in three seconds, becoming readable data. At the end of the watch, you look back and learn what tends to pull you away.",
 howTitle:"↗ How a watch works",
 howBody:"You write one sentence naming your priority, choose 25, 50, or 90 minutes, and start guarding. The guard screen holds only your priority, a countdown, and one logging button: tap, type a few words, Enter, back to work. When time's up, you tag each distraction (pulled from outside, or surfaced from within) and answer one question. A session only counts once reflected. Every 3 completed sessions unlocks one new protection tactic.",

@@ -613,3 +613,44 @@ Ran SPEC-09 Step 0 on both pilot files. The Step-0 **Stop rule** triggered: the 
 
 **Open question (one, maximum):**
 - L3/L4 are interactive apps with **no teaching sections and no copy-paste product**, so the L1/L2 coupled anatomy cannot apply as written. Do you want **Option A** (minimal app-fit template: benefit hook on the welcome screen + the existing footer, frozen as the tier standard) or **Option B** (commission real teaching content first, then a fuller accordion treatment under a new spec)?
+
+---
+
+### 28.07.2026 · SPEC-09 · Option A executed — t1-l3 + t1-l4 pilots (awaiting Yên's browser gate)
+
+Yên chose **Option A** (recorded in DECISIONS.md). Ran the app-fit minimal template on both pilots — additive edits only, +8 lines per file, zero existing logic touched.
+
+**What each page got (identical primitive set):**
+1. **Block-0 benefit hook** on the S1 welcome screen: one `<p class="friction-line" data-s="hook">` node inserted immediately above the title (between the glyph and `<h1>`), fed by a new `hook` key added to both `vi` and `en` in the `STRINGS` object. Rendered through the page's own `applyStrings()` + `data-s` path — no new toggle mechanism.
+2. **`.friction-line` CSS** appended as `/* Phase-2 additions (SPEC-09 Option A) */` at the end of the main `<style>` (`font-size:15px; color:var(--amber-deep); margin-bottom:1rem;` — the canonical CLAUDE.md rule).
+3. **Footer two-liner** — already present on both (map-back + letter invite), confirmed, unchanged.
+
+**Deliberately NOT done (per Option A / SPEC-09 Step-1 rule):** no prompt-first reorder (the screen flow *is* the order), no accordions (grep-confirmed zero teaching content — never invent), no copy-paste three-steps (no instruction block exists). These pages are prompt-first by construction: S1 welcome → the tool itself.
+
+**Hooks drafted this session (VI native first; both languages `TODO-YEN`):**
+
+| Page | Felt situation → durable relief (EN, condensed) |
+|---|---|
+| t1-l3 Focus Guardian | focused blocks keep getting splintered and you can't see why → a guardian that holds one block and logs each distraction as data; over a few watches you see what pulls you away and learn to protect your attention |
+| t1-l4 Energy Ledger | end a day drained, can't name what emptied you → a ledger of every energy deposit/withdrawal the AI reads for your true chargers, silent withdrawals, and a 7-day experiment; a ledger you keep and return to |
+
+Both hooks lead with the frozen VI opener `Bài tập này giúp xử lý hay giảm nhẹ điều gì:` and the pilot's EN opener `What this exercise eases:` (the live t1-l1 wording, which supersedes SPEC-09's older "The friction here:"). For L3/L4 the relief is written as *durable* per the spec ("qua vài ca gác… học được" / "một cuốn sổ cái bạn giữ lại và quay về được").
+
+**QA (browser, file render, both languages):**
+- Hook renders on S1 in the correct position (below glyph, above title) on both pages. ✓
+- VI↔EN toggle **through the JS path**: hook, eyebrow, promise, callout all switch together; **zero leakage from the added content** either direction (l3 EN eyebrow = "THEME 1 · LEVEL 3", l4 = "LEVEL 4"). ✓
+- `git diff --stat`: only `t1-l3`, `t1-l4` (+8 each), `DECISIONS.md`, `PROGRESS.md`. Product/tool logic byte-untouched (l4 `buildPrompt` never opened). ✓
+- Accordions / product-block byte-identity checks: N/A (neither exists on these pages).
+
+**TODO-YEN this session (4):** the VI + EN hook on each of t1-l3 and t1-l4.
+
+**Pre-existing issues re-confirmed in the browser (flagged in the Step-0 recon; NOT touched — Yên's call):**
+- t1-l4's "Trước khi bắt đầu" block (wedged in `<head>`) stays **VI-only in EN mode** — it sits outside the i18n system.
+- t1-l4 standalone fires the "couldn't save" notice because `window.storage` doesn't exist off-artifact; the in-page "L3-level fallback you can use here" won't actually persist on the Vercel file.
+
+**Next**
+1. **Yên's browser gate** (§Gate in SPEC-09): read both hooks aloud in VI — site, or translation? Confirm the app-fit template (hook + existing footer, no accordions) is the right L3/L4 standard. Verdict: `Approved — propagate.` or one adjustment list.
+2. On approval, freeze the two pilots as the L3/L4 template; SPEC-10 adds one hook per page across the remaining 14 L3/L4 files (same additive `STRINGS`-key + `data-s`-node + `.friction-line`-CSS primitive), family-checked per file.
+
+**Open question (one):**
+- Two of the L3/L4 pages might not share this exact `STRINGS`+`data-s` mechanism (Session-6 noted only that L3/L4 "use data-s"; I've now confirmed it for t1-l3 and t1-l4 specifically). Should SPEC-10 propagation **re-run Step-0 recon per file** before adding the hook (safe, slower), or assume the t1 mechanism holds tier-wide and only fall back to recon on a mismatch (faster)?
