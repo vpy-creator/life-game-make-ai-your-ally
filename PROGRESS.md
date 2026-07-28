@@ -776,3 +776,43 @@ t8-l3 also carries a new how-it-works (VI + EN, `TODO-YEN`): *list your capaciti
 
 **Open questions**
 - None blocking. The L4 `<head>` malformation + standalone-persistence gap is the one real defect surfaced repeatedly — it predates this work and is Yên's call whether/when to fix (out of SPEC-10 scope).
+
+---
+
+### 28.07.2026 · SPEC-11 — The Shipyard guide page (`t0-shipyard.html`) built
+
+One new standalone bilingual page teaching how an L3 tool is commissioned, in nine steps, with an interactive spec-builder. Step 0: read `index.html` + `t0-archipelago.html`; mirrored the `html[data-lang]` + `.vi`/`.en` toggle, `#btn-vi`/`#btn-en` markup, `setLang`, and localStorage key `lg.harbor.lang` exactly; footer mirrors the site's `Trở về hải đồ · Back to the chart` + credit.
+
+**Hand-back report (§9):**
+
+**(a) Decisions differing from the spec:**
+1. **Divider glyph changed `— · —` → `· — ·`.** §8 specifies the divider as `— · —` (two em-dashes), but §3a/acceptance test 3a caps the whole page at **≤1 em-dash**. Reduced to one em-dash to pass the hard ceiling; the divider keeps its dash-and-dots look. Prose em-dashes: **0**. Total page em-dashes: **1** (the divider).
+2. **Step 1 depth toggle exceeds the §2 ≤130-word soft budget** because §4 requires all five frozen golden questions carried in full there. Treated the frozen questions as product (CLAUDE.md rule 5, budget-exempt). All other toggles within/near budget.
+3. **Cover uses the frozen subtitle as the "one-line promise"** (no separate promise line) + a short drafted eyebrow (`Một chuyến đóng tàu có thật / One real build`). Block A total ≈ 21 words ≤ 35.
+
+**(b) TODO-YEN flags — 22 total, by section:** cover eyebrow ×1 · nine step beats ×9 · nine depth toggles ×9 · Step-3 mock chat ×1 · slipway microcopy ×1 · closing invitation ×1. (Frozen copy carries no flag: title, subtitle, captain reframe, 9 step names, Step-4 caption, Step-7 reassurance, 5 questions, closing blockquote, VI assembly template.)
+
+**(c) Acceptance tests (§9):**
+1. Visible layer within budgets; ≤3-min read — PASS (beats ≤45 words; depth collapsed). Note the Step-1 depth over-budget above.
+2. Zero forbidden tech terms in the visible layer (`regex`/`JSON`/`schema`/`localStorage`/`data model`) — PASS (`localStorage`/`JSON` appear only in the `<script>`; `file HTML` appears only inside the generated brief, which is product).
+3. Frozen copy verbatim & placed — PASS (spot-checked reframe, closing, reassurance, VI template = present).
+3a. Writing System — PASS: no banned negation openers; **em-dash count = 1**; no forbidden translated-from-English pattern; sentence lengths visibly varied with fragments (`Thế là xong bến.` `Khớp thì gật. Chưa khớp thì nói.`); three sweeps run.
+4. VI/EN toggle, no leakage anywhere — PASS (scripted: EN mode 0 visible `.vi`, VI mode 0 visible `.en`, including form labels & assembled brief).
+5. Spec-builder — PASS (scripted: type → `saveSlipway` writes `shipyard-specbuilder-v1`; `restoreSlipway` on load; assemble builds VI+EN brief with the fixed technical block + learner answers; copy uses Clipboard API + textarea fallback, label flips to `Đã chép ✓ / Copied ✓`).
+6. Nine `<details>` closed on load; open/close works — PASS (9 total, 0 `open`).
+7. No horizontal overflow at 375px; diacritics uncut — PASS by construction (max-width, `pre-wrap`, responsive); worth Yên's eye on a real phone.
+8. Rust ≤2/screen; no `#ffffff` outside print; attribution once — PASS (rust: closing blockquote + Step-4 caption; `#fff` only in `@media print`; credit ×1, footer only).
+9. Footer link relative + site wording — PASS.
+10. Print: toggles open, form hidden — PASS (print CSS forces `.deep-body` open, hides `.langrow/.btnrow/.clearlink/.mapback`).
+
+**(d) Diff = one new file:** `git status` confirms `t0-shipyard.html` is the only added tracked file; no existing page touched; **not deployed, not linked into the map** (linking is a separate decision per §0.2).
+
+**Browser QA done this session:** rendered in the preview pane (this is a `.vi`/`.en` content page like index/L3, so it opens fine — unlike the L4 apps); toggle + details + spec-builder verified via an inspection script.
+
+**Next**
+1. Yên's 2-minute inspection (§10): phone-width read; open Step-4's toggle; fill + assemble + copy the spec-builder into a note; toggle VI↔EN twice hunting leakage; read the captain reframe + Step-7 reassurance aloud in VI.
+2. Clear the 22 `TODO-YEN` (drafted VI/EN passages).
+3. Decide whether/how to link the Shipyard into the map (`t0-archipelago.html` / `index.html`) — deliberately not done.
+
+**Open questions**
+- One: where should the Shipyard live in the site's navigation — a landmark on the map, a link from the Harbor, or reachable only from an L3 page? Not linked anywhere yet, by spec.
