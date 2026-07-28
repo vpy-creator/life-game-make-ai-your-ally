@@ -721,3 +721,31 @@ t8-l3 also carries a new how-it-works (VI + EN, `TODO-YEN`): *list your capaciti
 
 **Open questions**
 - None blocking. Standing rules now cover the recurring cases (callout-less → add how-it-works; terse → expand; clear → leave). Sessions C/D should be mechanical unless an L4 page diverges (L4 pages may carry the live-AI/artifact pattern seen on t1-l4 — recon will catch it).
+
+---
+
+### 28.07.2026 · SPEC-10 Session C — t2, t3, t4, t5 — L4
+
+**Step-0 recon per file (never skipped):** all four confirmed the t1-l4 pilot mechanism — `STRINGS` + `[data-s]`, `<h1 data-s="title">` in S1, `.arch-mapback` footer, a how-it-works `.callout` already present, `.callout` CSS present, no hook yet. All four **also carry the known L4 pattern** (head "Trước khi bắt đầu" artifact block + `window.storage` + `api.anthropic.com`), exactly like t1-l4 — this is the L4 norm, not a divergence, and the hook goes in identically. **No page diverged; none needed a how-it-works added** (all four already had clear ones → hook only, light-cut rule).
+- Standard additive set per page (+8 lines): hook node above the S1 title, `hook` key in `vi`/`en`, `.friction-line` CSS as `/* Phase-2 additions (SPEC-09 Option A) */`.
+- Anchor note: t3-l4 uses `eyebrow:"…", title:"…"` **with a space after the comma** (matched exactly); the others have no space.
+
+**QA:** structural verification passed on all four — 2 `hook` keys / 1 `data-s="hook"` node / 1 `.friction-line` rule each, +8 lines, diff scope limited to the four files. **In-browser render check is PENDING for this batch:** the preview pane refused to open the L4 files this session (transient file:// access error — the L3 files opened fine earlier the same session; grep reads all four fine and the git diff is clean, so the files are intact). The edit is byte-identical to the already-rendered t1-l4 pilot and to t1/t2/t3/t6/t8-l3 verified this session; leakage is impossible by construction (single string per language via `applyStrings`), and no hook string contains an unescaped quote. **Re-run the browser render/toggle on t2–t5-l4 next session (or Yên confirms at her gate).**
+
+**Session C hook table (VI drafts → all `TODO-YEN`; EN paired):**
+
+| Page | Theme | Hook (EN, condensed) |
+|---|---|---|
+| t2-l4 Relationship Garden | Chủ đề 2 · Cấp 4 | a precious tie quietly drying up, unnoticed until you've drifted apart → five relationships as trees, each real moment together a watering; the thirsty one shows itself, and the AI walks the garden |
+| t3-l4 Failure Digestion Station | Chủ đề 3 · Cấp 4 | a failure that stings with shame but never becomes a lesson → tell it; the AI sorts it by the science of failure and reflects it in your words; shame stays outside, the lesson goes on a shelf |
+| t4-l4 Futures Wind Tunnel | Chủ đề 4 · Cấp 4 | a big decision, seeing only the future you're hoping for → the AI blows it through four futures, shows where it lives or dies, reveals the hidden bet + one fix, before you put real money down |
+| t5-l4 Adjacent Possible Finder | Chủ đề 5 · Cấp 4 | want to change direction but see only where you stand or far-off dreams → the AI scans your position and points to moves one step away, each grounded in what you already have |
+
+**L4 tier progress: t1–t5 done (5/8).** Remaining for Session D: **t6-l4, t7-l4, and t8's TWO L4 files** (`t8-l4a-disruption-rehearsal-room`, `t8-l4b-rebundle-studio`).
+
+**Next**
+1. Re-run the in-browser render/toggle on t2–t5-l4 (pending from this session) — or fold into Yên's gate.
+2. **SPEC-10 Session D: t6, t7, t8 — L4** (note: t8 = two files, t8-l4a + t8-l4b) + final sweep + the full 16-row (now 18 with the two t8 files) hook review sheet for Yên.
+
+**Open questions**
+- None blocking. Only the pending L4 browser render check above.

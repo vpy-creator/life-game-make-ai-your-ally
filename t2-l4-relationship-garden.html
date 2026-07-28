@@ -141,6 +141,8 @@ padding:.9rem 1.1rem;margin:.7rem 0;}
 .wrap{padding:2.4rem 2rem 4rem;}
 .garden{grid-template-columns:repeat(3,1fr);}
 .spgrid{grid-template-columns:repeat(3,1fr);}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -154,6 +156,8 @@ padding:.9rem 1.1rem;margin:.7rem 0;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -355,6 +359,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 2 · Cấp 4",title:"Vườn Tình Thân",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi một tình thân quý cứ lặng lẽ khô đi mà bạn không kịp nhận ra cho tới lúc đã xa nhau, khu vườn này cho năm mối quan hệ quan trọng nhất của bạn một hình hài — mỗi người một cái cây, mỗi lần thật sự ở cạnh nhau là một lần tưới — để cây nào đang thiếu nước tự hiện ra trước mắt, và trợ lý AI dạo vườn kể cho bạn nghe những điều khó tự thấy.",
 promise:"Cây thiếu nước thì rũ lá, ai nhìn cũng thấy. Một tình thân đang khô đi thì lặng lẽ hơn nhiều. Khu vườn này cho năm mối quan hệ quý nhất của bạn một hình hài: mỗi người một cái cây, mỗi lần thật sự ở cạnh nhau là một lần tưới.",
 howTitle:"↗ Khu vườn vận hành như thế nào",
 howBody:"Bạn trồng tối đa năm cây, mỗi cây mang tên một người quý. Chọn nhịp chăm riêng cho từng cây: có tình thân cần gặp hằng tuần, có tình thân bền bỉ theo mùa. Mỗi lần trò chuyện sâu, gặp gỡ, ở cạnh nhau thật... bạn tưới cây ấy và ghi lại vài chữ. Cây nở rộ hay rũ lá theo đúng nhịp bạn đã chọn, nên ai đang lặng lẽ khô đi sẽ tự hiện ra trước mắt. Khi vườn đủ dày chuyện, trợ lý AI dạo một vòng và kể bạn nghe những điều khó tự thấy.",
@@ -436,6 +442,8 @@ importBad:"Tệp chưa đúng định dạng bản lưu của vườn này.",
 storageWarn:"Bộ nhớ đang từ chối lưu; khu vườn vẫn sống trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 2 · Level 4",title:"Relationship Garden",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when a precious relationship quietly dries up and you don't notice until you've already drifted apart, this garden gives your five most important relationships a form — each person a tree, each moment truly spent together a watering — so the one going thirsty shows itself, and the AI walks the garden and tells you what's hard to see on your own.",
 promise:"A thirsty plant droops where everyone can see. A relationship drying out is far quieter. This garden gives your five most treasured bonds a visible body: each person becomes a plant, and every moment of real contact becomes a watering.",
 howTitle:"↗ How the garden works",
 howBody:"You plant up to five, each carrying the name of someone dear. Choose each plant's own care rhythm: some bonds need weekly contact, some stay evergreen on a seasonal beat. Each deep talk, each visit, each moment of true presence — you water that plant and jot a few words. Plants bloom or soften exactly against the rhythm you chose, so whoever is quietly drying out surfaces on their own. Once the garden holds enough story, the AI assistant walks through it and tells you what's hard to see from inside.",

@@ -88,6 +88,8 @@ letter-spacing:1.5px;text-transform:uppercase;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -101,6 +103,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -232,6 +236,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 4 · Cấp 4",title:"Đường Hầm Gió Tương Lai",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi bạn đứng trước một quyết định lớn mà chỉ thấy được một tương lai mình đang thầm mong, đường hầm này để trợ lý AI thổi quyết định ấy qua bốn tương lai khác nhau và cho thấy nó sống hay chết trong từng thế giới — để cú đặt cược ẩn lộ ra, kèm một chỉnh sửa giúp lựa chọn của bạn vững hơn, trước khi bạn đặt tiền thật.",
 promise:"Mỗi quyết định là một cú đặt cược thầm lặng vào một tương lai. Đường hầm gió thổi bốn hướng gió qua nó, cho cú cược lộ ra trước khi bạn đặt tiền thật.",
 howTitle:"↗ Đường hầm vận hành như thế nào",
 howBody:"Bạn đặt một quyết định thật lên bàn thử. Trợ lý AI thổi nó qua bốn tương lai gốc (Tăng Trưởng, Siết Chặt, Sụp Đổ, Chuyển Hóa) và cho thấy quyết định của bạn sống hay chết trong từng thế giới. Cuối đường hầm: cú đặt cược ẩn mà quyết định đang mang, và một chỉnh sửa giúp nó vững hơn ở cả bốn hướng gió.",
@@ -268,6 +274,8 @@ textHeader:"SỔ ĐƯỜNG HẦM GIÓ · ",
 storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 4 · Level 4",title:"Futures Wind Tunnel",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when you face a big decision but can only picture the one future you're quietly hoping for, this wind tunnel lets the AI blow that decision through four different futures and show whether it lives or dies in each — so the hidden bet you're making comes into view, with one adjustment that makes your choice sturdier, before you put real money down.",
 promise:"Every decision is a silent bet on one future. The wind tunnel blows four winds through it — so the bet shows itself before you stake anything real.",
 howTitle:"↗ How the tunnel works",
 howBody:"You put one real decision on the test bench. The AI assistant blows it through four generic futures — Growth, Constraint, Collapse, Transformation — and shows how your decision lives or dies in each world. At the end of the tunnel: the hidden bet your decision is carrying, and one adjustment that makes it sturdier in all four winds.",

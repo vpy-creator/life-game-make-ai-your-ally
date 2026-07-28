@@ -95,6 +95,8 @@ letter-spacing:1.5px;text-transform:uppercase;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -108,6 +110,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -243,6 +247,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 5 · Cấp 4",title:"Máy Dò Khả Thể Liền Kề",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi bạn muốn đổi hướng nhưng chỉ thấy hoặc chỗ mình đang đứng, hoặc những giấc mơ xa vời không biết bắt đầu từ đâu, máy dò này để trợ lý AI quét kỹ năng, quan hệ, tài sản và hoàn cảnh của bạn, rồi chỉ ra những nước đi chỉ cách bạn đúng một bước chân — mỗi nước đi đứng trên một mảnh bạn đã có sẵn, để bước kế tiếp trở nên rõ ràng và trong tầm với.",
 promise:"Tôi sẽ hỏi bạn đang đứng ở đâu, rồi soi tìm và chỉ ra cho bạn những khả năng gần gũi với bạn nhất, những cánh cửa cách bạn đúng một bước chân.",
 howTitle:"↗ Máy dò vận hành ra sao",
 howBody:"Bạn kiểm kê vị thế hiện tại của mình — kỹ năng, các mối quan hệ, tài sản, và hoàn cảnh sống. Trợ lý AI quét toàn bộ bức tranh ấy, rồi trả về những nước đi nằm trong tầm với đúng một bước chân — mỗi nước đi gọi tên chính xác nó đứng trên mảnh nào bạn đã có sẵn. Cánh cửa nào khiến bạn nhíu mày vì tò mò, đánh dấu ★ — nó sẽ vào sổ tay thực địa của bạn.",
@@ -285,6 +291,8 @@ textHeader:"SỔ TAY KHẢ THỂ LIỀN KỀ — ",
 storageWarn:"Không lưu được lần này — dữ liệu vẫn hoạt động bình thường trong phiên làm việc."},
 en:{
 eyebrow:"Life Game · Theme 5 · Level 4",title:"Adjacent Possible Finder",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when you want to change direction but can only see either where you're standing now or far-off dreams with no first step, this finder lets the AI scan your skills, relationships, assets, and circumstances, then points to moves just one step away — each one standing on something you already have, so your next step becomes clear and within reach.",
 promise:"It doesn't ask what you want. It asks where you stand — then lights up the doors exactly one step away.",
 howTitle:"↗ How the finder works",
 howBody:"You inventory your current position — skills, relationships, assets, and circumstances. The AI assistant scans the whole board and returns moves reachable in exactly one step — each move naming precisely which pieces of yours it stands on. You star the doors worth remembering, and they go into your field notebook.",

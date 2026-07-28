@@ -105,6 +105,8 @@ hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:42px;}h2{font-size:30px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -118,6 +120,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -266,6 +270,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS = {
 vi:{
 eyebrow:"Life Game · Chủ đề 3 · Cấp 4", title:"Trạm Tiêu Hóa Thất Bại",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi một thất bại cứ quay lại giày vò kèm cảm giác xấu hổ mà chẳng thành bài học gì rõ ràng, trạm này giúp bạn kể lại nó, để trợ lý AI phân loại theo khoa học về thất bại rồi phản chiếu lại bằng chính lời của bạn — cái xấu hổ được để ngoài cửa, còn bài học thì rút ra được và cất lên kệ để giữ.",
 promise:"Một thất bại đưa vào, một bài học lấy ra. Sự xấu hổ đứng ngoài cửa.",
 howTitle:"↗ Trạm này vận hành như thế nào",
 howBody:"Bạn kể lại một thất bại. Bạn trả lời bốn câu hỏi về bối cảnh. Trợ lý AI phân loại nó theo khoa học về thất bại của Amy Edmondson (cơ bản, phức hợp, hay thông minh), rồi phản chiếu lại bằng chính lời của bạn. Bạn sửa, bạn nhận lấy, và nó lên kệ.",
@@ -312,6 +318,8 @@ storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn
 },
 en:{
 eyebrow:"Life Game · Theme 3 · Level 4", title:"Failure Digestion Station",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when a failure keeps coming back to sting you with shame but never turns into a clear lesson, this station helps you tell it, lets the AI sort it by the science of failure and reflect it back in your own words — the shame stays outside the door, while the lesson comes out and goes on a shelf you keep.",
 promise:"One failure in, one lesson out — shame stays outside the door.",
 howTitle:"↗ How this station works",
 howBody:"You tell one failure. You answer four context questions. The AI assistant classifies it by Amy Edmondson's science of failure — basic, complex, or intelligent — then mirrors it back in your own words. You edit, you accept, and it goes on the shelf.",
