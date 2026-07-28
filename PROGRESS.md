@@ -484,3 +484,31 @@ Live baseline is commit `92cf459`; the only changes since are these. Upload:
 **Open questions**
 
 - One design call, reserved for the pilot gate (not silently decided): on `t1-l2`, do the two leading explanatory sections (*what this assistant does* / *why an assistant, not a prompt*) stay as a short light-cut visible intro, or get wrapped in place in their own closed accordion? Recommendation: wrap in place (keeps the visible layer prompt-first with zero relocation).
+
+---
+
+### 28.07.2026 · SPEC-06 pilot — `t1-l2` transformed + verified (awaiting Yên's browser gate)
+
+**Done** — ran the L2 protocol on the first page, `t1-l2-weekly-preview-builder.html`, additive/in-place only, zero section relocation:
+
+- **Friction hook** (block 0) inserted in the hero above the name — a benefit hook (whole week in your head → one compact, screenshot-able card). VI+EN, `TODO-YEN`.
+- **Three deep accordions**, wrapped in place with the L1 `details.deep`/`.deep-body` pattern, all closed by default: **Hiểu sâu hơn / Understand it** (Anatomy + Design notes) · **Bánh lái / The rudder** (test probes) · **Biến nó thành của bạn / Make it yours** (build-your-own). The original divider now sits between the last two cards.
+- **Output-example slot** added ("Nó trả về gì / What it gives back") with an illustrative WEEK CARD in the monospace card — directly answers the 28.07 beginner-test wish to see the tool's output. VI+EN, `TODO-YEN`.
+- **Prompt-first:** the Instructions `<pre>` + copy + starters sit high (unmoved); all deep teaching is now collapsed below.
+- **Untouched:** the Instructions block (byte-identical, sha256-verified AND direct extraction-diff vs HEAD = zero difference), the meal-planning example block, the footer trio (map-back + improve-this-GPT + letter invite), and the toggle/copy scripts.
+- **Design call I made for the pilot (flag for Yên):** kept sections *what this does* + *why an assistant* **visible** (light orientation) rather than collapsing them — this matches L1's exact 3-accordion count and avoids single-section summary/heading redundancy. If Yên wants an even more prompt-first page, section 2 (*why an assistant* + its 3-slot frame) can be collapsed in place too — trivial, her call at the gate.
+
+**QA**
+- `perl tools/verify-l2.pl t1-l2-...` → **[PASS]**: prompt-vi/en byte-identical, span balance 70=70, 3 accordions all closed, `<section>`/`<details>`/`<pre>` balanced (9/3/6).
+- Browser (file render, VI + EN): hero hook renders; visible order correct; **zero language leakage** either direction; all 3 accordions closed on load and open/close works (marker flips → ↗); WEEK CARD + copy button render; footer trio intact.
+- Committed as the L2 reference artifact (pending Yên's live browser sign-off before propagation).
+
+**TODO-YEN on this page (2)** — the friction hook VI and the WEEK CARD example VI (both my drafts).
+
+**Next**
+1. Yên browser-checks `t1-l2` live → approve/adjust (esp. the visible-vs-collapsed call on sections 1–2, and the WEEK CARD example) → freeze as the L2 reference.
+2. Propagate the identical primitive set to `t2`–`t6-l2` (minified family), verifier-gated per page; do `t7`/`t8-l2` as L1-style edits.
+
+**Open questions**
+- The sections 1–2 visible-vs-collapsed call above (Yên decides at the gate).
+- Minor: keep or drop the `— · —` divider now sitting between the *rudder* and *make it yours* accordions.
