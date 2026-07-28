@@ -692,3 +692,32 @@ Yên read the two pilots at the gate and gave one adjustment: **the explanatory 
 
 **Follow-up (same day) — t3-l3 how-it-works callout added:**
 - t3-l3 was the one Session-A page with no how-it-works callout. Added one: the tier's `.callout` markup (`howTitle` + `howBody`) inserted between the promise and the "I need first aid" button, plus the `.callout` / `.callout strong` CSS (t3-l3 lacked it) appended to its Phase-2 block, plus `howTitle`/`howBody` in `STRINGS` vi+en. The hook now stays pure felt-situation/relief; the callout carries the mechanics (two taps → cards → try → mark helped/not → the kit remembers → History). Both `TODO-YEN`. Verified in-browser: renders below the promise, VI↔EN toggle clean, zero leakage. +9 lines, additive only.
+
+---
+
+### 28.07.2026 · SPEC-10 Session B — t6, t7, t8 — L3 (**L3 tier now 8/8**)
+
+**Step-0 recon per file (never skipped):** all three confirmed the pilot mechanism — `STRINGS` + `[data-s]`, screen state-machine, `<h1 data-s="title">` in S1, `.arch-mapback` footer present, no hook yet. **No divergence.**
+- **t6-l3 Seasonal Rhythm Guide** and **t7-l3 Personal Curriculum** already carry clear, complete how-it-works callouts → left as-is (light-cut rule); hook only. Standard additive set (+8 lines each): hook node, `hook` key vi/en, `.friction-line` CSS.
+- **t8-l3 Transferable Capacity Map** had **no how-it-works callout** (its S1 `.callout` holds `catTitle` = the *five-zones reference*, a taxonomy, not a mechanics description) → applied the callout-less rule (DECISIONS 28.07): added a how-it-works `.callout` (`howTitle`/`howBody`) **between the promise and the existing five-zones callout**, so S1 now reads hook → promise → how-it-works → five-zones reference. `.callout` CSS already existed → markup + strings only; +15 lines. Hook + how-it-works both `TODO-YEN`.
+- **QA:** t8-l3 verified in-browser (render + VI↔EN toggle: eyebrow → THEME 8, hook + new how-it-works both switch, zero leakage); t6-l3 render confirmed; t7-l3 structurally identical (+8 lines, 2 hook keys / 1 node / 1 CSS). `git diff --stat`: only the three files changed.
+
+**Session B hook table (VI drafts → all `TODO-YEN`; EN paired):**
+
+| Page | Theme | Hook (EN, condensed) |
+|---|---|---|
+| t6-l3 Seasonal Rhythm Guide | Chủ đề 6 · Cấp 3 | blaming yourself for a dead month while last month flew → fill 12 month-cards from memory into a visible wheel of seasons; read your own rhythm, stop scheduling heavy work into a low season |
+| t7-l3 Personal Curriculum | Chủ đề 7 · Cấp 3 | book after book, unsure if you're learning or collecting → every goal gets a checkable "done means", every module makes a real artifact; learning leaves a visible trace |
+| t8-l3 Transferable Capacity Map | Chủ đề 8 · Cấp 3 | "will AI replace me?" circling, going nowhere → classify each capacity into five durability zones, see your portfolio's exposure, know what to build |
+
+t8-l3 also carries a new how-it-works (VI + EN, `TODO-YEN`): *list your capacities → sort each into one of five zones → the map draws your portfolio's AI-exposure and shows which zones to build.*
+
+**The L3 tier is now complete: t1–t8-l3, 8/8**, all carrying the Option-A benefit hook (and a visible how-it-works on every page).
+
+**Next**
+1. Yên spot-checks t6–t8-l3 (VI hook register; on t8, that the new how-it-works reads clearly before the five-zones list).
+2. **SPEC-10 Session C: t2, t3, t4, t5 — L4** (recon per file; reference = the t1-l4 pilot; expect the same mechanism but confirm, and apply the callout-less rule + clarity pass as needed).
+3. Then Session D (t6–t8-l4 + final sweep of this spec + the full 16-row hook review sheet for Yên).
+
+**Open questions**
+- None blocking. Standing rules now cover the recurring cases (callout-less → add how-it-works; terse → expand; clear → leave). Sessions C/D should be mechanical unless an L4 page diverges (L4 pages may carry the live-AI/artifact pattern seen on t1-l4 — recon will catch it).

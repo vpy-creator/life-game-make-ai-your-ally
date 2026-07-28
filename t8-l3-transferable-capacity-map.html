@@ -103,6 +103,8 @@ body *{visibility:hidden;}
 #printSummary,#printSummary *{visibility:visible;}
 #printSummary{position:absolute;left:0;top:0;width:100%;}
 .capgroup{page-break-inside:avoid;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -116,8 +118,11 @@ body *{visibility:hidden;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
+<div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody" style="display:block;font-size:15.5px;"></span></div>
 <div class="callout"><strong data-s="catTitle"></strong><div id="catIntro"></div></div>
 <p class="muted-text" data-s="privacy"></p>
 <div class="row">
@@ -269,6 +274,11 @@ const LIB=[
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 8 · Cấp 3",title:"Bản Đồ Năng Lực Chuyển Vùng",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi câu hỏi 'liệu mình có bị AI thay thế không?' cứ lởn vởn gây lo mà chẳng dẫn tới đâu, bản đồ này đổi nó thành một câu trả lời được — từng năng lực của bạn đang đứng ở vùng nào, bền hay dễ bị nén — để bạn thấy rõ nên bồi đắp phần nào cho vững, thay vì cứ lo mơ hồ.",
+/* TODO-YEN: review VI — how-it-works line (SPEC-10, distinct from the hook) */
+howTitle:"↗ Bản đồ này vận hành như thế nào",
+howBody:"Bạn liệt kê những năng lực mình đang có, rồi xếp mỗi năng lực vào một trong năm vùng — từ Tạo tác (nơi AI nén nhanh nhất) đến Kiến tạo nghĩa. Khi danh mục hiện ra, bản đồ vẽ mức phơi nhiễm của cả danh mục trước sức nén của AI, và chỉ cho bạn thấy nên dồn sức bồi đắp vùng nào để đứng vững hơn.",
 promise:"Câu 'mình có bị thay thế không?' vừa vô ích vừa sinh lo âu, vì nó khỏi có câu trả lời. Câu trả lời được nằm ở chỗ khác: từng năng lực của bạn đang đứng ở vùng nào? Bản đồ này phân loại chúng theo độ bền trước sức nén của AI, rồi vẽ ra mức phơi nhiễm của cả danh mục.",
 catTitle:"↗ Năm vùng năng lực",
 cats:{execution:"Tạo tác",judgment:"Phán đoán",trust:"Tín nhiệm",
@@ -331,6 +341,11 @@ expStrength:"độ mạnh ",expLoved:"· yêu",expExposure:"PHƠI NHIỄM: ",
 storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; bản đồ vẫn hoạt động trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 8 · Level 3",title:"Transferable Capacity Map",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when the anxious question 'will AI replace me?' keeps circling and leads nowhere, this map turns it into one you can actually answer — which zone each of your capacities sits in, durable or easily compressed — so you can see clearly which parts to build up to stand firm, instead of worrying in the abstract.",
+/* TODO-YEN: review EN — how-it-works line (SPEC-10, distinct from the hook) */
+howTitle:"↗ How this map works",
+howBody:"You list the capacities you have, then place each one into one of five zones — from Execution, where AI compresses fastest, to Meaning-making. Once your portfolio is laid out, the map draws its overall exposure to AI pressure and shows you which zones are worth building up to stand more securely.",
 promise:"The question 'am I replaceable?' is both useless and anxiety-making, because it has no answer. The answerable question lives elsewhere: which zone does each of your capacities sit in? This map classifies them by durability under AI compression, then draws your portfolio's exposure.",
 catTitle:"↗ The five capacity zones",
 cats:{execution:"Execution",judgment:"Judgment",trust:"Trust",

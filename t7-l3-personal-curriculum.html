@@ -92,6 +92,8 @@ padding:1.1rem 1.2rem;margin:1rem 0;}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
 @media print{body{background:#fff;}.mod{page-break-inside:avoid;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -107,6 +109,8 @@ padding:1.1rem 1.2rem;margin:1rem 0;}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -236,6 +240,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 7 · Cấp 3",title:"Giáo Trình Của Riêng Tôi",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi bạn đọc hết cuốn này đến khoá kia mà vẫn ngờ ngợ chẳng rõ mình có thật sự giỏi lên hay chỉ đang sưu tầm, giáo trình này buộc mỗi mục tiêu phải có 'xong nghĩa là' kiểm chứng được và mỗi học phần phải tạo ra một sản phẩm thật — để việc học của bạn để lại dấu vết nhìn thấy được, chứ không tan đi sau trang sách cuối.",
 promise:"Đọc thêm một cuốn nữa nghe rất giống đang tiến bộ. Tấm gương của công cụ này soi thẳng: bạn đang học, hay đang sưu tầm? Ở đây có ba kỷ luật gài sẵn: mục tiêu phải có 'xong nghĩa là', mỗi học phần phải TẠO RA một thứ, và tỷ lệ tiêu thụ với tạo tác luôn nằm giữa màn hình.",
 howTitle:"↗ Giáo trình vận hành như thế nào",
 howBody:"Bạn đặt một mục tiêu kèm 1 đến 3 tiêu chí 'xong nghĩa là' kiểm chứng được. Rồi dựng tối đa 7 học phần: mỗi học phần có tài liệu để học và một sản phẩm phải tạo ra. Học phần chỉ chạy khi sản phẩm được gọi tên, chỉ hoàn thành khi sản phẩm tồn tại thật và bạn viết 3 câu tự kiểm. Đúng hẹn 7, 21, 60 ngày, công cụ hỏi lại các câu ấy: trí nhớ được tưới đúng nhịp.",
@@ -292,6 +298,8 @@ mods:[
 {t:"Buổi thật",r:"",m:"Workshop đã chạy, kèm 5 phản hồi."}]}},
 en:{
 eyebrow:"Life Game · Theme 7 · Level 3",title:"Personal Curriculum",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when you finish book after book, course after course, and still quietly wonder whether you're actually getting better or just collecting, this curriculum makes every goal carry a checkable 'done means' and every module produce a real artifact — so your learning leaves a visible trace, instead of dissolving after the last page.",
 promise:"Reading one more book feels a lot like progress. This tool's mirror looks straight at you: learning, or collecting? Three disciplines come built in: every goal defines 'done means', every module must MAKE something, and the consumed-vs-made ratio sits center-screen.",
 howTitle:"↗ How the curriculum works",
 howBody:"You set one goal with 1 to 3 checkable 'done means' criteria. Then build up to 7 modules: each holds resources to learn from and one output to make. A module only activates once its output is named, only completes once the output truly exists and you write 3 self-quiz questions. On schedule at 7, 21, 60 days, the tool asks them back: memory watered on rhythm.",
