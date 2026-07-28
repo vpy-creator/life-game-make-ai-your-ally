@@ -562,3 +562,54 @@ Every hook + example pair carries `<!-- TODO-YEN: review VI -->`. None of the fr
 **Open questions**
 
 - None blocking. The two open items logged at the t1 pilot gate (visible-vs-collapsed sections 1–2; keep/drop the divider between rudder and make-it-yours) still apply uniformly to all 8 pages now, so resolving them once at review will settle the whole tier.
+
+---
+
+### 28.07.2026 · SPEC-09 · Step-0 recon — **STOP RULE FIRED** (no HTML page touched)
+
+Ran SPEC-09 Step 0 on both pilot files. The Step-0 **Stop rule** triggered: the render mechanism makes the SPEC-09 transformation impossible without restructuring the pages' JS/DOM — a Yên decision, never a silent move. Zero bytes of either HTML file changed. Findings and two options below, one question at the end.
+
+**Root finding: L3/L4 are not documents — they are interactive single-page apps.** SPEC-09 (and the whole L1/L2 anatomy) assumes a scrollable page of prose sections with a copy-paste product block. Neither pilot is that.
+
+**Step-0 recon — `t1-l3-focus-guardian.html` (Focus Guardian)**
+1. **Content locus:** a JS `STRINGS` object (`vi`/`en` keys), rendered into the DOM via `[data-s]` attributes + `applyStrings()`. Prose lives in JS, not HTML. The HTML is an empty skeleton of five `<section class="screen">` blocks (S1–S5).
+2. **Language mechanism:** JS re-render, not CSS visibility. `setLang(l)` rewrites every `[data-s]` node's `textContent` and re-runs the active screen's render fn. **No localStorage lang key** — language sits in `state.lang` inside `localStorage["fg.v1"]` (the whole app state). `data-s` selects which STRINGS key fills each node.
+3. **Section inventory:** there are **no content sections** in the L1/L2 sense. There is a **screen flow**: S1 welcome → S2 arm (set priority + block length) → S3 guard (live countdown + distraction logger) → S4 reflection (tag distractions, answer one question) → S5 portfolio (stats + unlockable "tactics shelf"). Only one screen is visible at a time (`.screen.on`); order is enforced by `go(id)` JS navigation, not by DOM order.
+4. **The product block:** **none exists.** There is no custom-GPT instruction block, no system prompt, nothing copyable-as-a-product. The product *is* the running timer/logger app. It uses **no AI at all** — fully client-side.
+5. **Copy mechanism:** `copyExport()` copies a text summary of the user's *own logged sessions* (with `execCommand` fallback already present). It is a data-export button, not a "copy the prompt" button.
+6. **Footer + island id:** `.arch-mapback` + `.arch-letter-invite` already present. Mapback → `./t0-archipelago.html` with **no `#island-` fragment** (unlike the L1 pages). Hero eyebrow = "Chủ đề 1 · Cấp 3".
+7. **Minification:** formatted/readable, not minified.
+
+**Step-0 recon — `t1-l4-energy-ledger.html` (Energy Ledger)**
+1. **Content locus:** same architecture — `STRINGS` JS object + `[data-s]`, five `<section class="screen">` (S1–S5).
+2. **Language mechanism:** JS re-render (`setLang`), state in `window.storage` under `enl_state` (Claude-artifact storage API), not plain localStorage.
+3. **Section inventory:** screen flow, no prose sections: S1 welcome → S2 ledger hub (log entries) → S3 **reading (live AI call)** → S4 readings archive → S5 export/import. Again one screen at a time via `go(id)`.
+4. **The product block:** the closest thing is `buildPrompt()` (JS), which assembles a system prompt **dynamically from the user's own ledger entries** and POSTs it to `api.anthropic.com`. It is machinery, not a copy-paste deliverable, and cannot be shown/frozen as a static block. **The real "full" product is an external Claude artifact** — a hand-added block **inside `<head>`** (lines 4–12) links to `claude.ai/public/artifacts/28cb…`.
+5. **Copy mechanism:** `copyText()` exports the user's ledger as text (with fallback). Data export, not prompt copy.
+6. **Footer + island id:** footer present; mapback → `./t0-archipelago.html`, no fragment. Hero eyebrow = "Chủ đề 1 · Cấp 4".
+7. **Minification:** formatted/readable.
+
+**Why every SPEC-09 transformation step is inapplicable here (not just hard — inapplicable):**
+- **Reorder to prompt-first** — there is nothing to reorder. The page shows one screen at a time; the "order" is a JS state machine, and there is no prompt/product block to lift to the top.
+- **Three accordions (Understand it / Make it yours / The rudder)** — grep confirms **zero** anatomy, design-notes, variations, build-your-own, rudder, or troubleshooting content on either page (0 matches). SPEC-09 Step 1's own rule is decisive: *"a content type that is absent gets no accordion — never invent content to fill one."* Applied honestly → **zero accordions on both pages.** The whole accordion pass evaporates.
+- **The "three steps" (copy → paste as instructions → say the first line)** — assumes a copy-paste-instructions product. Neither page has one. L3 is used entirely in-browser; L4's product is a live app / external artifact.
+- **Benefit hook + footer** — the hook *could* be added to the S1 welcome screen (add a `hook` key to STRINGS + one `[data-s]` node); the footer two-liner **already exists** on both. But doing only the hook would leave each page in exactly the "half-state" DECISIONS forbids, and would pre-empt the design call that is Yên's.
+
+**Additional observations (flagged, NOT acted on — out of scope under the stop rule):**
+- `t1-l4` has a VI-only "Trước beginning" block wedged **inside `<head>`** (invalid placement) with no EN counterpart and no language toggle — it renders but bypasses the page's own i18n. Recent hand-edit, points to the live artifact.
+- `t1-l4` standalone relies on `window.storage` (Claude-artifact API) + a keyless `fetch` to `api.anthropic.com`; **neither works on the plain Vercel-hosted file**, so the in-page "L3-level fallback you can use here" the head block promises won't actually persist or read outside the artifact. Real bug, but Yên's to decide — untouched.
+- Both files are untouched since the very first commit (`d3f7682`); they never went through any Phase-2 pass.
+
+**Step 1 anatomy mapping:** the SPEC-09 default mapping table is sound *in principle*, but it has **no inputs** on these two pages (no teaching content to map). The Session-6 open question it was meant to close is moot for the L3/L4 tier as these pages currently stand.
+
+**TWO OPTIONS for the L3/L4 tier (Yên's call — this is the pilot-defining decision):**
+
+- **Option A — App-fit minimal template (low risk, additive, honors "never invent content").** Accept L3/L4 as interactive apps. Define the L3/L4 standard as: **(1)** add the Block-0 benefit hook to the **S1 welcome screen** (new `hook`/`hookLabel` keys in `STRINGS` vi+en + one `[data-s]` node above the title — a clean additive edit that fits the mechanism), and **(2)** confirm the footer two-liner (already present). **No reorder** (the flow *is* the order), **no accordions** (no teaching content exists), **no copy-paste three-steps** (no instruction block). Freeze that as the frozen L3/L4 template; SPEC-10 then only adds one hook per page. Fast, safe, and truthful about what these pages are.
+- **Option B — Commission real teaching content, then apply the fuller standard.** If the L3/L4 tier should carry the same *Understand it / Make it yours / The rudder* depth as L1/L2, that teaching content must first be **written** (it does not exist on these pages), then hosted in accordions placed after the tool. That means new product authoring **plus** a JS/DOM change to render static teaching sections alongside the screen state-machine — a larger scope than SPEC-09 anticipates, needing its own spec and per-line VI review. Higher value, but it is content *design*, not a *pilot transformation*.
+
+**Done this session:** Step-0 recon on both pilots; stop-rule finding + two options recorded. **Zero HTML files touched** — `git diff` shows only `PROGRESS.md`.
+
+**Next:** await Yên's choice of Option A or B (below). On A, I run the minimal hook-only pilot on t1-l3 + t1-l4 and hand back for the gate. On B, we scope a new spec first.
+
+**Open question (one, maximum):**
+- L3/L4 are interactive apps with **no teaching sections and no copy-paste product**, so the L1/L2 coupled anatomy cannot apply as written. Do you want **Option A** (minimal app-fit template: benefit hook on the welcome screen + the existing footer, frozen as the tier standard) or **Option B** (commission real teaching content first, then a fuller accordion treatment under a new spec)?
