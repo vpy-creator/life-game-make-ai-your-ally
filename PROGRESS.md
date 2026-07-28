@@ -853,7 +853,7 @@ Scope amended per the RUN-ORDER precedence rule: the sweep now covers the **whol
 **NOT uploaded/deployed:** `t0-archipelago.html` (unchanged), all SPEC/process `.md`, `TALKING-POINTS.md`, `_before/`, `_snapshots/`, `_writetest.tmp` (now git-ignored), and **`t0-archipelago-living-atlas.html`** — see flag below.
 
 **Ship Supplement results:**
-1. **Batched push:** committed tonight's work and ran `git push origin main --tags` (carries `phase2-structural` + all Phase-2 commits). *(Executed after this entry; result reported to Yên.)*
+1. **Batched push: DONE.** `git push origin main --tags` succeeded — origin/main now at merge commit `46ffd45`; tag `phase2-structural` pushed. **Note:** the first push was rejected because origin had a commit I lacked — `e90fba2 "Add files via upload"` (Yên deploying index + 8 L1 + 8 L2 via GitHub web). Fetched and checked: **all 17 of those files were byte-identical to local HEAD**, so `git merge origin/main` was **conflict-free** (both sides had made the same change) and lost nothing. No force-push, no history rewrite. Verified on origin: 40 HTML files, all new pages present (shipyard, showcase, L3, L4), the two unvetted `t0-archipelago-*` files + `_writetest.tmp` correctly absent.
 2. **Vercel** auto-redeploys from the push (fallback = the manifest above via GitHub web upload).
 3. **Sanofi audit** (`grep -ril sanofi *.html`): **zero hits** — nothing to neutralize. Closes the standing open-question #3.
 4. **Unstyled `details.deep`:** none (Step-1 result above).
