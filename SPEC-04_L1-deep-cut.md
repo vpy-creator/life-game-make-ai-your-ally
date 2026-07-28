@@ -1,3 +1,11 @@
+> ⚠ **REVISED 28.07.2026 — LIGHT CUT, not deep cut.** Source: PROGRESS.md `### 28.07.2026 · Beginner test` + DECISIONS.md change-requests (28.07).
+> Yên tested a live L1 and judged the deep cut risky. This spec now runs as a **light cut**:
+> - Keep **complete sentences** and **double-word adjectives** — the readability beginners rely on.
+> - Trim only **unnecessary expression** (filler, restatement, throat-clearing) with **direct-framing** discipline.
+> - Word budgets (`≤ 300 / ≤ 750`) are **soft targets**, no longer hard ceilings. Do not sacrifice a clear sentence to hit a number.
+> - **Block 0 (friction line)** becomes a **1–2 sentence benefit hook**, budget-exempt — name the felt situation, then the concrete relief. See Step 0.
+> Everything below stands, read through this lens.
+
 # SPEC-04 · L1 Deep Cut — all eight L1 pages to budget
 
 **Goal:** the anatomy is in place (SPEC-01/02); the words are still long. This spec cuts every L1 page to budget: **≤ 300 visible / ≤ 750 total per language.** This is the first *rewriting* spec — CLAUDE.md's rewrite register applies to every sentence.

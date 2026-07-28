@@ -6,6 +6,32 @@
 
 ## Session log
 
+### 28.07.2026 · Session 8 — git repo connected, first commit + tag (push deferred)
+
+**Done**
+
+- Repo had no local `.git`. Connected it to the existing GitHub repo (`github.com/vpy-creator/life-game-make-ai-your-ally`) as `origin`; local `main` now tracks `origin/main` (2 prior commits: "First voyage" + "Add files via upload").
+- Confirmed the 9 touched HTML files (`index.html` + `t1`–`t8-l1`) are already byte-identical to `origin/main` — they were pushed to GitHub previously, outside this local working copy.
+- Committed the project's paper trail, which had never been in the repo: `CLAUDE.md`, `DECISIONS.md`, `DESIGN-BRIEF.md`, `PROGRESS.md`, `SPEC-01` through `SPEC-08`. Commit `f1714fa`, message "Phase 2 structural layer complete (SPEC-01/02/03)". Tagged `phase2-structural`.
+- Found `SPEC-04`–`SPEC-08` already present in the working directory (not yet executed — L1 word-budget cut, harbor/map cut, L2 trail, showcase deliverable, sweep-and-ship). Read only their headers so far, not their full content.
+- Excluded a stray 0-byte `_writetest.tmp` from the commit.
+- Set git identity locally (repo-only, not global) to match the existing GitHub author: `vpy-creator <vuphiyen2013@gmail.com>`.
+- Created `_before/` (live-fetched snapshot, turned out identical to local — not a true pre-Phase-2 baseline) and `_snapshots/2026-07-28_structural/` (9 files, post-SPEC-01/02/03 state). Both added to `.gitignore`.
+- **`main` and tag `phase2-structural` are local only — not pushed.** Yên: push later, once more files are improved (i.e., batch the push with more SPEC work rather than pushing this small paper-trail commit alone).
+
+**Next**
+
+- Whenever the push happens: `git push origin main --tags` (or push the tag separately: `git push origin phase2-structural`).
+- Continue the coupled accordion+reorder rollout (8 L2 pages, then 16 L3/L4 pages) — see Session 6/7 Next.
+- Two pending confirmations still open from Session 6 (the "Understand it" mapping for pages with no Anatomy section; review of drafted friction/step VI across t2–t8).
+- SPEC-04 through SPEC-08 exist but are unread in full and unexecuted — read each before running.
+
+**Open questions**
+
+- None new.
+
+---
+
 ### 2026-07-27 · Session 1 — Gate A
 
 **Done**
@@ -259,3 +285,34 @@ Per page, a friction line + a three-step line, drafted by me VI-first, need Yên
 | t5-l1 · t6-l1 · t7-l1 · t8-l1 | ☐ | ☐ | ☐ |
 | t1-l2 · t2-l2 · t3-l2 · t4-l2 | ☐ | ☐ | ☐ |
 | t5-l2 · t6-l2 · t7-l2 · t8-l2 | ☐ | ☐ | ☐ |
+
+
+---
+
+### 28.07.2026 · Beginner test — THE ONE PROPAGATED FIX
+
+Yên ran the 28.07 beginner test on a live L1, then opened one island page. This is the entry SPEC-04 Step 0 reads.
+
+**Test telemetry**
+- Seconds to Copy: **20**.
+- Pasted into AI: **yes**.
+- First hesitation: the prompt felt too short and a little irrelevant in the test context ("I'm testing a webpage — should I really do the exercise now?"). A framing/hook concern, not a mechanism failure.
+- Toggles opened: **yes**.
+
+**THE ONE PROPAGATED FIX** (applies to all touched files: 8 × L1 + index.html)
+
+1. **Light cut, not deep cut.** Use the toggle system to shorten the page, but the deep cut is risky. Keep complete sentences and double-word adjectives — the readability that lets beginners follow easily. Use direct-framing to trim unnecessary expression only. → Recorded as a change-request; SPEC-04 rebannered as a light cut.
+2. **The reorder is confirmed** — prompt-first "really makes sense." Anatomy frozen.
+3. **Invest in the hook.** `Bài tập này giúp xử lý hay giảm nhẹ điều gì:` is a great hook — it gives the exercise an evident benefit for the reader's life. Spend more words there: a more precise, appealing benefit description. → Block 0 becomes a 1–2 sentence benefit hook, budget-exempt.
+
+**Applied to the pilot (t1-l1-two-minute-triage.html), visible layer — this session**
+- Block 0 friction line rewritten from a 1-line label into a benefit hook (VI native + EN), `TODO-YEN` flagged.
+- Promise/intro light-cut: removed the duplicated payoff clause (now carried by the hook) and the repeated "trong đầu bạn"; kept full sentences + double-word phrasing. `TODO-YEN` flagged.
+- Reorder + toggles untouched (frozen). Prompt byte-identical.
+
+**Next**
+- Gate check with Yên on the pilot t1 light-cut + hook (the reference for this pass).
+- On approval, run SPEC-04 Session A light cut across t2, t3, t4 (toggle-layer trim + enriched hook per page, VI drafted with TODO-YEN), then Session B t5–t8.
+
+**Open questions**
+- One only: approve the pilot t1 hook + light-cut as the frozen reference for the light-cut pass? (Then I propagate.)
