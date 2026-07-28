@@ -1,9 +1,11 @@
 # SPEC-06 · The Trail — eight L2 pages, anatomy + cut in one pass
 
-**Goal:** L2 pages receive everything L1 received, plus the budget cut, in a single pass per file — because L2 files are minified single-liners edited by whole-`<section>` replacement, one pass is *cheaper* than two.
+**Goal:** L2 pages receive everything L1 received, plus the budget cut, in one pass per file. This is done by **additive and in-place edits only, gated by `tools/verify-l2.pl`** — never by whole-`<section>` relocation. Read **The L2 protocol** in CLAUDE.md before starting; this spec is its page-level checklist.
 **Files touched:** the eight `t{1-8}-l2-*.html`. Plus `PROGRESS.md`.
-**Batching:** two sessions. Session A = t1, t2, t3, t4. Session B = t5, t6, t7, t8 + final summary. Stop between.
-**Class convention:** these files use `.lv`/`.le` — never `.vi`/`.en`. Minified: locate sections by anchor/id, never by line number. Both rules are in CLAUDE.md; they bite hardest here.
+**Two families (confirm with `grep 'class="lv"'`):**
+- **Family A — minified (`t1`–`t6-l2`):** `.lv`/`.le`, `body[data-lang]`, Instructions in `<pre id="prompt-vi/-en">`. Anchored string edits, never line numbers.
+- **Family B — pretty-printed (`t7`, `t8-l2`):** `.vi`/`.en`, `html[data-lang]`, Instructions in `<pre id="inst-vi/-en">` (+ `frame-vi/-en`). Edit like an L1 pilot page.
+**Sequence (supersedes any naive A/B split):** pilot `t1-l2` alone → verifier `[PASS]` → Yên browser-gate → freeze → propagate to `t2`–`t6-l2`; then `t7`/`t8-l2` as L1-style edits. Stop at the pilot gate and after each 4–6 page batch.
 
 ---
 
@@ -18,9 +20,20 @@
    - Collapsed: *Hiểu sâu hơn* (anatomy-of-an-assistant folds in) ≤ 250 · *Biến nó thành của bạn* ≤ 180 · *Bánh lái* ≤ 60.
    - Footer two-liner (map-back + letter).
    - The existing "improve this GPT" footers survive unchanged (DECISIONS default).
-3. **Budgets:** ≤ 400 visible / ≤ 900 total per language. Cut per SPEC-04's method: compress the page's own sentences, log deletions.
+3. **Budgets:** ≤ 400 visible / ≤ 900 total per language. Cut per SPEC-04's method: compress the page's own sentences, log deletions. Remember the 28.07 telemetry: **light cut, not deep** — keep whole sentences; collapse into accordions rather than delete.
 4. **CSS + copy script:** append the `/* Phase-2 additions */` block; if selector conflicts exist in a minified `<style>`, suffix (`-p2`) and log.
-5. **QA:** full CLAUDE.md checklist + Instructions block byte-verified + word counts.
+5. **QA — the gate is mechanical, then human.** Run `perl tools/verify-l2.pl <file>`; it must print `[PASS]` (this byte-verifies the Instructions block, span balance, closed accordions, tag balance). Only then browser-check both languages at 375px for design + leakage.
+
+### The section→accordion map for the pilot (`t1-l2`, verified in source)
+
+Its sections in DOM order are: hero → *what this assistant does* → *why an assistant, not a prompt* → *two ways up the Trail* (build paths) → *the blueprint* (Instructions `<pre>`) → *anatomy* → *design notes* → *the rudder* → *build your own*. The Instructions block already sits high, so **prompt-first needs no relocation** — only wrap the trailing run in place:
+
+- **Hiểu sâu hơn** ← wrap *anatomy* + *design notes* (adjacent).
+- **Bánh lái** ← wrap *the rudder*.
+- **Biến nó thành của bạn** ← wrap *build your own*.
+- Leading *what / why* pair: keep as a short light-cut visible intro **or** wrap in its own closed accordion *in place* — the one design call for Yên at the pilot gate (recommend: wrap in place). Never relocate to sit beside anatomy.
+
+Each wrap = insert `<details class="deep"><summary><span class="lv">…</span><span class="le">…</span></summary>` before the section's `<h2>` and `</details>` after its `</section>`. Freeze this map after the pilot; apply the analogous trailing-run wrap to `t2`–`t6-l2`.
 
 ## Time-pressure triage (locked priority inside this spec)
 

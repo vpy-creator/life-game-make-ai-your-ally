@@ -13,7 +13,7 @@ Structure: `index.html` (the Harbor) → `t0-archipelago.html` (the map) → 8 t
 1. **Surgical edits only. Never regenerate a file.** Edit the specific blocks a spec names; leave every other byte untouched. Full-file regeneration is the Phase 1 failure mode and is forbidden even when it seems faster.
 2. **File names are frozen. Links are relative and final.** Never rename existing files, never add absolute URLs, never restructure directories. New files may be *added* only when a spec explicitly creates one.
 3. **Preserve the language-toggle mechanism exactly.** The site uses `html[data-lang]` + per-span classes, localStorage key `lg.harbor.lang`. **Class conventions are per-file: L1 pages use `.vi`/`.en`; L2 pages use `.lv`/`.le`.** New content in a file uses that file's convention. After editing, verify both directions: no EN visible in VI mode, none reversed.
-4. **Preserve the existing inline CSS skeleton.** Add only the rules a spec provides, at the end of the page's `<style>`, marked `/* Phase-2 additions */`. **L2 files are minified to single lines** — edit them by replacing whole `<section>` blocks located by anchor/id, never by line number.
+4. **Preserve the existing inline CSS skeleton.** Add only the rules a spec provides, at the end of the page's `<style>`, marked `/* Phase-2 additions */`. **Some L2 files are minified to two giant lines** — edit them by anchored string edits, never by line number. For L2 structural work follow **The L2 protocol** below: additive/in-place edits only, never section relocation, and the verifier gate before any browser check.
 5. **Prompts and Instruction blocks are product, not prose.** They keep full text unless a spec says otherwise. Word budgets never apply to them.
 
 ## Word budgets (per language, locked at Gate A)
@@ -80,6 +80,37 @@ document.querySelectorAll('.prompt-copy').forEach(function(btn){
 
 Adapt the "done" label to the page's actual language-toggle pattern (rule 3): render both labels through the same VI/EN mechanism the page uses, so the confirmation appears in the reader's current language.
 
+## The L2 protocol — transform the eight L2 pages fast and without incident
+
+L2 is where Phase-1's ghost is loudest: the pages are dense and most are minified, so a human can't eyeball the diff. That single fact — *un-reviewable diff*, not *impossible edit* — is what stalled the tier. This protocol removes the risk mechanically. Follow it exactly.
+
+**First, confirm the family** (`grep 'class="lv"' <file>`):
+
+- **Family A — minified (`t1`–`t6-l2`):** `.lv`/`.le` spans, `body[data-lang]`, eight `<section>`s packed into two ~9,000-char lines, Instructions in `<pre id="prompt-vi/-en">`. Edit only by anchored string edits, never by line number.
+- **Family B — pretty-printed (`t7`, `t8-l2`):** `.vi`/`.en` spans, `html[data-lang]`, one `<h2>` per section, lines ≤ 850 chars, Instructions in `<pre id="inst-vi/-en">` plus a `frame-vi/-en` block. These read and edit exactly like an L1 pilot page, with human-readable diffs. **No special handling — do these two first; they are easy wins that prove the L2 anatomy on real content.**
+
+**The only safe primitives on a minified file. Every SPEC-06 requirement is an *additive* or *in-place* edit — never a relocation:**
+
+| Requirement | Safe primitive |
+|---|---|
+| Block-0 friction hook | Insert one `.lv`+`.le` pair right after the hero name. Additive. |
+| Light cut (SPEC-04 method) | Replace the *inner text* of a matched `<span class="lv">…</span>` / `…"le"`. Structure untouched. |
+| Build + Instructions kept high | Already sits right after the hero. The product `<pre>` is **never moved and never edited.** |
+| Collapse a deep section | Insert `<details class="deep"><summary>…</summary>` immediately before the target `<section>`'s `<h2>` (anchored on its unique heading text) and `</details>` immediately after that section's `</section>`. Two-point additive wrap; the section's bytes never move. |
+| Footer two-liner | Insert before the existing footer. Additive. |
+
+**Forbidden on a minified line:** cut-and-paste relocation of a `<section>` — the single edit most likely to tear a boundary you can't see. You will not need it: the deep material (anatomy, design-notes, rudder, build-your-own) is already the *trailing run* of sections, so collapsing it in place delivers a prompt-first page with zero relocation. If a different visual order is ever genuinely required, achieve it with CSS (`main{display:flex;flex-direction:column}` + `order:`), never by moving bytes.
+
+**The gate that replaces the un-reviewable diff.** After editing any L2 file, and before the browser check, run:
+
+```bash
+perl tools/verify-l2.pl <file>
+```
+
+It must print **[PASS]**. The script hashes the frozen Instructions/framing `<pre>` blocks (rule 5), checks `.lv`/`.le` (or `.vi`/`.en`) span balance, confirms every `details.deep` is closed by default, and checks `<section>`/`<details>`/`<pre>` tag balance — it reads the 9,000-char diff a human can't. A machine `[PASS]` is the precondition; the browser check is then only for design and language-leakage, not corruption-hunting. Product `<pre>` blocks are frozen in `tools/l2-prompt-baseline.txt`; regenerate it (`perl tools/verify-l2.pl baseline`) **only** after a prompt change Yên has explicitly approved.
+
+**Sequence (the same pilot-gate discipline that worked for L1):** transform **`t1-l2` as the single pilot** → verifier `[PASS]` → Yên browser-checks it → freeze it as the L2 reference → propagate the identical primitive set to `t2`–`t6-l2`; do `t7`/`t8-l2` as L1-style edits. One design decision belongs to the pilot, not a silent guess: on `t1-l2` the two leading explanatory sections ("what this assistant does" / "why an assistant, not a prompt") either stay as a short light-cut visible intro **or** get wrapped — in place — in their own closed accordion. Recommend wrapping in place (keeps the visible layer prompt-first with zero relocation); confirm at the pilot gate.
+
 ## Session discipline
 
 - Open every session by reading `PROGRESS.md` (create it at repo root on first session if absent).
@@ -96,3 +127,4 @@ Adapt the "done" label to the page's actual language-toggle pattern (rule 3): re
 - [ ] Language toggle clean in both directions.
 - [ ] Map-back footer line present and links relatively.
 - [ ] File name unchanged; all links relative; nothing outside the spec's named blocks was modified (`git diff` confirms).
+- [ ] **(L2 only)** `perl tools/verify-l2.pl <file>` prints `[PASS]` before the browser check.

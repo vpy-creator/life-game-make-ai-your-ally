@@ -1,0 +1,22 @@
+# Frozen sha256 of the Instructions <pre> blocks, captured while pristine.
+# Regenerate ONLY when a prompt change is deliberate and approved.
+t1-l2-weekly-preview-builder.html	prompt-en	975048f8c1b69870507570195aea389fd3fe61c060af8848e1a9280c7472bdf9
+t1-l2-weekly-preview-builder.html	prompt-vi	975048f8c1b69870507570195aea389fd3fe61c060af8848e1a9280c7472bdf9
+t2-l2-difficult-conversation-rehearsal-room.html	prompt-en	a3bb33e62d0ff13c0874fc52b861b12f5cd6a14e4494a036ce7f5321a606e9a3
+t2-l2-difficult-conversation-rehearsal-room.html	prompt-vi	a3bb33e62d0ff13c0874fc52b861b12f5cd6a14e4494a036ce7f5321a606e9a3
+t3-l2-self-talk-transcriber.html	prompt-en	e7c510a1cb6984d8c8fa6a69011aa831372c58f1aeffddb00b43f799e4663750
+t3-l2-self-talk-transcriber.html	prompt-vi	e7c510a1cb6984d8c8fa6a69011aa831372c58f1aeffddb00b43f799e4663750
+t4-l2-love-evening-designer.html	prompt-en	9a40a01a594339fe6befeb4113348428b20649ba8632d63ce8340ef3336eed54
+t4-l2-love-evening-designer.html	prompt-vi	9a40a01a594339fe6befeb4113348428b20649ba8632d63ce8340ef3336eed54
+t5-l2-values-collision-detector.html	prompt-en	75455ed89488558edeba97eb8929a40a642a3f2a3b536b6bb37fc3aa4d1326e6
+t5-l2-values-collision-detector.html	prompt-vi	75455ed89488558edeba97eb8929a40a642a3f2a3b536b6bb37fc3aa4d1326e6
+t6-l2-green-minutes-map.html	prompt-en	d538dd1a669d117da2f18cfbf477df105dd39d4f974e5d1467b8f70db9aa89dd
+t6-l2-green-minutes-map.html	prompt-vi	d538dd1a669d117da2f18cfbf477df105dd39d4f974e5d1467b8f70db9aa89dd
+t7-l2-book-to-practice-extractor.html	frame-en	8c6f542899cb610f9ca44272b5b1089a5a8f3b865a026d50a8bea7e33bccd719
+t7-l2-book-to-practice-extractor.html	frame-vi	570e4458e0ae536e70079236b0f36fd2a0ed9888bd6e42606fde46ba4c414406
+t7-l2-book-to-practice-extractor.html	inst-en	40ac22557f923935b17bf15c4bb91ce1e787ad0d681546bc0051f1c5c182de2a
+t7-l2-book-to-practice-extractor.html	inst-vi	40ac22557f923935b17bf15c4bb91ce1e787ad0d681546bc0051f1c5c182de2a
+t8-l2-opportunity-radar.html	frame-en	e2cae54a3c23a299b0810c815d8774ea7da48c8db16fd95c9520edd872561951
+t8-l2-opportunity-radar.html	frame-vi	f9bb2491c97e2de570e3be5e008b6ea0390770528652c9fb7ac8b42ac301013b
+t8-l2-opportunity-radar.html	inst-en	0d325be2edb2669b95fa37d086b84f7e1cf9ba1216541fcde7a54e0ed1cb91a3
+t8-l2-opportunity-radar.html	inst-vi	0d325be2edb2669b95fa37d086b84f7e1cf9ba1216541fcde7a54e0ed1cb91a3

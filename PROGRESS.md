@@ -316,3 +316,171 @@ Yên ran the 28.07 beginner test on a live L1, then opened one island page. This
 
 **Open questions**
 - One only: approve the pilot t1 hook + light-cut as the frozen reference for the light-cut pass? (Then I propagate.)
+
+
+### 28.07.2026 · SPEC-04 Session A (light cut) — t2, t3, t4
+
+Pilot t1 approved by Yên as the frozen reference ("Approved — propagate"). Applied the same light-cut treatment to Session A:
+- **t2-l1 (Warm Rewrite):** friction line → benefit hook (situation → a warmer version you can send without second-guessing). Lede already lean — left intact.
+- **t3-l1 (Which Emotion Is This):** friction line → benefit hook (blurry feeling → words precise enough it takes shape and loosens). Lede light-cut: dropped the opening rhetorical question that duplicated the hook.
+- **t4-l1 (My Tarot Friend):** friction line → benefit hook (a circling question → a fresh lens to see what you already knew). Lede left intact.
+- Convention preserved per file: t2/t3/t4 are `.lv`/`.le` and minified — edited by whole-span replacement, not line number. Verified one `.lv` + one `.le` per hook, zero leakage. Prompts byte-identical. Reorder + toggles untouched. All VI/EN flagged `TODO-YEN`.
+
+**Friction-line table (Session A so far — for Yên's review)**
+
+| Page | VI hook | EN hook |
+|---|---|---|
+| t1-l1 | …khi đầu quá đầy… → ba danh sách ngắn, nhìn toàn cảnh và bình tĩnh lại | …head too full… → three short lists, see the whole picture and steady yourself |
+| t2-l1 | …tin nhắn khó cần gửi… → phiên bản ấm hơn để bấm gửi mà lòng nhẹ đi | …hard message… → a warmer version you can send without second-guessing |
+| t3-l1 | …cảm xúc mù mờ… → vài từ đủ chính xác, cái mơ hồ nặng nề có hình hài và dịu lại | …feeling too blurry… → words precise enough the heavy fog takes shape and loosens |
+| t4-l1 | …câu hỏi cứ xoay tròn… → lăng kính mới lạ, thấy điều mình vốn đã biết | …question that keeps circling… → a fresh lens, notice what you already knew |
+
+**Next**
+- SPEC-04 Session B: same treatment on t5, t6, t7, t8 (+ index.html First Landing hook check). Then full friction-line table (8) + TODO-YEN sweep for Yên.
+
+**Open questions**
+- None blocking. Yên to clear the TODO-YEN VI/EN on t1–t4 hooks at her convenience.
+
+
+### 28.07.2026 · SPEC-04 Session B (light cut) — t5, t6, t7, t8
+
+Completed the light-cut pass. Three different toggle mechanisms handled correctly per file:
+- **t5-l1 (Mirror Questions):** `.lv`/`.le`, minified. Hook → the gap between believed vs real attention, look straight at it without judgment. Lede intact. Prompt verified byte-identical.
+- **t6-l1 (Walk Prompter):** `data-lang` paired paragraphs — edited the VI and EN friction lines separately. Hook → a tiny noticing-prompt returns you to where your feet are. Lede intact.
+- **t7-l1 (Feynman Mirror):** `.vi`/`.en`. Hook → an untested "I get it," the vague spots reveal themselves, loose understanding turns solid. Lede light-cut: dropped the first sentence (now in the hook), kept "Tấm gương chỉ ra vết nứt…".
+- **t8-l1 (Constraint-Shift Scanner):** `data-lang` paired paragraphs. Hook → vague worry your field is shifting becomes a named map in under ten minutes. Lede light-cut: dropped the final payoff sentence (now in the hook), kept the scarcity-migration concept.
+- All VI/EN flagged `TODO-YEN`. Reorder + toggles untouched. Verified: one VI + one EN hook per page, zero leakage, prompts byte-identical.
+
+**Full friction-line table — all 8 L1 pages (for Yên's review)**
+
+| Page | Mechanism | EN benefit hook (the promise) |
+|---|---|---|
+| t1-l1 Two-Minute Triage | .vi/.en | head too full → three short lists, see the whole picture and steady yourself |
+| t2-l1 Warm Rewrite | .lv/.le | a hard message that may land wrong → a warmer version you can send without second-guessing |
+| t3-l1 Which Emotion Is This | .lv/.le | a feeling too blurry to name → words precise enough the heavy fog takes shape and loosens |
+| t4-l1 My Tarot Friend | .lv/.le | a question that keeps circling → a fresh lens, notice what you already knew |
+| t5-l1 Mirror Questions | .lv/.le | the gap believed vs real attention → look straight at it, clearly, without judgment |
+| t6-l1 Walk Prompter | data-lang | a walk while your mind is elsewhere → a tiny prompt so the route finally has you inside it |
+| t7-l1 Feynman Mirror | .vi/.en | an untested "I get it" → vague spots reveal themselves, loose understanding turns solid |
+| t8-l1 Constraint-Shift Scanner | data-lang | vague worry your field is shifting → a named map, one personal implication, under ten minutes |
+
+**Done** — 8/8 L1 pages carry the enriched benefit hook + light cut. The propagated fix (light cut, not deep) is fully applied across the L1 tier.
+
+**Next**
+- Yên clears the `TODO-YEN` VI/EN flags on the 8 hooks (+ t1/t3/t7/t8 light-cut edits).
+- Deploy the 8 same-name files via GitHub → Vercel; phone spot-check 3 pages.
+- Remaining Phase-2 scope unchanged: index.html + t0 map intro to budget, then L2 tier.
+
+**Open questions**
+- None blocking. One flag: the git commit archive is stalled by a stale `.git/HEAD.lock` that this environment cannot remove (permission denied). Session A + B edits are saved to the files but uncommitted since 7c0b010. Clear the lock on the local machine to resume the commit archive.
+
+
+---
+
+### 28.07.2026 · SPEC-07 + SPEC-08 — presentation deliverables + sweep + manifest
+
+**SPEC-07 built (two new files, zero risk to the live site):**
+- `phase2-showcase.html` — standalone powder-amber, bilingual (`.vi`/`.en` + data-lang toggle), before/after phone panels built from the true original (git `d3f7682`) vs the current pilot, three honest numbers, one-sentence story, path-for-the-rest, single live link to `./index.html`. Verified: 24/24 VI/EN span balance, only external refs are Google Fonts + `./index.html`.
+- `TALKING-POINTS.md` — one page, honest, no efficacy claims, VI key-phrases inline. **Not deployed, not linked.**
+
+**Honest numbers (recomputed — the light-cut decision retired SPEC-07's assumed "≤300 words" claim):**
+- Prompt position on the pilot: **2nd section → 1st** (git `d3f7682` had "When to use" first; the prompt was section 2 of 7).
+- Teaching folded behind toggles: **0 → 3** (original had zero `<details>`, all expanded; now three, all closed by default).
+- Steps to a result: **3** (copy → paste → answer).
+- Word count was *not* cut (light cut, per Yên): ~1,591 → ~1,774 words/lang total. The felt length shrank by collapsing teaching, not by deletion. The showcase and talking points tell this true story.
+
+**SPEC-08 sweep (entry layer: index, t0, 8×L1, showcase):**
+- All `<details>` closed by default (0 open) across all 8 L1. ✓
+- Friction line present on every L1 (t6/t8 carry two — VI + EN data-lang paragraphs). ✓
+- Map-back footer present on every L1. ✓
+- All `href="./…html"` targets exist in the folder — no broken relative links. ✓
+- Prompt/Instructions `<pre>` blocks **byte-identical vs the pre-SPEC-04 baseline (f1714fa)** on all pages — my edits never touched a prompt. ✓
+- Language-class integrity per file convention verified (`.vi/.en` on t1/t7 + index + showcase; `.lv/.le` on t2–t5; `data-lang` paired on t6/t8); zero leakage. ✓
+- Open `TODO-YEN` flags: **31** across the 8 L1 — these are the enriched hooks + pre-existing prompt/step flags awaiting Yên's clearance. Listed for her, not defects.
+
+**DEPLOY MANIFEST — upload same-name on GitHub web → Vercel auto-redeploys**
+
+Live baseline is commit `92cf459`; the only changes since are these. Upload:
+
+- [ ] `phase2-showcase.html`  *(NEW file — the before/after page for the talk)*
+- [ ] `t1-l1-two-minute-triage.html`
+- [ ] `t2-l1-warm-rewrite.html`
+- [ ] `t3-l1-which-emotion-is-this.html`
+- [ ] `t4-l1-my-tarot-friend.html`
+- [ ] `t5-l1-mirror-questions.html`
+- [ ] `t6-l1-walk-prompter.html`
+- [ ] `t7-l1-feynman-mirror.html`
+- [ ] `t8-l1-constraint-shift-scanner.html`
+
+**Do NOT upload:** `TALKING-POINTS.md`, `PROGRESS.md`, `DECISIONS.md`, `DESIGN-BRIEF.md`, `CLAUDE.md`, all `SPEC-*.md`, `_before/`, `_snapshots/`, `_writetest.tmp`. index.html and t0-archipelago.html are already live at `92cf459` (First Landing included) — no re-upload needed.
+
+**Deliberately staged (not done this run — with reason):**
+- **SPEC-05 (Harbor essay + map intro cut):** high-blast-radius redesign of the live front door and the JS-driven map; the spec itself flags t0 as "highest blast radius — uncertainty → stop and ask," and the ≤200-visible budget would mean collapsing the Harbor's map preview and navigation sections. Not presentation-blocking (the showcase carries the before/after story). Best done with Yên's eyes on the result.
+- **SPEC-06 (L2 tier, 8 pages):** a full coupled transformation (friction + prompt-first reorder + accordions + cut) of eight minified pages, still in original long-form. DECISIONS + PROPOSITION schedule L2–L4 *after* the presentation, and every drafted VI line needs Yên's review plus a fresh beginner test. Rushing 8 pages blind reproduces the Phase-1 failure the whole process exists to prevent.
+
+**Done** — L1 tier light-cut + enriched hooks complete (8/8); showcase + talking points built; entry layer swept and shippable; deploy manifest ready.
+
+**Next (Yên)**
+1. Clear the 31 `TODO-YEN` VI/EN flags on the L1 hooks (or accept them).
+2. Clear the stale `.git/HEAD.lock` on your machine, then commit the archive.
+3. Upload the 9 files above → verify live on phone.
+4. Green-light SPEC-05 (front door) and SPEC-06 (L2) as the next blocks, post-presentation.
+
+**Open questions** — none blocking. One judgment call logged for transparency: the showcase "before" panel uses git `d3f7682` (the true pre-Phase-2 original), not `_before/` (which was snapshotted after the reorder and would understate the change).
+
+
+---
+
+### 28.07.2026 · SPEC-05 done (index) + SPEC-06 assessment (L2 needs the pilot-gate)
+
+**SPEC-05 — `index.html` (the Harbor): done, surgical.**
+- Compressed the WHY essay ("Vì sao có hành trình này") from 3 paragraphs to **one visible paragraph per language** carrying the heart — the One Day / Everyday tension, AI-as-ally, and the fish/rod craft line. The blockquote (the site's best line) stays visible.
+- The **full original essay moved intact** into `<details class="deep"><summary>Đọc trọn câu chuyện / Read the whole story</summary>` — closed by default. Nothing deleted.
+- Added the one visible instruction: **→ Bắt đầu từ Bãi Cát (L1) của bất kỳ hòn đảo nào**, linking to `./t0-archipelago.html`.
+- Appended `details.deep` + `.start-here` CSS as `/* Phase-2 additions (SPEC-05) */`. First Landing, the map preview, landmarks, how-to-play, ship's log, what-you-need, and CTA all **untouched**. Verified: 7/7 sections balanced, 1 `<details>` closed, toggle CSS present, t0 link resolves, `TODO-YEN` on the drafted VI.
+- **Boundary note:** index visible count is still ~1,215 VI / ~1,042 EN — above the ≤200 goal. The spec's concrete index steps only name the essay + instruction; hitting ≤200 would mean collapsing the Harbor's map-preview and navigation sections too, which is a larger front-door redesign and a separate decision for Yên.
+
+**SPEC-05 — `t0-archipelago.html`: no cut needed (finding logged).**
+- The intro/machinery boundary: t0 has **no intro prose** to cut. `<body>` (line 945) goes straight into the JS-driven SVG map (`<main class="chart-shell">`). All text lives in the `STRINGS` i18n object (line 1345) as short UI labels + a terse 3-panel onboarding, already well under budget. SPEC-05's assumption of cuttable intro prose does not match this file. Zero changes — correct outcome, JS/map/LINKS untouched.
+
+**SPEC-06 — L2 tier: assessed, NOT blind-transformed (deliberate, protective).**
+- Structure finding: each L2 page is **two giant minified lines** (t1-l2 line 127 = 6,010 chars holding the hero + first four sections; line 161 = 8,283 chars holding the rest), with the Instructions `<pre>` block inline between them.
+- The SPEC-06 anatomy requires an **Instructions-first reorder + accordion-wrapping of the deep sections**. On this two-giant-line structure that cannot be done as a clean surgical edit without effectively **regenerating the page body — a violation of iron rule #1** — and risks breaking eight live pages' toggles and prompt byte-identity.
+- The section→anatomy mapping (which existing sections become *Hiểu sâu hơn / Biến nó thành của bạn / Bánh lái*) is also a **design judgment** Yên should weigh, and the spec calls for **local browser QA** — neither available in a blind batch pass.
+- **Recommended path (matches the project's own pilot-gate discipline):** transform **t1-l2 as a single verified pilot** — friction hook + relocate the intact Build/Instructions block to the top + wrap deep sections in accordions + footer + light cut — verify structurally (prompt byte-identical, toggle balance, details closed) AND in a browser, freeze it as the L2 reference, THEN propagate the identical transformation to t2–t8-l2. This is safe and honors DECISIONS' coupling rule + the Phase-1 anti-regeneration lesson. Blind-batching 8 minified live pages is the documented failure mode and was declined on purpose.
+
+**Done this run:** SPEC-04 (L1 8/8) · SPEC-05 (index; t0 no-op) · SPEC-07 (showcase + talking points, then paused at Yên's request) · SPEC-08 (sweep + deploy manifest).
+
+**Next (Yên's call):**
+1. Green-light the **t1-l2 pilot** approach for SPEC-06 (I run it next, you browser-check it before I touch the other 7).
+2. Decide whether the Harbor should also collapse its map-preview/navigation sections toward ≤200 visible, or keep them.
+3. Brainstorm the **phase2-showcase.html** framing with me (you asked to pause it) — the honest numbers are order + collapse, not word-cutting.
+4. Clear the stale `.git/HEAD.lock` on your machine to resume the commit archive; clear the open `TODO-YEN` flags; upload the 9 files in the manifest.
+
+---
+
+### 28.07.2026 · L2 de-risking — protocol + mechanical verifier (no live page touched)
+
+**Why:** Yên asked to adjust the instructions so the L2 tier can be improved *fast and without incident*, after 4.8 correctly stopped rather than blind-transform eight dense pages. Root cause of the stall diagnosed precisely: not *impossible edit* but *un-reviewable diff* — six L2 files are minified into two ~9,000-char lines, so the project's main safety mechanism (a human reading `git diff` + a browser check) goes blind. The fix is to make the diff machine-readable and to name the only safe edit primitives.
+
+**Done**
+
+- **Mapped the real L2 structure (all 8).** Two families, not one:
+  - **Family A — minified (`t1`–`t6-l2`):** `.lv`/`.le`, `body[data-lang]`, eight `<section>`s in two giant lines, Instructions in `<pre id="prompt-vi/-en">`. (Correction to SPEC-06's blanket "all L2 = `.lv`/`.le`".)
+  - **Family B — pretty-printed (`t7`, `t8-l2`):** `.vi`/`.en`, `html[data-lang]`, one `<h2>`/section, lines ≤ 850 chars, Instructions in `<pre id="inst-vi/-en">` + a second product block `frame-vi/-en`. These edit exactly like an L1 pilot page — the two easy wins to do first.
+  - Finding: on `t1`–`t6`, `prompt-vi` and `prompt-en` are byte-identical English Instructions (same prompt shown in both UI languages); the *example* blocks are what differ by language.
+  - Finding: the Instructions `<pre>` already sits high (right after the hero), and all deep material (anatomy, design-notes, rudder, build-your-own) is the *trailing run* of sections — so **prompt-first needs no section relocation**, only in-place accordion wraps.
+- **Built + proved the verifier `tools/verify-l2.pl`** (Perl; no deps; runs on this machine). Checks per file: product `<pre>` byte-identity vs a frozen baseline (rule 5), `.lv`/`.le`|`.vi`/`.en` span balance, all `details.deep` closed by default, `<section>`/`<details>`/`<pre>` tag balance, rough word total. Froze the pristine baseline `tools/l2-prompt-baseline.txt` (8 files × their product blocks). **Negative-tested:** corrupting a prompt (either family, per-block granular), breaking a span pair, and leaving an accordion `open` each correctly `[FAIL]`; editing an `example-*` block correctly `[PASS]`. Exit code 0/1 wired for scripting. Added `tools/README.md`.
+- **Adjusted the standing instructions (the actual deliverable):**
+  - `CLAUDE.md` — new section **"The L2 protocol"**: the two-family split, a table mapping every SPEC-06 requirement to an *additive/in-place* primitive, the ban on section relocation on a minified line (with a CSS-`order` fallback if order ever truly must change), and the verifier gate. Iron rule 4 given a pointer to it; Per-page QA gained an L2 verifier line. All additive — no existing rule rewritten.
+  - `SPEC-06_L2-trail.md` — corrected the family split, replaced the risky "whole-`<section>` replacement" premise with the additive+verifier method, added the concrete `t1-l2` section→accordion map (verified in source), and folded in the 28.07 "light cut, not deep" telemetry.
+- **No live HTML page was touched.** All 8 L2 files remain byte-identical to HEAD; the verifier confirms `[PASS]` on all 8.
+
+**Next**
+
+1. Run the **`t1-l2` pilot** under the new protocol (friction hook + light cut + in-place accordion wraps + footer), `perl tools/verify-l2.pl t1-l2-...` to `[PASS]`, then hand to Yên for the browser gate.
+2. On approval, propagate the frozen map to `t2`–`t6-l2`; do `t7`/`t8-l2` as L1-style edits.
+
+**Open questions**
+
+- One design call, reserved for the pilot gate (not silently decided): on `t1-l2`, do the two leading explanatory sections (*what this assistant does* / *why an assistant, not a prompt*) stay as a short light-cut visible intro, or get wrapped in place in their own closed accordion? Recommendation: wrap in place (keeps the visible layer prompt-first with zero relocation).
