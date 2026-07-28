@@ -512,3 +512,53 @@ Live baseline is commit `92cf459`; the only changes since are these. Upload:
 **Open questions**
 - The sections 1–2 visible-vs-collapsed call above (Yên decides at the gate).
 - Minor: keep or drop the `— · —` divider now sitting between the *rudder* and *make it yours* accordions.
+
+---
+
+### 28.07.2026 · SPEC-06 propagation — L2 tier complete (8/8), autonomous batch
+
+Yên approved the pilot and said to proceed through all remaining L2 pages autonomously. Ran t2 through t8 in one continuous session, verifier-gating every file before moving to the next.
+
+**Done**
+
+- **t2–t6-l2** (minified family, `.lv`/`.le`): same primitive set as the t1 pilot — friction hook, an added "Nó trả về gì cho bạn / What it gives back" example section, three accordions (*Hiểu sâu hơn* / *Bánh lái* / *Biến nó thành của bạn*) wrapped in place around the identical trailing section run every one of these six pages shares (anatomy+design-notes / rudder / build-your-own). Confirmed via `grep` before editing that sections 2–8 are word-for-word identical in heading text across all six files — only section 1's title and all body copy differ — so the six edit anchors transferred without modification.
+  - t2 Difficult Conversation Rehearsal Room — example: a coach note after `/pause`.
+  - t3 Self-Talk Transcriber — example: one attack→coach re-voiced pair.
+  - t4 Love Evening Designer — example: a 3-beat evening + mandatory plan-B.
+  - t5 Values Collision Detector — example: one FEEDS/COLLISION/QUESTION detection.
+  - t6 Green Minutes Map — example: a 3-pocket MAP reading.
+- **t7–t8-l2** (pretty-printed family, `.vi`/`.en`, readable line lengths): same anatomy, applied as direct HTML edits rather than giant-line surgery. These two files lock **two** product blocks each (`inst-vi/en` = Instructions, `frame-vi/en` = the 6-block build-your-own frame) — the verifier's per-`<pre>`-id design (from Session 9) handled this without changes.
+  - t7 Book-to-Practice Extractor — example: one 📖/→/◷/✓ extracted practice.
+  - t8 Opportunity Radar — example: one 📡 VERDICT/WHY/HIDDEN-ASK/MOVE/EXPIRY reading.
+- **Zero section relocation** across all 7 files — every accordion wrap was a two-point additive insert (`<details>` before the section, `</details>` after it), exactly as the protocol specifies. No live prompt or frame block was ever opened for editing.
+- **Verifier gate run on every file before moving to the next** (`perl tools/verify-l2.pl <file>`) — all 8 pages now show `[PASS]`: every product `<pre>` block byte-identical (sha256) against the pristine baseline, language spans balanced, exactly 3 closed accordions per page, tag balance intact. Final `perl tools/verify-l2.pl all` confirms 8/8 green.
+- t7 additionally spot-checked via `get_page_text`: confirmed the visible-layer order (hero → what it does → why an assistant → two paths → blueprint with Instructions high → build steps → new example → three collapsed accordion titles with no body text leaking) renders exactly as designed.
+- **Committed one file (or one same-family batch) per commit** for a recoverable trail: `7980095` (t2–t5), `6616ff3` (t6), `faaad9f` (t7), `c836ff4` (t8) — following `ef77a3d` (t1 pilot) and `d24dc2a` (protocol + tooling).
+- Cleared a recurring stale `.git/HEAD.lock`/`index.lock` (Dropbox-sync artifact, not an active git process) before each commit; logged the pattern to memory so future sessions recognize it immediately.
+
+**The L2 tier is now 8/8 complete.** Combined with L1 (8/8, done in prior sessions), both tool tiers of the site now carry the prompt-first anatomy.
+
+**TODO-YEN review list (new drafted VI this session — all flagged inline, one hook + one example per page)**
+
+| Page | Hook (VI, compressed) |
+|---|---|
+| t2 Rehearsal Room | …cuộc nói chuyện khó đang chờ, sợ mất chỗ đứng khi đối phương né tránh → sàn tập an toàn giữ vững thông điệp |
+| t3 Self-Talk Transcriber | …giọng trong đầu cứ mắng mãi, nghe như đúng nhưng tàn nhẫn quá → tách rời từng giọng, giữ điều đúng, tháo phần sắc nhọn |
+| t4 Love Evening Designer | …muốn dành buổi tối cho người thương nhưng cả hai gần cạn pin → thiết kế vừa năng lượng thật, kèm phương án B |
+| t5 Values Collision Detector | …nói rõ mình coi trọng điều gì nhưng lịch tuần lại đi ngược → dán vào, thấy đúng một va chạm, không phán xét |
+| t6 Green Minutes Map | …nghĩ chẳng còn phút nào cho trời xanh giữa tuần đã kín → soi ra khoảng nhỏ đang có sẵn, trung thực từng phút |
+| t7 Book-to-Practice Extractor | …sách đọc xong, ghi chú đầy sổ, ngày thường vẫn y nguyên → chưng cất tối đa ba thực hành vừa đời sống thật |
+| t8 Opportunity Radar | …cơ hội lướt ngang dưới lớp áo bình thường, không chắc cái nào thật → phán quyết trung thực đúng vị thế, kèm nước đi một bước |
+
+Every hook + example pair carries `<!-- TODO-YEN: review VI -->`. None of the frozen Instructions/frame/prompt blocks were touched by this pass — only new surrounding copy.
+
+**Next**
+
+1. Yên browser-checks the propagated pages (t2–t8) the same way she gated t1 — spot-check a few from each family; the verifier already rules out structural corruption, so this pass is for design feel and register, not safety.
+2. Clear the `TODO-YEN` flags above (7 hooks + 7 examples).
+3. L3/L4 tiers (16 pages, `data-s` JS-content mechanism per Session 6's finding) remain unstarted — a different mechanism entirely, needs its own read-first pass before any recipe is proposed.
+4. Consider whether `tools/verify-l2.pl` is worth generalizing into a repo-wide QA script once L3/L4 begin, since its per-block-id byte-lock and closed-accordion checks are mechanism-agnostic.
+
+**Open questions**
+
+- None blocking. The two open items logged at the t1 pilot gate (visible-vs-collapsed sections 1–2; keep/drop the divider between rudder and make-it-yours) still apply uniformly to all 8 pages now, so resolving them once at review will settle the whole tier.
