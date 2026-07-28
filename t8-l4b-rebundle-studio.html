@@ -92,6 +92,8 @@ letter-spacing:1.5px;text-transform:uppercase;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -105,6 +107,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -251,6 +255,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 8 · Cấp 4",title:"Xưởng Tái Tổ Hợp",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi bạn cảm giác mình có nhiều thứ trong tay — kỹ năng, kinh nghiệm, quan hệ — nhưng chưa thấy chúng ghép lại thành điều gì mới mẻ, xưởng này để bạn tự chọn vài mảnh ném vào, rồi trợ lý AI ghép chúng thành những gói giá trị chưa từng có — mỗi gói có tên, người nó phục vụ, và một thí nghiệm bảy ngày để bạn thử ngay.",
 promise:"Bạn chọn những mảnh. Xưởng ghép chúng thành những mệnh đề giá trị chưa từng tồn tại, từ chính những gì bạn đã có.",
 howTitle:"↗ Xưởng vận hành như thế nào",
 howBody:"Bạn xây một kệ năng lực gồm kỹ năng, kinh nghiệm, tài sản, mối quan hệ. Mỗi phiên, bạn TỰ CHỌN 2–5 mảnh ném vào xưởng. Trợ lý AI ghép chúng thành 4 gói giá trị mới; mỗi gói có tên, người nó phục vụ, lý do các mảnh này cộng hưởng, và một thí nghiệm 7 ngày. Bạn đánh dấu ★ gói nào đáng thử.",
@@ -288,6 +294,8 @@ textHeader:"NHẬT KÝ XƯỞNG TÁI TỔ HỢP · ",
 storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 8 · Level 4",title:"Rebundle Studio",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when you feel you're holding plenty — skills, experience, relationships — but can't see them combining into anything new, this studio lets you toss in a few pieces you choose yourself, and the AI recombines them into value bundles that never existed before — each with a name, who it serves, and a seven-day experiment you can try right away.",
 promise:"You choose the pieces. The studio combines them into value propositions that didn't exist before — out of what you already have.",
 howTitle:"↗ How the studio works",
 howBody:"You build a capacity shelf — skills, deep experience, assets, distinctive relationships. Each session, YOU SELECT 2–5 pieces to throw into the studio. The AI assistant combines them into 4 new value bundles — each with a name, who it serves, why these pieces reinforce each other, and a 7-day experiment. Star the ones worth trying.",

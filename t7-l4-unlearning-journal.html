@@ -82,6 +82,8 @@ hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -95,6 +97,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -231,6 +235,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 7 · Cấp 4",title:"Nhật Ký Unlearning",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi bạn nhận ra một niềm tin hay thói quen cũ đã thôi phục vụ mình mà vẫn cứ làm theo như quán tính, nhật ký này giúp bạn cho nó nghỉ hưu trong danh dự — trợ lý AI vinh danh điều nó từng bảo vệ, chỉ ra vì sao nó hết hạn, rồi cùng bạn cài một điều thay thế kèm thực hành mười bốn ngày, để cái mới có chỗ đứng thật sự.",
 promise:"Có những điều từng đúng, và từng cứu bạn. Nhật ký này cho chúng nghỉ hưu trong danh dự, rồi cài điều thay thế.",
 howTitle:"↗ Nhật ký vận hành như thế nào",
 howBody:"Bạn gọi tên một niềm tin hoặc thói quen đã lỗi thời, điều bạn vẫn làm theo dù biết nó đã thôi phục vụ mình. Trợ lý AI làm bốn việc: vinh danh điều nó TỪNG bảo vệ, chỉ ra vì sao nó hết hạn, đề xuất điều thay thế bằng chính từ ngữ của bạn (bạn sửa được), và một thực hành 14 ngày để cài điều mới. Kèm một dấu hiệu tái phát để bạn nhận ra khi điều cũ quay lại.",
@@ -273,6 +279,8 @@ textHeader:"SỔ NGHỈ HƯU NIỀM TIN · ",
 storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 7 · Level 4",title:"The Unlearning Journal",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when you realise an old belief or habit has stopped serving you yet you keep following it out of sheer momentum, this journal helps you retire it with honour — the AI honours what it once protected, shows why it has expired, then works with you to install a replacement plus a fourteen-day practice, so the new thing actually takes hold.",
 promise:"Some things were once true — and once saved you. This journal doesn't throw them away. It retires them with honor, then installs what comes next.",
 howTitle:"↗ How the journal works",
 howBody:"You name one outdated belief or habit — something you still obey even though you know it no longer serves you. The AI assistant does four things: honors what it ONCE protected, shows why it has expired, proposes a replacement in your own vocabulary (which you can edit), and gives one 14-day practice to install the new stance. Plus one relapse sign so you'll recognize the old belief when it comes back.",

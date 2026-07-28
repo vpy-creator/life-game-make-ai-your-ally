@@ -88,6 +88,8 @@ hr{border:none;border-top:1px solid var(--hair);margin:1.6rem 0;}
 margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 @media(min-width:768px){body{font-size:18.5px;}h1{font-size:40px;}h2{font-size:28px;}
 .wrap{padding:2.4rem 2rem 4rem;}}
+/* Phase-2 additions (SPEC-09 Option A) */
+.friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
 </style>
 </head>
 <body>
@@ -101,6 +103,8 @@ margin-top:2rem;padding-top:1rem;border-top:1px solid var(--hair);}
 <section class="screen" id="s1">
 <div class="eyebrow" data-s="eyebrow"></div>
 <div class="glyph">— &nbsp; · &nbsp; —</div>
+<!-- TODO-YEN: review VI + EN — Block 0 benefit hook (SPEC-09 Option A, budget-exempt) -->
+<p class="friction-line" data-s="hook"></p>
 <h1 data-s="title"></h1>
 <p class="lead" data-s="promise"></p>
 <div class="callout"><strong data-s="howTitle"></strong><span data-s="howBody"></span></div>
@@ -252,6 +256,8 @@ style="margin:.6rem 0;font-size:16px;">
 const STRINGS={
 vi:{
 eyebrow:"Life Game · Chủ đề 6 · Cấp 4",title:"Nhật Ký Chỗ Ngồi",
+/* TODO-YEN: review VI — block-0 benefit hook (SPEC-09 Option A) */
+hook:"Bài tập này giúp xử lý hay giảm nhẹ điều gì: khi ngày nào cũng vội đến mức thiên nhiên ngay bên chỉ còn là cái phông chạy qua, nhật ký này mời bạn chọn một chỗ ngồi ngoài trời và quay lại nhiều lần, mỗi lần ngồi yên ghi vài dòng — để khi trang đủ dày, trợ lý AI đọc và chỉ cho bạn thấy nơi ấy đang đổi thay ra sao, và cách bạn nhìn cũng đang đổi thay theo.",
 promise:"Một chỗ ngồi ngoài trời. Quay lại nhiều lần. Nơi ấy đổi thay, và người ngồi cũng đổi thay.",
 howTitle:"↗ Nhật ký vận hành như thế nào",
 howBody:"Bạn chọn MỘT chỗ ngồi ngoài trời: góc ban công, ghế đá công viên, gốc cây quen. Mỗi lần quay lại, ngồi yên vài phút rồi ghi những gì bạn nhận thấy. Khi nhật ký đủ dày, trợ lý AI đọc toàn bộ và trả về: điều gì đang đổi thay ở nơi ấy, điều gì đang đổi thay trong CÁCH BẠN NHÌN, một sợi chỉ xuyên suốt, và một điều cụ thể để rình xem trong lần ngồi tới.",
@@ -295,6 +301,8 @@ textHeader:"NHẬT KÝ CHỖ NGỒI · ",
 storageWarn:"Bộ nhớ trình duyệt đang từ chối lưu; dữ liệu vẫn hoạt động trọn phiên này."},
 en:{
 eyebrow:"Life Game · Theme 6 · Level 4",title:"Sit Spot Journal",
+/* TODO-YEN: review EN — block-0 benefit hook (SPEC-09 Option A) */
+hook:"What this exercise eases: when your days move so fast that the nature right beside you is just scenery rushing past, this journal invites you to choose one outdoor spot and return to it again and again, sitting still and noting a few lines each time — so once the pages are thick enough, the AI reads them and shows you how that place is changing, and how your own way of seeing is changing with it.",
 promise:"One outdoor spot. Return again and again. The place changes — and so does the one who sits.",
 howTitle:"↗ How the journal works",
 howBody:"You choose ONE outdoor sitting spot — a balcony corner, a park bench, a familiar tree. Each time you return, sit still for a few minutes, then write what you noticed. When the journal is thick enough, the AI assistant reads all of it and returns: what is changing in the place, what is changing in HOW YOU SEE, one thread running through it all, and one specific thing to watch for on your next sit.",

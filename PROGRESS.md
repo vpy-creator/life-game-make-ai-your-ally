@@ -749,3 +749,30 @@ t8-l3 also carries a new how-it-works (VI + EN, `TODO-YEN`): *list your capaciti
 
 **Open questions**
 - None blocking. Only the pending L4 browser render check above.
+
+---
+
+### 28.07.2026 · SPEC-10 Session D — t6, t7, t8 — L4 (**SPEC-10 propagation COMPLETE**)
+
+**Note:** t8 ships **two** L4 files (`t8-l4a-disruption-rehearsal-room`, `t8-l4b-rebundle-studio`), so Session D was **four** files, and the L3/L4 tier is **17 files**, not the 16 SPEC-10's title assumed.
+
+**Step-0 recon per file:** all four confirmed the t1-l4 pilot mechanism + the known L4 head-artifact/`window.storage`/API pattern; all had a clear how-it-works callout already → **hook only** (+8 lines each): hook node, `hook` key vi/en, `.friction-line` CSS. No divergence, no page needed a how-it-works added.
+
+**QA — browser render still blocked for L4 (root cause now identified):** the preview pane opens L3 files fine but **refuses every L4 file**. Confirmed this session by opening t7-l3 (works) immediately after t8-l4b failed. Root cause: the L4 files carry a **malformed `<head>`** — the hand-added "Trước khi bắt đầu" artifact block sits *inside `<head>`* before `<meta charset>` — plus external artifact/API URLs; the file:// preview gate refuses them. **This is a pre-existing property of the L4 files, not caused by the hook edits** (which only add a string). Structural verification passed on all four (2 hook keys / 1 node / 1 CSS, +8 lines, clean diff); the edit is byte-identical to the t1-l4 pilot that *did* render+toggle at the SPEC-09 gate; leakage impossible by construction. **Recommend Yên does the live render check on the deployed (Vercel) L4 pages, where the head issue doesn't block rendering.**
+
+**FINAL SWEEP (all 17 L3/L4 pages):** every page carries exactly the hook (2 `hook` keys / 1 `data-s="hook"` node / 1 `.friction-line` rule); every page carries `TODO-YEN` flags. Footers already present tier-wide. Two pages carry an *added* how-it-works callout (t3-l3, t8-l3); the rest kept their existing one.
+
+**Adapted pages (logged):** none skipped. Two callout-less pages adapted per the standing rule — **t3-l3** and **t8-l3** got a new visible how-it-works callout. **t1-l3 / t1-l4** how-it-works was expanded for first-read clarity (Yên's gate note); t1-l4's is her own VI.
+
+**Three pages weakest against the anatomy (for Yên's eye):**
+1. **All 9 L4 pages** — the malformed `<head>` artifact block (VI-only, no toggle, invalid placement) and the `window.storage`/keyless-API dependency mean the standalone Vercel file can't persist/read; the "L3-level fallback you can use here" promise on t1-l4 (and siblings) won't actually work off-artifact. Structural, pre-existing, flagged since SPEC-09 — a Yên decision, untouched.
+2. **t3-l4 Failure Digestion Station** — its promise is a two-line aphorism ("Một thất bại đưa vào, một bài học lấy ra. Sự xấu hổ đứng ngoài cửa."); the hook now carries the concept, but the promise itself is the tersest in the tier if a first-read test flags it.
+3. **t8-l3 vs t5-l4 naming overlap** — both lean on the "adjacent/rebundle capacities" idea; the copy already cross-references (t8-l4b's privacy line distinguishes it from t5-l4), but worth a glance that the hooks don't blur.
+
+**Next**
+1. Yên's review of the full 17-page hook sheet (below in the handback) + live render check on the deployed L4 pages.
+2. Clear the tier's `TODO-YEN` flags (17 pages).
+3. RUN-ORDER items beyond SPEC-10 (showcase/talking-points/deploy) as scheduled.
+
+**Open questions**
+- None blocking. The L4 `<head>` malformation + standalone-persistence gap is the one real defect surfaced repeatedly — it predates this work and is Yên's call whether/when to fix (out of SPEC-10 scope).
