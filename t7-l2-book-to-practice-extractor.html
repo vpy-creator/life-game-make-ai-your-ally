@@ -179,6 +179,18 @@ html[data-lang="en"] .vi{display:none!important;}
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
 @media print{ body{background:#fff;} .lang-switch,.copybtn,.mapback{display:none;}
   .promptbox,.anatomy,.highlight,.callout{page-break-inside:avoid;} }
+
+/* Phase-2 additions */
+.friction-line { font-size:15px; letter-spacing:.3px; color:#b97a1f; margin:0 0 1.1rem; }
+details.deep { border:1px solid #cfdee6; border-radius:10px; background:#f6fafc;
+  padding:0; margin:1.2rem 0; }
+details.deep summary { cursor:pointer; padding:1rem 1.4rem; font-family:'Playfair Display',Georgia,serif;
+  font-size:19px; color:#22323e; list-style:none; }
+details.deep summary::-webkit-details-marker { display:none; }
+details.deep summary::before { content:"→ "; color:#d99a44; }
+details.deep[open] summary::before { content:"↗ "; }
+details.deep .deep-body { padding:0 1.4rem 1.2rem; }
+details.deep .deep-body > section:first-child { padding-top:6px; }
 </style>
 </head>
 <body>
@@ -198,6 +210,7 @@ html[data-lang="en"] .vi{display:none!important;}
       <span class="vi">Life Game · Đảo Học Uyên · Đường Mòn · L2</span>
       <span class="en">Life Game · Isle of the Deep Wellspring · The Trail — L2</span>
     </div>
+    <p class="friction-line"><span class="vi"><!-- TODO-YEN: review VI -->Sách đọc xong, ghi chú đầy sổ, mà ngày thường vẫn y nguyên như trước → chưng cất ra tối đa ba thực hành thật sự vừa với đời sống hiện tại của bạn, không phải với người đọc lý tưởng trong sách.</span><span class="en">The book is finished, the notes fill a page, and your ordinary days stay exactly the same → distill at most three practices that actually fit your real life, not the book's ideal reader.</span></p>
     <h1><span class="vi">Máy Chiết Xuất Từ Sách Ra Thực Hành</span><span class="en">Book-to-Practice Extractor</span></h1>
     <p class="sub vi">Biến một cuốn sách bạn đã đọc thành 2–3 thực hành bạn sẽ thật sự thử: những cặp "tình huống kích hoạt → hành vi" vừa vặn với đời sống hiện tại của bạn, thay vì với người đọc lý tưởng của cuốn sách.</p>
     <p class="sub en">Turns a book you have read into 2–3 practices you will actually try — trigger-behavior pairs fitted to your current life, rather than to the book's ideal reader.</p>
@@ -344,6 +357,24 @@ RULES
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
 
+<!-- ═══════════ WHAT IT GIVES BACK ═══════════ -->
+<section>
+  <h2><span class="sec-mark">○</span><span class="vi">Nó trả về gì cho bạn</span><span class="en">What it gives back</span></h2>
+  <div class="highlight">
+    <h3><span class="vi">Ví dụ · một thực hành được chiết xuất</span><span class="en">Example · one extracted practice</span></h3>
+    <p class="vi" style="font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px;line-height:1.9;white-space:pre-wrap;margin-bottom:0;"><!-- TODO-YEN: review VI -->📖 Ý CỦA SÁCH — "Sự chú tâm là một kỹ năng luyện được, không phải một trạng thái chờ tới."
+→ THỰC HÀNH — Khi khóa xe máy trước cửa nhà, hít một hơi trước khi bước vào.
+◷ ĐỘ DÀI THỬ — 10 ngày
+✓ DẤU HIỆU THÀNH CÔNG — Bạn nhớ làm điều này mà không cần nhắc, ít nhất 6 trên 10 ngày.</p>
+    <p class="en" style="font-family:'JetBrains Mono',Consolas,monospace;font-size:13.5px;line-height:1.9;white-space:pre-wrap;margin-bottom:0;">📖 THE BOOK'S IDEA — "Attention is a trained skill, not a state you wait for."
+→ THE PRACTICE — When you lock your motorbike outside your door, take one breath before walking in.
+◷ TRIAL LENGTH — 10 days
+✓ SUCCESS SIGN — You remember to do it without a reminder, at least 6 of the 10 days.</p>
+  </div>
+</section>
+
+<details class="deep"><summary><span class="vi">Hiểu sâu hơn</span><span class="en">Understand it</span></summary><div class="deep-body">
+
 <!-- ═══════════ 5 · ANATOMY ═══════════ -->
 <section>
   <h2><span class="sec-mark">↗</span><span class="vi">Giải phẫu một trợ lý · vì sao từng khối tồn tại</span><span class="en">Anatomy of an assistant — why each block exists</span></h2>
@@ -436,7 +467,11 @@ RULES
   </ul>
 </section>
 
+</div></details>
+
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<details class="deep"><summary><span class="vi">Bánh lái</span><span class="en">The rudder</span></summary><div class="deep-body">
 
 <!-- ═══════════ 7 · TEST YOUR ASSISTANT ═══════════ -->
 <section>
@@ -452,7 +487,11 @@ RULES
   </ul>
 </section>
 
+</div></details>
+
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
+
+<details class="deep"><summary><span class="vi">Biến nó thành của bạn</span><span class="en">Make it yours</span></summary><div class="deep-body">
 
 <!-- ═══════════ 8 · BUILD YOUR OWN ═══════════ -->
 <section>
@@ -570,6 +609,8 @@ Match the language I am using.</pre>
     </div>
   </div>
 </section>
+
+</div></details>
 
 </main>
 

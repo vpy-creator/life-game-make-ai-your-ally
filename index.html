@@ -160,6 +160,16 @@ blockquote p{margin-bottom:0;}
   font-family:'Candara','Segoe UI',sans-serif; font-size:16px; }
 .prompt-copy:hover{ background:var(--amber-deep); border-color:var(--amber-deep); }
 .landing-close{ margin-top:1.1rem; margin-bottom:0; }
+
+/* Phase-2 additions (SPEC-05 · essay collapse) */
+details.deep{ border:1px solid var(--hair); border-radius:10px; background:var(--powder-pale); padding:0; margin:1.4rem 0; }
+details.deep summary{ cursor:pointer; padding:1rem 1.4rem; font-family:'Playfair Display',Georgia,serif; font-size:18px; color:var(--ink-deep); list-style:none; }
+details.deep summary::-webkit-details-marker{ display:none; }
+details.deep summary::before{ content:"→ "; color:var(--amber); }
+details.deep[open] summary::before{ content:"↗ "; }
+details.deep .deep-body{ padding:0 1.4rem 1.2rem; }
+.start-here{ margin:1.3rem 0 .2rem; font-size:17px; }
+.start-here a{ color:var(--amber-deep); text-decoration:none; border-bottom:1px solid var(--amber); }
 </style>
 </head>
 <body>
@@ -198,7 +208,26 @@ blockquote p{margin-bottom:0;}
 <section>
   <h2><span class="sec-mark">○</span><span class="vi">Vì sao có hành trình này</span><span class="en">Why this journey exists</span></h2>
 
+  <!-- SPEC-05: compressed to one visible paragraph/lang; full essay in the toggle below -->
+  <!-- TODO-YEN: review VI — compressed WHY paragraph -->
   <div class="vi">
+    <p>Mỗi người mang trong mình một <em>One Day</em> — một điều lớn lao còn mờ ảo — nhưng phần lớn mỗi ngày của ta đã bị <em>Everyday</em> chiếm chỗ: việc lặp lại, phiền bực nhỏ, những quyết định vặt vãnh nối nhau. Life Game dùng AI như một người đồng minh để dọn bớt ma sát của Everyday, để One Day của bạn còn không gian mà sống. Ba mươi hai công cụ trải trên tám hòn đảo, mỗi công cụ gỡ một ma sát có thật — và trao cho bạn điều quý hơn chính nó: <strong>cách tự đóng một công cụ như vậy</strong>, cho chủ đề của riêng bạn.</p>
+  </div>
+  <div class="en">
+    <p>Everyone carries a <em>One Day</em> — something large, still hazy — yet most of our days are already taken by the <em>Everyday</em>: the repeating tasks, the small frictions, the chains of tiny decisions. Life Game uses AI as an ally to clear the friction of the Everyday, so your One Day keeps room to breathe. Thirty-two tools across eight islands, each resolving a real friction — and each handing you something worth more than itself: <strong>the craft of building such a tool yourself</strong>, for a subject of your own choosing.</p>
+  </div>
+
+  <blockquote>
+    <p class="vi">Dọn quang Everyday, để One Day còn nguyên chỗ đứng nơi đường chân trời.</p>
+    <p class="en">Clear the Everyday — so the One Day keeps its place on the horizon.</p>
+  </blockquote>
+
+  <p class="start-here"><a href="./t0-archipelago.html"><span class="vi">→ Bắt đầu từ Bãi Cát (L1) của bất kỳ hòn đảo nào</span><span class="en">→ Start on any island's Beach (L1)</span></a></p>
+
+  <details class="deep">
+    <summary><span class="vi">Đọc trọn câu chuyện</span><span class="en">Read the whole story</span></summary>
+    <div class="deep-body">
+<div class="vi">
     <p>Mỗi người đều mang trong mình một <em>One Day</em>, một điều lớn lao cho ta hướng đến, có thể còn mờ ảo, chưa vội gọi tên: <em>một ngày nào đó, mình sẽ…</em> Điều ấy cần không gian để tồn tại. Thế mà phần lớn không gian trong một ngày của chúng ta đã bị chiếm bởi <em>Everyday</em>: những việc lặp lại, những phiền bực nhỏ, những tin nhắn, những quyết định vặt vãnh nối nhau.</p>
     <p>Life Game được thiết kế để dùng AI để dọn bớt ma sát của Everyday, để One Day của bạn vẫn còn không gian để sống. AI ở đây là đồng minh. Nó gánh phần thực thi, để bạn giữ lại phần quý nhất: phán đoán, ý nghĩa, và những kết nối của mình. AI cũng giúp bạn học không ngừng, mở với những đổi thay, để nhìn rõ dần One Day mà bạn muốn hướng tới. AI cũng có thể giúp bạn chăm sóc mình tốt hơn trong những Rainy Day, để bạn phục hồi nhanh và tốt hơn.</p>
     <p>Hành trình gồm 32 công cụ trải trên tám hòn đảo. Mỗi công cụ giải quyết một ma sát có thật trong đời sống thật. Và mỗi công cụ còn trao cho bạn một điều quý hơn chính nó: <strong>cách tự tạo ra một công cụ như vậy</strong>, cho chủ đề của riêng bạn.</p>
@@ -208,11 +237,8 @@ blockquote p{margin-bottom:0;}
     <p>Life Game is designed for exactly one job: use AI to clear the friction of the Everyday, so your One Day keeps room to breathe. AI here is an ally — it carries the execution, so you keep what matters most: your judgment, your meaning, your connections.</p>
     <p>The journey holds 32 tools across eight islands. Each tool resolves a real friction in a real life. And each tool hands you something worth more than itself: <strong>the craft of building such a tool yourself</strong>, for a subject of your own choosing.</p>
   </div>
-
-  <blockquote>
-    <p class="vi">Dọn quang Everyday, để One Day còn nguyên chỗ đứng nơi đường chân trời.</p>
-    <p class="en">Clear the Everyday — so the One Day keeps its place on the horizon.</p>
-  </blockquote>
+    </div>
+  </details>
 </section>
 
 <div class="glyph" aria-hidden="true">—&nbsp;·&nbsp;—</div>
