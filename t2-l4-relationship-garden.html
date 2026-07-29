@@ -2,13 +2,7 @@
 <html lang="vi">
 <head>
 
-<div style="max-width:680px;margin:0 auto;padding:1.4rem 1.2rem 0;">
-<div style="background:#f7ead4;border:1px solid #cfdee6;border-radius:10px;padding:1.3rem 1.4rem;font-family:'Candara','Segoe UI',sans-serif;">
-<p style="font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#b97a1f;margin:0 0 .6rem;">○ Trước khi bắt đầu</p>
-<p style="font-size:16px;line-height:1.85;letter-spacing:.3px;color:#33454f;margin:0 0 1rem;">Công cụ này (bản L4 đầy đủ, có AI hoạt động live bên trong) thực sự chạy trên nền tảng Claude AI. Nếu chưa có tài khoản, bạn tạo một tài khoản Claude miễn phí và đăng nhập tại claude.ai. Sau đó nhấn nút bên dưới để mở Vườn Tình Thân phiên bản đầy đủ. Trong lúc chờ đợi, bạn có thể dùng ở đây, phiên bản ở mức L3 - sao lưu tại trình duyệt này.</p>
-<a href="https://claude.ai/public/artifacts/e45ddf02-e910-49f2-804e-a936f1702ee3" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#d99a44;color:#f6fafc;font-family:'Candara','Segoe UI',sans-serif;font-size:16px;font-weight:600;padding:.6rem 1.6rem;border-radius:9px;text-decoration:none;">Mở Vườn Tình Thân L4→</a>
-</div>
-</div>
+
 
 
 <meta charset="UTF-8">
@@ -143,6 +137,11 @@ padding:.9rem 1.1rem;margin:.7rem 0;}
 .spgrid{grid-template-columns:repeat(3,1fr);}}
 /* Phase-2 additions (SPEC-09 Option A) */
 .friction-line{font-size:15px;letter-spacing:.3px;color:var(--amber-deep);margin-bottom:1rem;}
+.l4-notice{background:#f7ead4;border:1px solid var(--hair);border-radius:10px;padding:1.2rem 1.3rem;margin:.2rem 0 1.4rem;}
+.l4-notice-kicker{font-family:'Playfair Display',Georgia,serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--amber-deep);margin:0 0 .6rem;}
+.l4-notice-body{font-size:15.5px;line-height:1.85;color:var(--ink);margin:0 0 1rem;}
+.l4-notice-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--amber);color:var(--powder-pale);font-weight:600;padding:.6rem 1.6rem;border-radius:9px;text-decoration:none;}
+.l4-notice-btn:hover{background:var(--amber-deep);}
 </style>
 </head>
 <body>
@@ -150,6 +149,14 @@ padding:.9rem 1.1rem;margin:.7rem 0;}
 <div class="langrow">
 <button class="langbtn" id="langVi" onclick="setLang('vi')">Tiếng Việt</button>
 <button class="langbtn" id="langEn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- L4 notice: trial page; the real analysis runs in the full L4 on Claude -->
+<!-- TODO-YEN: L4 web-vs-Claude notice — text approved 29.07 -->
+<div class="l4-notice">
+<p class="l4-notice-kicker" data-s="warnKicker"></p>
+<p class="l4-notice-body" data-s="warnBody"></p>
+<a class="l4-notice-btn" href="https://claude.ai/public/artifacts/e45ddf02-e910-49f2-804e-a936f1702ee3" target="_blank" rel="noopener" data-s="warnBtn"></a>
 </div>
 
 <!-- S1 WELCOME -->
@@ -250,7 +257,8 @@ padding:.9rem 1.1rem;margin:.7rem 0;}
 <div id="reading" class="loading"><div class="spin">⟳</div><p data-s="readingMsg"></p></div>
 <div id="retryCard" style="display:none">
 <div class="highlight"><h3 data-s="retryTitle"></h3><p data-s="retryBody"></p></div>
-<div class="row"><button class="btn-primary" onclick="runReading()" data-s="retryBtn"></button>
+<div class="row"><button onclick="navigator.clipboard.writeText(gardenAsText())" data-s="copyEntered"></button>
+<button class="btn-primary" onclick="window.open('https://claude.ai/public/artifacts/e45ddf02-e910-49f2-804e-a936f1702ee3','_blank','noopener,noreferrer')" data-s="retryBtn"></button>
 <button onclick="go('s2')" data-s="backGarden"></button></div>
 </div>
 <div id="readResult" style="display:none">
@@ -418,8 +426,13 @@ transplantBtn:"Chuyển chậu ra khỏi vườn",
 transplantWarn:"Cây này sẽ rời vườn, nhường chậu cho một tình thân khác. Toàn bộ nhật ký tưới nằm trong bản CSV, tải về trước khi chuyển nhé.",
 transplantExport:"Tải CSV trước",transplantDo:"Chuyển chậu",
 s5eyebrow:"Đọc khu vườn",readingMsg:"Đang dạo một vòng khu vườn của bạn…",
-retryTitle:"Cần thử lại",retryBody:"Kết nối chưa thành. Khu vườn vẫn nguyên vẹn.",
-retryBtn:"Thử lại",
+warnKicker:"○ Trước khi bắt đầu",
+warnBody:"Trang này là bản dùng thử của Vườn Tình Thân. Bạn có thể nhập liệu và xem công cụ hoạt động thế nào ngay tại đây, nhưng phần phân tích bằng AI chưa chạy thật trên trang web. Phân tích thật chỉ hoạt động trong bản L4 đầy đủ, mở bên trong Claude. Muốn dùng thật, hãy nhấn nút bên dưới để mở bản đầy đủ (cần một tài khoản Claude miễn phí, đăng nhập ở claude.ai). Một điều nên nhớ: nếu bạn mở bản L4 đầy đủ sau khi đã chia sẻ rồi, hãy lưu lại những gì bạn vừa nhập ở đây, vì dữ liệu không tự chuyển sang.",
+warnBtn:"Mở Vườn Tình Thân L4 →",
+copyEntered:"Sao chép phần đã nhập",
+retryTitle:"Vòng dạo vườn thật nằm ở bản L4 đầy đủ",
+retryBody:"Trợ lý AI chỉ dạo được khu vườn của bạn trong bản đầy đủ trên Claude, chưa dạo được ở trang web này. Mọi cái cây vẫn còn nguyên. Hãy lưu lại, rồi mở bản đầy đủ để nghe vườn kể thật.",
+retryBtn:"Mở bản L4 đầy đủ ↑",
 resultTitle:"Bản đọc khu vườn",
 careLabel:"Bản đồ chăm sóc",dryLabel:"Cây đang lặng lẽ khô héo đây này!",
 rhythmLabel:"Nhịp đã chọn và nhịp thật",actLabel:"→ Một việc nhỏ cho tuần này",
@@ -504,8 +517,13 @@ transplantBtn:"Transplant out of the garden",
 transplantWarn:"This plant will leave the garden, freeing its pot for another bond. Its full watering journal lives in the CSV — download it before transplanting.",
 transplantExport:"Download CSV first",transplantDo:"Transplant out",
 s5eyebrow:"Garden reading",readingMsg:"Taking a slow walk through your garden…",
-retryTitle:"Needs another try",retryBody:"The connection didn't hold. Your garden is intact.",
-retryBtn:"Retry",
+warnKicker:"○ Before you begin",
+warnBody:"This page is a trial version of the Relationship Garden. You can enter things and see how the tool works right here, but the AI analysis does not truly run on the web page. The real analysis only works inside the full L4 version, opened within Claude. To use it for real, press the button below to open the full version (you'll need a free Claude account, signed in at claude.ai). One thing to remember: if you open the full L4 version after entering things here, save what you entered first, because the data does not carry over on its own.",
+warnBtn:"Open the Relationship Garden L4 →",
+copyEntered:"Copy what I entered",
+retryTitle:"The real garden walk lives in the full L4",
+retryBody:"The AI can only walk your garden in the full version on Claude, not on this web page. Every tree is still here. Save it, then open the full version to hear the garden for real.",
+retryBtn:"Open the full L4 ↑",
 resultTitle:"The garden reading",
 careLabel:"The care map",dryLabel:"Quietly drying out",
 rhythmLabel:"Chosen rhythm vs. true rhythm",actLabel:"→ One small thing for this week",
