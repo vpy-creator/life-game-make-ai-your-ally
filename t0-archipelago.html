@@ -941,6 +941,565 @@ input, select, textarea { font-size: 16px; }
       .log-safe-actions { grid-template-columns: 1fr; }
     }
   </style>
+  <style id="illustrated-storybook-theme">
+    /* =========================================================
+       ILLUSTRATED STORYBOOK — modern marine, warm and poetic.
+       Content, state, navigation and persistence remain untouched.
+       ========================================================= */
+    :root {
+      --ink-deep: #173b43;
+      --ink: #365a5f;
+      --amber: #e2a34b;
+      --amber-deep: #a9682c;
+      --amber-pale: #fae9c5;
+      --rust: #c66f55;
+      --lamp-gold: #ffd06b;
+      --powder: #dceceb;
+      --powder-pale: #f8f5e9;
+      --mist: #d3e7e3;
+      --muted: #6d8b8d;
+      --hair: #b6d0cc;
+      --sea: #d8eceb;
+      --sea-deep: #9cced0;
+      --island-inked: #dbe4b8;
+      --chart-ornament: #9fc3c2;
+      --story-navy: #214e58;
+      --story-teal: #61aeb0;
+      --story-aqua: #a9d9d5;
+      --story-foam: #f9f3df;
+      --story-leaf: #6f966c;
+      --story-leaf-deep: #4f755a;
+      --story-leaf-light: #a8bd79;
+      --story-cliff: #c79767;
+      --story-cliff-light: #e0bd88;
+      --story-coral: #cf745b;
+      --story-sun: #f6c86d;
+      --story-paper: #fff9e8;
+    }
+
+    body {
+      color: var(--ink);
+      background: #cfe4e3;
+    }
+
+    .chart-shell {
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 78% 13%, rgba(255,224,158,.52), transparent 25%),
+        linear-gradient(155deg, #edf5f0 0%, #d5ebe8 46%, #bbdcdd 100%);
+    }
+
+    .archipelago-map {
+      background: transparent;
+      filter: saturate(1.03) contrast(.99);
+    }
+
+    .sea-texture-line {
+      stroke: #7fb9bc;
+      stroke-width: 1.25;
+      opacity: .42;
+      stroke-linecap: round;
+    }
+
+    .chart-frame {
+      stroke: rgba(59,111,116,.4);
+      stroke-width: 1;
+    }
+
+    .sounding-ring {
+      stroke: rgba(68,132,135,.34);
+      stroke-width: .65;
+      stroke-dasharray: 1 12;
+    }
+
+    .map-title {
+      font-size: 37px;
+      font-weight: 600;
+      letter-spacing: .15px;
+      fill: var(--story-navy);
+      paint-order: stroke;
+      stroke: rgba(255,249,232,.94);
+      stroke-width: 12px;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 2px 1px rgba(28,76,84,.08));
+    }
+
+    .map-subtitle {
+      fill: #658387;
+      font-size: 13px;
+      letter-spacing: 3px;
+      paint-order: stroke;
+      stroke: rgba(255,249,232,.9);
+      stroke-width: 8px;
+    }
+
+    #compass-points .compass-label {
+      fill: #637f7f;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      opacity: .58;
+    }
+
+    #compass-points .compass-label:nth-child(even) { opacity: .3; }
+
+    .story-sun-haze {
+      fill: url(#storybook-sun-glow);
+      pointer-events: none;
+    }
+
+    .story-light-ray {
+      fill: url(#storybook-ray);
+      opacity: .25;
+      pointer-events: none;
+      transform-origin: 790px 125px;
+      animation: story-light-breathe 9s ease-in-out infinite;
+    }
+
+    .story-cloud {
+      fill: rgba(255,252,238,.76);
+      stroke: rgba(109,154,154,.26);
+      stroke-width: .8;
+      filter: drop-shadow(0 5px 4px rgba(40,93,99,.08));
+      pointer-events: none;
+    }
+
+    .story-cloud--far {
+      opacity: .48;
+      animation: story-cloud-drift 28s ease-in-out infinite alternate;
+    }
+
+    .story-cloud--near {
+      opacity: .74;
+      animation: story-cloud-drift-reverse 34s ease-in-out infinite alternate;
+    }
+
+    .story-wave,
+    .story-current {
+      fill: none;
+      stroke: rgba(248,248,229,.9);
+      stroke-width: 2;
+      stroke-linecap: round;
+      pointer-events: none;
+    }
+
+    .story-current {
+      stroke: rgba(79,151,155,.35);
+      stroke-width: 1;
+      stroke-dasharray: 2 7;
+      animation: story-current-flow 10s linear infinite;
+    }
+
+    .story-wave-group {
+      animation: story-wave-bob 5.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .story-wave-group:nth-child(even) { animation-delay: -2.1s; }
+
+    .story-shore {
+      fill: none;
+      stroke: var(--story-foam);
+      stroke-width: 12;
+      stroke-linejoin: round;
+      opacity: .96;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 2px rgba(31,83,88,.12));
+    }
+
+    .island-fill {
+      fill: url(#storybook-land-gradient);
+      stroke: #527361;
+      stroke-width: 1.25;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 8px 5px rgba(27,70,71,.18));
+    }
+
+    .island--untouched .island-fill {
+      fill: url(#storybook-land-muted);
+      stroke: #76988a;
+      stroke-dasharray: none;
+      opacity: .9;
+    }
+
+    .island--visited .island-fill {
+      fill: url(#storybook-land-gradient);
+      stroke: #3f6856;
+    }
+
+    .island--visited .island-accent,
+    .island--visited .silhouette-detail { opacity: .12; }
+
+    .island--untouched .island-accent,
+    .island--untouched .silhouette-detail { opacity: .07; }
+
+    .story-hill {
+      fill: #a8bd79;
+      stroke: #64805e;
+      stroke-width: .75;
+      stroke-linejoin: round;
+    }
+
+    .story-hill--deep {
+      fill: #759a6a;
+      stroke: #55755a;
+    }
+
+    .story-cliff {
+      fill: var(--story-cliff-light);
+      stroke: #9c724e;
+      stroke-width: .75;
+      stroke-linejoin: round;
+    }
+
+    .story-cliff-line {
+      fill: none;
+      stroke: #9c724e;
+      stroke-width: .75;
+      stroke-linecap: round;
+      opacity: .75;
+    }
+
+    .story-lagoon,
+    .story-stream,
+    .story-waterfall {
+      fill: var(--story-aqua);
+      stroke: #4e9398;
+      stroke-width: .75;
+    }
+
+    .story-stream,
+    .story-waterfall {
+      fill: none;
+      stroke: #5ca5aa;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    .story-tree-crown {
+      fill: var(--story-leaf);
+      stroke: #456c52;
+      stroke-width: .55;
+    }
+
+    .story-tree-crown--light { fill: var(--story-leaf-light); }
+    .story-tree-crown--deep { fill: var(--story-leaf-deep); }
+
+    .story-tree-trunk {
+      fill: none;
+      stroke: #795d42;
+      stroke-width: 1;
+      stroke-linecap: round;
+    }
+
+    .story-pine {
+      fill: #5d835f;
+      stroke: #3f684e;
+      stroke-width: .55;
+      stroke-linejoin: round;
+    }
+
+    .story-flower {
+      fill: var(--story-coral);
+      stroke: #9b5748;
+      stroke-width: .35;
+    }
+
+    .story-flower-center {
+      fill: #f6c86d;
+      stroke: #a77738;
+      stroke-width: .35;
+    }
+
+    .story-rock {
+      fill: #a88c6b;
+      stroke: #725f4b;
+      stroke-width: .55;
+    }
+
+    .story-path {
+      fill: none;
+      stroke: #d99a44;
+      stroke-width: 1.7;
+      stroke-dasharray: 2 4;
+      stroke-linecap: round;
+      opacity: .86;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 0 rgba(255,248,226,.9));
+    }
+
+    .island--untouched .story-scene { opacity: .5; filter: saturate(.7); }
+    .island--visited .story-scene { opacity: 1; }
+    .island--untouched .story-path { opacity: .28; }
+
+    .island-label,
+    .island--untouched .island-label,
+    .island--visited .island-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: .2px;
+      fill: #24494f;
+      paint-order: stroke;
+      stroke: rgba(255,249,232,.95);
+      stroke-width: 7px;
+      stroke-linejoin: round;
+    }
+
+    .island--untouched .island-label { opacity: .62; }
+
+    .story-landmark-disc {
+      fill: rgba(255,249,232,.94);
+      stroke: #648479;
+      stroke-width: .8;
+      filter: drop-shadow(0 2px 1px rgba(28,71,70,.14));
+    }
+
+    .landmark--used .story-landmark-disc {
+      fill: #f8d98d;
+      stroke: #a76e2d;
+    }
+
+    .landmark--unused .landmark-mark,
+    .landmark-mark {
+      fill: none;
+      stroke: #315e5f;
+      stroke-width: 1.35;
+      filter: none;
+    }
+
+    .landmark--used .landmark-mark {
+      fill: var(--story-coral);
+      stroke: #8f4f43;
+    }
+
+    .story-beam {
+      fill: url(#storybook-lighthouse-beam);
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: 0 -8px;
+    }
+
+    .lighthouse--lit .story-beam {
+      opacity: .62;
+      animation: story-beacon 5s ease-in-out infinite;
+    }
+
+    .lighthouse--lit .lamp {
+      fill: #ffd66f;
+      filter: drop-shadow(0 0 6px #ffd06b);
+    }
+
+    .home-anchorage {
+      fill: rgba(255,248,220,.4);
+      stroke: rgba(96,129,118,.62);
+      stroke-width: 1;
+      stroke-dasharray: 2 6;
+    }
+
+    #compass-rose { opacity: .4; }
+    #compass-rose .compass-line { stroke: #50797a; stroke-width: .85; }
+    #compass-rose .compass-accent { fill: #e7ab4e; stroke: #aa7333; }
+
+    .story-harbor-water {
+      fill: none;
+      stroke: rgba(249,247,221,.92);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+
+    .story-pier {
+      fill: none;
+      stroke: #826347;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    .story-buoy {
+      fill: var(--story-coral);
+      stroke: #82483e;
+      stroke-width: .65;
+    }
+
+    .boat { fill: none; }
+
+    .storybook-boat-shadow {
+      fill: rgba(29,72,76,.16);
+      filter: blur(1.4px);
+    }
+
+    .storybook-hull {
+      fill: var(--story-navy);
+      stroke: #12323a;
+      stroke-width: 1;
+    }
+
+    .storybook-hull-stripe { fill: var(--story-coral); }
+
+    .storybook-deck {
+      fill: #eadbbd;
+      stroke: #78664f;
+      stroke-width: .7;
+    }
+
+    .storybook-sail {
+      fill: #fff8e7;
+      stroke: #625c4f;
+      stroke-width: .85;
+    }
+
+    .storybook-sail--sun {
+      fill: #f4c96c;
+      stroke: #987134;
+    }
+
+    .storybook-mast,
+    .storybook-rigging {
+      fill: none;
+      stroke: #554d42;
+      stroke-width: 1;
+      stroke-linecap: round;
+    }
+
+    .storybook-rigging { stroke-width: .55; opacity: .76; }
+    .storybook-pennant { fill: var(--story-coral); stroke: #8c4c3f; stroke-width: .4; }
+
+    .storybook-bow-wave {
+      fill: none;
+      stroke: rgba(255,251,230,.95);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      opacity: .86;
+    }
+
+    .home-label {
+      font-size: 17px;
+      fill: #22484e;
+      paint-order: stroke;
+      stroke: rgba(255,249,232,.96);
+      stroke-width: 7px;
+    }
+
+    .home-status {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      fill: #648487;
+      paint-order: stroke;
+      stroke: rgba(255,249,232,.96);
+      stroke-width: 6px;
+    }
+
+    .wake {
+      stroke: rgba(255,252,232,.95);
+      stroke-width: 2;
+      stroke-dasharray: 2 6;
+      filter: drop-shadow(0 1px 0 rgba(57,130,134,.35));
+    }
+
+    .screen-overlay {
+      background: rgba(25,69,75,.16);
+      backdrop-filter: blur(5px);
+    }
+
+    .tool-card,
+    .passport-paper,
+    .onboarding-card,
+    .logbook,
+    .confirmation-paper,
+    .island-focus-bar {
+      border-color: rgba(65,111,108,.25);
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg, rgba(255,251,236,.98), rgba(247,242,221,.98));
+      box-shadow: 0 16px 50px rgba(23,59,67,.17);
+    }
+
+    .tool-card::before,
+    .passport-paper::before,
+    .onboarding-card::before,
+    .logbook::before {
+      border-color: rgba(198,111,85,.55);
+    }
+
+    button,
+    .btn {
+      border-radius: 999px;
+      border-color: rgba(62,105,104,.26);
+      background: rgba(255,249,232,.84);
+    }
+
+    .btn-primary {
+      background: var(--story-coral);
+      border-color: var(--story-coral);
+      color: #fff9e8;
+    }
+
+    .btn-primary:hover { background: #af5c48; }
+
+    .language-toggle {
+      padding: 0 7px;
+      border: 1px solid rgba(80,125,123,.16);
+      border-radius: 999px;
+      background: rgba(255,249,232,.7);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(30,79,83,.08);
+    }
+
+    .credit {
+      right: 22px;
+      bottom: 15px;
+      color: #5d7d7f;
+      opacity: .84;
+    }
+
+    @keyframes story-cloud-drift {
+      from { transform: translateX(-8px) translateY(0); }
+      to { transform: translateX(18px) translateY(-4px); }
+    }
+
+    @keyframes story-cloud-drift-reverse {
+      from { transform: translateX(12px) translateY(-2px); }
+      to { transform: translateX(-16px) translateY(4px); }
+    }
+
+    @keyframes story-light-breathe {
+      0%, 100% { opacity: .17; transform: rotate(-3deg); }
+      50% { opacity: .32; transform: rotate(3deg); }
+    }
+
+    @keyframes story-wave-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes story-current-flow {
+      to { stroke-dashoffset: -36; }
+    }
+
+    @keyframes story-beacon {
+      0%, 100% { opacity: .35; transform: rotate(-3deg); }
+      50% { opacity: .75; transform: rotate(3deg); }
+    }
+
+    @media (max-width: 767px) {
+      .map-title { font-size: 31px; }
+      .map-subtitle { font-size: 12px; }
+      .island-label { font-size: 15px; }
+      #compass-points .compass-label:nth-child(even) { display: none; }
+      .story-cloud--far { opacity: .32; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .story-cloud,
+      .story-light-ray,
+      .story-wave-group,
+      .story-current,
+      .lighthouse--lit .story-beam {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <main class="chart-shell" aria-labelledby="map-screen-title">
@@ -2426,6 +2985,329 @@ input, select, textarea { font-size: 16px; }
     applyLanguage(state.lang);
     renderMapState();
     if (!state.onboarded) openOnboarding();
+  </script>
+  <script id="illustrated-storybook-enhancements">
+    (() => {
+      const svg = document.querySelector(".archipelago-map");
+      if (!svg) return;
+      svg.dataset.visualEdition = "illustrated-storybook";
+
+      const defs = svg.querySelector("defs");
+      if (defs) {
+        defs.insertAdjacentHTML("beforeend", `
+          <linearGradient id="storybook-sea-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#eaf3ec"></stop>
+            <stop offset="42%" stop-color="#d1e8e6"></stop>
+            <stop offset="100%" stop-color="#acd4d6"></stop>
+          </linearGradient>
+          <radialGradient id="storybook-sun-glow">
+            <stop offset="0%" stop-color="#ffe6a5" stop-opacity=".78"></stop>
+            <stop offset="42%" stop-color="#f8d488" stop-opacity=".28"></stop>
+            <stop offset="100%" stop-color="#f8d488" stop-opacity="0"></stop>
+          </radialGradient>
+          <linearGradient id="storybook-ray" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff0b5" stop-opacity=".72"></stop>
+            <stop offset="100%" stop-color="#fff0b5" stop-opacity="0"></stop>
+          </linearGradient>
+          <linearGradient id="storybook-land-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e4e9bd"></stop>
+            <stop offset="58%" stop-color="#cddca8"></stop>
+            <stop offset="100%" stop-color="#b8cc8e"></stop>
+          </linearGradient>
+          <linearGradient id="storybook-land-muted" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e7ead5"></stop>
+            <stop offset="100%" stop-color="#cedac0"></stop>
+          </linearGradient>
+          <linearGradient id="storybook-lighthouse-beam" x1="100%" y1="50%" x2="0%" y2="50%">
+            <stop offset="0%" stop-color="#ffd873" stop-opacity="0"></stop>
+            <stop offset="62%" stop-color="#ffd873" stop-opacity=".38"></stop>
+            <stop offset="100%" stop-color="#fff1b9" stop-opacity=".9"></stop>
+          </linearGradient>
+        `);
+      }
+
+      const seaSurfaces = svg.querySelectorAll(".sea-surface");
+      if (seaSurfaces[0]) seaSurfaces[0].setAttribute("fill", "url(#storybook-sea-gradient)");
+
+      const tree = (x, y, scale = 1, tone = "") => `
+        <g transform="translate(${x} ${y}) scale(${scale})">
+          <path class="story-tree-trunk" d="M0 1V8"></path>
+          <circle class="story-tree-crown ${tone ? `story-tree-crown--${tone}` : ""}" cx="-3" cy="0" r="4.5"></circle>
+          <circle class="story-tree-crown ${tone ? `story-tree-crown--${tone}` : ""}" cx="3" cy="-1" r="5"></circle>
+          <circle class="story-tree-crown ${tone ? `story-tree-crown--${tone}` : ""}" cx="0" cy="-5" r="5"></circle>
+        </g>`;
+
+      const pine = (x, y, scale = 1) => `
+        <g transform="translate(${x} ${y}) scale(${scale})">
+          <path class="story-tree-trunk" d="M0 1V9"></path>
+          <path class="story-pine" d="M0-11L-6-1H-3L-8 7H8L3-1H6Z"></path>
+        </g>`;
+
+      const flower = (x, y, scale = 1) => `
+        <g transform="translate(${x} ${y}) scale(${scale})">
+          <circle class="story-flower" cx="-2" cy="0" r="2"></circle>
+          <circle class="story-flower" cx="2" cy="0" r="2"></circle>
+          <circle class="story-flower" cx="0" cy="-2" r="2"></circle>
+          <circle class="story-flower" cx="0" cy="2" r="2"></circle>
+          <circle class="story-flower-center" cx="0" cy="0" r="1.2"></circle>
+        </g>`;
+
+      const islands = {
+        "tu-chieu": {
+          transform: "translate(500 170) rotate(-2) scale(1.03)",
+          path: "M-63 36C-52 33-45 31-38 26C-29 19-23 14-14 8C-4 1 5-4 14-10C25-18 34-25 42-30",
+          scene: `
+            <path class="story-cliff" d="M-64 25Q-45 12-29 16L-20 35Q-45 40-64 25ZM31 14Q49 10 66 23Q55 39 29 39Z"></path>
+            <path class="story-cliff-line" d="M-55 24L-49 35M-44 19L-39 38M43 16L40 36M55 20L52 33"></path>
+            <path class="story-hill story-hill--deep" d="M-54 10Q-35-26-8-20Q1-6 2 10Q-29 24-54 10Z"></path>
+            <path class="story-hill" d="M2 10Q16-24 48-16Q61-2 54 16Q28 27 2 10Z"></path>
+            <ellipse class="story-lagoon" cx="0" cy="16" rx="28" ry="12"></ellipse>
+            <path class="story-stream" d="M0-11Q-3 1 0 15"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-93 26q9-6 18 0t18 0M58 34q9-6 18 0t18 0"></path></g>`
+        },
+        "tu-quang": {
+          transform: "translate(735 265) rotate(2) scale(1.03)",
+          path: "M-61 37C-50 34-44 30-38 26C-29 20-23 13-14 8C-4 2 4-5 14-10C25-17 33-25 42-30",
+          scene: `
+            <path class="story-cliff" d="M-65 31L-46-26L-8 10L31-35L65 30Q37 48 4 40Q-30 49-65 31Z"></path>
+            <path class="story-cliff-line" d="M-45-22L-36 29M31-30L25 34M-21-5L-14 32M48-8L43 34"></path>
+            <path class="story-hill story-hill--deep" d="M-52 21L-28-18L-5 9Q-23 30-52 21Z"></path>
+            <path class="story-hill" d="M0 11L29-28L54 22Q28 34 0 11Z"></path>
+            <circle cx="-1" cy="-7" r="10" fill="#f4c96c" stroke="#b9853b" stroke-width=".7"></circle>
+            <path class="story-stream" d="M-1 3Q-4 17 6 31"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-87 43q8-5 16 0t16 0M54 40q8-5 16 0t16 0"></path></g>`
+        },
+        "bien-thong": {
+          transform: "translate(830 500) rotate(-3) scale(1.03)",
+          path: "M-62 35C-53 29-44 31-38 26C-31 18-22 16-14 8C-6 0 4-3 14-10C24-18 32-25 42-30",
+          scene: `
+            <path class="story-cliff" d="M-60-4Q-39-39-5-40Q32-44 61-12L50 2Q17-17-6-8Q-31-1-44 19Z"></path>
+            <path class="story-hill story-hill--deep" d="M-51-7Q-26-35 7-30Q36-28 52-8Q25-10 5 2Q-20 15-37 31Z"></path>
+            <path class="story-lagoon" d="M-26 17Q-17-12 9-18Q34-22 44-4Q51 13 34 25Q15 38-7 28Q-22 20-16 7Q-9-5 6-4Q20-2 20 9Q19 18 8 18Q1 18-2 13"></path>
+            <path class="story-stream" d="M34-10Q24-2 21 7"></path>
+            <path class="story-cliff-line" d="M-42-20L-34 4M-21-34L-14-11M9-35L14-17M35-27L39-10"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-91 25q9-6 18 0t18 0M56 30q9-6 18 0t18 0"></path></g>`
+        },
+        "thuong-xuan": {
+          transform: "translate(735 735) rotate(3) scale(1.03)",
+          path: "M-61 39C-50 35-44 31-38 26C-29 19-22 14-14 8C-4 1 5-4 14-10C25-18 34-25 42-30",
+          scene: `
+            <path class="story-hill story-hill--deep" d="M-62 25Q-31-21 1-13Q27-31 59 17Q30 35 2 30Q-29 39-62 25Z"></path>
+            <path class="story-hill" d="M-51 27Q-24-4 3 3Q25-14 48 20Q23 35-2 31Q-28 38-51 27Z"></path>
+            <path class="story-cliff-line" d="M-52 21Q-19 9 48 19M-43 10Q-14-2 40 7M-29-5Q-5-16 29-8"></path>
+            <path class="story-lagoon" d="M-10 18Q-17 7-9-2Q0-12 9-2Q18 8 10 18Q3 28-1 32Q-7 27-10 18Z"></path>
+            <path class="story-stream" d="M0-17Q-3-5 0 7"></path>
+            <path class="story-waterfall" d="M0-7V8M4-8V6"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-90 42q8-5 16 0t16 0M56 41q8-5 16 0t16 0"></path></g>`
+        },
+        "can-nguyen": {
+          transform: "translate(500 830) rotate(-1) scale(1.03)",
+          path: "M-65 30C-55 25-46 24-38 20C-29 15-23 8-14 2C-4-4 5-11 14-16C25-23 33-31 42-36",
+          scene: `
+            <path class="story-cliff" d="M-68-10Q-46-45-11-43Q24-47 60-19L57 12L42 12L33 29L17 18L4 41L-9 20L-25 35L-37 18L-56 25Q-70 12-68-10Z"></path>
+            <path class="story-hill story-hill--deep" d="M-52-12Q-31-35-3-32Q25-35 49-17Q32 1 5 3Q-25 4-52-12Z"></path>
+            <path class="story-cliff-line" d="M-45-7Q-32 9-39 27M-21-14Q-10 7-18 29M3-15Q12 6 4 28M27-13Q36 5 27 25M46-8Q53 7 47 19"></path>
+            <path class="story-stream" d="M-3-24Q4-12 2 0"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-92 16q9-6 18 0t18 0M57 17q9-6 18 0t18 0"></path></g>`
+        },
+        "cam-trieu": {
+          transform: "translate(265 735) rotate(2) scale(1.03)",
+          path: "M-68 35C-56 31-45 30-38 24C-30 17-23 13-14 6C-4-1 4-6 14-12C25-20 34-27 42-32",
+          scene: `
+            <path class="story-hill story-hill--deep" d="M-70 10Q-40-30-5-25Q28-37 68-4Q47 20 11 18Q-29 28-70 10Z"></path>
+            <path class="story-hill" d="M-58 13Q-34-14-7-10Q19-21 51 1Q30 18 7 16Q-25 24-58 13Z"></path>
+            <path class="story-lagoon" d="M-53 20Q-33 8-13 18Q7 29 29 16Q48 6 63 13Q45 31 24 33Q2 37-16 28Q-35 18-53 29Z"></path>
+            <circle class="story-lagoon" cx="-44" cy="-15" r="7"></circle>
+            <circle class="story-lagoon" cx="-24" cy="-21" r="4"></circle>
+            <path class="story-stream" d="M-23-17Q-12-2-14 16"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-98 28q9-6 18 0t18 0M65 25q9-6 18 0t18 0"></path></g>`
+        },
+        "hoc-uyen": {
+          transform: "translate(170 500) rotate(-2) scale(1.03)",
+          path: "M-65 39C-55 34-48 32-42 26C-34 18-25 12-17 4C-8-4 5-6 15-12C25-19 34-27 43-32",
+          scene: `
+            <path class="story-cliff" d="M-66 17Q-57-27-24-43Q10-61 47-37Q72-21 70 10Q53 31 34 39L-8 43Q-43 45-66 17Z"></path>
+            <path class="story-cliff-line" d="M-50-15Q-24-40 12-38Q39-35 54-18M-57 29Q-29 43 1 39"></path>
+            <path class="story-hill story-hill--deep" d="M-40 5Q-24-24 7-27Q39-26 50 4Q43 31 10 35Q-24 35-40 5Z"></path>
+            <path class="story-lagoon" d="M-25 4Q-14-12 7-13Q29-12 39 5Q28 21 8 22Q-13 21-25 4Z"></path>
+            <path class="story-cliff-line" d="M-13-1Q0-9 14-5Q25-2 29 6"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-91 35q8-5 16 0t16 0M58 29q8-5 16 0t16 0"></path></g>`
+        },
+        "tuong-than": {
+          transform: "translate(265 265) rotate(2) scale(1.03)",
+          path: "M-63 37C-52 33-45 31-38 26C-30 19-23 14-14 8C-4 1 4-4 14-10C25-18 34-25 42-30",
+          scene: `
+            <path class="story-cliff" d="M-69-15Q-52-47-25-46Q-4-44 0-18Q5-45 30-46Q59-43 70-13Q80 12 63 33Q45 49 25 40Q10 34 0 20Q-12 36-29 42Q-52 49-67 30Q-79 11-69-15Z"></path>
+            <path class="story-hill story-hill--deep" d="M-56-12Q-43-35-25-34Q-8-32-4-12Q-5 10-19 25Q-39 30-53 16Z"></path>
+            <path class="story-hill" d="M5-12Q10-35 31-34Q52-31 59-10Q61 13 45 26Q25 30 12 14Z"></path>
+            <path class="story-cliff" d="M-20 8Q0 1 20 8L14 16Q0 12-14 16Z"></path>
+            <path class="story-cliff-line" d="M-14 11H14M-9 15H9"></path>
+            <path class="story-lagoon" d="M-8 22Q0 14 9 22Q5 32 0 36Q-5 32-8 22Z"></path>
+            <g class="story-wave-group"><path class="story-wave" d="M-91 30q8-5 16 0t16 0M57 30q8-5 16 0t16 0"></path></g>`
+        }
+      };
+
+      const vegetation = {
+        "tu-chieu": [
+          tree(-42, -8, .72, "deep"), tree(-27, -14, .58), tree(32, -10, .68, "light"),
+          tree(46, 1, .55), pine(-54, 7, .58), pine(52, 13, .48)
+        ],
+        "tu-quang": [
+          pine(-45, 9, .62), pine(-31, -8, .48), pine(29, -12, .58),
+          pine(45, 9, .52), tree(-10, 24, .5, "light"), tree(15, 21, .5)
+        ],
+        "bien-thong": [
+          tree(-42, -16, .62, "deep"), tree(-27, -28, .48), tree(29, -25, .56, "light"),
+          pine(48, -8, .5), tree(-45, 24, .45), tree(43, 23, .45)
+        ],
+        "thuong-xuan": [
+          tree(-42, 9, .6), tree(-27, -8, .52, "light"), tree(28, -5, .56),
+          tree(45, 12, .48, "deep"), pine(-7, -23, .5), flower(-30, 26, .8),
+          flower(25, 26, .68), flower(39, 20, .56)
+        ],
+        "can-nguyen": [
+          pine(-39, -21, .65), pine(-23, -28, .56), pine(-7, -29, .68),
+          pine(12, -31, .58), pine(29, -24, .66), pine(43, -15, .48)
+        ],
+        "cam-trieu": [
+          tree(-50, -7, .58), tree(-32, -19, .52, "light"), tree(3, -22, .58),
+          tree(27, -19, .49, "deep"), tree(47, -8, .52), flower(-26, 9, .78),
+          flower(19, 8, .66), flower(39, 3, .55)
+        ],
+        "hoc-uyen": [
+          pine(-45, -17, .58), pine(-31, -29, .5), pine(28, -29, .58),
+          pine(45, -14, .52), tree(-46, 24, .45), tree(45, 20, .45, "light")
+        ],
+        "tuong-than": [
+          tree(-42, -13, .62, "deep"), tree(-27, -24, .5), tree(29, -23, .5, "light"),
+          tree(45, -11, .61), flower(-29, 13, .62), flower(31, 13, .62)
+        ]
+      };
+
+      Object.entries(islands).forEach(([id, design]) => {
+        const island = document.getElementById(`island-${id}`);
+        if (!island) return;
+        island.setAttribute("transform", design.transform);
+
+        const fill = island.querySelector(".island-fill");
+        if (fill) {
+          const shore = fill.cloneNode(false);
+          shore.removeAttribute("class");
+          shore.setAttribute("class", "story-shore");
+          shore.removeAttribute("fill-rule");
+          fill.parentNode.insertBefore(shore, fill);
+
+          const plants = (vegetation[id] || []).map((item) => {
+            if (typeof item === "string") return item;
+            const [x, y, scale, tone] = item;
+            return tree(x, y, scale, tone);
+          }).join("");
+
+          const extraPlants = id === "can-nguyen" || id === "hoc-uyen"
+            ? ""
+            : plants;
+          const pines = id === "can-nguyen"
+            ? [
+                pine(-39, -21, .65), pine(-23, -28, .56), pine(-7, -29, .68),
+                pine(12, -31, .58), pine(29, -24, .66), pine(43, -15, .48)
+              ].join("")
+            : id === "hoc-uyen"
+              ? [
+                  pine(-45, -17, .58), pine(-31, -29, .5), pine(28, -29, .58),
+                  pine(45, -14, .52), tree(-46, 24, .45), tree(45, 20, .45, "light")
+                ].join("")
+              : "";
+
+          fill.insertAdjacentHTML("afterend", `
+            <g class="story-scene island-art" aria-hidden="true">
+              ${design.scene}
+              ${extraPlants}
+              ${pines}
+              <path class="story-path" d="${design.path}"></path>
+            </g>
+          `);
+        }
+
+        island.querySelectorAll(".landmark").forEach((landmark) => {
+          landmark.insertAdjacentHTML("afterbegin", `<circle class="story-landmark-disc" cx="0" cy="0" r="9.5"></circle>`);
+          if (landmark.classList.contains("lighthouse")) {
+            landmark.insertAdjacentHTML("afterbegin", `
+              <path class="story-beam" d="M0-11L-42-28L-36-12Z M0-11L39-31L34-13Z"></path>
+            `);
+          }
+        });
+      });
+
+      const wake = document.getElementById("wake");
+      if (wake) {
+        wake.insertAdjacentHTML("beforebegin", `
+          <g id="storybook-atmosphere" aria-hidden="true">
+            <circle class="story-sun-haze" cx="802" cy="126" r="220"></circle>
+            <path class="story-light-ray" d="M735 26L954 26L690 720L556 720Z"></path>
+            <g class="story-cloud story-cloud--far" transform="translate(690 104)">
+              <path d="M-55 9Q-48-8-31-5Q-20-25 2-18Q18-29 35-13Q54-13 59 7Q40 16 10 14Q-24 18-55 9Z"></path>
+            </g>
+            <g class="story-cloud story-cloud--near" transform="translate(155 185)">
+              <path d="M-62 9Q-53-10-34-6Q-22-29 3-19Q20-33 40-13Q58-12 64 8Q42 17 11 15Q-27 19-62 9Z"></path>
+            </g>
+            <g class="story-cloud story-cloud--far" transform="translate(765 815) scale(.8)">
+              <path d="M-55 9Q-48-8-31-5Q-20-25 2-18Q18-29 35-13Q54-13 59 7Q40 16 10 14Q-24 18-55 9Z"></path>
+            </g>
+            <g class="story-wave-group">
+              <path class="story-wave" d="M78 352q11-7 22 0t22 0M84 365q8-5 16 0t16 0"></path>
+              <path class="story-wave" d="M866 354q11-7 22 0t22 0M873 367q8-5 16 0t16 0"></path>
+            </g>
+            <g class="story-wave-group">
+              <path class="story-wave" d="M91 655q11-7 22 0t22 0M867 646q11-7 22 0t22 0"></path>
+            </g>
+            <path class="story-current" d="M348 340Q500 275 650 340M334 660Q500 725 666 660M337 389Q280 500 337 610M663 389Q720 500 663 610"></path>
+          </g>
+        `);
+      }
+
+      const frame = svg.querySelector(".chart-frame");
+      if (frame) {
+        frame.insertAdjacentHTML("afterend", `
+          <rect x="29" y="29" width="942" height="942" rx="8" fill="none" stroke="rgba(255,249,232,.6)" stroke-width="1" aria-hidden="true"></rect>
+        `);
+      }
+
+      const home = document.getElementById("home-waters");
+      const compass = document.getElementById("compass-rose");
+      if (home && compass) {
+        compass.setAttribute("transform", "translate(-20 -16) scale(.8)");
+        compass.insertAdjacentHTML("beforebegin", `
+          <g class="storybook-home-scene" aria-hidden="true">
+            <path class="story-harbor-water" d="M-65 30q12-7 24 0t24 0M-59 40q9-5 18 0t18 0M13-43q10-6 20 0t20 0"></path>
+            <path class="story-pier" d="M12 16L43 35M17 11L48 30M40 29L46 37"></path>
+            <circle class="story-buoy" cx="-47" cy="-34" r="3.5"></circle>
+            <path class="storybook-rigging" d="M-47-31V-25"></path>
+          </g>
+        `);
+      }
+
+      const boat = document.getElementById("boat");
+      const boatPosition = document.getElementById("boat-position");
+      if (boat && boatPosition) {
+        boat.innerHTML = `
+          <g class="storybook-vessel">
+            <ellipse class="storybook-boat-shadow" cx="2" cy="20" rx="23" ry="7"></ellipse>
+            <path class="storybook-bow-wave" d="M-23 13Q-31 18-34 26M24 12Q32 17 35 24"></path>
+            <path class="storybook-hull" d="M-19 9Q1 21 22 7L16 23Q1 34-15 23Z"></path>
+            <path class="storybook-hull-stripe" d="M-15 18Q1 28 18 17L16 22Q1 33-15 22Z"></path>
+            <path class="storybook-deck" d="M-13 10Q1 17 15 9L11 19Q1 26-10 19Z"></path>
+            <path class="storybook-mast" d="M0-33V12"></path>
+            <path class="storybook-sail" d="M-2-29V8H-20Q-14-11-2-29Z"></path>
+            <path class="storybook-sail storybook-sail--sun" d="M3-27V8H21Q15-9 3-27Z"></path>
+            <path class="storybook-rigging" d="M0-30L-20 9M1-31L21 8"></path>
+            <path class="storybook-pennant" d="M1-33L14-29L1-25Z"></path>
+          </g>
+        `;
+
+        const vessel = boat.querySelector(".storybook-vessel");
+        vessel.setAttribute("transform", "translate(22 13) rotate(0) scale(1.08)");
+      }
+    })();
   </script>
 </body>
 </html>
