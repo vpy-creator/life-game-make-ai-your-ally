@@ -349,12 +349,7 @@ button:disabled { opacity: .55; cursor: default; }
       source:   sourceTag
     };
 
-    if (!payload.share && !payload.question && !payload.cheer) {
-      errEl.textContent = "Hãy viết ít nhất một điều vào chai trước khi thả nhé.";
-      $("f-share").focus();
-      return;
-    }
-
+    // all fields optional: an empty letter is allowed
     const btn = $("submitBtn");
     btn.disabled = true;
     btn.textContent = "Đang thả xuống nước...";
