@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danh Mục Công Cụ · The Tool Directory — Life Game</title>
+<meta name="description" content="Toàn bộ công cụ của hành trình Quần Đảo, xếp theo đảo và theo cấp độ, trên một trang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-deep:#22323e; --ink:#33454f;
+  --amber:#d99a44; --amber-deep:#b97a1f; --amber-pale:#f7ead4;
+  --rust:#b56a4a;
+  --powder:#eaf1f6; --powder-pale:#f6fafc; --mist:#e1ecf1;
+  --muted:#6b7d88; --hair:#cfdee6;
+}
+*{box-sizing:border-box}
+html[data-lang="vi"] .en,html[data-lang="en"] .vi{display:none}
+body{margin:0;background:var(--powder);color:var(--ink);
+  font-family:'Candara','Segoe UI',sans-serif;font-size:17.5px;line-height:1.85;letter-spacing:.3px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--ink-deep);
+  letter-spacing:.5px;line-height:1.35;font-weight:600;font-feature-settings:"ss01" on}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.05rem}
+
+.topbar{position:sticky;top:0;z-index:30;background:rgba(234,241,246,.95);
+  backdrop-filter:blur(9px);border-bottom:1px solid var(--hair)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;
+  gap:.7rem;flex-wrap:wrap;padding-top:.5rem;padding-bottom:.5rem}
+.langbar button{font-family:'Candara','Segoe UI',sans-serif;font-size:14px;min-height:36px;
+  padding:.2rem .75rem;border-radius:7px;border:1px solid var(--hair);
+  background:var(--powder-pale);color:var(--muted);cursor:pointer}
+.langbar button.active{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.filters button{font-family:'Candara','Segoe UI',sans-serif;font-size:14.5px;min-height:38px;
+  padding:.2rem .85rem;border-radius:8px;border:1px solid var(--hair);
+  background:var(--powder-pale);color:var(--ink-deep);cursor:pointer}
+.filters button.on{background:var(--amber);border-color:var(--amber);color:var(--powder-pale);font-weight:600}
+
+header.hero{padding:2.6rem 0 1.4rem}
+.eyebrow{font-family:'Playfair Display',serif;font-size:11.5px;letter-spacing:5px;
+  text-transform:uppercase;color:var(--amber-deep);margin:0 0 .9rem}
+h1{font-size:42px;margin:0 0 .7rem}
+.lede{font-size:18px;color:var(--ink);margin:0 0 .5rem;max-width:62ch}
+.lede.muted{color:var(--muted);font-size:16.5px}
+.mapback{display:inline-block;margin-top:1rem;font-size:15px;color:var(--amber-deep);text-decoration:none}
+.mapback:hover{text-decoration:underline}
+.glyph{font-size:19px;color:var(--amber);letter-spacing:10px;text-align:center;margin:2.2rem 0}
+
+.isle{margin:0 0 2.4rem}
+.isle-head{border-bottom:1px solid var(--hair);padding-bottom:.7rem;margin-bottom:1.1rem;
+  display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.isle-head h2{font-size:27px;margin:0}
+.isle-theme{margin:0;font-size:15.5px;color:var(--amber-deep)}
+.isle-count{margin:0 0 0 auto;font-size:13.5px;color:var(--muted)}
+.tools,.others{list-style:none;margin:0;padding:0}
+.tool-link{display:flex;gap:.9rem;align-items:flex-start;text-decoration:none;
+  background:var(--powder-pale);border:1px solid var(--hair);border-radius:10px;
+  padding:.85rem 1rem;margin-bottom:.6rem;transition:border-color .15s,background .15s}
+.tool-link:hover{border-color:var(--amber);background:var(--mist)}
+.lvbadge{flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;
+  background:var(--amber-pale);color:var(--amber-deep);font-weight:600;font-size:14px;
+  border:1px solid var(--hair);margin-top:2px}
+.tool-body{flex:1 1 auto;min-width:0}
+.tool-name{display:block;font-family:'Playfair Display',Georgia,serif;font-size:20px;
+  color:var(--ink-deep);line-height:1.4}
+.tool-sub{display:block;font-size:13.5px;color:var(--muted);letter-spacing:.4px;margin-top:1px}
+.tool-why{display:block;font-size:15.5px;color:var(--ink);line-height:1.7;margin-top:.35rem}
+.gptmark{display:inline-block;margin-top:.5rem;font-size:12.5px;letter-spacing:.6px;
+  background:var(--amber);color:var(--powder-pale);border-radius:20px;padding:.12rem .7rem;font-weight:600}
+.go{flex:0 0 auto;color:var(--amber);font-size:19px;align-self:center}
+.tool-link.plain{align-items:center}
+
+.others-sec{background:var(--mist);border:1px solid var(--hair);border-radius:12px;
+  padding:1.4rem 1.3rem;margin:0 0 2rem}
+.others-sec h2{font-size:24px;margin:0 0 .3rem}
+.others-sec .isle-theme{margin-bottom:1rem}
+.others-sec .tool-link{background:var(--powder-pale)}
+
+.empty{display:none;text-align:center;color:var(--muted);font-size:16px;padding:2rem 0}
+.credit{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.5px;
+  margin:2.6rem 0 2rem;padding-top:1rem;border-top:1px solid var(--hair)}
+
+@media(max-width:640px){
+  h1{font-size:32px}
+  .isle-head h2{font-size:23px}
+  .tool-name{font-size:18px}
+  .isle-count{margin-left:0}
+  .topbar .wrap{gap:.5rem}
+}
+@media print{.topbar{display:none}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="filters">
+      <button type="button" class="on" onclick="filterLv('all',this)"><span class="vi">Tất cả</span><span class="en">All</span></button>
+      <button type="button" onclick="filterLv('L1',this)">L1</button>
+      <button type="button" onclick="filterLv('L2',this)">L2</button>
+      <button type="button" onclick="filterLv('L3',this)">L3</button>
+      <button type="button" onclick="filterLv('L4',this)">L4</button>
+    </div>
+    <div class="langbar">
+      <button type="button" id="btn-vi" onclick="setLang('vi')">VI</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Life Game · Quần Đảo Của Người Thám Hiểm</p>
+    <h1><span class="vi">Danh Mục Công Cụ</span><span class="en">The Tool Directory</span></h1>
+    <p class="lede"><span class="vi">Ba mươi ba công cụ của hành trình, xếp theo tám hòn đảo, mỗi đảo từ Bãi Cát lên tới Hải Đăng. Mỗi dòng cho biết công cụ làm gì, để bạn chọn trước khi mở.</span><span class="en">The journey's thirty-three tools, arranged by their eight islands, each running from the Beach up to the Lighthouse. Every row says what the tool does, so you can choose before you open anything.</span></p>
+    <p class="lede muted"><span class="vi">Bản đồ kể câu chuyện; trang này đưa cả danh sách. Dùng bốn nút L1–L4 ở trên để chỉ xem một cấp độ.</span><span class="en">The map tells the story; this page hands you the whole list. Use the four L1–L4 buttons above to show a single level.</span></p>
+    <a class="mapback" href="./t0-archipelago.html"><span class="vi">⟳ Mở bản đồ Quần Đảo</span><span class="en">⟳ Open the Archipelago map</span></a>
+  </header>
+
+  <div class="glyph">— &nbsp;·&nbsp; —</div>
+
+  <section class="isle" id="isle-tu-chieu">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Tự Chiếu</span><span class="en">Isle of Self-Illumination</span></h2>
+      <p class="isle-theme"><span class="vi">Kết nối với bản thân</span><span class="en">Connection to Self</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t5-l1-mirror-questions.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Những Câu Hỏi Gương</span><span class="en">Mirror Questions</span></span>
+            <span class="tool-sub"><span class="vi">Mirror Questions · Bãi Cát · prompt dán một lần</span><span class="en">Những Câu Hỏi Gương · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một bộ câu hỏi soi chiếu cách bạn thật sự đang dùng sự chú tâm, so với cách bạn nghĩ mình đang dùng nó.</span><span class="en">A set of self-reflective questions holding up a mirror to how you actually spend attention, versus how you think you do.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t5-l2-values-collision-detector.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Máy Dò Va Chạm Giá Trị</span><span class="en">Values Collision Detector</span></span>
+            <span class="tool-sub"><span class="vi">Values Collision Detector · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Máy Dò Va Chạm Giá Trị · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý được cấu hình để phát hiện lúc lịch trình hoặc lựa chọn của bạn âm thầm mâu thuẫn với một giá trị bạn coi là quan trọng.</span><span class="en">A configured assistant that flags when your calendar or choices quietly contradict a value you have named as important.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t5-l3-personal-user-manual.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Hướng Dẫn Sử Dụng Tôi</span><span class="en">Personal User Manual</span></span>
+            <span class="tool-sub"><span class="vi">Personal User Manual · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Hướng Dẫn Sử Dụng Tôi · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ tĩnh để viết tài liệu “cách làm việc với tôi”, ghi lại nhịp điệu, tác nhân kích hoạt và nhu cầu của bạn, để trao cho người cộng tác.</span><span class="en">A static tool for writing a “how to work with me” document — your rhythms, triggers and needs — to share with collaborators.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t5-l4-adjacent-possible-finder.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Máy Dò Khả Thể Liền Kề</span><span class="en">Adjacent Possible Finder</span></span>
+            <span class="tool-sub"><span class="vi">Adjacent Possible Finder · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Máy Dò Khả Thể Liền Kề · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một lượt quét toàn bộ vị thế hiện tại của bạn, gồm kỹ năng, mối quan hệ và tài sản, để tìm điều mới vừa trở nên khả thi chỉ trong một bước.</span><span class="en">A scan of your full current position — skills, relationships and assets — surfacing what is newly reachable in one step.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-tu-quang">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Tụ Quang</span><span class="en">Isle of Gathered Light</span></h2>
+      <p class="isle-theme"><span class="vi">Sự chú tâm &amp; năng suất</span><span class="en">Attention &amp; Productivity</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t1-l1-two-minute-triage.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Phân Loại Hai Phút</span><span class="en">Two-Minute Triage</span></span>
+            <span class="tool-sub"><span class="vi">Two-Minute Triage · Bãi Cát · prompt dán một lần</span><span class="en">Phân Loại Hai Phút · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh sắp xếp mọi việc trước mắt thành làm ngay / để sau / bỏ đi, trong khoảng hai phút.</span><span class="en">A prompt that sorts everything on your plate into now / later / drop, in about two minutes.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t1-l2-weekly-preview-builder.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Người Dựng Bản Xem Trước Tuần</span><span class="en">Weekly Preview Builder</span></span>
+            <span class="tool-sub"><span class="vi">Weekly Preview Builder · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Người Dựng Bản Xem Trước Tuần · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý được cấu hình để dẫn dắt buổi rà soát tuần ngắn, biến tuần sắp tới còn rời rạc thành một bức tranh có hình hài.</span><span class="en">A configured assistant that runs a short weekly check-in, turning a scattered week ahead into a shaped preview.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t1-l3-focus-guardian.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Người Gác Chú Tâm</span><span class="en">Focus Guardian</span></span>
+            <span class="tool-sub"><span class="vi">Focus Guardian · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Người Gác Chú Tâm · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ tĩnh giúp gọi tên và bảo vệ một ưu tiên trong một khung thời gian, rồi nhìn lại bạn đã giữ nó tốt đến đâu.</span><span class="en">A static tool for naming and protecting one priority for a time block, then reflecting on how well you held it.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t1-l4-energy-ledger.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Sổ Cái Năng Lượng</span><span class="en">Energy Ledger</span></span>
+            <span class="tool-sub"><span class="vi">Energy Ledger · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Sổ Cái Năng Lượng · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một sổ ghi năng lượng trong ngày, làm lộ rõ điều gì thật sự bồi đắp và điều gì làm bạn hao hụt.</span><span class="en">A log of energy across the day, surfacing what actually replenishes you versus what drains you.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-bien-thong">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Biến Thông</span><span class="en">Isle of the Turning Wind</span></h2>
+      <p class="isle-theme"><span class="vi">Thay đổi &amp; khả thể</span><span class="en">Change &amp; Possibility</span></p>
+      <p class="isle-count"><span class="vi">5 công cụ</span><span class="en">5 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t8-l1-constraint-shift-scanner.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Bản Đồ Dịch Chuyển Khan Hiếm</span><span class="en">Constraint Shift Scanner</span></span>
+            <span class="tool-sub"><span class="vi">Constraint Shift Scanner · Bãi Cát · prompt dán một lần</span><span class="en">Bản Đồ Dịch Chuyển Khan Hiếm · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh lập bản đồ nơi sự khan hiếm đã dịch chuyển: điều từng khó nay đã dễ, và điều gì vì thế mới trở nên khó.</span><span class="en">A prompt mapping where scarcity has moved in your field — what used to be hard that is now easy, and what is newly hard as a result.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t8-l2-opportunity-radar.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Ra-đa Dò Cơ Hội</span><span class="en">Opportunity Radar</span></span>
+            <span class="tool-sub"><span class="vi">Opportunity Radar · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Ra-đa Dò Cơ Hội · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý hiểu hồ sơ của bạn, đọc bất cứ thứ gì bạn đưa vào, từ tin tuyển dụng, bài viết đến lời mời, để tìm xem có cơ hội thật sự cho bạn hay không.</span><span class="en">An assistant tuned to your profile that reads anything you paste — a posting, article or invitation — for whether there is a real opening for you.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t8-l3-transferable-capacity-map.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Bản Đồ Năng Lực Chuyển Vùng</span><span class="en">Transferable Capacity Map</span></span>
+            <span class="tool-sub"><span class="vi">Transferable Capacity Map · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Bản Đồ Năng Lực Chuyển Vùng · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một bản tự kiểm kê xếp kỹ năng của bạn theo độ bền, để thấy rõ năng lực nào dễ bị thay thế khi thị trường nén lại.</span><span class="en">A self-inventory classifying your skills by durability and visualizing your portfolio&#x27;s exposure to compression.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t8-l4a-disruption-rehearsal-room.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Phòng Tập Ứng Biến</span><span class="en">Disruption Rehearsal Room</span></span>
+            <span class="tool-sub"><span class="vi">Disruption Rehearsal Room · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Phòng Tập Ứng Biến · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ sống đưa bạn diễn tập trước một kịch bản gián đoạn có thật trong công việc hay đời sống, để khi cơn sóng đến, bạn gặp nó lần thứ hai thay vì lần đầu.</span><span class="en">A living tool for rehearsing a real work or life disruption before it arrives — so when the wave comes, you are meeting it for the second time.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t8-l4b-rebundle-studio.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Xưởng Tái Tổ Hợp</span><span class="en">Rebundle Studio</span></span>
+            <span class="tool-sub"><span class="vi">Rebundle Studio · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Xưởng Tái Tổ Hợp · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Ngọn hải đăng thứ hai của đảo: tháo rời những gì bạn biết làm, rồi lắp lại thành một tổ hợp chưa ai chào bán.</span><span class="en">The island&#x27;s second lighthouse: take apart what you know how to do, then reassemble it into an offer nobody is making yet.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-thuong-xuan">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Thường Xuân</span><span class="en">Isle of Evergreen Spring</span></h2>
+      <p class="isle-theme"><span class="vi">Niềm vui &amp; đời sống bền vững</span><span class="en">Fun &amp; Sustainable Living</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t4-l1-my-tarot-friend.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Người Bạn Tarot Của Tôi</span><span class="en">My Tarot Friend</span></span>
+            <span class="tool-sub"><span class="vi">My Tarot Friend · Bãi Cát · prompt dán một lần</span><span class="en">Người Bạn Tarot Của Tôi · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh vui dùng hình ảnh kiểu tarot làm tấm gương soi lại chính mình, chứ chẳng bói toán tương lai.</span><span class="en">A playful prompt using tarot-style imagery as a mirror for reflection, not fortune-telling.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t4-l2-love-evening-designer.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Trợ lý Thiết kế Buổi tối thương yêu</span><span class="en">Love Evening Designer</span></span>
+            <span class="tool-sub"><span class="vi">Love Evening Designer · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Trợ lý Thiết kế Buổi tối thương yêu · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý thiết kế buổi tối cho người yêu, bạn bè hoặc gia đình, phù hợp với năng lượng và gu thực tế của cả hai.</span><span class="en">A configured assistant that plans an evening for a partner, friend or family member that fits both people&#x27;s real energy and taste.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t4-l3-my-money-jars.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Hũ Tiền Của Tôi</span><span class="en">My Money Jars</span></span>
+            <span class="tool-sub"><span class="vi">My Money Jars · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Hũ Tiền Của Tôi · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ ngân sách tĩnh theo phương pháp phong bì-hũ, phân bổ và theo dõi chi tiêu qua các nhóm do bạn tự đặt tên.</span><span class="en">A static budgeting tool using the envelope-jar method to allocate and track spending across categories you name.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t4-l4-futures-wind-tunnel.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Đường Hầm Gió Tương Lai</span><span class="en">Futures Wind Tunnel</span></span>
+            <span class="tool-sub"><span class="vi">Futures Wind Tunnel · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Đường Hầm Gió Tương Lai · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ đưa một quyết định thật đi qua bốn tương lai chung: tăng trưởng, giới hạn, sụp đổ và chuyển hóa, để lộ ra giả định đang ẩn bên trong.</span><span class="en">A tool running a real decision through four generic futures — growth, constraint, collapse and transformation — to reveal the hidden bet inside it.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-can-nguyen">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Căn Nguyên</span><span class="en">Isle of Deep Roots</span></h2>
+      <p class="isle-theme"><span class="vi">Thiên nhiên &amp; cơ thể</span><span class="en">Nature &amp; Body</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t6-l1-walk-prompter.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Gợi Ý Cho Lần Đi Bộ</span><span class="en">Walk Prompter</span></span>
+            <span class="tool-sub"><span class="vi">Walk Prompter · Bãi Cát · prompt dán một lần</span><span class="en">Gợi Ý Cho Lần Đi Bộ · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh trao cho bạn một gợi ý quan sát ngắn và cụ thể để mang theo trong lần đi bộ ngoài trời kế tiếp.</span><span class="en">A prompt giving you a short, specific noticing cue to carry on your next walk outside.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t6-l2-green-minutes-map.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Bản Đồ ‘Tìm Một Phút Xanh’</span><span class="en">Green Minutes Map</span></span>
+            <span class="tool-sub"><span class="vi">Green Minutes Map · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Bản Đồ ‘Tìm Một Phút Xanh’ · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý tìm và ghi lại những khoảng thời gian ngoài trời nhỏ vốn đã có sẵn trong tuần của bạn.</span><span class="en">A configured assistant that finds and logs small pockets of outdoor time already available in your week.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t6-l3-seasonal-rythm-guide.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Bản Đồ Mùa Của Tôi</span><span class="en">Seasonal Rhythm Guide</span></span>
+            <span class="tool-sub"><span class="vi">Seasonal Rhythm Guide · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Bản Đồ Mùa Của Tôi · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ tĩnh để nhận biết và lên kế hoạch theo các mùa riêng của năng lượng, tâm trạng và nhu cầu.</span><span class="en">A static tool for noticing and planning around your own seasonal patterns of energy, mood and need.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t6-l4-sit-spot-journal.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Nhật Ký Chỗ Ngồi</span><span class="en">Sit Spot Journal</span></span>
+            <span class="tool-sub"><span class="vi">Sit Spot Journal · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Nhật Ký Chỗ Ngồi · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một người bạn đồng hành cho thực hành “sit spot”: bạn trở lại cùng một nơi ngoài trời và theo dõi những gì đổi thay theo thời gian.</span><span class="en">A companion for the sit-spot nature practice — returning to the same outdoor place repeatedly and tracking what changes over time.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-cam-trieu">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Cảm Triều</span><span class="en">Isle of the Feeling Tide</span></h2>
+      <p class="isle-theme"><span class="vi">Nghệ thuật cảm xúc</span><span class="en">Emotional Craft</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t3-l1-which-emotion-is-this.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Đây Là Cảm Xúc Gì</span><span class="en">Which Emotion Is This</span></span>
+            <span class="tool-sub"><span class="vi">Which Emotion Is This · Bãi Cát · prompt dán một lần</span><span class="en">Đây Là Cảm Xúc Gì · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh giúp gọi tên chính xác cảm giác còn mơ hồ, tách cảm xúc thật khỏi những suy nghĩ đang đội lốt cảm xúc.</span><span class="en">A prompt that helps you name a fuzzy feeling precisely, separating the real emotion from thoughts in disguise.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t3-l2-self-talk-transcriber.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Trợ lý chuyển hoá Tiếng nói bên trong</span><span class="en">Self-Talk Transcriber</span></span>
+            <span class="tool-sub"><span class="vi">Self-Talk Transcriber · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Trợ lý chuyển hoá Tiếng nói bên trong · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý bắt lại và viết lại lời độc thoại nội tâm trong lúc khó khăn, biến tự công kích thành tự dẫn dắt.</span><span class="en">A configured assistant that catches and rewrites your inner monologue in a hard moment, turning self-attack into self-coaching.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t3-l3-emotion-first-aid-kit.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Hộp Sơ Cứu Cảm Xúc</span><span class="en">Emotion First-Aid Kit</span></span>
+            <span class="tool-sub"><span class="vi">Emotion First-Aid Kit · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Hộp Sơ Cứu Cảm Xúc · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ tĩnh đưa ra kỹ thuật neo giữ và điều hòa phù hợp với cường độ và loại cảm xúc bạn đang trải qua.</span><span class="en">A static tool offering grounding and regulation techniques matched to the intensity and type of what you are feeling.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t3-l4-failure-digestion-station.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Trạm Tiêu Hóa Thất Bại</span><span class="en">Failure Digestion Station</span></span>
+            <span class="tool-sub"><span class="vi">Failure Digestion Station · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Trạm Tiêu Hóa Thất Bại · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ dẫn một thất bại đi qua phân loại của Edmondson: cơ bản, phức hợp hay thông minh, để rút ra bài học mà không mang theo xấu hổ.</span><span class="en">A tool walking a failure through Edmondson&#x27;s taxonomy — basic, complex or intelligent — to extract the lesson without shame.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-hoc-uyen">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Học Uyên</span><span class="en">Isle of the Deep Wellspring</span></h2>
+      <p class="isle-theme"><span class="vi">Học hỏi &amp; tiêu hóa tri thức</span><span class="en">Learning &amp; Digestion</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t7-l1-feynman-mirror.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Tấm Gương Feynman</span><span class="en">Feynman Mirror</span></span>
+            <span class="tool-sub"><span class="vi">Feynman Mirror · Bãi Cát · prompt dán một lần</span><span class="en">Tấm Gương Feynman · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh mời bạn giải thích điều vừa học bằng ngôn ngữ giản dị, rồi phản chiếu lại nơi lời giải thích còn mơ hồ.</span><span class="en">A prompt that has you explain something just learned in plain language, then reflects where the explanation went vague.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t7-l2-book-to-practice-extractor.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Máy Chiết Xuất Từ Sách Ra Thực Hành</span><span class="en">Book-to-Practice Extractor</span></span>
+            <span class="tool-sub"><span class="vi">Book-to-Practice Extractor · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Máy Chiết Xuất Từ Sách Ra Thực Hành · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý biến cuốn sách bạn đã đọc thành 2–3 thực hành cụ thể bạn sẽ thật sự thử, thay vì chỉ ghi chú.</span><span class="en">A configured assistant turning a book you have read into 2–3 concrete practices you will actually try, not just notes.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t7-l3-personal-curriculum.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Giáo Trình Của Riêng Tôi</span><span class="en">Personal Curriculum</span></span>
+            <span class="tool-sub"><span class="vi">Personal Curriculum · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Giáo Trình Của Riêng Tôi · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ tĩnh để thiết kế và theo dõi lộ trình học tự định hướng của riêng bạn, theo từng mô-đun.</span><span class="en">A static tool for designing and tracking your own self-directed learning path, module by module.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t7-l4-unlearning-journal.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Nhật Ký Unlearning</span><span class="en">The Unlearning Journal</span></span>
+            <span class="tool-sub"><span class="vi">The Unlearning Journal · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Nhật Ký Unlearning · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ giúp nhận diện và chủ động cho nghỉ hưu một niềm tin hoặc thói quen đã lỗi thời, đồng thời theo dõi điều thay thế nó.</span><span class="en">A tool for identifying and deliberately retiring an outdated belief or habit, then tracking what replaces it.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="isle" id="isle-tuong-than">
+    <header class="isle-head">
+      <h2><span class="vi">Đảo Tương Thân</span><span class="en">Isle of Open Arms</span></h2>
+      <p class="isle-theme"><span class="vi">Kết nối với người khác</span><span class="en">Connection to Others</span></p>
+      <p class="isle-count"><span class="vi">4 công cụ</span><span class="en">4 tools</span></p>
+    </header>
+    <ul class="tools">
+      <li class="tool" data-lv="L1">
+        <a class="tool-link" href="./t2-l1-warm-rewrite.html">
+          <span class="lvbadge" aria-hidden="true">L1</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Viết Lại Cho Ấm</span><span class="en">Warm Rewrite</span></span>
+            <span class="tool-sub"><span class="vi">Warm Rewrite · Bãi Cát · prompt dán một lần</span><span class="en">Viết Lại Cho Ấm · The Beach · a prompt you paste once</span></span>
+            <span class="tool-why"><span class="vi">Một câu lệnh viết lại bản nháp thẳng hoặc phản ứng mạnh, giữ nguyên luận điểm hay ranh giới nhưng giúp lời nói đến nơi ấm hơn.</span><span class="en">A prompt that rewrites a blunt or reactive draft while keeping the same point or boundary and helping it land warmer.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L2">
+        <a class="tool-link" href="./t2-l2-difficult-conversation-rehearsal-room.html">
+          <span class="lvbadge" aria-hidden="true">L2</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Phòng Tập Đối Thoại Khó</span><span class="en">Difficult Conversation Rehearsal Room</span></span>
+            <span class="tool-sub"><span class="vi">Difficult Conversation Rehearsal Room · Đường Mòn · trợ lý dựng sẵn</span><span class="en">Phòng Tập Đối Thoại Khó · The Trail · a ready-built assistant</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý nhập vai người kia trước cuộc trò chuyện khó, để bạn tập nói điều mình muốn nói.</span><span class="en">A configured assistant that role-plays the other person before a hard conversation, so you can practice what you want to say.</span></span>
+            <span class="gptmark"><span class="vi">Trợ lý dựng sẵn</span><span class="en">Ready-built assistant</span></span>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L3">
+        <a class="tool-link" href="./t2-l3-conflict-decoder.html">
+          <span class="lvbadge" aria-hidden="true">L3</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Giải Mã Xung Đột</span><span class="en">Conflict Decoder</span></span>
+            <span class="tool-sub"><span class="vi">Conflict Decoder · Dốc Cao · công cụ chạy trong trình duyệt</span><span class="en">Giải Mã Xung Đột · The High Path · a tool that runs in your browser</span></span>
+            <span class="tool-why"><span class="vi">Một công cụ tự dẫn dắt giúp giải mã một xung đột bằng các nguyên tắc NVC, Gottman và khoa học quy kết.</span><span class="en">A guided self-contained tool that helps decode one conflict using NVC, Gottman and attribution-science principles.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="tool" data-lv="L4">
+        <a class="tool-link" href="./t2-l4-relationship-garden.html">
+          <span class="lvbadge" aria-hidden="true">L4</span>
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Vườn Tình Thân</span><span class="en">Relationship Garden</span></span>
+            <span class="tool-sub"><span class="vi">Relationship Garden · Hải Đăng · ứng dụng có AI sống bên trong</span><span class="en">Vườn Tình Thân · The Lighthouse · an app with live AI inside</span></span>
+            <span class="tool-why"><span class="vi">Một bản theo dõi trực quan những mối quan hệ gần gũi nhất như các cây sống, mỗi cây cần được chăm theo nhịp bạn lựa chọn.</span><span class="en">A visual tracker of your closest relationships as living plants, each needing attention on a rhythm you set.</span></span>
+            
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <p class="empty" id="empty"><span class="vi">Không có công cụ nào ở cấp độ này.</span><span class="en">No tools at this level.</span></p>
+
+  <div class="glyph">— &nbsp;·&nbsp; —</div>
+
+  <section class="others-sec">
+    <h2><span class="vi">Những trang khác</span><span class="en">The other pages</span></h2>
+    <p class="isle-theme"><span class="vi">Không phải công cụ, nhưng thuộc về hành trình.</span><span class="en">Not tools, and still part of the journey.</span></p>
+    <ul class="others">
+      <li><a class="tool-link plain" href="./t0-archipelago.html">
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Bản đồ Quần Đảo</span><span class="en">The Archipelago Map</span></span>
+            <span class="tool-why"><span class="vi">Hải đồ vẽ tay của toàn bộ hành trình: tám hòn đảo, ba mươi ba cột mốc, và vệt sóng ghi lại nơi bạn đã đi qua.</span><span class="en">The hand-drawn chart of the whole journey — eight islands, thirty-three landmarks, and a wake that records where you have been.</span></span>
+          </span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="tool-link plain" href="./index.html">
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Bến Cảng</span><span class="en">The Harbour</span></span>
+            <span class="tool-why"><span class="vi">Nơi hành trình mở ra: vì sao có quần đảo này, cách chơi, và cần mang theo những gì.</span><span class="en">Where the journey opens: why the archipelago exists, how to play, and what to bring.</span></span>
+          </span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="tool-link plain" href="./t0-shipyard.html">
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Xưởng Đóng Tàu</span><span class="en">The Shipyard</span></span>
+            <span class="tool-why"><span class="vi">Dành cho người muốn tự đóng công cụ của mình, thay vì chỉ dùng những công cụ đã có sẵn ở đây.</span><span class="en">For anyone who wants to build their own tools, beyond using the ones already moored here.</span></span>
+          </span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="tool-link plain" href="./t0-improve-this-gpt-l4.html">
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Cải Thiện GPT Của Bạn</span><span class="en">Improve This GPT</span></span>
+            <span class="tool-why"><span class="vi">Một trợ lý biết cách kiểm tra và nâng cấp những trợ lý khác, kể cả những cái bạn vừa dựng trên Đường Mòn.</span><span class="en">An assistant that inspects and upgrades other assistants — including the ones you just built on the Trail.</span></span>
+          </span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a class="tool-link plain" href="./t0-letter-from-the-archipelago.html">
+          <span class="tool-body">
+            <span class="tool-name"><span class="vi">Thư Trong Chai</span><span class="en">A Letter in a Bottle</span></span>
+            <span class="tool-why"><span class="vi">Gửi một câu về những gì bạn gặp trên đường. Mỗi lá thư đều được đọc, và nhiều lá đã đổi hình dạng nơi này.</span><span class="en">Send one sentence about what you met along the way. Every letter is read, and many have reshaped this place.</span></span>
+          </span><span class="go" aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+
+  <p class="credit">Vũ Phi Yên &amp; Claude AI</p>
+</div>
+
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('btn-vi').classList.toggle('active', l==='vi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try{ localStorage.setItem('lg.harbor.lang', l); }catch(e){}
+}
+(function(){ var s='vi'; try{ s=localStorage.getItem('lg.harbor.lang')||'vi'; }catch(e){} setLang(s); })();
+
+function filterLv(lv, btn){
+  document.querySelectorAll('.filters button').forEach(function(b){ b.classList.toggle('on', b===btn); });
+  document.querySelectorAll('.tool').forEach(function(li){
+    li.style.display = (lv==='all' || li.dataset.lv===lv) ? '' : 'none';
+  });
+  document.querySelectorAll('.isle').forEach(function(sec){
+    var any = sec.querySelectorAll('.tool:not([style*="none"])').length;
+    sec.style.display = any ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
